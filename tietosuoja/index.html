@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tietosuojaseloste – Eduvia</title>
+<meta name="description" content="Eduvian tietosuojaseloste: mitä tietoja keräämme, miksi ja miten niitä käsitellään.">
+<style>
+  :root { color-scheme: light dark; --bg: #f7f6fb; --fg: #1d1b2a; --mut: #5b5870; --acc: #6a3df2; --card: #fff; --line: #e4e1ef; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14131c; --fg: #ecebf3; --mut: #a6a3b8; --acc: #a98bff; --card: #1d1b28; --line: #2e2b3d; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#7a4cf4" d="M2 82C1 52 9 28 33 17C50 9 74 7 100 0C98 22 88 39 66 44C48 48 22 46 2 82Z"/><path fill="#9b74f6" d="M2 92C12 72 30 59 52 58C64 57 74 56 85 54C81 72 70 85 52 85C34 85 16 84 2 92Z"/></svg>Eduvia</div>
+<div class="card">
+<h1>Tietosuojaseloste</h1>
+<p class="mut">Päivitetty 8.12.2026</p>
+
+<p>Eduvia on lukiolaisille tehty harjoittelusovellus (<a href="https://eduvia.fi/">eduvia.fi</a>). Tässä selosteessa kerrotaan EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti, mitä henkilötietoja käsittelemme, miksi ja kuinka kauan.</p>
+
+<h2>1. Rekisterinpitäjä ja yhteystiedot</h2>
+<p>Rekisterinpitäjä on Eduvian ylläpito. Tietosuojaa koskevat kysymykset ja pyynnöt: <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a>.</p>
+
+<h2>2. Mitä tietoja käsittelemme</h2>
+<table>
+<tr><th>Tieto</th><th>Mihin sitä käytetään</th></tr>
+<tr><td>Sähköpostiosoite ja salasanan tiiviste (salasanaa itseään emme näe)</td><td>Kirjautuminen ja tilin palautus</td></tr>
+<tr><td>Nimimerkki</td><td>Näkyy sovelluksessa sinun nimenäsi. Oikeaa nimeä ei näytetä muille käyttäjille.</td></tr>
+<tr><td>Nimi (jos ylläpito on sen tilille kirjannut)</td><td>Näkyy vain ylläpidolle, tukipyyntöjen hoitamiseen</td></tr>
+<tr><td>Harjoittelun edistyminen: vastaukset, pisteet, kolikot, XP, sarjat ja asetukset</td><td>Edistymisen tallentaminen ja synkronointi laitteiden välillä</td></tr>
+<tr><td>Pro-tilauksen voimassaolo ja ylläpidon antamat edut</td><td>Ominaisuuksien avaaminen</td></tr>
+<tr><td>Epäonnistuneet kirjautumisyritykset (kirjautumistunnus ja IP-osoite)</td><td>Tilien suojaaminen salasanan arvailulta. Poistetaan vuorokauden kuluessa.</td></tr>
+<tr><td>Google- tai Microsoft-tilin perustiedot (sähköposti, nimi ja tunniste), jos kirjaudut niillä</td><td>Kirjautuminen. Emme saa pääsyä sähköposteihisi, tiedostoihisi tai muihin palvelun tietoihin.</td></tr>
+</table>
+<p>Emme kerää sijaintia, yhteystietoja tai mainontaan liittyviä profiileja, emmekä käytä seurantaevästeitä. Sovellus tallentaa istunnon ja edistymisen laitteesi selaimen paikalliseen tallennustilaan (localStorage); ne poistuvat uloskirjautuessa.</p>
+
+<h2>3. Käsittelyn peruste</h2>
+<ul>
+<li><strong>Sopimus</strong> (GDPR 6.1 b): tilin ja edistymisen tallentaminen on palvelun käyttämisen edellytys.</li>
+<li><strong>Oikeutettu etu</strong> (6.1 f): tietoturva, kuten kirjautumisyritysten rajoittaminen.</li>
+</ul>
+<p>Alle 15-vuotiaan käyttäjän tunnuksen luomiseen tarvitaan huoltajan lupa.</p>
+
+<h2>4. Kuka tietoja käsittelee</h2>
+<p>Emme myy emmekä luovuta tietoja markkinointiin. Käytämme seuraavia palveluntarjoajia:</p>
+<ul>
+<li><strong>Supabase</strong>: käyttäjätilit ja tietokanta.</li>
+<li><strong>GitHub Pages</strong>: sivuston jakelu.</li>
+<li><strong>Google Fonts</strong>: kirjasintiedostot; selain lähettää Googlelle IP-osoitteen ladatessaan ne.</li>
+<li><strong>Google ja Microsoft</strong>: vain jos valitset kirjautumisen niiden tilillä.</li>
+<li><strong>PeerJS</strong>: vain verkkokaksintaistelussa yhteyden muodostamiseen kahden selaimen välille. Pelin tiedot kulkevat suoraan selainten välillä.</li>
+</ul>
+<p>Osa palveluntarjoajista voi käsitellä tietoja EU:n ulkopuolella, jolloin siirto perustuu Euroopan komission vakiosopimuslausekkeisiin tai muuhun GDPR:n mukaiseen siirtoperusteeseen.</p>
+
+<h2>5. Säilytysaika</h2>
+<p>Tilin tiedot säilytetään niin kauan kuin tili on olemassa. Kun tili poistetaan, sen tiedot poistetaan tietokannasta 30 päivän kuluessa. Epäonnistuneet kirjautumisyritykset poistetaan vuorokauden kuluessa.</p>
+
+<h2>6. Oikeutesi</h2>
+<p>Sinulla on oikeus:</p>
+<ul>
+<li>saada tietää, mitä tietoja sinusta on, ja saada niistä kopio;</li>
+<li>korjauttaa virheelliset tiedot (nimimerkin voit vaihtaa itse profiilissa);</li>
+<li>poistattaa tilisi ja sen tiedot;</li>
+<li>vastustaa käsittelyä tai rajoittaa sitä;</li>
+<li>siirtää tietosi toiseen palveluun koneluettavassa muodossa.</li>
+</ul>
+<p>Lähetä pyyntö yllä olevaan osoitteeseen. Vastaamme kuukauden kuluessa. Voit myös tehdä valituksen <a href="https://tietosuoja.fi/">tietosuojavaltuutetun toimistolle</a>.</p>
+
+<h2>7. Tietoturva</h2>
+<p>Yhteydet ovat salattuja (HTTPS). Jokainen käyttäjä näkee tietokannasta vain omat tietonsa, ja ylläpidon toiminnot on rajattu ylläpitäjille. Salasanat tallennetaan vain tiivisteinä.</p>
+
+<h2>8. Muutokset</h2>
+<p>Päivitämme selostetta, kun palvelu muuttuu. Päivityspäivä näkyy sivun alussa.</p>
+</div>
+</main>
+</body>
+</html>
