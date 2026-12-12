@@ -2878,7 +2878,7 @@ function guestMode(app) {
     dlg.append(box, x); document.body.appendChild(dlg);
     OP.auth.loginScreen(box, { mode, lead: 'Kirjaudu Eduvia-tunnuksellasi tai luo ilmainen tunnus, niin pääset harjoittelemaan. Edistymisesi tallentuu tilillesi.' });
   };
-  const free = el => el.closest('.guest-auth, .op-toasts, .landing-btn, .landing-chip, a[href*="tietosuoja"], a[href*="kayttoehdot"]');
+  const free = el => el.closest('.guest-auth, .op-toasts, .op-ad, .landing-btn, .landing-chip, a[href*="tietosuoja"], a[href*="kayttoehdot"]');
   const ACTIVE = 'a, button, input, select, textarea, label, summary, [data-go], [data-act], [role="button"], [role="tab"], [tabindex], math-field';
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-guest]');
