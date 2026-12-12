@@ -1277,7 +1277,7 @@ function homeVariant(v) {
     const tasks = [
       cont && { done: false, ic: 'play', t: `Jatka: ${cont.name}`, sub: `${cont.course.code} · ${cont.subject.short}`, btn: `<button class="btn sm primary" data-act="setup" data-ch="${cont.id}">Aloita</button>` },
       ...dl.map(c => ({ done: c.done, ic: 'target', t: c.title, sub: `${c.value}/${c.goal} · +${c.coins} kolikkoa`, btn: c.claimed ? `<span class="pill good">Lunastettu</span>` : c.done ? `<button class="btn sm primary" data-act="claim" data-id="${c.id}">Lunasta</button>` : c.subject ? `<button class="btn sm" data-go="subject" data-s="${c.subject.id}">Pelaa</button>` : '' })),
-      { done: !!qd, ic: 'star', t: 'Päivän kysymys', sub: qd ? 'Tehty tänään' : '+30 kolikkoa, ei maksa energiaa', btn: qd ? '' : `<button class="btn sm" data-act="qotdOpen">Vastaa</button>` },
+      { done: !!qd, ic: 'star', t: 'Päivän kysymys', sub: qd ? 'Tehty tänään' : '+50 kolikkoa, ei maksa energiaa', btn: qd ? '' : `<button class="btn sm" data-act="qotdOpen">Vastaa</button>` },
       ...CHALLENGES.slice(0, 1).map((c, i) => ({ done: false, ic: 'sword', t: `${OP.firstName(c.from)} haastoi sinut`, sub: `${OP.chapter(c.key).name} · tavoite ${fmt(c.target)} p`, btn: `<button class="btn sm" data-act="challenge" data-i="${i}">Ota vastaan</button>` }))].filter(Boolean);
     const left = tasks.filter(t => !t.done).length;
     return `${switcher}<div class="hv hv2">
@@ -1294,7 +1294,7 @@ function homeVariant(v) {
   /* v === 3 */
   return `${switcher}<div class="hv hv3">
     <section class="hv-hero"><div><p class="eyebrow">${OP.greeting()} · ${s.dayStreak} päivän putki</p><h1>${esc(hTitle)}</h1><p class="lead">${esc(hLead)}</p></div>
-      <div class="hv-hero-side"><div class="hv-today">${ring(72)}<div><b>Päivän tavoite</b><span class="muted sm">${pct >= 100 ? 'Täynnä!' : `${goal - today} kysymystä jäljellä`}</span>${yo ? `<a href="#" data-go="yo" class="link sm">${ic('cap', 14)}${OP.daysUntil(yo.d)} pv ${esc(yo.s.short)} YO-kokeeseen</a>` : ''}</div></div>${qotdBtn()}</div></section>
+      <div class="hv-today">${ring(72)}<div><b>Päivän tavoite</b><span class="muted sm">${pct >= 100 ? 'Täynnä!' : `${goal - today} kysymystä jäljellä`}</span>${yo ? `<a href="#" data-go="yo" class="link sm">${ic('cap', 14)}${OP.daysUntil(yo.d)} pv ${esc(yo.s.short)} YO-kokeeseen</a>` : ''}</div></div></section>
     <div class="hv-cols">
       <div class="stack">
         ${contCard(false)}
@@ -2097,11 +2097,11 @@ const loadWeekAndBoards = () => OP.loadWeekly().then(wk => {
 
 /* ---------------- top bar extras: question of the day + YO countdown ---------------- */
 const qotdDone = () => { const q = S().ext.qotd; return q && q.date === OP.today() ? q : null; };
-/* top bar: only the YO countdown. The question of the day and the weekly challenge live in the home page's
-   Tällä viikolla card (2026-12-12, homeNow()). */
+/* top bar: the question of the day (back here from the home page, 2026-12-12) and the YO countdown. The weekly
+   challenge lives in the home page's Tällä viikolla card (homeNow()). */
 function topExtras() {
   const yo = OP.daysUntil(OP.yoFirst());
-  return `<div class="top-extras">
+  return `<div class="top-extras">${qotdBtn()}
     <a href="#" class="yo-count" data-go="yo" title="Alustava aikataulu kevät 2027"><b>${yo}</b><span>päivää<br>YO-kokeisiin</span></a></div>`;
 }
 /* Tällä viikolla card, top: the weekly challenge. A new challenge is highlighted
@@ -2113,10 +2113,10 @@ function wkIsNew() {
   const hours = new Date(start).getDay() === 1 ? 24 : 48, now = Date.now();
   return now >= start && now < start + hours * 36e5;
 }
-/* the question of the day sits next to the day's goal at the top of the home page (2026-12-12) */
+/* the question of the day: a button in the top bar (2026-12-12) */
 function qotdBtn() {
   const Q = OP.qotd(), d = qotdDone();
-  return `<button class="qotd ${d ? 'done' : ''}" data-act="qotdOpen"><span class="qo-ic">${d ? ic('check', 16) : '?'}</span><span class="qo-txt"><b>Päivän kysymys</b><span>${d ? (d.ok ? 'Oikein! Uusi kysymys huomenna' : 'Tehty. Uusi kysymys huomenna') : `${esc(Q.s.short)} · +30 kolikkoa`}</span></span>${d ? '' : `<span class="hv-now-go">Vastaa</span>`}</button>`;
+  return `<button class="qotd ${d ? 'done' : ''}" data-act="qotdOpen"><span class="qo-ic">${d ? ic('check', 16) : '?'}</span><span class="qo-txt"><b>Päivän kysymys</b><span>${d ? (d.ok ? 'Oikein! Uusi kysymys huomenna' : 'Tehty. Uusi kysymys huomenna') : `${esc(Q.s.short)} · +50 kolikkoa`}</span></span></button>`;
 }
 function homeNow(W, wr) {
   const nw = wkIsNew();
@@ -2131,9 +2131,9 @@ function qotdSheet() {
     <div class="qtag">${code(Q.s)}<span>${esc(Q.ch.course.code)} · ${esc(Q.ch.name)}</span></div>
     <div class="qo-answers">${Q.q.answers.map((a, i) => { const cls = d ? (i === Q.q.correct ? 'right' : i === d.choice ? 'wrong' : 'dim') : sel === i ? 'sel' : '';
       return `<button class="ans ${cls}" data-act="qotdPick" data-i="${i}" ${d ? 'disabled' : ''}><kbd>${i + 1}</kbd><span>${mx(a)}</span></button>`; }).join('')}</div>
-    ${d ? `<div class="qo-res ${d.ok ? 'ok' : 'no'}"><b>${d.ok ? `${ic('check', 18)} Oikein! +30 kolikkoa, +20 XP` : `Ei tällä kertaa. +10 kolikkoa osallistumisesta`}</b><p>${mx(Q.q.e)}</p></div>
+    ${d ? `<div class="qo-res ${d.ok ? 'ok' : 'no'}"><b>${d.ok ? `${ic('check', 18)} Oikein! +50 kolikkoa, +20 XP` : `Ei tällä kertaa. +10 kolikkoa osallistumisesta`}</b><p>${mx(Q.q.e)}</p></div>
       <button class="btn block" data-act="setup" data-ch="${Q.ch.id}">${ic('play', 16)}Harjoittele tätä aihetta: ${esc(Q.ch.name)}</button>`
-      : `<button class="btn primary block lg" data-act="qotdCheck" ${sel == null ? 'disabled' : ''}>Tarkista</button><p class="muted xs">Sama kysymys kaikille koko päivän. Oikeasta vastauksesta 30 kolikkoa, yrityksestä 10. Ei maksa energiaa.</p>`}
+      : `<button class="btn primary block lg" data-act="qotdCheck" ${sel == null ? 'disabled' : ''}>Tarkista</button><p class="muted xs">Sama kysymys kaikille koko päivän. Oikeasta vastauksesta 50 kolikkoa, yrityksestä 10. Ei maksa energiaa.</p>`}
   </div>`;
 }
 
@@ -2656,7 +2656,7 @@ const actions = {
   qotdClose() { ui.qotd = null; app.refresh(); },
   qotdPick(d) { if (qotdDone()) return; ui.qotd.sel = Number(d.i); app.refresh(); },
   qotdCheck() { const Q = OP.qotd(), sel = ui.qotd && ui.qotd.sel; if (sel == null || qotdDone()) return;
-    const ok = sel === Q.q.correct, coins = OP.evCoins(ok ? 30 : 10), xp = OP.evXp(ok ? 20 : 5);
+    const ok = sel === Q.q.correct, coins = OP.evCoins(ok ? 50 : 10), xp = OP.evXp(ok ? 20 : 5);
     S().ext.qotd = { date: OP.today(), choice: sel, ok }; S().coins += coins; S().xp += xp; store.save();
     OP.toast(`${coinIc(16)} +${coins} kolikkoa · +${xp} XP`, 'good'); if (ok) OP.confetti(['#3a57e8', '#ffcd1f', '#12965a']); app.refresh(); },
   claimStreak(d) { const r = OP.STREAK_REWARDS.find(x => x.d === Number(d.d)); if (!r || !streakClaimable().includes(r)) return;
@@ -2810,7 +2810,7 @@ const TOUR_STEPS = [
     body: '<p>Tämä kortti muistaa, mihin jäit. <b>Jatka visaa</b> aloittaa lyhyen visan samasta luvusta, ja <b>Kortit</b> kertaa sen muistikorteilla.</p>' },
   { id: 'goal', view: 'home', target: ['.hv-today', '.hv-hero'], title: 'Päivän tavoite ja putki',
     body: '<p>Rengas täyttyy, kun vastaat päivän kysymyksiin. Opiskele joka päivä, niin putkesi kasvaa. Viikonloput ja lomat eivät katkaise sitä.</p>' },
-  { id: 'qotd', view: 'home', target: '.hv-hero-side .qotd', title: 'Päivän kysymys',
+  { id: 'qotd', view: 'home', target: '.top-extras .qotd', when: () => wide('(min-width: 1240px)'), title: 'Päivän kysymys',
     body: '<p>Joka päivä yksi uusi kysymys eri aineesta. Se ei kuluta mitään, ja oikeasta vastauksesta saa kolikoita.</p>',
     try: { hint: 'Kokeile: avaa päivän kysymys. Opastus jatkuu, kun suljet sen.', done: () => !!TOUR.tried.qotd, ok: 'Hienoa! Päivän kysymys löytyy aina tästä.' } },
   { id: 'courses', view: 'home', target: () => { const g = document.querySelector('.hv3 .course-grid'); const sec = g && g.closest('section'); return sec && (sec.querySelector('.sec-h') || sec); }, title: 'Kurssisi',
