@@ -496,7 +496,7 @@ function layout(body, app) {
       ${topExtras()}
       <div class="chips">
         ${LUMO ? `<button class="chip theme-toggle" data-act="themeToggle" title="${document.documentElement.getAttribute('data-theme') === 'dark' ? 'Vaihda vaaleaan teemaan' : 'Vaihda tummaan teemaan'}" aria-label="${document.documentElement.getAttribute('data-theme') === 'dark' ? 'Vaihda vaaleaan teemaan' : 'Vaihda tummaan teemaan'}">${ic(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon', 16)}</button>` : ''}
-        ${CLEAN ? '' : `<a class="chip pro-btn ${premium() ? 'on' : ''}" href="#" data-go="pro" title="Eduvia Pro">${ic('crown', 15)}<span>${premium() ? 'Pro' : store.account && !PRO_SALES ? 'Ilmainen Pro' : 'Osta Pro'}</span>${proGiftDue() ? '<i class="pro-dot" title="Kuukausilahja odottaa"></i>' : ''}</a>`}
+        ${CLEAN ? '' : `<a class="chip pro-btn ${premium() ? 'on' : ''}" href="#" data-go="pro" title="Eduvia Pro">${ic('crown', 15)}<span>${premium() ? 'Pro' : (store.account || GUEST) && !PRO_SALES ? 'Ilmainen Pro' : 'Osta Pro'}</span>${proGiftDue() ? '<i class="pro-dot" title="Kuukausilahja odottaa"></i>' : ''}</a>`}
         ${AGG ? `<button class="chip energy ${premium() ? 'inf' : energy().left ? '' : 'empty'}" data-act="energyInfo" title="Energia: yksi visa maksaa 1${nextEnergy() ? ', +1 ' + nextEnergy() + ' päästä' : ''}">${ic('zap', 16)}${premium() ? '∞' : `${energy().left}/${ENERGY_FREE}`}</button>` : ''}
         ${LUMO ? `<a class="chip landing-chip" href="${LANDING}" title="Esittelysivu" aria-label="Esittelysivu">${ic('sparkle', 16)}</a>` : ''}
         <span class="chip" title="Päivän putki">${ic('flame', 16, 'flame')}${S().dayStreak}</span>
