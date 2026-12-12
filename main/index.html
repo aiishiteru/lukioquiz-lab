@@ -197,6 +197,7 @@
 .op-ad-actions { display: flex; gap: 8px; justify-content: space-between; padding: 16px; flex-wrap: wrap; }
 .op-ad-actions button { font: 600 14px var(--op-font); border-radius: calc(var(--op-radius) - 4px); padding: 11px 14px; cursor: pointer; border: 1px solid var(--op-line); background: transparent; color: var(--op-muted); }
 .op-ad-actions .op-ad-claim { background: var(--op-accent); color: var(--op-accent-fg); border-color: transparent; flex: 1; }
+.op-ad-offer { margin: 0; padding: 4px 16px 0; font: 15px/1.5 var(--op-font); color: var(--op-fg); }
 .op-ad-actions .op-ad-claim:disabled { opacity: .4; cursor: not-allowed; }
 @keyframes opFade { from { opacity: 0; } }
 
@@ -2459,7 +2460,9 @@ html { zoom: var(--z); }
 :root[data-ui="huurre"] .table tr.me td:last-child { border-radius: 0 5px 5px 0 !important; }
 
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+<script>window.adsbygoogle = window.adsbygoogle || []; var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
+if (/[?&]adtest=1(&|$)/.test(location.search)) document.currentScript.previousElementSibling.setAttribute('data-adbreak-test', 'on');</script>
 </head>
 <body>
 <div id="app"></div>
@@ -2488,8 +2491,8 @@ html { zoom: var(--z); }
 <script src="../shared/course-review.js?v=a57fac2295"></script>
 <script src="../shared/course-math.js?v=98f1e1793d"></script>
 <script src="../shared/engine.js?v=cd9bcac43e"></script>
-<script src="../shared/ui.js?v=fdd90d6460"></script>
-<script src="../shared/ads.js?v=84775b810c"></script>
+<script src="../shared/ui.js?v=27ebf0074b"></script>
+<script src="../shared/ads.js?v=ce5e9fe0ad"></script>
 <script src="../shared/tour.js?v=54cc52c36d"></script>
 <script src="../a/banner-art.js?v=0c1ff1d93b"></script>
 <script src="../a/cosmetics.js?v=0143a5fcc6"></script>

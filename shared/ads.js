@@ -77,6 +77,8 @@ OP.adReport = store => {
 
 /* full-screen interstitial shown between quizzes; can be skipped after a few seconds */
 OP.interstitial = (store, { subjectId, onDone } = {}) => {
+  /* published site: a real Google ad between quizzes (shared/ui.js OP.h5Break), same frequency rules as the demo */
+  if (OP.h5 && OP.h5()) { const b = book(store); b.inter++; b.since = 0; store.save(); return OP.h5Break('ennen-visaa', onDone); }
   const c = OP.adFor(subjectId, 'inter', store), secs = OP.AD_POLICY.interstitialSkipAfter;
   const b = book(store); b.inter++; b.since = 0; store.save(); OP.logImpression(store, 'interstitial');
   const wrap = document.createElement('div');

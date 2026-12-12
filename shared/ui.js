@@ -131,8 +131,47 @@ OP.countUp = (el, to, ms = 900) => {
   requestAnimationFrame(step);
 };
 
+/* ---------- real rewarded ads (2026-12-12): Google H5 Games Ads, adBreak({ type: 'reward' }) ----------
+   On the published site (tools/build-private.mjs adds the adsbygoogle loader and the adBreak shim) a reward button asks
+   Google for a rewarded ad. If one is available, beforeReward() offers it and the student starts it with a click; the
+   reward comes only from adViewed() (watched to the end). Dismissed early: no reward. No ad (Google said no, the
+   account is not approved for H5 ads yet, or nothing came in 8 s): a message, and nothing is used up.
+   Locally and in tests there is no adBreak, so the simulated demo ad below is shown instead. */
+OP.h5 = () => typeof window.adBreak === 'function';
+const h5Offer = (reward, label, onYes) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'op-ad'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Palkintomainos');
+  wrap.innerHTML = `<div class="op-ad-box"><div class="op-ad-top"><span class="op-ad-tag">Palkintomainos</span></div>
+    <p class="op-ad-offer">Katso lyhyt mainos loppuun, niin saat <b>+${OP.esc(String(reward))} ${OP.esc(label)}</b>. Jos suljet mainoksen kesken, palkintoa ei tule.</p>
+    <div class="op-ad-actions"><button class="op-ad-skip" type="button">Ei nyt</button><button class="op-ad-claim" type="button">Katso mainos</button></div></div>`;
+  document.body.appendChild(wrap);
+  const close = () => { wrap.classList.add('out'); setTimeout(() => wrap.remove(), 250); };
+  wrap.querySelector('.op-ad-skip').onclick = close;
+  const go = wrap.querySelector('.op-ad-claim'); go.focus();
+  go.onclick = () => { close(); onYes(); };
+};
+OP.h5Reward = ({ name = 'palkinto', reward, label, onReward }) => {
+  let offered = false, settled = false;
+  const none = () => { if (offered || settled) return; settled = true; OP.toast('Mainosta ei ole juuri nyt saatavilla. Yritä hetken päästä uudelleen.', 'bad'); };
+  const timer = setTimeout(none, 8000);
+  OP.toast('Haetaan mainosta…');
+  window.adBreak({ type: 'reward', name,
+    beforeReward: show => { if (settled) return; offered = true; clearTimeout(timer); h5Offer(reward, label, () => show()); },
+    adViewed: () => { if (settled) return; settled = true; onReward && onReward(reward); },
+    adDismissed: () => { if (settled) return; settled = true; OP.toast('Mainos suljettiin ennen loppua, joten palkintoa ei tullut.', 'bad'); },
+    adBreakDone: () => { clearTimeout(timer); none(); } });
+};
+/* a full-screen ad between screens (H5 'next'): onDone always runs once, also when there is no ad (at most 2.5 s wait) */
+OP.h5Break = (name, onDone) => {
+  let done = false, shown = false;
+  const fin = () => { if (done) return; done = true; onDone && onDone(); };
+  const timer = setTimeout(() => { if (!shown) fin(); }, 2500);
+  window.adBreak({ type: 'next', name, beforeAd: () => { shown = true; clearTimeout(timer); }, adBreakDone: () => { clearTimeout(timer); fin(); } });
+};
+
 /* ---------- rewarded ad (simulated, never shown during a quiz) ---------- */
-OP.rewardedAd = ({ reward = OP.AD_REWARD, label = 'kolikkoa', onReward, seconds = 5, creative } = {}) => {
+OP.rewardedAd = ({ reward = OP.AD_REWARD, label = 'kolikkoa', onReward, seconds = 5, creative, name } = {}) => {
+  if (OP.h5()) return OP.h5Reward({ name, reward, label, onReward });
   const cr = creative || { brand: 'Lukulamppu', line: 'Kirjaston e-kirjat ja äänikirjat lukiolaisille.' };
   const wrap = document.createElement('div');
   wrap.className = 'op-ad'; wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-label', 'Palkintomainos');
