@@ -14,13 +14,15 @@ const LUMO = window.OP_MODE === 'lumo' || CLEAN;
    window.OP_LANDING, because app.js is served as its own file and is no longer rewritten there) */
 const LANDING = window.OP_LANDING || 'landing.html?esittely';
 /* Eduvia (a3) needs an account: shared/auth.js shows the sign-in screen instead and the app does not start */
-if (LUMO && OP.auth && !OP.auth.gate()) return;
+if (LUMO && OP.auth && !OP.auth.gate({ guest: LUMO && !CLEAN })) return;
+/* a guest (2026-12-12): sees the home page only; anything else asks them to sign in (guestMode() below) */
+const GUEST = !!OP.GUEST;
 const ACC = () => (OP.auth && OP.ACCOUNT) || null;
 const store = OP.store(AGG ? 'a2' : LUMO ? 'a3' : 'a'), S = () => store.s;
 const PROTO_ID = AGG ? 'a2' : LUMO ? 'a3' : 'a';
 /* signed in: boards list real students only (OP.loadBoards, a/schools.js), and the invented past weeks and
    upcoming challenges of the prototypes are not shown */
-if (store.account) { OP.REAL_POP = []; OP.WEEKLY.past = []; OP.WEEKLY.upcoming = []; OP.applyWeeklyCached(); OP.applyEventsCached(); }
+if (store.account || GUEST) { OP.REAL_POP = []; OP.WEEKLY.past = []; OP.WEEKLY.upcoming = []; OP.applyWeeklyCached(); OP.applyEventsCached(); }
 const { ic, esc, fmt } = OP;
 /* question content (text, options, explanation, steps): escaped, with integral limits drawn as stacked limits */
 const mx = s => OP.mathHTML(esc(s));
@@ -2853,7 +2855,44 @@ Object.assign(actions, frActions);
 const PAGE_KEY = 'eduvia.page', PAGE_KEEP = ['home', 'subjects', 'subject', 'board', 'weekly', 'shop', 'profile', 'stats', 'duel', 'yo', 'pro', 'beta', 'user'];
 const pageSave = a => { try { if (!PAGE_KEEP.includes(a.view)) return; const p = {}; Object.entries(a.p || {}).forEach(([k, v]) => { if (k !== 'go' && k !== 'sec' && typeof v === 'string') p[k] = v; });
   sessionStorage.setItem(PAGE_KEY, JSON.stringify({ v: a.view, p })); } catch (e) { /* storage blocked */ } };
-const PAGE_SAVED = (() => { try { const x = JSON.parse(sessionStorage.getItem(PAGE_KEY) || 'null'); return x && PAGE_KEEP.includes(x.v) && x.v !== 'home' ? x : null; } catch (e) { return null; } })(); /* read before the first render overwrites it */
+const PAGE_SAVED = (() => { try { const x = JSON.parse(sessionStorage.getItem(PAGE_KEY) || 'null'); return !GUEST && x && PAGE_KEEP.includes(x.v) && x.v !== 'home' ? x : null; } catch (e) { return null; } })(); /* read before the first render overwrites it */
+/* ---------- guest view (2026-12-12) ----------
+   Not signed in: Eduvia opens on the home page with an empty account that is never saved, and a note at the top. Any
+   other action (a link, button, field, another view) opens the sign-in dialog on top; signing in or creating an account
+   reloads the page as that user. The landing page, privacy policy and terms links still work. */
+if (GUEST) { const home0 = views.home; views.home = (p, a) => `<section class="guest-note" aria-label="Vieraana">
+  <div><b>Selaat Eduviaa vieraana.</b> Kirjaudu tai luo ilmainen tunnus, niin voit harjoitella, ja edistymisesi tallentuu tilillesi.</div>
+  <div class="guest-btns"><button type="button" class="guest-in" data-guest="login">Kirjaudu</button><button type="button" class="guest-in primary" data-guest="register">Luo tunnus</button></div>
+</section>${home0(p, a)}`; }
+function guestMode(app) {
+  let dlg = null;
+  const signIn = (mode = 'login') => {
+    if (dlg) return;
+    dlg = document.createElement('div'); dlg.className = 'guest-auth'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-label', 'Kirjaudu sisään');
+    const box = document.createElement('div'), x = document.createElement('button');
+    x.type = 'button'; x.className = 'guest-close'; x.setAttribute('aria-label', 'Sulje'); x.innerHTML = ic('x', 20);
+    const close = () => { if (dlg) dlg.remove(); dlg = null; document.removeEventListener('keydown', esc_); };
+    const esc_ = e => { if (e.key === 'Escape') close(); };
+    x.onclick = close; dlg.onclick = e => { if (e.target === dlg || e.target.classList.contains('auth-wrap')) close(); };
+    document.addEventListener('keydown', esc_);
+    dlg.append(box, x); document.body.appendChild(dlg);
+    OP.auth.loginScreen(box, { mode, lead: 'Kirjaudu Eduvia-tunnuksellasi tai luo ilmainen tunnus, niin pääset harjoittelemaan. Edistymisesi tallentuu tilillesi.' });
+  };
+  const free = el => el.closest('.guest-auth, .op-toasts, .landing-btn, .landing-chip, a[href*="tietosuoja"], a[href*="kayttoehdot"]');
+  const ACTIVE = 'a, button, input, select, textarea, label, summary, [data-go], [data-act], [role="button"], [role="tab"], [tabindex], math-field';
+  document.addEventListener('click', e => {
+    const g = e.target.closest('[data-guest]');
+    if (g) { e.preventDefault(); e.stopImmediatePropagation(); return signIn(g.dataset.guest); }
+    if (dlg || free(e.target) || !e.target.closest(ACTIVE)) return;
+    e.preventDefault(); e.stopImmediatePropagation(); signIn();
+  }, true);
+  /* a field reached with the keyboard */
+  document.addEventListener('focusin', e => { if (!dlg && e.target.closest('#app input, #app textarea, #app select, #app math-field')) { e.target.blur(); signIn(); } }, true);
+  /* views opened any other way (?view=, the browser's back button, code) */
+  const go0 = app.go;
+  app.go = (v, p, o) => v === 'home' ? go0(v, p, o) : signIn();
+  app.back = () => signIn();
+}
 const app = OP.makeApp({ root: document.getElementById('app'), store, views, actions, layout, start: 'home',
   after(app) {
     pageSave(app);
@@ -2981,6 +3020,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
   }
 });
 
+if (GUEST) guestMode(app);
 OP.mountSwitcher(PROTO_ID);
 { const sv = PAGE_SAVED; if (sv && !OP.params.get('view') && !OP.params.get('demo') && !OP.params.get('join')) app.go(sv.v, sv.p, { replace: true }); }
 /* A signed-in user on a device without their progress (after signing in again: sign-out removes it, or a new browser)
@@ -2988,7 +3028,7 @@ OP.mountSwitcher(PROTO_ID);
    wait for that, so they are not asked again although the answers are already saved (2026-12-09). */
 let gatesStarted = false;
 function startGates() {
-  if (gatesStarted) return; gatesStarted = true;
+  if (gatesStarted || GUEST) return; gatesStarted = true;
   if (!S().ext.school && !OP.embedded) { ui.schoolGate = true; return app.refresh(); }
   if (AGG) OP.ageGate(store, { onDone: () => { ui.lastView = null; app.refresh(); } }); else if (!CLEAN) OP.privacyNotice(store, { onDone: tourAuto });
   tourAuto();

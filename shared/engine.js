@@ -442,15 +442,17 @@ OP.unpackState = s => {
    Prototypes and a3 without a backend keep the local demo user. */
 OP.store = ns => {
   const acc = ns === 'a3' && OP.ACCOUNT ? OP.ACCOUNT : null;
+  /* a guest (OP.GUEST, shared/auth.js) sees an empty account that is never saved (2026-12-12) */
+  const guest = ns === 'a3' && !acc && !!OP.GUEST;
   const key = acc ? 'eduvia.u.' + acc.id : 'op-proto-' + ns;
-  const make = acc ? () => freshState(acc) : seed;
+  const make = acc ? () => freshState(acc) : guest ? () => freshState({ nickname: 'Vieras' }) : seed;
   let s = null, isNew = false;
-  try { s = OP.unpackState(JSON.parse(localStorage.getItem(key))); } catch (e) { s = null; }
+  if (!guest) try { s = OP.unpackState(JSON.parse(localStorage.getItem(key))); } catch (e) { s = null; }
   if (!s || s.v !== VERSION) { s = make(); isNew = true; }
   if (acc) { try { localStorage.removeItem('op-proto-a3'); } catch (e) { /* old demo user (Mikko Menninkäinen) */ } }
   const st = {
-    s, ns, isNew, account: acc,
-    saveLocal() { try { localStorage.setItem(key, JSON.stringify(OP.packState(st.s))); } catch (e) { /* storage blocked: keep in memory */ } },
+    s, ns, isNew, account: acc, guest,
+    saveLocal() { if (guest) return; try { localStorage.setItem(key, JSON.stringify(OP.packState(st.s))); } catch (e) { /* storage blocked: keep in memory */ } },
     save() { st.saveLocal(); if (acc && OP.onAccountSave) OP.onAccountSave(st); },
     reset() { st.s = make(); st.save(); }
   };

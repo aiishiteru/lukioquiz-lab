@@ -360,7 +360,7 @@ const checkNickname = async nick => {
 };
 const NICK_RE = /^[A-Za-z0-9ÅÄÖÜÉåäöüé_.-]{3,20}$/;
 const loginScreen = (root, opts = {}) => {
-  let mode = opts.recovery ? 'newpw' : opts.pick ? 'pick' : 'login', busy = false, err = opts.error || '', v = { login: '', email: '', nick: '', consent: false }, nickMsg = null, nickTimer = null, nickSeq = 0;
+  let mode = opts.recovery ? 'newpw' : opts.pick ? 'pick' : opts.mode || 'login', busy = false, err = opts.error || '', v = { login: '', email: '', nick: '', consent: false }, nickMsg = null, nickTimer = null, nickSeq = 0;
   const brand = `<div class="auth-brand">${LOGO}<span>Eduvia</span>${opts.sub ? `<small>${esc(opts.sub)}</small>` : ''}</div>`;
   /* the privacy policy (public page /tietosuoja/, GDPR art. 13) and the terms (/kayttoehdot/) are linked wherever an account is used or made */
   const privacyFoot = '<p class="auth-foot auth-legal"><a href="../tietosuoja/" target="_blank" rel="noopener">Tietosuojaseloste</a> · <a href="../kayttoehdot/" target="_blank" rel="noopener">Käyttöehdot</a></p>';
@@ -559,7 +559,10 @@ const loginScreen = (root, opts = {}) => {
   draw();
   if (providersOn == null) loadProviders().then(() => { if (root.isConnected && !busy) { const lv = root.querySelector('input[name=login]'); if (lv) v.login = lv.value; draw(); } });
 };
-const gate = () => {
+/* guest: with { guest: true } (a/app.js) a visitor who is not signed in sees the home page as a guest (OP.GUEST) instead
+   of the sign-in screen, so the AdSense crawler and new visitors see what Eduvia is (2026-12-12); every other action asks
+   them to sign in. An invite or duel link (?ref= / ?join=, or a duel code waiting) still opens the sign-in screen. */
+const gate = (o = {}) => {
   if (!SB) return true;            /* no backend configured: run as the local demo */
   const root = document.getElementById('app');
   const cb = completeOAuth();
@@ -574,6 +577,7 @@ const gate = () => {
     if (pr && pr.nick_chosen === false) { loginScreen(root, { pick: true }); return false; }
     return true;
   }
+  if (o.guest && !pendingJoin() && !/[?&](ref|join)=/.test(location.search)) { OP.GUEST = true; return true; }
   loginScreen(root);
   return false;
 };
