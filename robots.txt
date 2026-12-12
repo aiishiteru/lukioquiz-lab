@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /tietosuoja/
-Allow: /kayttoehdot/
-Disallow: /
+Disallow: /admin/
+Disallow: /labra/
+Disallow: /tyylit/
