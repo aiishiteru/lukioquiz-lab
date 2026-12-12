@@ -353,9 +353,48 @@ function finishDuel() {
 if (AGG) Object.assign(OP.AD_POLICY, { interstitialEvery: 1, interstitialMaxPerDay: 20, rewardedPerDay: 12 });
 OP.ADS_PER_DAY = OP.AD_POLICY.rewardedPerDay;
 const premium = () => CLEAN || OP.isPremium(store); /* CLEAN behaves like Pro everywhere: no ad slots render */
-/* the demo ad slots (sidebar, bottom banner, partner card, native cards): not for Pro and not for guests (2026-12-12;
-   the real AdSense loader on the published page is separate) */
-const noAds = () => premium() || GUEST;
+/* the demo ad slots (sidebar, bottom banner, partner card, native cards): not for Pro. Guests see them too (back on
+   2026-12-12, aiishiteru's call; the real AdSense loader on the published page is separate) */
+const noAds = () => premium();
+/* Real AdSense display units (2026-12-12), one per slot so the AdSense reports show what each slot earns. LIVE_ADS only on
+   the published site: tools/build-private.mjs sets window.OP_ADS_LIVE next to the adsbygoogle loader, so local development
+   and the smoke test keep the demo ads. ?demoads=1 shows the demo ads on the published site. */
+const AD_CLIENT = 'ca-pub-9539453614885424';
+const AD_UNITS = { sky: '1255066757', sticky: '8941985081', home: '7814278231', feed: '7594786381', results: '5409934189', board: '4096852518', yo: '6281704717' };
+const LIVE_ADS = !!window.OP_ADS_LIVE && !/[?&]demoads=1(&|$)/.test(location.search);
+const liveBox = slot => `<div class="live-box" data-live-ad="${slot}"></div>`;
+/* The app redraws #app with innerHTML, which would throw the ad iframes away and ask for a new ad on every redraw. So a filled
+   <ins> is kept per slot and page: parked outside #app just before a redraw (layout()) and put back after it (mountLiveAds()).
+   moveBefore() keeps an iframe loaded while it moves (Chrome/Edge 133+); elsewhere appendChild does the move and the iframe
+   reloads. A new ad is asked for only when the page (view + subject) changes. */
+const RAD = new Map();
+const radMove = (parent, node) => { if (parent.moveBefore) { try { parent.moveBefore(node, null); return; } catch (e) {} } parent.appendChild(node); };
+function parkLiveAds() {
+  if (!LIVE_ADS || !RAD.size) return;
+  let park = document.getElementById('live-ad-park');
+  if (!park) { park = document.createElement('div'); park.id = 'live-ad-park'; park.hidden = true; document.body.appendChild(park); }
+  RAD.forEach(ins => { if (ins.parentNode !== park) radMove(park, ins); });
+}
+function mountLiveAds(app) { /* app as an argument: the first render runs inside OP.makeApp, before the global is set */
+  if (!LIVE_ADS) return;
+  const page = app.view + '|' + (app.p.s || ''), seen = new Set();
+  document.querySelectorAll('#app [data-live-ad]').forEach(box => {
+    const slot = box.dataset.liveAd, key = slot + '|' + page;
+    if (seen.has(key) || !AD_UNITS[slot]) return;
+    let ins = RAD.get(key);
+    if (ins) { seen.add(key); radMove(box, ins); return; }
+    if (!box.offsetWidth) return; /* hidden (the sidebar ad below 1600 px wide): no ad request */
+    seen.add(key);
+    ins = document.createElement('ins');
+    ins.className = 'adsbygoogle' + (slot === 'sticky' ? ' ad-banner' : '');
+    ins.setAttribute('data-ad-client', AD_CLIENT); ins.setAttribute('data-ad-slot', AD_UNITS[slot]);
+    if (slot === 'sky') ins.style.cssText = 'display:inline-block;width:160px;height:600px';
+    else if (slot !== 'sticky') { ins.style.display = 'block'; ins.setAttribute('data-ad-format', 'auto'); ins.setAttribute('data-full-width-responsive', 'true'); }
+    box.appendChild(ins); RAD.set(key, ins);
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+  });
+  RAD.forEach((ins, k) => { if (!seen.has(k)) { ins.remove(); RAD.delete(k); } });
+}
 /* A+ only: 18+ users who consent may get targeted creatives (shared/ads.js decides) */
 const adFor = (sid, salt) => OP.adFor(sid, salt, AGG ? store : null);
 const FREEZE_PRICE = 150;
@@ -413,6 +452,7 @@ const PACK_SUBJECTS = OP.subjects.map(s => s.id);
 const ownsPack = sid => !!(S().ext.packs || {})[sid];
 const nativeAd = (subjectId, slot, cls = '') => {
   if (noAds()) return '';
+  if (LIVE_ADS) return `<aside class="live-ad ${cls}" data-ad-slot="${slot}" aria-label="Mainos"><span class="nat-tag">Mainos</span>${liveBox(slot)}</aside>`;
   const c = adFor(subjectId, slot);
   return `<aside class="native ${cls}" data-ad-slot="${slot}" aria-label="Sponsoroitu sisältö"><span class="nat-art" style="${OP.adArt(c)}"></span>
     <span class="grow"><span class="nat-tag">${adLabel(c)} · esimerkki <button class="why" data-act="adWhy" data-p="${c.personalized ? 1 : ''}" aria-label="Miksi näen tämän mainoksen?">Miksi?</button></span><b>${esc(c.brand)}</b><span class="muted sm">${esc(c.line)}</span></span>
@@ -472,6 +512,7 @@ function closeMenu() {
 }
 function layout(body, app) {
   proGuard();
+  parkLiveAds();
   if (app.view === 'quiz' || app.view === 'cards' || app.view === 'duelplay' || app.view === 'duelonline') return `<div class="focus">${body}</div>${sheet()}${energySheet()}${reportSheet()}${quitSheet()}`;
   const active = { subject: 'subjects', results: 'subjects', duelresult: 'duel', duelroom: 'duel', pro: '', beta: '', yotrain: 'yo', user: 'board', stats: 'profile' }[app.view] ?? app.view;
   const L = lv();
@@ -518,6 +559,7 @@ function layout(body, app) {
 /* sticky 160x600 "skyscraper" in the left gutter; CSS shows it only on wide screens (>= 1600px) */
 function skyAd(app) {
   if (noAds()) return '';
+  if (LIVE_ADS) return `<aside class="sky-ad live" data-ad-slot="sky" aria-label="Mainos"><span class="nat-tag">Mainos</span>${liveBox('sky')}<a href="#" class="sky-remove" data-go="pro">Poista mainokset</a></aside>`;
   const sid = app.p.s || (ui.quiz && app.view === 'results' ? ui.quiz.subject.id : (S().history[0] || {}).subjectId);
   const c = adFor(sid, 'sky-' + app.view);
   return `<aside class="sky-ad" data-ad-slot="sky" aria-label="Mainos">
@@ -529,6 +571,7 @@ function skyAd(app) {
 /* sticky bottom banner: A+ and A3 (Lumo); never in the ad-free 'clean' mode */
 function stickyBanner(app) {
   if (!(AGG || (LUMO && !CLEAN)) || noAds()) return '';
+  if (LIVE_ADS) return `<div class="sticky-ad live" data-ad-slot="sticky" aria-label="Mainos"><span class="nat-tag">Mainos</span>${liveBox('sticky')}<a class="btn sm ghost" href="#" data-go="pro" title="Eduvia Pro poistaa mainokset">Poista mainokset</a></div>`;
   const sid = app.p.s || (ui.quiz && app.view === 'results' ? ui.quiz.subject.id : (S().history[0] || {}).subjectId);
   const c = adFor(sid, 'sticky-' + app.view);
   return `<div class="sticky-ad" data-ad-slot="sticky" aria-label="Mainos"><span class="nat-art" style="${OP.adArt(c)}"></span><span class="grow"><span class="nat-tag">${c.personalized ? 'Kohdennettu mainos' : 'Mainos'} · esimerkki <button class="why" data-act="adWhy" data-p="${c.personalized ? 1 : ''}" aria-label="Miksi näen tämän mainoksen?">Miksi?</button></span><b>${esc(c.brand)}</b><span class="muted xs">${esc(c.line)}</span></span>
@@ -1326,11 +1369,11 @@ function dailyCard() {
   </div>`).join('')}</section>`;
 }
 function sponsor() {
-  if (CLEAN || GUEST) return '';
+  if (CLEAN) return '';
   const left = OP.adsLeft(store), last = S().history[0], c = adFor(last && last.subjectId, 'home');
   return `<section class="sponsor" aria-label="Kumppanisisältö" ${premium() ? '' : 'data-ad-slot="home"'}>
-    <span class="sp-tag">${premium() ? 'Ilmaiset kolikot' : 'Kumppani'}</span>
-    ${premium() ? '' : `<div class="sp-body"><div class="sp-art" style="${OP.adArt(c)}"></div><div><b>${esc(c.brand)}</b><p>${esc(c.line)} Esimerkkimainos.</p></div></div>`}
+    <span class="sp-tag">${premium() ? 'Ilmaiset kolikot' : LIVE_ADS ? 'Mainos' : 'Kumppani'}</span>
+    ${premium() ? '' : LIVE_ADS ? liveBox('home') : `<div class="sp-body"><div class="sp-art" style="${OP.adArt(c)}"></div><div><b>${esc(c.brand)}</b><p>${esc(c.line)} Esimerkkimainos.</p></div></div>`}
     <button class="btn block" data-act="ad" ${left ? '' : 'disabled'}>${ic('tv', 16)}${left ? `Katso mainos, saat +${OP.AD_REWARD} kolikkoa` : 'Päivän mainokset katsottu'}</button>
     <span class="muted xs">${left}/${OP.ADS_PER_DAY} jäljellä tänään · Mainoksia ei näytetä visan aikana.</span></section>`;
 }
@@ -1533,7 +1576,7 @@ function subject(p) {
     <div class="row"><button class="btn primary" data-act="setup" data-s="${s.id}">${ic('play', 16)}Sekoitusvisa</button></div>
   </section>
   ${OP.yoDate(s.id) ? `<a href="#" class="yo-band" data-go="yo" style="--sc:${s.color}"><span class="pack-badge">YO</span><span class="grow"><b>${esc(s.short)}: YO-koe ${fmtDate(OP.yoDate(s.id))}</b><span class="muted sm">${OP.daysUntil(OP.yoDate(s.id))} päivää jäljellä · loputon harjoittelu ja esseet YO-harjoittelussa</span></span>${ic('arrowRight', 18)}</a>` : ''}
-  ${premium() ? '' : `<p class="sponsorline" data-ad-slot="sponsor"><span class="nat-tag">Yhteistyössä</span>Aineen kertausmateriaalia tukee <b>${esc(OP.AD_SPONSORS[OP.adCat(s.id)])}</b>. Sisältö on toimituksen tekemää. (Esimerkki)</p>`}
+  ${premium() || LIVE_ADS ? '' : `<p class="sponsorline" data-ad-slot="sponsor"><span class="nat-tag">Yhteistyössä</span>Aineen kertausmateriaalia tukee <b>${esc(OP.AD_SPONSORS[OP.adCat(s.id)])}</b>. Sisältö on toimituksen tekemää. (Esimerkki)</p>`}
   ${s.courses.map(c => `<section class="course"><div class="sec-h"><div><span class="eyebrow">${esc(c.code)}</span>${optTag(c)}<h2>${esc(c.name)}</h2></div><div class="row wrap"><button class="btn sm ${isMine(c.id) ? 'good-soft' : 'ghost'}" data-act="toggleCourse" data-c="${c.id}" aria-pressed="${isMine(c.id)}">${ic(isMine(c.id) ? 'check' : 'plus', 14)}${isMine(c.id) ? 'Kurssisi' : 'Lisää kursseihisi'}</button><button class="btn sm" data-act="duelFrom" data-c="${c.id}">${ic('sword', 14)}<span class="hide-sm">Kaksintaistelu</span></button><button class="btn sm" data-act="setup" data-c="${c.id}">Kurssivisa</button>${c.ops ? `<button class="btn sm primary" data-act="courseExam" data-c="${c.id}">${ic('clock', 14)}Kurssikoe</button>` : ''}</div></div>
     ${c.ops ? opsPanel(c) : ''}
     <div class="chapters">${c.chapters.map((ch, i) => { const pb = S().pb[ch.id], gs = c.ops && ch.goal ? [].concat(ch.goal).map(id => c.ops.goals.findIndex(x => x.id === id) + 1).filter(Boolean) : []; return `<div class="chap"><span class="num">${i + 1}</span>
@@ -2876,7 +2919,7 @@ function guestBoard() {
     : `<table class="table"><thead><tr><th>#</th><th>Opiskelija</th><th class="hide-sm">Lukio</th><th class="r">${M.short}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="rk ${i < 3 ? 'top' + (i + 1) : ''}">${i + 1}</td>
       <td class="has-ban">${rowBanner(r)}<span class="who">${rowAvatar(r, 30)}<span><b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}</span></span></td>
       <td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>
-      <td class="r"><b>${metric === 'streak' ? `${fmt(r.value)}🔥` : fmt(r.value)}</b><span class="muted xs"> ${metric === 'streak' ? '' : M.unit}</span></td></tr>`).join('')}</tbody></table>`;
+      <td class="r"><b>${metric === 'streak' ? `${fmt(r.value)}🔥` : fmt(r.value)}</b><span class="muted xs"> ${metric === 'streak' ? '' : M.unit}</span></td></tr>` + (i === 7 && !noAds() ? `<tr class="ad-row"><td colspan="4">${nativeAd(null, 'board', 'flat')}</td></tr>` : '')).join('')}</tbody></table>`;
   return `<div class="page-h"><div><p class="eyebrow">Tulostaulu</p><h1>Koko Suomi</h1><p class="lead">Eduvian opiskelijat · ${esc(M.name.toLowerCase())}. Kirjaudu, niin näet oman sijoituksesi ja lukiosi.</p></div>
     <button type="button" class="btn primary" data-guest="register">${ic('user', 16)}Luo tunnus</button></div>
   <div class="filters">${Object.entries(OP.METRICS).map(([k, m]) => `<button class="fchip ${metric === k ? 'on' : ''}" data-act="bmetric" data-k="${k}">${m.name}</button>`).join('')}</div>
@@ -2948,6 +2991,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
       const scr = document.getElementById('me-scr'), sd = document.getElementById('me-scratch');
       if (scr) { scr.oninput = () => { if (ui.scratch) ui.scratch.text = scr.value; }; ME.text(scr, { label: 'Laskupaperi' }); sd.ontoggle = () => { ui.scrOpen = sd.open; }; } }
     if (tourOn() && !TOUR.autoChecked) setTimeout(tourAuto, 0);
+    mountLiveAds(app);
     if (ui.lastView !== app.view) { ui.lastView = app.view; OP.logImpression(store, 'display', document.querySelectorAll('[data-ad-slot]').length); }
     const s = document.getElementById('a-search');
     if (s) { s.oninput = () => { ui.q = s.value; if (app.view !== 'subjects') { app.go('subjects'); } else app.refresh(); const n = document.getElementById('a-search'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }; }

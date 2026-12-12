@@ -1856,6 +1856,26 @@ tr:hover .row-flag, .row-flag:focus-visible { opacity: 1; }
 .duel-report { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 0; color: var(--muted); font-weight: 600; font-size: 13px; }
 .duel-report:hover { color: var(--ink); }
 
+/* Real AdSense units on the published site (2026-12-12, LIVE_ADS in a/app.js). A slot shows only once Google has filled it
+   (data-ad-status="filled"), so an empty slot, an unapproved site or an ad blocker leaves no empty frame. Hiding never uses
+   display:none: a box without width is never asked to fill (mountLiveAds) and AdSense cannot size it. */
+.live-ad { display: grid; gap: 4px; }
+.live-ad:not(:has(ins[data-ad-status="filled"])), .sponsor .live-box:not(:has(ins[data-ad-status="filled"])) { height: 0; margin: 0; padding: 0; overflow: hidden; visibility: hidden; } /* collapsed, not display:none: the box keeps its width for AdSense */
+.live-ad .nat-tag, .sky-ad.live .nat-tag, .sticky-ad.live .nat-tag { font-size: 11px; color: var(--muted); }
+.live-box { min-width: 0; max-width: 100%; overflow: hidden; text-align: center; }
+.sky-ad.live .live-box { width: 160px; min-height: 600px; }
+.sky-ad.live:not(:has(ins[data-ad-status="filled"])) { visibility: hidden; }
+.sticky-ad.live { justify-content: center; gap: 12px; padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+.sticky-ad.live .live-box { flex: 0 1 auto; width: 300px; height: 50px; } /* sized like the banner: an empty box must have width to be filled */
+@media (min-width: 640px) and (max-width: 820px), (min-width: 880px) { .sticky-ad.live .live-box { width: 468px; height: 60px; } }
+@media (min-width: 1260px) { .sticky-ad.live .live-box { width: 728px; height: 90px; } }
+.sticky-ad.live:not(:has(ins[data-ad-status="filled"])) { transform: translateY(200%); visibility: hidden; }
+/* bottom bar sizes: the widest standard banner that fits next to the sidebar and the friends button */
+.ad-banner { display: inline-block; width: 300px; height: 50px; }
+@media (min-width: 640px) and (max-width: 820px), (min-width: 880px) { .ad-banner { width: 468px; height: 60px; } }
+@media (min-width: 1260px) { .ad-banner { width: 728px; height: 90px; } }
+@media (max-width: 480px) { .sticky-ad.live .nat-tag { display: none; } }
+
 </style>
 <style>
 /* A3 · Opintie Lumo: everything in Opintie (A), ads included, dressed in prototype C's look.
@@ -2448,7 +2468,7 @@ html { zoom: var(--z); }
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
-<script>window.adsbygoogle = window.adsbygoogle || []; var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
+<script>window.adsbygoogle = window.adsbygoogle || []; window.OP_ADS_LIVE = true; var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
 if (/[?&]adtest=1(&|$)/.test(location.search)) document.currentScript.previousElementSibling.setAttribute('data-adbreak-test', 'on');
 adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 </head>
@@ -2491,6 +2511,6 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../a/mathed.js?v=5d98ac4a54"></script>
 <script src="../a/calc.js?v=1b8fb52c09"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=5871582f0f"></script>
+<script src="../a/app.js?v=598c8c1674"></script>
 </body>
 </html>
