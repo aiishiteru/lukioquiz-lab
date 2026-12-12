@@ -2169,6 +2169,22 @@ function homeNow(W, wr) {
   return `<div class="hv-now">
     <a href="#" class="wk-chip ${nw ? 'new' : ''}" data-go="weekly" title="${esc(W.name)}"><span class="wk-chip-ic">${esc(W.emoji || '🏆')}</span><span class="qo-txt"><b>${nw ? 'Uusi viikkohaaste alkoi' : 'Viikkohaaste'}</b><span>${esc(W.name)}${wr && !W.cancelled ? ` · sijasi #${wr.rank}` : ''}</span></span>${ic('right', 16)}</a></div>`;
 }
+/* "vastasi oikein" (2026-12-12): totals from public.qotd_answers (20261212110000_qotd_stats.sql), one row per signed-in
+   account and day. qotd_answer is idempotent (first answer counts), so opening an already answered question also
+   records an answer given before the stats existed or on another device. Shown only after answering. */
+const qotdStat = () => { const st = ui.qotdStat; return st && st.day === OP.today() ? st : null; };
+function qotdStatLoad() {
+  const d = qotdDone(); if (!d || !OP.auth || !OP.auth.session || ui.qotdStatBusy) return;
+  const day = OP.today(); ui.qotdStatBusy = true;
+  OP.auth.rpc('qotd_answer', { d: day, ok: !!d.ok }).then(r => { const x = Array.isArray(r) ? r[0] : r;
+    if (x && x.total) { ui.qotdStat = { day, total: x.total, correct: x.correct }; if (ui.qotd) app.refresh(); } })
+    .catch(() => {}).finally(() => { ui.qotdStatBusy = false; });
+}
+function qotdStatHtml() {
+  const st = qotdStat(); if (!st) return '';
+  const pct = Math.round(100 * st.correct / st.total);
+  return `<div class="qo-stat"><div class="qo-stat-t"><b>${pct} %</b><span>vastasi oikein · ${fmt(st.total)} ${st.total === 1 ? 'vastaus' : 'vastausta'} tänään</span></div><div class="qo-stat-bar"><i style="width:${pct}%"></i></div></div>`;
+}
 function qotdSheet() {
   if (!ui.qotd) return '';
   const Q = OP.qotd(), d = qotdDone(), sel = d ? d.choice : ui.qotd.sel;
@@ -2177,7 +2193,7 @@ function qotdSheet() {
     <div class="qtag">${code(Q.s)}<span>${esc(Q.ch.course.code)} · ${esc(Q.ch.name)}</span></div>
     <div class="qo-answers">${Q.q.answers.map((a, i) => { const cls = d ? (i === Q.q.correct ? 'right' : i === d.choice ? 'wrong' : 'dim') : sel === i ? 'sel' : '';
       return `<button class="ans ${cls}" data-act="qotdPick" data-i="${i}" ${d ? 'disabled' : ''}><kbd>${i + 1}</kbd><span>${mx(a)}</span></button>`; }).join('')}</div>
-    ${d ? `<div class="qo-res ${d.ok ? 'ok' : 'no'}"><b>${d.ok ? `${ic('check', 18)} Oikein! +50 kolikkoa, +20 XP` : `Ei tällä kertaa. +10 kolikkoa osallistumisesta`}</b><p>${mx(Q.q.e)}</p></div>
+    ${d ? `<div class="qo-res ${d.ok ? 'ok' : 'no'}"><b>${d.ok ? `${ic('check', 18)} Oikein! +50 kolikkoa, +20 XP` : `Ei tällä kertaa. +10 kolikkoa osallistumisesta`}</b><p>${mx(Q.q.e)}</p></div>${qotdStatHtml()}
       <button class="btn block" data-act="setup" data-ch="${Q.ch.id}">${ic('play', 16)}Harjoittele tätä aihetta: ${esc(Q.ch.name)}</button>`
       : `<button class="btn primary block lg" data-act="qotdCheck" ${sel == null ? 'disabled' : ''}>Tarkista</button><p class="muted xs">Sama kysymys kaikille koko päivän. Oikeasta vastauksesta 50 kolikkoa, yrityksestä 10. Ei maksa energiaa.</p>`}
   </div>`;
@@ -2697,13 +2713,13 @@ const actions = {
     OP.toast(`${ic('check', 16)} Arvio tallennettu: ${esScore(t, x)}/${t.pts} p${first ? ` · +${gx} XP, +${gc} kolikkoa` : ''}`, 'good'); ui.essay = null; ui.esReview = false; app.refresh(); },
   setTheme(d) { setTheme(d.t); OP.toast(`${ic('palette', 16)} Teema: ${(THEMES.find(x => x.id === d.t) || THEMES[0]).name}`); app.refresh(); },
   themeToggle() { const dark = document.documentElement.getAttribute('data-theme') === 'dark'; setTheme(dark ? 'light' : 'dark'); app.refresh(); },
-  qotdOpen() { ui.qotd = { sel: null }; TOUR.tried.qotd = true; app.refresh(); },
+  qotdOpen() { ui.qotd = { sel: null }; TOUR.tried.qotd = true; if (!qotdStat()) qotdStatLoad(); app.refresh(); },
   tourStart() { tourStart(); },
   qotdClose() { ui.qotd = null; app.refresh(); },
   qotdPick(d) { if (qotdDone()) return; ui.qotd.sel = Number(d.i); app.refresh(); },
   qotdCheck() { const Q = OP.qotd(), sel = ui.qotd && ui.qotd.sel; if (sel == null || qotdDone()) return;
     const ok = sel === Q.q.correct, coins = OP.evCoins(ok ? 50 : 10), xp = OP.evXp(ok ? 20 : 5);
-    S().ext.qotd = { date: OP.today(), choice: sel, ok }; S().coins += coins; S().xp += xp; store.save();
+    S().ext.qotd = { date: OP.today(), choice: sel, ok }; S().coins += coins; S().xp += xp; store.save(); qotdStatLoad();
     OP.toast(`${coinIc(16)} +${coins} kolikkoa · +${xp} XP`, 'good'); if (ok) OP.confetti(['#3a57e8', '#ffcd1f', '#12965a']); app.refresh(); },
   claimStreak(d) { const r = OP.STREAK_REWARDS.find(x => x.d === Number(d.d)); if (!r || !streakClaimable().includes(r)) return;
     const e = S().ext; e.stClaimed = (e.stClaimed || []).concat(r.d); grantReward(r); store.save();
