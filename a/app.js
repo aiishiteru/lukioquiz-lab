@@ -353,6 +353,9 @@ function finishDuel() {
 if (AGG) Object.assign(OP.AD_POLICY, { interstitialEvery: 1, interstitialMaxPerDay: 20, rewardedPerDay: 12 });
 OP.ADS_PER_DAY = OP.AD_POLICY.rewardedPerDay;
 const premium = () => CLEAN || OP.isPremium(store); /* CLEAN behaves like Pro everywhere: no ad slots render */
+/* the demo ad slots (sidebar, bottom banner, partner card, native cards): not for Pro and not for guests (2026-12-12;
+   the real AdSense loader on the published page is separate) */
+const noAds = () => premium() || GUEST;
 /* A+ only: 18+ users who consent may get targeted creatives (shared/ads.js decides) */
 const adFor = (sid, salt) => OP.adFor(sid, salt, AGG ? store : null);
 const FREEZE_PRICE = 150;
@@ -409,7 +412,7 @@ const PACK_PRICE = '9,90 €';
 const PACK_SUBJECTS = OP.subjects.map(s => s.id);
 const ownsPack = sid => !!(S().ext.packs || {})[sid];
 const nativeAd = (subjectId, slot, cls = '') => {
-  if (premium()) return '';
+  if (noAds()) return '';
   const c = adFor(subjectId, slot);
   return `<aside class="native ${cls}" data-ad-slot="${slot}" aria-label="Sponsoroitu sisältö"><span class="nat-art" style="${OP.adArt(c)}"></span>
     <span class="grow"><span class="nat-tag">${adLabel(c)} · esimerkki <button class="why" data-act="adWhy" data-p="${c.personalized ? 1 : ''}" aria-label="Miksi näen tämän mainoksen?">Miksi?</button></span><b>${esc(c.brand)}</b><span class="muted sm">${esc(c.line)}</span></span>
@@ -514,7 +517,7 @@ function layout(body, app) {
 }
 /* sticky 160x600 "skyscraper" in the left gutter; CSS shows it only on wide screens (>= 1600px) */
 function skyAd(app) {
-  if (premium()) return '';
+  if (noAds()) return '';
   const sid = app.p.s || (ui.quiz && app.view === 'results' ? ui.quiz.subject.id : (S().history[0] || {}).subjectId);
   const c = adFor(sid, 'sky-' + app.view);
   return `<aside class="sky-ad" data-ad-slot="sky" aria-label="Mainos">
@@ -525,7 +528,7 @@ function skyAd(app) {
 /* AGG: sticky bottom banner on every non-quiz page; contextual to the page's subject */
 /* sticky bottom banner: A+ and A3 (Lumo); never in the ad-free 'clean' mode */
 function stickyBanner(app) {
-  if (!(AGG || (LUMO && !CLEAN)) || premium()) return '';
+  if (!(AGG || (LUMO && !CLEAN)) || noAds()) return '';
   const sid = app.p.s || (ui.quiz && app.view === 'results' ? ui.quiz.subject.id : (S().history[0] || {}).subjectId);
   const c = adFor(sid, 'sticky-' + app.view);
   return `<div class="sticky-ad" data-ad-slot="sticky" aria-label="Mainos"><span class="nat-art" style="${OP.adArt(c)}"></span><span class="grow"><span class="nat-tag">${c.personalized ? 'Kohdennettu mainos' : 'Mainos'} · esimerkki <button class="why" data-act="adWhy" data-p="${c.personalized ? 1 : ''}" aria-label="Miksi näen tämän mainoksen?">Miksi?</button></span><b>${esc(c.brand)}</b><span class="muted xs">${esc(c.line)}</span></span>
@@ -1323,7 +1326,7 @@ function dailyCard() {
   </div>`).join('')}</section>`;
 }
 function sponsor() {
-  if (CLEAN) return '';
+  if (CLEAN || GUEST) return '';
   const left = OP.adsLeft(store), last = S().history[0], c = adFor(last && last.subjectId, 'home');
   return `<section class="sponsor" aria-label="Kumppanisisältö" ${premium() ? '' : 'data-ad-slot="home"'}>
     <span class="sp-tag">${premium() ? 'Ilmaiset kolikot' : 'Kumppani'}</span>
@@ -2860,6 +2863,28 @@ const PAGE_SAVED = (() => { try { const x = JSON.parse(sessionStorage.getItem(PA
    Not signed in: Eduvia opens on the home page with an empty account that is never saved, and a note at the top. Any
    other action (a link, button, field, another view) opens the sign-in dialog on top; signing in or creating an account
    reloads the page as that user. The landing page, privacy policy and terms links still work. */
+/* a guest may also open the live leaderboard (whole Finland, no own row) and switch its metric (2026-12-12) */
+const GUEST_GO = ['home', 'board'], GUEST_ACT = ['bmetric'];
+function guestBoard() {
+  const metric = ui.bmetric || 'tasksWeek', M = OP.METRICS[metric];
+  const rows = OP.population().map(r => Object.assign({}, r, { value: r[metric] || 0 })).sort((a, b) => b.value - a.value).slice(0, 50);
+  const schools = OP.schoolRanking(store).slice(0, 10);
+  const loading = !rows.length && !OP.BOARDS_ERR && !ui.gbTried;
+  const body = OP.BOARDS_ERR && !rows.length ? '<p class="muted sm">Tulostaulu ei ole juuri nyt saatavilla. Yritä hetken päästä uudelleen.</p>'
+    : loading ? '<p class="muted sm"><span class="spinner sm"></span> Ladataan tulostaulua…</p>'
+    : !rows.length ? '<p class="muted sm">Tulostaululla ei ole vielä ketään.</p>'
+    : `<table class="table"><thead><tr><th>#</th><th>Opiskelija</th><th class="hide-sm">Lukio</th><th class="r">${M.short}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="rk ${i < 3 ? 'top' + (i + 1) : ''}">${i + 1}</td>
+      <td class="has-ban">${rowBanner(r)}<span class="who">${rowAvatar(r, 30)}<span><b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}</span></span></td>
+      <td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>
+      <td class="r"><b>${metric === 'streak' ? `${fmt(r.value)}🔥` : fmt(r.value)}</b><span class="muted xs"> ${metric === 'streak' ? '' : M.unit}</span></td></tr>`).join('')}</tbody></table>`;
+  return `<div class="page-h"><div><p class="eyebrow">Tulostaulu</p><h1>Koko Suomi</h1><p class="lead">Eduvian opiskelijat · ${esc(M.name.toLowerCase())}. Kirjaudu, niin näet oman sijoituksesi ja lukiosi.</p></div>
+    <button type="button" class="btn primary" data-guest="register">${ic('user', 16)}Luo tunnus</button></div>
+  <div class="filters">${Object.entries(OP.METRICS).map(([k, m]) => `<button class="fchip ${metric === k ? 'on' : ''}" data-act="bmetric" data-k="${k}">${m.name}</button>`).join('')}</div>
+  <div class="grid-2"><section class="card flush gb-table">${body}</section>
+    <aside class="stack"><section class="card"><div class="sec-h"><h2>Lukioiden kärki</h2><span class="muted xs">tehtävää / opiskelija tällä viikolla</span></div>
+      ${schools.length ? `<ol class="school-rank">${schools.map(r => `<li><span class="rk">${r.rank}</span><span class="grow"><b>${esc(r.school.name)}</b><span class="muted xs">${esc(r.school.city || '')}</span></span><b>${r.avg}</b></li>`).join('')}</ol>` : '<p class="muted sm">Ei vielä lukioita.</p>'}</section></aside></div>`;
+}
+if (GUEST) views.board = guestBoard;
 if (GUEST) { const home0 = views.home; views.home = (p, a) => `<section class="guest-note" aria-label="Vieraana">
   <div><b>Selaat Eduviaa vieraana.</b> Kirjaudu tai luo ilmainen tunnus, niin voit harjoitella, ja edistymisesi tallentuu tilillesi.</div>
   <div class="guest-btns"><button type="button" class="guest-in" data-guest="login">Kirjaudu</button><button type="button" class="guest-in primary" data-guest="register">Luo tunnus</button></div>
@@ -2884,14 +2909,19 @@ function guestMode(app) {
     const g = e.target.closest('[data-guest]');
     if (g) { e.preventDefault(); e.stopImmediatePropagation(); return signIn(g.dataset.guest); }
     if (dlg || free(e.target) || !e.target.closest(ACTIVE)) return;
+    const nav = e.target.closest('[data-go],[data-act]');
+    if (nav && (GUEST_GO.includes(nav.dataset.go) || GUEST_ACT.includes(nav.dataset.act))) return;
     e.preventDefault(); e.stopImmediatePropagation(); signIn();
   }, true);
   /* a field reached with the keyboard */
   document.addEventListener('focusin', e => { if (!dlg && e.target.closest('#app input, #app textarea, #app select, #app math-field')) { e.target.blur(); signIn(); } }, true);
   /* views opened any other way (?view=, the browser's back button, code) */
   const go0 = app.go;
-  app.go = (v, p, o) => v === 'home' ? go0(v, p, o) : signIn();
-  app.back = () => signIn();
+  app.go = (v, p, o) => GUEST_GO.includes(v) ? go0(v, p, o) : signIn();
+  /* the leaderboard: loaded when it is opened (at most once a minute, OP.loadBoards) */
+  const after0 = app.render;
+  app.render = () => { after0(); if (app.view === 'board') OP.loadBoards().then(ch => { ui.gbTried = true; if (app.view === 'board') { if (ch || OP.BOARDS_ERR) after0(); } }); };
+  app.back = () => go0('home', {}, { replace: true });
 }
 const app = OP.makeApp({ root: document.getElementById('app'), store, views, actions, layout, start: 'home',
   after(app) {

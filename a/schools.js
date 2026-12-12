@@ -67,7 +67,7 @@ let POP = null;
 OP.REAL_POP = null;
 let boardsAt = 0, boardsBusy = null;
 OP.loadBoards = (force) => {
-  if (!OP.auth || !OP.auth.session) return Promise.resolve(false);
+  if (!OP.auth || (!OP.auth.session && !OP.GUEST)) return Promise.resolve(false); /* a guest reads it too (2026-12-12, 20261212100000_public_leaderboard.sql) */
   if (boardsBusy) return boardsBusy;
   if (!force && Date.now() - boardsAt < 60000) return Promise.resolve(false);
   boardsAt = Date.now();
@@ -82,7 +82,8 @@ OP.loadBoards = (force) => {
         cos: r.cos && typeof r.cos === 'object' ? Object.assign({}, r.cos, { streak: r.streak || 0 }) : null };
     });
     return true;
-  }).catch(e => { console.warn('Eduvia leaderboard', e); return false; }).finally(() => { boardsBusy = null; });
+    OP.BOARDS_ERR = null;
+  }).catch(e => { console.warn('Eduvia leaderboard', e); OP.BOARDS_ERR = e; return false; }).finally(() => { boardsBusy = null; });
   return boardsBusy;
 };
 OP.population = () => {

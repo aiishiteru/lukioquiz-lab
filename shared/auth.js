@@ -54,7 +54,8 @@ const token = async () => {
 };
 const rest = async (path, opts = {}, retried) => {
   const r = await fetch(SB.url + '/rest/v1/' + path, Object.assign({}, opts, {
-    headers: Object.assign({ apikey: SB.key, Authorization: 'Bearer ' + await token(), 'Content-Type': 'application/json' }, opts.headers || {})
+    /* not signed in (a guest reading the public leaderboard, 2026-12-12): the public key is the bearer, as Supabase expects for anon */
+    headers: Object.assign({ apikey: SB.key, Authorization: 'Bearer ' + (session ? await token() : SB.key), 'Content-Type': 'application/json' }, opts.headers || {})
   }));
   /* token revoked or expired early: refresh once (a failed refresh signs out), then retry */
   if (r.status === 401 && !retried && session) { session.expires_at = 0; await token(); return rest(path, opts, true); }
