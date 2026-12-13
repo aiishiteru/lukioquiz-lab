@@ -1432,7 +1432,7 @@ H('RUB16', 6, [
 ]);
 H('RUB17', 1, [
   Q('"Hållbar utveckling innebär att vi tillgodoser våra behov utan att äventyra kommande generationers möjligheter." Mitä kestävä kehitys tekstin mukaan tarkoittaa?', ['omien tarpeiden tyydyttämistä vaarantamatta tulevien sukupolvien mahdollisuuksia', 'luonnonvarojen käyttämistä mahdollisimman nopeasti ja tehokkaasti nykyisen sukupolven hyväksi', 'kaiken kulutuksen lopettamista heti', 'vain tulevien sukupolvien tarpeiden huomioimista'], 2, 'Tillgodose = tyydyttää, äventyra = vaarantaa, kommande = tuleva.'),
-  Q('"Sverige får nästan hälften av sin energi från förnybara källor som vattenkraft och vindkraft." Mitä lause kertoo?', ['Ruotsi saa lähes puolet energiastaan uusiutuvista lähteistä', 'Ruotsi saa yli puolet energiastaan ydinvoimasta ja öljystä', 'Ruotsi ostaa puolet energiastaan muista maista', 'Ruotsi on lopettanut vesivoiman käytön'], 2, 'Nästan hälften = lähes puolet, förnybar = uusiutuva, vattenkraft = vesivoima.')
+  Q('"Sverige får över hälften av sin energi från förnybara källor som vattenkraft och vindkraft." Mitä lause kertoo?', ['Ruotsi saa yli puolet energiastaan uusiutuvista lähteistä', 'Ruotsi saa yli puolet energiastaan ydinvoimasta ja öljystä', 'Ruotsi ostaa puolet energiastaan muista maista', 'Ruotsi on lopettanut vesivoiman käytön'], 2, 'Över hälften = yli puolet, förnybar = uusiutuva, vattenkraft = vesivoima.')
 ]);
 H('RUB17', 2, [
   Q('"Jag har slutat köpa snabbmode och handlar hellre second hand." Mitä kirjoittaja tekee?', ['hän on lopettanut pikamuodin ostamisen ja ostaa mieluummin käytettyä', 'hän ostaa nyt enemmän pikamuotia, koska se on halvempaa kuin käytetty', 'hän myy vanhoja vaatteitaan kirpputorilla', 'hän ei osta enää mitään'], 2, 'Sluta = lopettaa, hellre = mieluummin.'),
@@ -3959,7 +3959,7 @@ H('ÄI11', 6, [Q('Yritys kertoo "sopeuttavansa toimintaansa", vaikka se irtisano
 H('RUB11', 1, [Q('Mitä tarkoittaa "Vänta, jag kommer inte på ordet"?', ['Odota, en saa sanaa mieleeni.', 'Odota, en tule huomenna paikalle, koska minulla on muuta.', 'Odota, en ymmärrä tätä sanaa.', 'Odota, sana on väärä.'], 2, 'Att komma på = keksiä, muistaa. Fraasi on hyödyllinen keskustelussa, kun haluat aikaa miettiä.')]);
 H('RUB11', 2, [Q('Mikä on Nordiska rådet?', ['Pohjoismaiden neuvosto: maiden parlamentaarinen yhteistyöelin', 'Ruotsin kuninkaan neuvoa-antava elin, joka päättää myös Suomen ja Norjan laeista', 'pohjoismainen urheiluliitto', 'Ahvenanmaan maakuntapäivät'], 2, 'Neuvosto perustettiin 1952, ja Suomi liittyi siihen 1955. Sen kokouksissa puhutaan yleensä skandinaavisia kieliä.')]);
 H('RUB11', 3, [Q('Mikä on sanan "en hand" monikon määräinen muoto?', ['händerna', 'handerna', 'händer', 'handarna'], 2, 'Taivutus: en hand – handen – händer – händerna. Vokaalinmuutos (a → ä) näkyy myös esimerkiksi sanassa en tand – tänder.')]);
-H('RUB11', 4, [Q('Mikä on verbin "att välja" (valita) imperfekti?', ['valde', 'väljde', 'välde', 'valjade'], 2, 'Taivutus: välja – väljer – valde – valt. Samaa vahvaa tyyppiä on myös sälja – sålde – sålt.')]);
+H('RUB11', 4, [Q('Mikä on verbin "att välja" (valita) imperfekti?', ['valde', 'väljde', 'välde', 'valjade'], 2, 'Taivutus: välja – väljer – valde – valt. Verbi on epäsäännöllinen heikko verbi, jossa vokaali vaihtuu; samoin sälja – sålde – sålt.')]);
 H('RUB12', 1, [Q('Mitä tarkoittaa "min svärmor"?', ['anoppini (puolisoni äiti)', 'isoäitini äidin puolelta, joka asuu nykyään Ruotsissa', 'kummitätini', 'tätini'], 2, 'Svär- tarkoittaa appivanhempien sukua: svärfar = appi, svärson = vävy. Mormor ja farmor ovat isoäitejä.')]);
 H('RUB12', 2, [Q('Mitä tarkoittaa "Jag är sugen på att gå på bio"?', ['Minun tekisi mieli mennä elokuviin.', 'Olen kyllästynyt käymään elokuvissa joka viikko kavereideni kanssa.', 'Kävin eilen elokuvissa.', 'En pidä elokuvista.'], 2, 'Vara sugen på något = tehdä mieli jotakin. Sanaa käytetään myös ruoasta: Jag är sugen på glass.')]);
 H('RUB12', 3, [Q('Mitä tarkoittaa "Vi bor i ett lugnt grannskap"?', ['Asumme rauhallisessa naapurustossa.', 'Asumme rauhallisessa kaupungin keskustan kerrostalossa, jossa on hissi.', 'Meillä on rauhalliset naapurit.', 'Asumme maalla.'], 2, 'Granne = naapuri, grannskap = naapurusto. Lugn = rauhallinen.')]);
@@ -4004,7 +4004,7 @@ H('RUB11', 1, [
   Q('Opiskelija kirjoittaa: "Jag har läst svenska i sex år, men jag vågar inte prata." Mikä on hänen ongelmansa?', ['hän ei uskalla puhua, vaikka on opiskellut ruotsia pitkään', 'hän ei ole koskaan opiskellut ruotsia, mutta osaa silti puhua sitä sujuvasti', 'hän puhuu liikaa ruotsia', 'hän on lukenut ruotsia vain kuusi viikkoa'], 2, 'Våga = uskaltaa. Läsa svenska = opiskella ruotsia.'),
   Q('Valitse luontevin jatko: "Om jag gör fel ___"', ['spelar det ingen roll', 'det spelar ingen roll', 'spelar ingen roll det', 'ingen roll spelar det'], 2, 'Kun sivulause (om…) on ensin, päälauseessa tapahtuu inversio: verbi ennen subjektia.'),
   Q('"Det bästa sättet att lära sig ett språk är att använda det." Mitä lause tarkoittaa?', ['paras tapa oppia kieli on käyttää sitä', 'paras tapa oppia kieli on lukea kielioppikirjaa ääneen', 'kieltä ei voi oppia käyttämällä', 'kieli opitaan vain koulussa'], 2, 'Sätt = tapa. Använda = käyttää.'),
-  Q('Valitse oikea: "Jag ___ titta på svenska serier med textning."', ['brukar', 'brukas', 'bruka', 'brukade att'], 2, 'Bruka + infinitiivi = olla tapana. Preesens: jag brukar förstå.'),
+  Q('Valitse oikea: "Jag ___ titta på svenska serier med textning."', ['brukar', 'brukas', 'bruka', 'brukade att'], 2, 'Bruka + infinitiivi = olla tapana. Preesens: jag brukar titta.'),
   Q('Mitä ilmaus "Jag är inte så bra på grammatik" tarkoittaa?', ['en ole kovin hyvä kieliopissa', 'olen erittäin hyvä kieliopissa ja opetan sitä muille', 'en pidä kieliopista', 'kielioppi on helppoa'], 2, 'Vara bra på något = olla hyvä jossakin.')
 ]);
 H('RUB11', 2, [
@@ -4068,7 +4068,7 @@ H('RUB12', 6, [
   Q('Miten "sju" ääntyy suunnilleen?', ['[ɧʉ:] eli sj-äänteellä, jota suomessa ei ole', '[sju:] eli s ja j lausuttuina erikseen', '[ʃy]', '[ju:]'], 3, 'Sj-, stj-, skj- ja pehmeiden vokaalien edessä sk- ääntyvät sj-äänteenä.'),
   Q('Miten k äännetään sanassa "köpa"?', ['tj-äänteenä, koska k on pehmeän vokaalin edessä', 'kovana k-äänteenä kuten sanassa ”kala”', 'äänettömänä', 'g:nä'], 2, 'K e-, i-, y-, ä- ja ö-vokaalin edessä on [ɕ].'),
   Q('Missä sanassa g on äänetön tai ääntyy j:nä?', ['göra', 'gata', 'glas', 'god'], 2, 'G pehmeän vokaalin edessä ääntyy [j]: göra, gärna.'),
-  Q('Miksi ruotsin sanapainolla (aksentti 1 ja 2) voi olla merkitystä?', ['sama kirjoitusasu voi tarkoittaa eri asioita eri sävelkulun mukaan, esim. anden (sorsa / henki)', 'koska ruotsissa ei ole lainkaan sanapainoa, ja kaikki tavut lausutaan samalla tavalla', 'koska aksentti koskee vain kirjoitusta', 'koska painolla ei ole merkitystä'], 3, 'Suomenruotsissa sävelkorot ovat yleensä puuttuneet.')
+  Q('Miksi ruotsin sävelaksentilla (aksentti 1 ja 2) voi olla merkitystä?', ['sama kirjoitusasu voi tarkoittaa eri asioita eri sävelkulun mukaan, esim. anden (sorsa / henki)', 'koska ruotsissa ei ole lainkaan sanapainoa, ja kaikki tavut lausutaan samalla tavalla', 'koska aksentti koskee vain kirjoitusta', 'koska painolla ei ole merkitystä'], 3, 'Suomenruotsissa sävelkorot ovat yleensä puuttuneet.')
 ]);
 H('RUB12', 7, [
   Q('Valitse oikea sanajärjestys: "Idag ___"', ['har jag mycket läxor', 'jag har mycket läxor', 'har mycket jag läxor', 'mycket läxor jag har'], 2, 'Päälauseen alussa adverbiaali → inversio (V2).'),
@@ -4495,7 +4495,7 @@ H('ENA5', 5, [
   Q('Choose the correct form: "The man ___ car was stolen called the police."', ['whose', 'who', 'which', 'whom'], 2, 'Whose = jonka (omistus).'),
   Q('Choose the correct form: "This is the town ___ I grew up."', ['where', 'which', 'who', 'what'], 2, 'Paikka → where.'),
   Q('Choose the correct form: "The hotel ___ we stayed in was very quiet."', ['that', 'where in', 'who', 'what'], 2, 'That/which; prepositio jää loppuun: …we stayed in.'),
-  Q('Choose the correct form: "She told me ___ she had seen."', ['what', 'that what', 'which what', 'who'], 3, 'What = se mitä.'),
+  Q('Choose the correct form: "She told me ___ she had seen."', ['what', 'that what', 'which what', 'the thing what'], 3, 'What = se mitä.'),
   Q('Choose the correct form: "The reason ___ I called is simple."', ['why', 'what', 'which why', 'whose'], 2, 'The reason why.')
 ]);
 H('ENA5', 6, [
@@ -4801,7 +4801,7 @@ H('ENB32', 1, [
 H('ENB32', 2, [
   Q('A menu says "gluten-free". Who is this good for?', ['people who cannot eat wheat or similar grains', 'people who do not eat any meat or fish at all', 'people who want very spicy food', 'people who drink a lot of milk'], 2, 'Gluteeniton.'),
   Q('A recipe says "a pinch of salt". How much salt is it?', ['a very small amount', 'a whole packet', 'a large spoonful', 'two cups'], 3, 'Pinch = hyppysellinen.'),
-  Q('Choose the correct form: "Would you like ___ tea?"', ['some', 'a', 'many', 'an'], 2, 'Some tarjouskysymyksessä.'),
+  Q('Choose the correct form: "Would you like ___ tea?"', ['some', 'much', 'many', 'an'], 2, 'Some tarjouskysymyksessä.'),
   Q('What does "I\'m starving!" mean?', ['I\'m very hungry.', 'I\'m very tired after work today.', 'I\'m not hungry at all.', 'I\'m feeling cold.'], 2, 'Starving = nälkäinen (puhekieli).'),
   Q('What is the main ingredient of an omelette?', ['eggs', 'potatoes', 'rice', 'apples'], 2, 'Munakas.')
 ]);
@@ -4970,7 +4970,7 @@ H('ENB36', 5, [
 ]);
 H('ENB37', 1, [
   Q('What does "recycle" mean?', ['use waste materials again to make new things', 'ride a bike again', 'throw everything away in the same rubbish bin', 'buy new things'], 2, 'Kierrättää.'),
-  Q('Which animal lives in the Arctic?', ['polar bear', 'desert camel', 'camel', 'lion'], 2, 'Jääkarhu.'),
+  Q('Which animal lives in the Arctic?', ['polar bear', 'kangaroo', 'camel', 'lion'], 2, 'Jääkarhu.'),
   Q('What is "litter"?', ['rubbish left on the ground in public places', 'a small letter', 'a type of plant that grows in parks and gardens', 'clean water'], 2, 'Roskat.'),
   Q('What does "save energy" mean?', ['use less energy', 'use more energy', 'sell energy', 'make energy drinks'], 2, 'Säästää energiaa.'),
   Q('Which of these is the best for the environment?', ['taking a reusable bag to the shop', 'buying a new plastic bag every time', 'driving short distances instead of walking', 'leaving lights on all day'], 3, 'Kestävä valinta.')
@@ -5020,7 +5020,7 @@ H('ENB38', 2, [
 H('ENB38', 3, [
   Q('Choose the correct form: "This book is ___."', ['mine', 'my', 'me', 'I'], 2, 'Itsenäinen omistuspronomini.'),
   Q('Choose the correct form: "Tell ___ about your trip!"', ['us', 'we', 'our', 'ours'], 2, 'Objektimuoto.'),
-  Q('Choose the correct form: "The dog wagged ___ tail."', ['its', 'it\'s', 'it', 'his own'], 2, 'Its = sen (omistus). It\'s = it is.'),
+  Q('Choose the correct form: "The dog wagged ___ tail."', ['its', 'it\'s', 'it', 'its\''], 2, 'Its = sen (omistus). It\'s = it is.'),
   Q('Choose the correct form: "They did it ___."', ['themselves', 'theirselves', 'themself', 'them'], 3, 'Refleksiivi.'),
   Q('Choose the correct form: "Is this your bag or ___?"', ['hers', 'her', 'she', 'her\'s'], 2, 'Hers ilman heittomerkkiä.')
 ]);
