@@ -73,10 +73,41 @@ OP.makeApp = cfg => {
     if (!opt.keepScroll) window.scrollTo({ top: 0 });
   };
   app.back = fallback => { cleanup(); const prev = app.stack.pop(); app.view = prev ? prev.view : (fallback || cfg.start); app.p = prev ? prev.p : {}; app.render(); window.scrollTo({ top: 0 }); };
+  /* 2026-12-14: every click redraws the whole page, so entry animations (a card's rise, a sheet's backdrop fade and pop)
+     replayed on everything already on screen and the page seemed to flash behind an open sheet. An element that was there
+     before the redraw (same first class, same animation, same start of text) is shown at once; new or changed ones
+     (the next question, a right/wrong answer with its own animation, a newly opened sheet) still animate. A state class
+     (.on, .sel) does not make an element new: the first class and the text say what it is. Classes with an entry
+     animation are learned from the animations that run, so no list of them has to be kept here. */
+  const entryClasses = new Set();
+  const textKey = el => (el.textContent || '').replace(/\s+/g, ' ').slice(0, 120);
+  const firstClass = el => ((el.getAttribute('class') || '').trim().split(/\s+/)[0]) || '';
+  const entrySnap = () => {
+    const m = new Map();
+    entryClasses.forEach(c => cfg.root.querySelectorAll('.' + CSS.escape(c)).forEach(el => {
+      if (firstClass(el) !== c) return;
+      const names = getComputedStyle(el).animationName; if (!names || names === 'none') return;
+      const t = textKey(el); names.split(/,\s*/).forEach(n => { const k = c + '\u0001' + n + '\u0001' + t; m.set(k, (m.get(k) || 0) + 1); });
+    }));
+    return m;
+  };
+  const entryCalm = before => {
+    if (typeof CSSAnimation === 'undefined' || !document.getAnimations) return;
+    document.getAnimations().forEach(a => {
+      const fx = a.effect, el = fx && fx.target;
+      if (!(a instanceof CSSAnimation) || !el || fx.pseudoElement || !cfg.root.contains(el) || fx.getTiming().iterations === Infinity) return;
+      const c = firstClass(el); if (!c) return;
+      entryClasses.add(c);
+      const k = c + '\u0001' + a.animationName + '\u0001' + textKey(el), n = before.get(k);
+      if (n) { before.set(k, n - 1); a.finish(); }
+    });
+  };
   app.render = () => {
     const body = cfg.views[app.view](app.p, app);
+    const before = entrySnap();
     cfg.root.innerHTML = cfg.layout ? cfg.layout(body, app) : body;
     cfg.root.dataset.view = app.view;
+    entryCalm(before);
     if (cfg.after) cfg.after(app);
   };
   app.refresh = () => { const y = window.scrollY; app.render(); window.scrollTo({ top: y }); };

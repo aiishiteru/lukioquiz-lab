@@ -39,20 +39,20 @@ const CAT_OF = { maa: 'lu', mab: 'lu', fy: 'lu', ke: 'lu', bi: 'lu', ge: 'lu', a
 /* ---------- A3 themes (2026-11-26): auto/light/dark plus palettes; saved in localStorage 'eduvia.theme' ----------
    a3/index.html applies the saved theme before the first paint; this keeps it in sync and offers the picker. */
 const THEMES = [
-  { id: 'auto', name: 'Automaattinen', desc: 'Seuraa laitteen asetusta', base: null, sw: ['#f4f5f8', '#0c0c11', '#6457f0'], swH: ['#edf0f4', '#0b1521', '#4a56c4'] },
-  { id: 'light', name: 'Vaalea', desc: 'Kirkas ja raikas', base: 'light', sw: ['#f4f5f8', '#15151c', '#6457f0'], swH: ['#edf0f4', '#18212e', '#4a56c4'] },
-  { id: 'dark', name: 'Tumma', desc: 'Silmäystävällinen illalla', base: 'dark', sw: ['#0c0c11', '#ecebf3', '#9d93ff'], swH: ['#0b1521', '#dde8f4', '#93a6f5'] },
+  { id: 'auto', name: 'Automaattinen', desc: 'Seuraa laitteen asetusta', base: null, sw: ['#f4f5f8', '#0c0c11', '#6457f0'], swH: ['#eef1f4', '#0a1220', '#1d4ed8'] },
+  { id: 'light', name: 'Vaalea', desc: 'Kirkas ja raikas', base: 'light', sw: ['#f4f5f8', '#15151c', '#6457f0'], swH: ['#eef1f4', '#121c2c', '#1d4ed8'] },
+  { id: 'dark', name: 'Tumma', desc: 'Silmäystävällinen illalla', base: 'dark', sw: ['#0c0c11', '#ecebf3', '#9d93ff'], swH: ['#0a1220', '#e3eaf5', '#86a8ff'] },
   { id: 'sepia', name: 'Seepia', desc: 'Lämmin paperisävy lukemiseen', base: 'light', sw: ['#f4ecdf', '#3b2f22', '#b5651d'], swH: ['#f2ece1', '#3b2f22', '#a95f1f'] },
   { id: 'forest', name: 'Metsä', desc: 'Tumma vihreä', base: 'dark', sw: ['#0b1410', '#e6f0ea', '#4fd1a1'], swH: ['#0c1612', '#e1ece6', '#5cc99d'] },
   { id: 'contrast', name: 'Korkea kontrasti', desc: 'Selkein teksti ja reunat', base: 'light', sw: ['#ffffff', '#000000', '#0033cc'], swH: ['#ffffff', '#000000', '#0033cc'] }];
 /* the OLED theme 'oled' (Yö) was removed 2026-12-09: a saved 'oled' becomes the dark theme */
-/* ---------- looks (2026-12-11): Eduvia's own look is Huurre: a3/index.html has <html data-ui="huurre"> and loads
-   a3/huurre.css on top of a3/style.css (the earlier look, Lumo). Huurre has its own versions of the palette themes, so they
-   all work there (swH = its picker swatches). A prototype lab page a3/<name>.html (e.g. pohjoinen.html) is the same app
+/* ---------- looks: Eduvia's own look is Kide (2026-12-14; Huurre 2026-12-11 to 2026-12-14): a3/index.html has
+   <html data-ui="kide"> and loads a3/kide.css on top of a3/style.css (the earlier look, Lumo). Kide has its own versions of
+   the palette themes, so they all work there (swH = its picker swatches). A prototype lab page a3/<name>.html (e.g. pohjoinen.html) is the same app
    with <html data-ui="<name>"> and its own stylesheet a3/<name>.css; a lab look has its own palette, so the palette themes
    (sepia, forest, contrast) show as their light or dark base there. The lab's archive page a3/lumo.html has no data-ui:
    Eduvia as it was with Lumo, themes and swatches included. */
-const PRODUCT_UI = 'huurre';
+const PRODUCT_UI = 'kide';
 const labUi = () => { const u = document.documentElement.getAttribute('data-ui'); return u && u !== PRODUCT_UI ? u : null; };
 const themeSw = t => document.documentElement.getAttribute('data-ui') === PRODUCT_UI ? t.swH : t.sw;
 const themeId = () => { try { let t = localStorage.getItem('eduvia.theme'); if (t === 'oled') { t = 'dark'; localStorage.setItem('eduvia.theme', t); } return THEMES.some(x => x.id === t) ? t : 'auto'; } catch (e) { return 'auto'; } };
@@ -944,9 +944,12 @@ function userPage() {
       ${d.titles ? `<p class="muted sm">Viikkohaastetitteleitä: <b>${fmt(d.titles)}</b></p>` : ''}</section>
   </div>`;
 }
+/* 2026-12-14: the friends panel shrinks back into its button before it is removed (.fr-panel.out, a/style.css;
+   with reduced motion a short fade, as the profile menu) */
+const frShut = then => { const p = document.querySelector('.fr-panel'); if (!p) return then(); p.classList.add('out'); setTimeout(then, OP.reducedMotion() ? 120 : 150); };
 const frActions = {
-  frToggle() { FR.open = !FR.open; FR.err = null; if (FR.open) frLoad(); app.refresh(); if (FR.open) setTimeout(() => { const i = document.getElementById('fr-q'); if (i && matchMedia('(pointer: fine)').matches) i.focus(); }, 30); },
-  frClose() { FR.open = false; app.refresh(); const b = document.querySelector('.fr-fab'); if (b) b.focus(); },
+  frToggle() { if (FR.open) return frShut(() => { FR.open = false; FR.err = null; app.refresh(); }); FR.open = true; FR.err = null; frLoad(); app.refresh(); if (FR.open) setTimeout(() => { const i = document.getElementById('fr-q'); if (i && matchMedia('(pointer: fine)').matches) i.focus(); }, 30); },
+  frClose() { frShut(() => { FR.open = false; app.refresh(); const b = document.querySelector('.fr-fab'); if (b) b.focus(); }); },
   frTab(d) { FR.tab = d.k; app.refresh(); },
   frAdd() { const i = document.getElementById('fr-q'), n = (i ? i.value : FR.q).trim(); if (n.length < 3) { OP.toast('Kirjoita kaverin nimimerkki', 'bad'); return; }
     frDo('friend_request', { nick: n }, r => r.status === 'friend' ? `${ic('check', 16)} ${esc(n)} on nyt kaverisi` : `${ic('users', 16)} Kaveripyyntö lähetetty: ${esc(n)}`).then(() => { if (!FR.err) { FR.q = ''; FR.tab = 'friends'; app.refresh(); } }); },

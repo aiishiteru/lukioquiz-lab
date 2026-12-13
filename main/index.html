@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fi" data-ui="huurre">
+<html lang="fi" data-ui="kide">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1557,14 +1557,16 @@ button.me { padding: 0; border: 0; background: none; cursor: pointer; border-rad
 button.me:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pmenu { position: absolute; top: calc(100% + 10px); right: 0; z-index: 60; width: 290px; max-width: calc(calc(100vw / var(--z, 1)) - 24px); max-height: calc(calc(100vh / var(--z, 1)) - 90px); overflow-y: auto;
   background: linear-gradient(var(--surface), var(--surface)), var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.22); padding: 6px;
-  transform-origin: top right; animation: pm-in .24s cubic-bezier(.2, .8, .2, 1); }
-.pmenu.closing { animation: pm-out .17s cubic-bezier(.4, 0, 1, 1) forwards; pointer-events: none; }
+  transform-origin: calc(100% - 17px) -27px; animation: pm-in .32s cubic-bezier(.2, .9, .25, 1.12); }
+.pmenu.closing { animation: pm-out .15s ease-in forwards; pointer-events: none; }
 .top:has(.pmenu) { z-index: 120; }
-@keyframes pm-in { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
-@keyframes pm-out { to { opacity: 0; transform: translateY(-8px) scale(.97); } }
-.pm-item { animation: pm-item-in .28s cubic-bezier(.2, .8, .2, 1) both; }
-.pm-sec:nth-child(3) .pm-item { animation-delay: .03s; } .pm-sec:nth-child(4) .pm-item { animation-delay: .06s; }
-@keyframes pm-item-in { from { opacity: 0; transform: translateX(8px); } }
+/* 2026-12-14: like the friends panel, the menu grows out of the profile picture (origin = the picture's centre) and
+   shrinks back into it; its head and rows follow just after it, section by section */
+@keyframes pm-in { from { opacity: 0; transform: translateY(-14px) scale(.55); } 55% { opacity: 1; } }
+@keyframes pm-out { to { opacity: 0; transform: translateY(-10px) scale(.8); } }
+.pm-head, .pm-item { animation: pm-item-in .3s .08s ease both; }
+.pm-sec:nth-child(2) .pm-item { animation-delay: .1s; } .pm-sec:nth-child(3) .pm-item { animation-delay: .13s; } .pm-sec:nth-child(n+4) .pm-item { animation-delay: .16s; }
+@keyframes pm-item-in { from { opacity: 0; transform: translateY(6px); } }
 .pm-head { display: flex; gap: 12px; align-items: center; padding: 10px 10px 12px; }
 .pm-who { display: grid; gap: 2px; min-width: 0; }
 .pm-who b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1576,7 +1578,7 @@ button.me:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
 .pm-item.danger, .pm-item.danger svg { color: var(--bad, #dc2626); }
 /* reduced motion (e.g. Windows animation effects off): no sliding or scaling, only a short fade */
 @media (prefers-reduced-motion: reduce) {
-  .pmenu { animation: pm-fade .15s ease-out; animation-duration: .15s !important; } .pmenu.closing { animation: pm-fade-out .12s ease-in forwards; animation-duration: .12s !important; } .pm-item { animation: none; }
+  .pmenu { animation: pm-fade .15s ease-out; animation-duration: .15s !important; } .pmenu.closing { animation: pm-fade-out .12s ease-in forwards; animation-duration: .12s !important; } .pm-head, .pm-item { animation: none; }
   /* the sidebar glide stays on (asked for 2026-12-08): it is a calm width change, not motion across the screen */
   .shell, .side, .sticky-ad { transition-duration: .34s !important; }
   .side-toggle { transition-duration: .15s, .15s, .18s, .34s !important; }
@@ -1639,9 +1641,17 @@ button.me:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px;
 .fr-fab > .fr-badge { position: absolute; top: -6px; right: -6px; box-shadow: 0 0 0 2px var(--bg); }
 .fr-panel { position: fixed; right: 14px; bottom: 80px; z-index: 46; width: min(380px, calc(calc(100vw / var(--z, 1)) - 24px)); max-height: min(620px, calc(calc(100vh / var(--z, 1)) - 120px)); display: flex; flex-direction: column;
   border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(var(--surface), var(--surface)), var(--bg); color: var(--ink);
-  box-shadow: 0 20px 50px rgba(20, 20, 40, .28); backdrop-filter: blur(18px); overflow: hidden; animation: frIn .2s ease; }
-@keyframes frIn { from { opacity: 0; transform: translateY(10px) scale(.98); } }
-@media (prefers-reduced-motion: reduce) { .fr-panel { animation: none; } .fr-fab { transition: none; } }
+  box-shadow: 0 20px 50px rgba(20, 20, 40, .28); backdrop-filter: blur(18px); overflow: hidden; animation: frIn .32s cubic-bezier(.2, .9, .25, 1.12); transform-origin: calc(100% - 28px) calc(100% + 38px); }
+/* 2026-12-14: the panel grows out of the Kaverit button and shrinks back into it on close (frShut in a/app.js);
+   its rows follow just after it, one by one */
+@keyframes frIn { from { opacity: 0; transform: translateY(14px) scale(.55); } 55% { opacity: 1; } }
+.fr-panel.out { animation: frOut .15s ease-in forwards; pointer-events: none; }
+@keyframes frOut { to { opacity: 0; transform: translateY(10px) scale(.8); } }
+.fr-panel > * { animation: frRow .3s .08s ease both; } .fr-panel > :nth-child(2) { animation-delay: .12s; } .fr-panel > :nth-child(n+3) { animation-delay: .16s; }
+@keyframes frRow { from { opacity: 0; transform: translateY(6px); } }
+.fr-fab > svg { transition: transform .3s cubic-bezier(.2, .9, .25, 1.2); } .fr-fab.on > svg { transform: scale(.88) rotate(-8deg); }
+@media (prefers-reduced-motion: reduce) { .fr-panel { animation: pm-fade .15s ease-out; animation-duration: .15s !important; } .fr-panel.out { animation: pm-fade-out .12s ease-in forwards; animation-duration: .12s !important; }
+  .fr-panel > * { animation: none; } .fr-fab, .fr-fab > svg { transition: none; } }
 .fr-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 6px 18px; }
 .fr-head h2 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
 .fr-add { display: flex; gap: 8px; padding: 6px 14px 10px; }
@@ -2306,176 +2316,264 @@ html { zoom: var(--z); }
 .guest-close { position: fixed; top: 14px; right: 14px; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; z-index: 1001; }
 
 </style>
-<!-- Eduvian ulkoasu Huurre (2026-12-11): a3/huurre.css Lumon (style.css) päällä. Aiempi ulkoasu Lumo on labrassa arkistona: a3/lumo.html. -->
+<!-- Eduvian ulkoasu Kide (2026-12-14): a3/kide.css Lumon (style.css) päällä. Aiemmat ulkoasut ovat labrassa arkistona: Huurre a3/huurre.html, Lumo a3/lumo.html. -->
 <style>
-/* Eduvia's look "Huurre" (2026-12-11; was a prototype lab look the same day): Kuura with sharp corners.
-   Loaded by a3/index.html (<html data-ui="huurre">) on top of a3/style.css, whose own look (Lumo) is kept in the lab as an
-   archive (a3/lumo.html, tools/lab-pages.mjs). Palette, type, spacing, soft shadows and layout as in the lab look Kuura,
-   but every rounded corner nearly sharp (5 px; first 2 px like Linja, the user wanted a touch of rounding). Round stays
-   only where the circle means something: avatars, progress rings, coins, counters and status dots.
-   The palette themes (Profiili → Ulkoasu: Seepia, Metsä, Korkea kontrasti) have Huurre versions below the light and dark
-   palettes. Every rule is scoped to :root[data-ui="huurre"], so the lab pages (other data-ui, or none) never get it. */
-:root[data-ui="huurre"] {
+/* Eduvia's look "Kide" (2026-12-14): made in the prototype lab the same day as a copy of the look before it, Huurre
+   (a3/huurre.css, now the lab's archive page a3/huurre.html), redesigned with the frontend-design skill, and adopted as
+   Eduvia's look on the user's request. Loaded by a3/index.html (<html data-ui="kide">) on top of a3/style.css; every rule
+   is scoped to :root[data-ui="kide"], so the lab pages (other data-ui, or none) never get it. Landing page: the Kide block
+   in a3/landing.css; admin: admin/admin.css.
+   The first part below is Huurre's rules re-scoped; Kide's own decisions come after it, then the palette themes:
+   - Ballpoint blue instead of indigo: the pen a YO exam is written with. The base is a cooler, nearly white frost.
+   - One bold thing: the Jatka card is the only solid block on the page, ballpoint blue with white text. Everything else is quiet.
+   - Hairlines instead of soft shadows: every place Huurre lifts a surface with a shadow, Kide draws a 1 px edge (--shadow),
+     crisp like a crystal; corners stay sharp (5 px) as in Huurre.
+   - The open menu item is marked by a blue edge on its left, like a margin line, not by a raised tile.
+   - Numbers are tabular, so XP, coins, streaks and the leaderboard line up. */
+:root[data-ui="kide"] {
   --bg: #edf0f4; --surface: #f9fafc; --surface-2: rgba(30,45,70,.05); --ink: #18212e; --muted: #647081; --line: rgba(30,45,70,.09);
   --accent: #4a56c4; --accent-ink: #ffffff; --accent-soft: rgba(74,86,196,.09);
   --good: #23865f; --good-soft: rgba(35,134,95,.1); --bad: #c0414d; --bad-soft: rgba(192,65,77,.09); --warn: #96680f; --warn-soft: rgba(150,104,15,.1);
   --btn: #4a56c4; --btn-fg: #ffffff; --solid: #f9fafc; --m1: transparent; --m2: transparent; --m3: transparent;
   --fs: var(--f); --r: 5px; --r-sm: 5px; --shadow: 0 1px 2px rgba(30,45,70,.05), 0 6px 20px -12px rgba(30,45,70,.18); --op-bg: #f9fafc; --op-radius: 5px;
 }
-:root[data-ui="huurre"][data-theme="dark"] {
+:root[data-ui="kide"][data-theme="dark"] {
   --bg: #0b1521; --surface: #12202f; --surface-2: rgba(170,205,245,.06); --ink: #dde8f4; --muted: #8197ad; --line: rgba(170,205,245,.1);
   --accent: #93a6f5; --accent-ink: #0b1521; --accent-soft: rgba(142,152,239,.12);
   --good: #5fbf95; --good-soft: rgba(95,191,149,.11); --bad: #ec8790; --bad-soft: rgba(236,135,144,.1); --warn: #d9ae5e; --warn-soft: rgba(217,174,94,.1);
   --btn: #8aa0f0; --btn-fg: #0b1521; --solid: #12202f; --op-bg: #12202f; --shadow: none; color-scheme: dark;
 }
-/* palette themes in Huurre's style (solid surfaces, soft shadows); after the dark palette, because Metsä is on a dark base */
-:root[data-ui="huurre"][data-skin="sepia"] {
-  --bg: #f2ece1; --surface: #fbf7f0; --surface-2: rgba(80,50,20,.06); --ink: #3b2f22; --muted: #75665a; --line: rgba(80,50,20,.12);
-  --accent: #a95f1f; --accent-ink: #ffffff; --accent-soft: rgba(169,95,31,.1);
-  --good: #3f7d3a; --good-soft: rgba(63,125,58,.12); --bad: #b23a2e; --bad-soft: rgba(178,58,46,.1); --warn: #8a6212; --warn-soft: rgba(138,98,18,.1);
-  --btn: #a95f1f; --btn-fg: #ffffff; --solid: #fbf7f0; --op-bg: #fbf7f0; --shadow: 0 1px 2px rgba(80,50,20,.06), 0 6px 20px -12px rgba(80,50,20,.22);
-}
-:root[data-ui="huurre"][data-skin="forest"] {
-  --bg: #0c1612; --surface: #13211b; --surface-2: rgba(190,235,210,.06); --ink: #e1ece6; --muted: #8ea398; --line: rgba(190,235,210,.1);
-  --accent: #5cc99d; --accent-ink: #08140f; --accent-soft: rgba(92,201,157,.12);
-  --good: #7fd39f; --good-soft: rgba(127,211,159,.11); --bad: #ec8790; --bad-soft: rgba(236,135,144,.1); --warn: #d9ae5e; --warn-soft: rgba(217,174,94,.1);
-  --btn: #5cc99d; --btn-fg: #08140f; --solid: #13211b; --op-bg: #13211b; --shadow: none;
-}
-:root[data-ui="huurre"][data-skin="contrast"] {
-  --bg: #ffffff; --surface: #ffffff; --surface-2: #eeeeee; --ink: #000000; --muted: #2b2b2b; --line: #000000;
-  --accent: #0033cc; --accent-ink: #ffffff; --accent-soft: #dfe6ff;
-  --good: #00662b; --good-soft: #dff3e6; --bad: #b00020; --bad-soft: #fde2e6; --warn: #7a4b00; --warn-soft: #fff0d6;
-  --btn: #000000; --btn-fg: #ffffff; --solid: #ffffff; --op-bg: #ffffff; --shadow: none;
-}
-:root[data-ui="huurre"] body::before, :root[data-ui="huurre"] body::after { display: none; }
-:root[data-ui="huurre"] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
-:root[data-ui="huurre"] body { background: var(--bg); -webkit-font-smoothing: antialiased; }
+:root[data-ui="kide"] body::before, :root[data-ui="kide"] body::after { display: none; }
+:root[data-ui="kide"] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+:root[data-ui="kide"] body { background: var(--bg); -webkit-font-smoothing: antialiased; }
 
-:root[data-ui="huurre"] h1, :root[data-ui="huurre"] .hv h1, :root[data-ui="huurre"] .page-h h1, :root[data-ui="huurre"] .hi-txt h1 { font: 500 clamp(28px, 2.8vw, 40px)/1.12 var(--f); letter-spacing: -.03em; }
-:root[data-ui="huurre"] .sec-h h2, :root[data-ui="huurre"] .card > h2, :root[data-ui="huurre"] .card > .sec-h h2, :root[data-ui="huurre"] .hv-week h2, :root[data-ui="huurre"] .es-task h2, :root[data-ui="huurre"] .lc-txt h2, :root[data-ui="huurre"] .lvup h2, :root[data-ui="huurre"] .weekly-mini h2 {
+:root[data-ui="kide"] h1, :root[data-ui="kide"] .hv h1, :root[data-ui="kide"] .page-h h1, :root[data-ui="kide"] .hi-txt h1 { font: 500 clamp(28px, 2.8vw, 40px)/1.12 var(--f); letter-spacing: -.03em; }
+:root[data-ui="kide"] .sec-h h2, :root[data-ui="kide"] .card > h2, :root[data-ui="kide"] .card > .sec-h h2, :root[data-ui="kide"] .hv-week h2, :root[data-ui="kide"] .es-task h2, :root[data-ui="kide"] .lc-txt h2, :root[data-ui="kide"] .lvup h2, :root[data-ui="kide"] .weekly-mini h2 {
   font: 500 17px/1.3 var(--f); letter-spacing: -.015em; }
-:root[data-ui="huurre"] .pc-name { font: 500 clamp(26px, 2.6vw, 34px)/1.1 var(--f); letter-spacing: -.03em; }
-:root[data-ui="huurre"] .qtext, :root[data-ui="huurre"] .yt-q, :root[data-ui="huurre"] .qotd-sheet h2 { font: 400 clamp(22px, 2.1vw, 28px)/1.3 var(--f); letter-spacing: -.02em; }
-:root[data-ui="huurre"] .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--muted); }
-:root[data-ui="huurre"] .lead { color: var(--muted); }
-:root[data-ui="huurre"] .cheer { font: 600 clamp(18px, 2vw, 24px)/1 var(--f); }
+:root[data-ui="kide"] .pc-name { font: 500 clamp(26px, 2.6vw, 34px)/1.1 var(--f); letter-spacing: -.03em; }
+:root[data-ui="kide"] .qtext, :root[data-ui="kide"] .yt-q, :root[data-ui="kide"] .qotd-sheet h2 { font: 400 clamp(22px, 2.1vw, 28px)/1.3 var(--f); letter-spacing: -.02em; }
+:root[data-ui="kide"] .eyebrow { font-size: 12px; font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--muted); }
+:root[data-ui="kide"] .lead { color: var(--muted); }
+:root[data-ui="kide"] .cheer { font: 600 clamp(18px, 2vw, 24px)/1 var(--f); }
 
-:root[data-ui="huurre"] .shell { background: none; }
-@media (min-width: 821px) { :root[data-ui="huurre"] .shell { background: linear-gradient(90deg, var(--bg) 247px, transparent 247px); } }
+:root[data-ui="kide"] .shell { background: none; }
+@media (min-width: 821px) { :root[data-ui="kide"] .shell { background: linear-gradient(90deg, var(--bg) 247px, transparent 247px); } }
 /* collapsed rail: the background and a hairline edge follow the 76 px rail, so the icons read as centred in it */
-@media (min-width: 821px) { :root[data-ui="huurre"] .shell.side-mini { background: none; } :root[data-ui="huurre"] .side-mini .side { box-shadow: inset -1px 0 0 var(--line); } }
-:root[data-ui="huurre"] .side, :root[data-ui="huurre"] .top { background: var(--bg); }
-:root[data-ui="huurre"] .top { border-bottom-color: transparent; }
-:root[data-ui="huurre"] .nav a { border-radius: 5px; font-weight: 500; color: var(--muted); }
-:root[data-ui="huurre"] .nav a:hover { background: var(--surface-2); color: var(--ink); }
-:root[data-ui="huurre"] .nav a.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
-:root[data-ui="huurre"] .nav a.on .ic { color: var(--accent); }
-:root[data-ui="huurre"] .landing-btn { background: var(--surface); color: var(--ink); border-radius: 5px; font-weight: 500; box-shadow: var(--shadow); }
-:root[data-ui="huurre"] .landing-btn:hover { filter: none; }
-:root[data-ui="huurre"] .side-card { background: var(--surface); border-radius: 5px; }
-:root[data-ui="huurre"] .chip { border-radius: 5px; background: var(--surface); border: 1px solid var(--line); box-shadow: none; }
-:root[data-ui="huurre"] .chip.pro-btn, :root[data-ui="huurre"] .chip.pro-btn:not(.on) { animation: none; background: var(--surface); color: var(--warn); border: 1px solid var(--line); box-shadow: none; }
-:root[data-ui="huurre"] .tabbar, :root[data-ui="huurre"] .sheet, :root[data-ui="huurre"] .start-bar, :root[data-ui="huurre"] .op-switch-menu, :root[data-ui="huurre"] .pmenu { background: var(--solid); }
+@media (min-width: 821px) { :root[data-ui="kide"] .shell.side-mini { background: none; } :root[data-ui="kide"] .side-mini .side { box-shadow: inset -1px 0 0 var(--line); } }
+:root[data-ui="kide"] .side, :root[data-ui="kide"] .top { background: var(--bg); }
+:root[data-ui="kide"] .top { border-bottom-color: transparent; }
+:root[data-ui="kide"] .nav a { border-radius: 5px; font-weight: 500; color: var(--muted); }
+:root[data-ui="kide"] .nav a:hover { background: var(--surface-2); color: var(--ink); }
+:root[data-ui="kide"] .nav a.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+:root[data-ui="kide"] .nav a.on .ic { color: var(--accent); }
+:root[data-ui="kide"] .landing-btn { background: var(--surface); color: var(--ink); border-radius: 5px; font-weight: 500; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .landing-btn:hover { filter: none; }
+:root[data-ui="kide"] .side-card { background: var(--surface); border-radius: 5px; }
+:root[data-ui="kide"] .chip { border-radius: 5px; background: var(--surface); border: 1px solid var(--line); box-shadow: none; }
+:root[data-ui="kide"] .chip.pro-btn, :root[data-ui="kide"] .chip.pro-btn:not(.on) { animation: none; background: var(--surface); color: var(--warn); border: 1px solid var(--line); box-shadow: none; }
+:root[data-ui="kide"] .tabbar, :root[data-ui="kide"] .sheet, :root[data-ui="kide"] .start-bar, :root[data-ui="kide"] .op-switch-menu, :root[data-ui="kide"] .pmenu { background: var(--solid); }
 
-:root[data-ui="huurre"] .card, :root[data-ui="huurre"][data-theme] .card, :root[data-ui="huurre"] .yo-card, :root[data-ui="huurre"][data-theme] .yo-card, :root[data-ui="huurre"] .today-card, :root[data-ui="huurre"][data-theme] .today-card, :root[data-ui="huurre"] .yt-card, :root[data-ui="huurre"][data-theme] .yt-card,
-:root[data-ui="huurre"] .pcard, :root[data-ui="huurre"][data-theme] .pcard, :root[data-ui="huurre"] .es-item, :root[data-ui="huurre"] .set, :root[data-ui="huurre"] .item { background: var(--surface); border: 0; box-shadow: var(--shadow); border-radius: var(--r); }
-:root[data-ui="huurre"] .btn { border-radius: 5px; font-weight: 500; background: var(--surface-2); border-color: transparent; }
-:root[data-ui="huurre"] .btn:hover { border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, transparent); }
-:root[data-ui="huurre"] .btn.primary { background: var(--btn); color: var(--btn-fg); }
-:root[data-ui="huurre"] .btn.primary:hover { background: color-mix(in srgb, var(--btn) 88%, var(--ink)); }
-:root[data-ui="huurre"] .btn.ghost { background: transparent; }
+:root[data-ui="kide"] .card, :root[data-ui="kide"][data-theme] .card, :root[data-ui="kide"] .yo-card, :root[data-ui="kide"][data-theme] .yo-card, :root[data-ui="kide"] .today-card, :root[data-ui="kide"][data-theme] .today-card, :root[data-ui="kide"] .yt-card, :root[data-ui="kide"][data-theme] .yt-card,
+:root[data-ui="kide"] .pcard, :root[data-ui="kide"][data-theme] .pcard, :root[data-ui="kide"] .es-item, :root[data-ui="kide"] .set, :root[data-ui="kide"] .item { background: var(--surface); border: 0; box-shadow: var(--shadow); border-radius: var(--r); }
+:root[data-ui="kide"] .btn { border-radius: 5px; font-weight: 500; background: var(--surface-2); border-color: transparent; }
+:root[data-ui="kide"] .btn:hover { border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+:root[data-ui="kide"] .btn.primary { background: var(--btn); color: var(--btn-fg); }
+:root[data-ui="kide"] .btn.primary:hover { background: color-mix(in srgb, var(--btn) 88%, var(--ink)); }
+:root[data-ui="kide"] .btn.ghost { background: transparent; }
 /* coloured buttons (Käytössä, Poista …) keep their colour: the plain .btn rule above would turn them grey under white text */
-:root[data-ui="huurre"] .btn.good { background: var(--good); color: #fff; } :root[data-ui="huurre"] .btn.danger { background: var(--bad); color: #fff; }
-:root[data-ui="huurre"] .btn.good:hover { background: var(--good); filter: brightness(1.06); } :root[data-ui="huurre"] .btn.danger:hover { background: var(--bad); filter: brightness(1.06); }
-:root[data-ui="huurre"] .btn.good-soft, :root[data-ui="huurre"] .btn.good-soft:hover { background: var(--good-soft); color: var(--good); }
-:root[data-ui="huurre"] .btn.bad-soft, :root[data-ui="huurre"] .btn.bad-soft:hover { background: var(--bad-soft); color: var(--bad); }
-:root[data-ui="huurre"] .btn.pro-cta, :root[data-ui="huurre"] .btn.pro-cta:hover { background: linear-gradient(120deg, #f2b705, #ffd84d); color: #4a3000; }
-:root[data-ui="huurre"] .btn.calc-tg.on, :root[data-ui="huurre"] .btn.calc-tg.on:hover { background: var(--accent); color: var(--accent-ink); }
-:root[data-ui="huurre"] .icon-btn { border-radius: 5px; }
-:root[data-ui="huurre"] .ans { border-radius: 5px; background: var(--surface); }
-:root[data-ui="huurre"] .code { border-radius: 5px; font-weight: 600; color: color-mix(in srgb, var(--sc) 65%, var(--ink)); background: color-mix(in srgb, var(--sc) 10%, transparent); }
-:root[data-ui="huurre"] .bar { height: 5px; background: var(--surface-2); }
-:root[data-ui="huurre"] .bar i { background: var(--accent); }
-:root[data-ui="huurre"] .news-bar, :root[data-ui="huurre"] .wk-note, :root[data-ui="huurre"] .wk-note.end { background: var(--surface); border: 0; border-radius: 5px; box-shadow: var(--shadow); }
-:root[data-ui="huurre"] .wk-note-ic { background: var(--accent-soft); color: var(--accent); }
+:root[data-ui="kide"] .btn.good { background: var(--good); color: #fff; } :root[data-ui="kide"] .btn.danger { background: var(--bad); color: #fff; }
+:root[data-ui="kide"] .btn.good:hover { background: var(--good); filter: brightness(1.06); } :root[data-ui="kide"] .btn.danger:hover { background: var(--bad); filter: brightness(1.06); }
+:root[data-ui="kide"] .btn.good-soft, :root[data-ui="kide"] .btn.good-soft:hover { background: var(--good-soft); color: var(--good); }
+:root[data-ui="kide"] .btn.bad-soft, :root[data-ui="kide"] .btn.bad-soft:hover { background: var(--bad-soft); color: var(--bad); }
+:root[data-ui="kide"] .btn.pro-cta, :root[data-ui="kide"] .btn.pro-cta:hover { background: linear-gradient(120deg, #f2b705, #ffd84d); color: #4a3000; }
+:root[data-ui="kide"] .btn.calc-tg.on, :root[data-ui="kide"] .btn.calc-tg.on:hover { background: var(--accent); color: var(--accent-ink); }
+:root[data-ui="kide"] .icon-btn { border-radius: 5px; }
+:root[data-ui="kide"] .ans { border-radius: 5px; background: var(--surface); }
+:root[data-ui="kide"] .code { border-radius: 5px; font-weight: 600; color: color-mix(in srgb, var(--sc) 65%, var(--ink)); background: color-mix(in srgb, var(--sc) 10%, transparent); }
+:root[data-ui="kide"] .bar { height: 5px; background: var(--surface-2); }
+:root[data-ui="kide"] .bar i { background: var(--accent); }
+:root[data-ui="kide"] .news-bar, :root[data-ui="kide"] .wk-note, :root[data-ui="kide"] .wk-note.end { background: var(--surface); border: 0; border-radius: 5px; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .wk-note-ic { background: var(--accent-soft); color: var(--accent); }
 
 /* home: open greeting, soft cards with room around them */
-:root[data-ui="huurre"] .hv { gap: 40px; }
-:root[data-ui="huurre"] .hv-hero { background: none; border: 0; border-radius: 0; padding: 12px 0 0; }
-:root[data-ui="huurre"] .hv-ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-2) 0); }
-:root[data-ui="huurre"] .hv-ring::before { background: var(--bg); }
-:root[data-ui="huurre"] .hv-today { background: var(--surface); padding: 14px 18px; border-radius: 5px; box-shadow: var(--shadow); }
-:root[data-ui="huurre"] .hv-today .hv-ring::before { background: var(--surface); }
-:root[data-ui="huurre"] .hv-cols { gap: 28px; grid-template-columns: minmax(0, 1fr) 330px; }
-:root[data-ui="huurre"] .hv-cont, :root[data-ui="huurre"] .resume { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface)); color: var(--ink); border: 0; border-radius: 5px; box-shadow: var(--shadow); padding: 26px 28px; }
-:root[data-ui="huurre"] .hv-cont::after { display: none; }
-:root[data-ui="huurre"] .hv-cont .hv-cont-meta, :root[data-ui="huurre"] .hv-cont .muted { color: var(--muted); opacity: 1; }
-:root[data-ui="huurre"] .hv-cont h2 { font: 500 clamp(22px, 2vw, 28px)/1.15 var(--f); letter-spacing: -.025em; }
-:root[data-ui="huurre"] .hv-cont .code { color: color-mix(in srgb, var(--sc) 65%, var(--ink)); background: color-mix(in srgb, var(--sc) 10%, transparent); }
-:root[data-ui="huurre"] .hv-cont .bar { background: color-mix(in srgb, var(--accent) 12%, transparent); } :root[data-ui="huurre"] .hv-cont .bar i { background: var(--accent); }
-:root[data-ui="huurre"] .hv-cont .btn.primary { background: var(--btn); color: var(--btn-fg); }
-:root[data-ui="huurre"] .hv-cont .btn:not(.primary), :root[data-ui="huurre"] .resume .btn:not(.primary) { background: var(--surface-2); color: var(--ink); }
-:root[data-ui="huurre"] .resume .btn.primary { background: var(--btn); color: var(--btn-fg); }
+:root[data-ui="kide"] .hv { gap: 40px; }
+:root[data-ui="kide"] .hv-hero { background: none; border: 0; border-radius: 0; padding: 12px 0 0; }
+:root[data-ui="kide"] .hv-ring { background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-2) 0); }
+:root[data-ui="kide"] .hv-ring::before { background: var(--bg); }
+:root[data-ui="kide"] .hv-today { background: var(--surface); padding: 14px 18px; border-radius: 5px; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .hv-today .hv-ring::before { background: var(--surface); }
+:root[data-ui="kide"] .hv-cols { gap: 28px; grid-template-columns: minmax(0, 1fr) 330px; }
+:root[data-ui="kide"] .hv-cont, :root[data-ui="kide"] .resume { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface)); color: var(--ink); border: 0; border-radius: 5px; box-shadow: var(--shadow); padding: 26px 28px; }
+:root[data-ui="kide"] .hv-cont::after { display: none; }
+:root[data-ui="kide"] .hv-cont .hv-cont-meta, :root[data-ui="kide"] .hv-cont .muted { color: var(--muted); opacity: 1; }
+:root[data-ui="kide"] .hv-cont h2 { font: 500 clamp(22px, 2vw, 28px)/1.15 var(--f); letter-spacing: -.025em; }
+:root[data-ui="kide"] .hv-cont .code { color: color-mix(in srgb, var(--sc) 65%, var(--ink)); background: color-mix(in srgb, var(--sc) 10%, transparent); }
+:root[data-ui="kide"] .hv-cont .bar { background: color-mix(in srgb, var(--accent) 12%, transparent); } :root[data-ui="kide"] .hv-cont .bar i { background: var(--accent); }
+:root[data-ui="kide"] .hv-cont .btn.primary { background: var(--btn); color: var(--btn-fg); }
+:root[data-ui="kide"] .hv-cont .btn:not(.primary), :root[data-ui="kide"] .resume .btn:not(.primary) { background: var(--surface-2); color: var(--ink); }
+:root[data-ui="kide"] .resume .btn.primary { background: var(--btn); color: var(--btn-fg); }
 
-:root[data-ui="huurre"] .course-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
-:root[data-ui="huurre"] .course-card { background: var(--surface); border: 0; border-radius: 5px; box-shadow: var(--shadow); padding: 20px; gap: 8px; }
-:root[data-ui="huurre"] .cc-code { font: 500 12px var(--fm); color: var(--muted); }
-:root[data-ui="huurre"] .course-card h3 { font: 500 16px/1.3 var(--f); letter-spacing: -.015em; }
-:root[data-ui="huurre"] .course-card .bar { height: 4px; margin: 6px 0 2px; } :root[data-ui="huurre"] .course-card .bar i { background: color-mix(in srgb, var(--sc) 45%, var(--muted)); }
-:root[data-ui="huurre"] .cc-next { display: block; font-size: 13px; min-height: 36px; }
-:root[data-ui="huurre"] .cc-next b { font-weight: 500; }
-:root[data-ui="huurre"] .course-card .btn.primary { background: var(--accent-soft); color: var(--accent); }
-:root[data-ui="huurre"] .course-card .btn.primary:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
-:root[data-ui="huurre"] .course-tile.add { border: 1.5px dashed var(--line); border-radius: 5px; }
-:root[data-ui="huurre"] .course-tile.all { background: var(--surface); color: var(--ink); border-radius: 5px; box-shadow: var(--shadow); }
-:root[data-ui="huurre"] .course-tile.all .muted { color: var(--muted); opacity: 1; } :root[data-ui="huurre"] .course-tile.all .ct-ic { background: var(--accent-soft); color: var(--accent); }
-:root[data-ui="huurre"] .course-tile.all:hover, :root[data-ui="huurre"] .course-actions .course-tile.all:hover { transform: none; }
+:root[data-ui="kide"] .course-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+:root[data-ui="kide"] .course-card { background: var(--surface); border: 0; border-radius: 5px; box-shadow: var(--shadow); padding: 20px; gap: 8px; }
+:root[data-ui="kide"] .cc-code { font: 500 12px var(--fm); color: var(--muted); }
+:root[data-ui="kide"] .course-card h3 { font: 500 16px/1.3 var(--f); letter-spacing: -.015em; }
+:root[data-ui="kide"] .course-card .bar { height: 4px; margin: 6px 0 2px; } :root[data-ui="kide"] .course-card .bar i { background: color-mix(in srgb, var(--sc) 45%, var(--muted)); }
+:root[data-ui="kide"] .cc-next { display: block; font-size: 13px; min-height: 36px; }
+:root[data-ui="kide"] .cc-next b { font-weight: 500; }
+:root[data-ui="kide"] .course-card .btn.primary { background: var(--accent-soft); color: var(--accent); }
+:root[data-ui="kide"] .course-card .btn.primary:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+:root[data-ui="kide"] .course-tile.add { border: 1.5px dashed var(--line); border-radius: 5px; }
+:root[data-ui="kide"] .course-tile.all { background: var(--surface); color: var(--ink); border-radius: 5px; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .course-tile.all .muted { color: var(--muted); opacity: 1; } :root[data-ui="kide"] .course-tile.all .ct-ic { background: var(--accent-soft); color: var(--accent); }
+:root[data-ui="kide"] .course-tile.all:hover, :root[data-ui="kide"] .course-actions .course-tile.all:hover { transform: none; }
 
-:root[data-ui="huurre"] .hv-cols > aside.stack { gap: 16px; }
-:root[data-ui="huurre"] .hv-cols > aside.stack > * { border: 0; box-shadow: var(--shadow); border-radius: 5px; background: var(--surface); padding: 22px; }
-:root[data-ui="huurre"] .hv-check.sm { border-radius: 5px; background: var(--surface-2); color: var(--muted); }
-:root[data-ui="huurre"] .done > .hv-check { background: var(--good-soft); color: var(--good); }
-:root[data-ui="huurre"] .hv-wk-row { border-top-color: var(--line); }
-:root[data-ui="huurre"] .hv-wk-row b { font: 500 13px var(--fm); }
-:root[data-ui="huurre"] .sponsor .sp-tag { font-size: 12px; font-weight: 500; color: var(--muted); background: none; padding: 0; letter-spacing: 0; text-transform: none; }
-:root[data-ui="huurre"] .sticky-ad { background: var(--surface); border-top: 1px solid var(--line); box-shadow: none; }
-:root[data-ui="huurre"] .fr-fab, :root[data-ui="huurre"] .fr-fab.on { background: var(--btn); color: var(--btn-fg); border-radius: 5px; box-shadow: 0 6px 18px -8px rgba(30,45,70,.5); }
-:root[data-ui="huurre"] .fr-fab:hover { transform: none; }
-@media (max-width: 980px) { :root[data-ui="huurre"] .hv-cols { grid-template-columns: 1fr; } }
+:root[data-ui="kide"] .hv-cols > aside.stack { gap: 16px; }
+:root[data-ui="kide"] .hv-cols > aside.stack > * { border: 0; box-shadow: var(--shadow); border-radius: 5px; background: var(--surface); padding: 22px; }
+:root[data-ui="kide"] .hv-check.sm { border-radius: 5px; background: var(--surface-2); color: var(--muted); }
+:root[data-ui="kide"] .done > .hv-check { background: var(--good-soft); color: var(--good); }
+:root[data-ui="kide"] .hv-wk-row { border-top-color: var(--line); }
+:root[data-ui="kide"] .hv-wk-row b { font: 500 13px var(--fm); }
+:root[data-ui="kide"] .sponsor .sp-tag { font-size: 12px; font-weight: 500; color: var(--muted); background: none; padding: 0; letter-spacing: 0; text-transform: none; }
+:root[data-ui="kide"] .sticky-ad { background: var(--surface); border-top: 1px solid var(--line); box-shadow: none; }
+:root[data-ui="kide"] .fr-fab, :root[data-ui="kide"] .fr-fab.on { background: var(--btn); color: var(--btn-fg); border-radius: 5px; box-shadow: 0 6px 18px -8px rgba(30,45,70,.5); }
+:root[data-ui="kide"] .fr-fab:hover { transform: none; }
+@media (max-width: 980px) { :root[data-ui="kide"] .hv-cols { grid-template-columns: 1fr; } }
 
 /* filled marks: Huurre's dark palettes (Tumma, Metsä) have light good/bad/accent colours, so their text is dark there
    (Lumo's white text on them read at about 2:1) */
-:root[data-ui="huurre"][data-theme="dark"] :is(.btn.good, .btn.danger, .ans.right kbd, .ans.wrong kbd, .lv-node.got .ln-n, .yt-b-ic, .ops-badge,
+:root[data-ui="kide"][data-theme="dark"] :is(.btn.good, .btn.danger, .ans.right kbd, .ans.wrong kbd, .lv-node.got .ln-n, .yt-b-ic, .ops-badge,
   .fr-fab-on, .fr-badge, .calc-tg.on, .ck.eq) { color: var(--bg); }
 /* an avatar without its own colour uses the accent; Huurre's dark accents are too light under white initials */
-:root[data-ui="huurre"][data-theme="dark"] { --av-bg: #4a56c4; }
-:root[data-ui="huurre"][data-skin="forest"] { --av-bg: #2c7a5b; }
+:root[data-ui="kide"][data-theme="dark"] { --av-bg: #4a56c4; }
 /* shop rarity names on a dark page, and the leaderboard's medal ranks on a light one, readable (the shared colours are ~2.5:1 there) */
-:root[data-ui="huurre"][data-theme="dark"] .tchip.shop.r-r, :root[data-ui="huurre"][data-theme="dark"] .item.r-r .rar-tag { color: #8fb0ff; }
-:root[data-ui="huurre"][data-theme="dark"] .tchip.shop.r-e, :root[data-ui="huurre"][data-theme="dark"] .item.r-e .rar-tag { color: #c9a2f7; }
-:root[data-ui="huurre"]:not([data-theme="dark"]) .table .rk.top1 { color: #946c00; }
-:root[data-ui="huurre"]:not([data-theme="dark"]) .table .rk.top2 { color: #5f6878; }
-:root[data-ui="huurre"]:not([data-theme="dark"]) .table .rk.top3 { color: #a0592b; }
+:root[data-ui="kide"][data-theme="dark"] .tchip.shop.r-r, :root[data-ui="kide"][data-theme="dark"] .item.r-r .rar-tag { color: #8fb0ff; }
+:root[data-ui="kide"][data-theme="dark"] .tchip.shop.r-e, :root[data-ui="kide"][data-theme="dark"] .item.r-e .rar-tag { color: #c9a2f7; }
+:root[data-ui="kide"]:not([data-theme="dark"]) .table .rk.top1 { color: #946c00; }
+:root[data-ui="kide"]:not([data-theme="dark"]) .table .rk.top2 { color: #5f6878; }
+:root[data-ui="kide"]:not([data-theme="dark"]) .table .rk.top3 { color: #a0592b; }
 /* profile tabs (Profiili, Ilmoitukset, Tilastot) like the side menu: a quiet surface, the open tab tinted, no glow */
-:root[data-ui="huurre"] .ptabs { border: 0; box-shadow: var(--shadow); }
-:root[data-ui="huurre"] .ptab.on { background: var(--accent-soft); color: var(--accent); box-shadow: none; }
-:root[data-ui="huurre"] .ptab.on .ib-badge { box-shadow: 0 0 0 2px var(--surface); }
-
-/* Korkea kontrasti: every surface gets a black edge instead of a shadow, and the Jatka card is plain */
-:root[data-ui="huurre"][data-skin="contrast"] :is(.card, .yo-card, .today-card, .yt-card, .pcard, .es-item, .set, .item, .ans, .course-card, .hv-cont, .resume, .hv-today,
-  .news-bar, .wk-note, .course-tile.all, .side-card, .chip, .landing-btn, .hv-cols > aside.stack > *) { border: 2px solid #000; box-shadow: none; }
-:root[data-ui="huurre"][data-skin="contrast"] .hv-cont, :root[data-ui="huurre"][data-skin="contrast"] .resume { background: var(--surface); }
-:root[data-ui="huurre"][data-skin="contrast"] .nav a.on { box-shadow: inset 0 0 0 2px #000; }
-:root[data-ui="huurre"][data-skin="contrast"] .btn:not(.primary) { border: 1px solid #000; }
+:root[data-ui="kide"] .ptabs { border: 0; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .ptab.on { background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+:root[data-ui="kide"] .ptab.on .ib-badge { box-shadow: 0 0 0 2px var(--surface); }
 
 /* nearly sharp corners everywhere (5 px), except where a circle carries meaning */
-:root[data-ui="huurre"] *:not(.av, .av *, .avf, .avf *, .coin-ic, .donut, .hv-ring, .lc-ring, .tc-ring, .ring, .fr-dot, .pro-dot, .tour-dots i, .ib-badge, .fr-badge,
+:root[data-ui="kide"] *:not(.av, .av *, .avf, .avf *, .coin-ic, .donut, .hv-ring, .lc-ring, .tc-ring, .ring, .fr-dot, .pro-dot, .tour-dots i, .ib-badge, .fr-badge,
   .ops-badge, .opt-badge, .spinner, .mark, .pv-color, .theme-sw i, .lu-burst, .lu-n, .ln-n, .bi-n, input[type="radio"], input[type="checkbox"]) { border-radius: 5px !important; }
 /* table cells stay square (the 5px rule above would round every cell, and the own row showed dark notches between its cells);
    the own row is one rounded band */
-:root[data-ui="huurre"] .table td, :root[data-ui="huurre"] .table th { border-radius: 0 !important; }
-:root[data-ui="huurre"] .table tr.me td:first-child { border-radius: 5px 0 0 5px !important; }
-:root[data-ui="huurre"] .table tr.me td:last-child { border-radius: 0 5px 5px 0 !important; }
+:root[data-ui="kide"] .table td, :root[data-ui="kide"] .table th { border-radius: 0 !important; }
+:root[data-ui="kide"] .table tr.me td:first-child { border-radius: 5px 0 0 5px !important; }
+:root[data-ui="kide"] .table tr.me td:last-child { border-radius: 0 5px 5px 0 !important; }
+
+
+/* ---------- Kide's own decisions (after the Huurre copy, so they win at equal specificity) ---------- */
+:root[data-ui="kide"] {
+  --bg: #eef1f4; --surface: #fcfdfe; --surface-2: rgba(18,28,44,.045); --ink: #121c2c; --muted: #5a6577; --line: rgba(18,28,44,.12);
+  --accent: #1d4ed8; --accent-ink: #ffffff; --accent-soft: rgba(29,78,216,.08); --btn: #1d4ed8; --btn-fg: #ffffff;
+  --solid: #fcfdfe; --op-bg: #fcfdfe; --shadow: 0 0 0 1px var(--line); --kide-block: #1d4ed8;
+}
+:root[data-ui="kide"][data-theme="dark"] {
+  --bg: #0a1220; --surface: #101a2a; --surface-2: rgba(160,190,240,.06); --ink: #e3eaf5; --muted: #8594aa; --line: rgba(160,190,240,.13);
+  --accent: #86a8ff; --accent-ink: #0a1220; --accent-soft: rgba(134,168,255,.12); --btn: #86a8ff; --btn-fg: #0a1220;
+  --solid: #101a2a; --op-bg: #101a2a; --shadow: 0 0 0 1px var(--line); --kide-block: #2848b8; --av-bg: #1d4ed8;
+}
+:root[data-ui="kide"] body { font-variant-numeric: tabular-nums; }
+:root[data-ui="kide"] h1, :root[data-ui="kide"] .hv h1, :root[data-ui="kide"] .page-h h1, :root[data-ui="kide"] .hi-txt h1 { font-weight: 600; letter-spacing: -.035em; }
+
+/* menu: the open item gets a blue margin line instead of a raised tile */
+:root[data-ui="kide"] .nav a.on { background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+:root[data-ui="kide"] .side-mini .nav a.on { box-shadow: inset 0 -3px 0 var(--accent); }
+
+/* the one solid block: Jatka siitä mihin jäit */
+:root[data-ui="kide"] .hv-cont { background: var(--kide-block); color: #ffffff; box-shadow: none; }
+:root[data-ui="kide"] .hv-cont h2 { font: 600 clamp(24px, 2.2vw, 32px)/1.12 var(--f); letter-spacing: -.03em; }
+:root[data-ui="kide"] .hv-cont .hv-cont-meta, :root[data-ui="kide"] .hv-cont .muted { color: rgba(255,255,255,.82); }
+:root[data-ui="kide"] .hv-cont .code { color: #ffffff; background: rgba(255,255,255,.16); }
+:root[data-ui="kide"] .hv-cont .bar { background: rgba(255,255,255,.22); } :root[data-ui="kide"] .hv-cont .bar i { background: #ffffff; }
+:root[data-ui="kide"] .hv-cont .btn.primary, :root[data-ui="kide"] .hv-cont .btn.primary:hover { background: #ffffff; color: var(--kide-block); }
+:root[data-ui="kide"] .hv-cont .btn:not(.primary) { background: rgba(255,255,255,.14); color: #ffffff; }
+:root[data-ui="kide"] .hv-cont .btn:not(.primary):hover { background: rgba(255,255,255,.22); }
+:root[data-ui="kide"] .hv-cont :focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+/* thinner, flatter progress */
+:root[data-ui="kide"] .bar { height: 4px; }
+:root[data-ui="kide"] .fr-fab, :root[data-ui="kide"] .fr-fab.on { box-shadow: 0 0 0 1px var(--line); }
+
+/* ---------- every page (2026-12-14, when Kide became Eduvia's look): one selection language ----------
+   Whatever is chosen (a filter, a tab, a segment, a mode, an answer, your own row) is marked the same way: a blue ink line
+   (under a tab or chip, at the left edge of a row or card) and ink text, never a filled tile or a raised glow. Containers
+   of choices are flat (a hairline under a tab row, nothing behind a segment). Each page keeps one bold thing: on Koti the
+   Jatka block, on YO-harjoittelu the day count, set large in ballpoint blue. Gradients are gone from page heroes. */
+:root[data-ui="kide"] .page-h h1, :root[data-ui="kide"] .pc-name { font-weight: 600; letter-spacing: -.035em; }
+
+/* filter chips (Aineet, Kauppa, Tulostaulu, Viikkohaaste, Profiili, YO) */
+:root[data-ui="kide"] .fchip { border-radius: 5px; background: var(--surface); border-color: var(--line); font-weight: 500; color: var(--muted); }
+:root[data-ui="kide"] .fchip:hover { color: var(--ink); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+:root[data-ui="kide"] .fchip.on { background: var(--accent-soft); color: var(--accent); border-color: transparent; box-shadow: inset 0 -2px 0 var(--accent); font-weight: 600; }
+
+/* segmented choices (quiz length, YO modes, duel settings) and the board's scope toggle: tabs on a hairline */
+:root[data-ui="kide"] .seg, :root[data-ui="kide"] .scope-toggle { background: none; padding: 0; gap: 0; border-radius: 0; box-shadow: inset 0 -1px 0 var(--line); }
+:root[data-ui="kide"] .seg button, :root[data-ui="kide"] .seg a, :root[data-ui="kide"] .scope-toggle button { border-radius: 0 !important; background: none; color: var(--muted); font-weight: 500; }
+:root[data-ui="kide"] .seg button:hover, :root[data-ui="kide"] .seg a:hover, :root[data-ui="kide"] .scope-toggle button:hover { color: var(--ink); background: var(--surface-2); }
+:root[data-ui="kide"] .seg button.on, :root[data-ui="kide"] .seg a.on, :root[data-ui="kide"] .scope-toggle button.on { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+:root[data-ui="kide"] .scope-toggle button.on { color: var(--accent); }
+
+/* profile tabs: the same tab line instead of a tinted tile */
+:root[data-ui="kide"] .ptabs { background: none; box-shadow: inset 0 -1px 0 var(--line); padding: 0; gap: 0; }
+:root[data-ui="kide"] .ptab { border-radius: 0 !important; font-weight: 500; }
+:root[data-ui="kide"] .ptab.on { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+:root[data-ui="kide"] .ptab.on .ib-badge { box-shadow: 0 0 0 2px var(--bg); }
+
+/* cards you pick (duel mode) and rows you are on (own ranks, own leaderboard row): a margin line at the left */
+:root[data-ui="kide"] .mode { border: 0; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .mode:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, var(--line)); }
+:root[data-ui="kide"] .mode.on { background: var(--surface); box-shadow: 0 0 0 1px var(--accent), inset 4px 0 0 var(--accent); }
+:root[data-ui="kide"] .mr-row.on { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent); }
+:root[data-ui="kide"] .table tr.me td { background: var(--accent-soft); }
+:root[data-ui="kide"] .table tr.me td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+
+/* quiz: the chosen answer gets the margin line and stays in place (no lift, no glow); right and wrong keep their colours */
+:root[data-ui="kide"] .ans { border-width: 1px; }
+:root[data-ui="kide"] .ans:not(.right):not(.wrong):hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+:root[data-ui="kide"] .ans.sel { transform: none; border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 4px 0 0 var(--accent); }
+:root[data-ui="kide"] .ans.right { box-shadow: inset 4px 0 0 var(--good); } :root[data-ui="kide"] .ans.wrong { box-shadow: inset 4px 0 0 var(--bad); }
+:root[data-ui="kide"] .qcard { border: 0; box-shadow: var(--shadow); }
+
+/* heroes without gradients: YO's day count is the page's bold thing, the duel code bar is a plain surface */
+:root[data-ui="kide"] .yo-hero, :root[data-ui="kide"] .join-bar { background: var(--surface); border: 0; box-shadow: var(--shadow); }
+:root[data-ui="kide"] .yo-days { border-right-color: var(--line); }
+:root[data-ui="kide"] .yo-days b { font-size: clamp(64px, 6vw, 88px); font-weight: 600; letter-spacing: -.05em; color: var(--accent); }
+:root[data-ui="kide"] .yo-card { border: 0; box-shadow: var(--shadow), inset 0 3px 0 var(--sc); }
+:root[data-ui="kide"] .course-card { border-top: 0; }
+
+/* ---------- palette themes (Profiili → Ulkoasu), since 2026-12-14 Kide is Eduvia's look: Huurre's Seepia, Metsä and Korkea
+   kontrasti palettes with Kide's hairlines and each palette's own solid Jatka block. After the light and dark palettes
+   above, because Metsä is on a dark base. ---------- */
+:root[data-ui="kide"][data-skin="sepia"] {
+  --bg: #f2ece1; --surface: #fbf7f0; --surface-2: rgba(80,50,20,.06); --ink: #3b2f22; --muted: #75665a; --line: rgba(80,50,20,.12);
+  --accent: #a95f1f; --accent-ink: #ffffff; --accent-soft: rgba(169,95,31,.1);
+  --good: #3f7d3a; --good-soft: rgba(63,125,58,.12); --bad: #b23a2e; --bad-soft: rgba(178,58,46,.1); --warn: #8a6212; --warn-soft: rgba(138,98,18,.1);
+  --btn: #a95f1f; --btn-fg: #ffffff; --kide-block: #a95f1f; --solid: #fbf7f0; --op-bg: #fbf7f0; --shadow: 0 0 0 1px var(--line);
+}
+:root[data-ui="kide"][data-skin="forest"] {
+  --bg: #0c1612; --surface: #13211b; --surface-2: rgba(190,235,210,.06); --ink: #e1ece6; --muted: #8ea398; --line: rgba(190,235,210,.1);
+  --accent: #5cc99d; --accent-ink: #08140f; --accent-soft: rgba(92,201,157,.12);
+  --good: #7fd39f; --good-soft: rgba(127,211,159,.11); --bad: #ec8790; --bad-soft: rgba(236,135,144,.1); --warn: #d9ae5e; --warn-soft: rgba(217,174,94,.1);
+  --btn: #5cc99d; --btn-fg: #08140f; --kide-block: #22704f; --solid: #13211b; --op-bg: #13211b; --shadow: 0 0 0 1px var(--line);
+}
+:root[data-ui="kide"][data-skin="contrast"] {
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #eeeeee; --ink: #000000; --muted: #2b2b2b; --line: #000000;
+  --accent: #0033cc; --accent-ink: #ffffff; --accent-soft: #dfe6ff;
+  --good: #00662b; --good-soft: #dff3e6; --bad: #b00020; --bad-soft: #fde2e6; --warn: #7a4b00; --warn-soft: #fff0d6;
+  --btn: #000000; --btn-fg: #ffffff; --kide-block: #0033cc; --solid: #ffffff; --op-bg: #ffffff; --shadow: 0 0 0 1px var(--line);
+}
+:root[data-ui="kide"][data-skin="forest"] { --av-bg: #2c7a5b; }
+/* Korkea kontrasti: every surface gets a black edge instead of a hairline; the Jatka block stays solid */
+:root[data-ui="kide"][data-skin="contrast"] :is(.card, .yo-card, .today-card, .yt-card, .pcard, .es-item, .set, .item, .ans, .course-card, .hv-cont, .resume, .hv-today,
+  .news-bar, .wk-note, .course-tile.all, .side-card, .chip, .landing-btn, .hv-cols > aside.stack > *) { border: 2px solid #000; box-shadow: none; }
+:root[data-ui="kide"][data-skin="contrast"] .nav a.on { box-shadow: inset 0 0 0 2px #000, inset 5px 0 0 var(--accent); }
+:root[data-ui="kide"][data-skin="contrast"] .btn:not(.primary) { border: 1px solid #000; }
+
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
@@ -2488,7 +2586,7 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../shared/supabase-config.js?v=1c739d6991"></script>
 <script src="../shared/auth.js?v=e575ec14c5"></script>
 <script src="../shared/data.js?v=824b33a9cf"></script>
-<script src="../shared/course-ena-base.js?v=4d5c180abb"></script>
+<script src="../shared/course-ena-base.js?v=8b2f4e7a02"></script>
 <script src="../shared/course-ena.js?v=4a70d51f3e"></script>
 <script src="../shared/course-enb.js?v=199ca88b3e"></script>
 <script src="../shared/course-gen.js?v=5f0b965304"></script>
@@ -2501,27 +2599,27 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../shared/course-te.js?v=120ad22b1e"></script>
 <script src="../shared/course-ge.js?v=ede42c175b"></script>
 <script src="../shared/course-fi.js?v=fa8ac7b6e9"></script>
-<script src="../shared/course-fy.js?v=21629cc8dc"></script>
-<script src="../shared/course-ke.js?v=32a586b338"></script>
+<script src="../shared/course-fy.js?v=28d7045ff7"></script>
+<script src="../shared/course-ke.js?v=6429f53264"></script>
 <script src="../shared/course-ue.js?v=70a5ae5a13"></script>
 <script src="../shared/course-et.js?v=e2e1107857"></script>
 <script src="../shared/course-ai.js?v=3061f4d278"></script>
 <script src="../shared/course-hard.js?v=c62235a855"></script>
-<script src="../shared/course-review.js?v=aa247f9cdf"></script>
-<script src="../shared/course-math.js?v=d43c2479b3"></script>
+<script src="../shared/course-review.js?v=ff7ec1501c"></script>
+<script src="../shared/course-math.js?v=98f1e1793d"></script>
 <script src="../shared/engine.js?v=cd9bcac43e"></script>
-<script src="../shared/ui.js?v=27ebf0074b"></script>
+<script src="../shared/ui.js?v=c9c008f486"></script>
 <script src="../shared/ads.js?v=212f006b74"></script>
 <script src="../shared/tour.js?v=334630f9cd"></script>
 <script src="../a/banner-art.js?v=37c1ca76b4"></script>
 <script src="../a/cosmetics.js?v=3780f9f01f"></script>
 <script src="../a/progress.js?v=463739320f"></script>
 <script src="../a/yo-tasks.js?v=4fbf6b8c75"></script>
-<script src="../a/schools-data.js?v=a61951ebdf"></script>
+<script src="../a/schools-data.js?v=d49ac6de0b"></script>
 <script src="../a/schools.js?v=64b0624f0a"></script>
-<script src="../a/mathed.js?v=0d753289c9"></script>
+<script src="../a/mathed.js?v=5d98ac4a54"></script>
 <script src="../a/calc.js?v=1b8fb52c09"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=9815851c38"></script>
+<script src="../a/app.js?v=9d3b15c4a9"></script>
 </body>
 </html>

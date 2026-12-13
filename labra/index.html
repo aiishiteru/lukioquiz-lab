@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Eduvia · Prototyyppilabra</title>
-<!-- Prototyyppilabra (2026-12-11): uudet ulkoasuvaihtoehdot yhdessä paikassa. Tuotteen (a3/index.html) ulkoasu on 2026-12-11 alkaen Huurre;
-     aiempi ulkoasu A3 Lumo on täällä arkistona (a3/lumo.html).
+<!-- Prototyyppilabra (2026-12-11): uudet ulkoasuvaihtoehdot yhdessä paikassa. Tuotteen (a3/index.html) ulkoasu on 2026-12-14 alkaen Kide;
+     aiemmat ulkoasut Huurre (a3/huurre.html) ja A3 Lumo (a3/lumo.html) ovat täällä arkistona.
      Linkit osoittavat lähdekansioihin (../a3/); tools/build-private.mjs vaihtaa ne julkaistuihin osoitteisiin (../main/).
      Lisää uusi prototyyppi omaksi <li>-rivikseen (ulkoasu: ks. tools/lab-pages.mjs). -->
 <style>
@@ -161,9 +161,9 @@
 
 </style>
 <style>
-:root { color-scheme: light dark; --bg: #f4f3ef; --surface: #fff; --ink: #19191d; --muted: #6b6b74; --line: rgba(25,25,30,.09); --accent: #5a4fc6; --soft: rgba(90,79,198,.09);
+:root { color-scheme: light dark; --bg: #eef1f4; --surface: #fcfdfe; --ink: #121c2c; --muted: #5a6577; --line: rgba(18,28,44,.12); --accent: #1d4ed8; --soft: rgba(29,78,216,.08);
   --f: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif; --fm: "Geist Mono", ui-monospace, monospace; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0e0e10; --surface: #161619; --ink: #e9e9ec; --muted: #8b8b94; --line: rgba(255,255,255,.08); --accent: #8a80e0; --soft: rgba(138,128,224,.12); } }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --surface: #101a2a; --ink: #e3eaf5; --muted: #8594aa; --line: rgba(160,190,240,.13); --accent: #86a8ff; --soft: rgba(134,168,255,.12); } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
@@ -178,14 +178,15 @@ ol { list-style: none; margin: 0; padding: 0; }
 .item { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 20px; padding: 28px 0; border-bottom: 1px solid var(--line); }
 .no { font: 500 13px var(--fm); color: var(--muted); padding-top: 4px; }
 .item h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.018em; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-.tag { font: 600 11px var(--f); letter-spacing: .04em; padding: 3px 8px; border-radius: 6px; background: var(--soft); color: var(--accent); }
+.tag { font: 600 11px var(--f); letter-spacing: .04em; padding: 3px 8px; border-radius: 5px; background: var(--soft); color: var(--accent); }
 .tag.grey { background: rgba(127,127,140,.12); color: var(--muted); }
 .item p { margin: 6px 0 0; color: var(--muted); max-width: 620px; }
 .meta { font: 12px var(--fm); color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; background: rgba(127,127,140,.1); }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 5px; text-decoration: none; font-weight: 600; font-size: 14px; background: rgba(127,127,140,.1); }
 .btn:hover { background: rgba(127,127,140,.18); }
 .btn.primary { background: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn.primary { color: #0a1220; } }
 .btn.primary:hover { filter: brightness(1.06); }
 .item > :not(.no) { grid-column: 2; }
 .item > .no { grid-row: 1 / span 4; }
@@ -199,7 +200,7 @@ footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
     <a class="brand" href="../main/"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#7a5cf2" d="M2 82C1 52 9 28 33 17C50 9 74 7 100 0C98 22 88 39 66 44C48 48 22 46 2 82Z"/><path fill="#5a3fe0" d="M2 92C12 72 30 59 52 58C64 57 74 56 85 54C81 72 70 85 52 85C34 85 16 84 2 92Z"/></svg>Eduvia</a>
     <p class="eyebrow">Prototyyppilabra</p>
     <h1>Ulkoasuvaihtoehtoja kokeiltavaksi</h1>
-    <p class="lead">Eduvian ulkoasu on nyt Huurre. Täällä ovat muut vaihtoehdot ja arkistossa aiempi ulkoasu A3 Lumo, joita voi avata ja verrata rinnakkain. Toimivat prototyypit käyttävät samaa sovellusta ja samaa tunnusta, joten kurssivalintasi ja edistymisesi näkyvät niissä sellaisinaan. Nämä ulkoasut ovat vain täällä labrassa, eivät Eduviassa.</p>
+    <p class="lead">Eduvian ulkoasu on nyt Kide. Täällä ovat muut vaihtoehdot ja arkistossa aiemmat ulkoasut Huurre ja A3 Lumo, joita voi avata ja verrata rinnakkain. Toimivat prototyypit käyttävät samaa sovellusta ja samaa tunnusta, joten kurssivalintasi ja edistymisesi näkyvät niissä sellaisinaan. Nämä ulkoasut ovat vain täällä labrassa, eivät Eduviassa.</p>
   </header>
 
   <ol>
@@ -208,14 +209,14 @@ footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
       <h2>Pohjoinen <span class="tag">Toimiva</span></h2>
       <p>Koko sovellus rauhallisempana: lähes musta tausta ilman värikkäitä liukuja, kiinteät pinnat lasin sijaan, yksi fonttiperhe ja pienemmät pyöristykset. Violetti jää vain toimintoihin, edistymiseen ja Jatka-korttiin. Kurssikorteissa on yhtenäinen rakenne ja ohuet edistymispalkit, ja oikean palstan viikkohaasteet, sijoitukset ja ilmaiset kolikot ovat yhdellä pinnalla. Kaikki toiminnot ovat ennallaan.</p>
       <span class="meta">2026-12-11 · vaalea ja tumma teema · koko sovellus</span>
-      <div class="links"><a class="btn primary" href="../main/pohjoinen.html">Avaa Pohjoinen</a><a class="btn" href="../main/">Vertaa nykyiseen (Huurre)</a></div>
+      <div class="links"><a class="btn primary" href="../main/pohjoinen.html">Avaa Pohjoinen</a><a class="btn" href="../main/">Vertaa nykyiseen (Kide)</a></div>
     </li>
     <li class="item">
       <span class="no">02</span>
-      <h2>Huurre <span class="tag">Nyt Eduviassa</span></h2>
-      <p>Kuura terävillä kulmilla: sama viileä harmaansininen väritys (yöllä syvä sininen), indigo, kevyet otsikot, väljä tila ja asettelu kuin Kuurassa, mutta kaikki pyöristykset lähes terävinä (pieni 5 px:n pyöristys). Pyöreinä ovat vain profiilikuvat, edistymisrenkaat, kolikot ja ilmoitusmerkit. Otettiin Eduvian ulkoasuksi 2026-12-11, ja siihen tehtiin samalla omat versiot teemoista Seepia, Metsä ja Korkea kontrasti.</p>
-      <span class="meta">2026-12-11 · kaikki kuusi teemaa · koko sovellus</span>
-      <div class="links"><a class="btn primary" href="../main/">Avaa Eduvia</a><a class="btn" href="../main/lumo.html">Vertaa A3 Lumoon</a><a class="btn" href="../main/kuura.html">Kuura</a></div>
+      <h2>Kide <span class="tag">Nyt Eduviassa</span></h2>
+      <p>Tehtiin kopiona Huurteesta ja muokattiin omaan suuntaansa. Indigon tilalla on kuulakärkikynän sininen, eli se kynä, jolla YO-koe kirjoitetaan. Jokaisella sivulla on yksi vahva asia (kotisivulla täysin sininen Jatka-lohko, YO-harjoittelussa iso päivämäärä sinisellä), ja muu pysyy hiljaisena. Pehmeiden varjojen tilalla on ohuet reunaviivat ja kulmat ovat terävät. Kaikki valinnat merkitään samalla tavalla sinisellä viivalla: välilehden ja suodattimen alla, valikon, vastauksen ja oman tulostaulurivin vasemmassa reunassa. Otettiin Eduvian ulkoasuksi 2026-12-14 kaikille sivuille (sovellus, esittelysivu, ylläpito, tietosuoja ja käyttöehdot), kaikkine kuutena teemana.</p>
+      <span class="meta">2026-12-14 · kaikki kuusi teemaa · koko sovellus</span>
+      <div class="links"><a class="btn primary" href="../main/">Avaa Eduvia</a><a class="btn" href="../main/huurre.html">Vertaa Huurteeseen</a></div>
     </li>
     <li class="item">
       <span class="no">03</span>
@@ -233,27 +234,34 @@ footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
     </li>
     <li class="item">
       <span class="no">05</span>
-      <h2>A3 Lumo <span class="tag grey">Arkisto</span></h2>
-      <p>Eduvian ulkoasu ennen Huurretta (marraskuu – 11.12.2026): himmeää lasia muistuttavat läpikuultavat pinnat kolmivärisen pehmeän taustan päällä, Instrument Serif -otsikot, isot pyöristykset, musta päänappi ja violetti edistyminen. Toimii kokonaan samalla tunnuksella, kaikkine teemoineen, jos sitä vielä tarvitaan.</p>
-      <span class="meta">2026-11-24 – 2026-12-11 · kaikki kuusi teemaa · koko sovellus</span>
-      <div class="links"><a class="btn primary" href="../main/lumo.html">Avaa A3 Lumo</a><a class="btn" href="../main/">Vertaa nykyiseen (Huurre)</a></div>
+      <h2>Huurre <span class="tag grey">Arkisto</span></h2>
+      <p>Eduvian ulkoasu ennen Kideä (11.12. – 14.12.2026). Kuura terävillä kulmilla: sama viileä harmaansininen väritys (yöllä syvä sininen), indigo, kevyet otsikot, väljä tila ja pehmeät varjot, mutta kaikki pyöristykset lähes terävinä (pieni 5 px:n pyöristys). Toimii kokonaan samalla tunnuksella vaaleana ja tummana, jos sitä vielä tarvitaan.</p>
+      <span class="meta">2026-12-11 – 2026-12-14 · vaalea ja tumma teema · koko sovellus</span>
+      <div class="links"><a class="btn primary" href="../main/huurre.html">Avaa Huurre</a><a class="btn" href="../main/">Vertaa nykyiseen (Kide)</a></div>
     </li>
     <li class="item">
       <span class="no">06</span>
+      <h2>A3 Lumo <span class="tag grey">Arkisto</span></h2>
+      <p>Eduvian ulkoasu ennen Huurretta (marraskuu – 11.12.2026): himmeää lasia muistuttavat läpikuultavat pinnat kolmivärisen pehmeän taustan päällä, Instrument Serif -otsikot, isot pyöristykset, musta päänappi ja violetti edistyminen. Toimii kokonaan samalla tunnuksella, kaikkine teemoineen, jos sitä vielä tarvitaan.</p>
+      <span class="meta">2026-11-24 – 2026-12-11 · kaikki kuusi teemaa · koko sovellus</span>
+      <div class="links"><a class="btn primary" href="../main/lumo.html">Avaa A3 Lumo</a><a class="btn" href="../main/">Vertaa nykyiseen (Kide)</a></div>
+    </li>
+    <li class="item">
+      <span class="no">07</span>
       <h2>Neljä tyylisuuntaa <span class="tag grey">Kuva, ei toimintoja</span></h2>
       <p>Etusivu neljässä eri hengessä samalla sisällöllä: ruutuvihko ja punakynä, aikakauslehti, metsän sävyt ja lukujärjestys. Suuntien vertailuun, ei kytketty sovellukseen.</p>
       <span class="meta">2026-12-09 · Biisoni</span>
       <div class="links"><a class="btn" href="../tyylit/?v=vihko">Vihko</a><a class="btn" href="../tyylit/?v=lehti">Lehti</a><a class="btn" href="../tyylit/?v=metsa">Metsä</a><a class="btn" href="../tyylit/?v=lukkari">Lukkari</a></div>
     </li>
     <li class="item">
-      <span class="no">07</span>
+      <span class="no">08</span>
       <h2>Kotinäkymän luonnokset <span class="tag">Toimiva</span></h2>
-      <p>Sovelluksen aiemmat kotinäkymät (Huurteen ulkoasussa): vanha kotinäyttö, yhden sarakkeen Fokus ja päivän tehtävät listana. Nykyinen kotinäkymä on versio 3, Siisti kojelauta.</p>
+      <p>Sovelluksen aiemmat kotinäkymät (Kiden ulkoasussa): vanha kotinäyttö, yhden sarakkeen Fokus ja päivän tehtävät listana. Nykyinen kotinäkymä on versio 3, Siisti kojelauta.</p>
       <span class="meta">2026-11-24</span>
       <div class="links"><a class="btn" href="../main/?home=0">Vanha kotinäyttö</a><a class="btn" href="../main/?home=1">Fokus</a><a class="btn" href="../main/?home=2">Tänään-lista</a><a class="btn" href="../main/?home=3">Siisti kojelauta</a></div>
     </li>
   </ol>
-  <footer>Prototyypit ovat salasanan takana kuten koko labra. Muutokset tuotteeseen tehdään vasta, kun suunnasta on sovittu.</footer>
+  <footer>Muutokset tuotteeseen tehdään vasta, kun suunnasta on sovittu.</footer>
 </div>
 </body>
 </html>
