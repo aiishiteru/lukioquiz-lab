@@ -57,7 +57,32 @@ OP.ic = (name, size = 18, cls = '') => `<svg class="ic ${cls}" width="${size}" h
 
 OP.params = new URLSearchParams(location.search);
 OP.embedded = OP.params.get('embed') === '1';
-OP.reducedMotion = () => window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+OP.reducedMotion = () => document.documentElement.hasAttribute('data-lite') || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+/* ---------- light mode (2026-12-14) ----------
+   Without hardware acceleration the browser draws everything on the CPU, and the animations, moving gradients and
+   transparent layers then make the page lag badly. The WebGL renderer tells it: no WebGL at all, or a software renderer
+   (SwiftShader, llvmpipe, Microsoft Basic Render Driver). Then <html data-lite> turns animations, transitions and blur
+   off (a/style.css), OP.reducedMotion() is true (count-ups, confetti, coin counter, closing menus), and the app shows how
+   to turn acceleration on (liteBar in a/app.js). Profiili → Ulkoasu → Kevyt tila: auto | on | off (localStorage
+   'eduvia.lite'). The test page's fake server (tools/test/fake-supabase.js) sets EDUVIA_LITE_DEFAULT = 'off' (?lite=auto or
+   ?lite=on to try it), because the smoke test's headless Chrome draws in software. */
+OP.gpuInfo = (() => { let v = null; return () => {
+  if (v) return v; v = { soft: false, name: '' };
+  try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+    if (!gl) v.soft = true;
+    else {
+      const x = gl.getExtension('WEBGL_debug_renderer_info'); v.name = String(gl.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+      v.soft = /swiftshader|llvmpipe|softpipe|basic render|software|mesa offscreen/i.test(v.name);
+      const l = gl.getExtension('WEBGL_lose_context'); if (l) l.loseContext();
+    }
+  } catch (e) { /* no answer: assume acceleration is on */ }
+  return v; }; })();
+OP.liteSetting = () => { let v = null; try { v = localStorage.getItem('eduvia.lite'); } catch (e) {} return v || window.EDUVIA_LITE_DEFAULT || 'auto'; };
+OP.liteAuto = () => OP.liteSetting() === 'auto' && OP.gpuInfo().soft;
+OP.applyLite = () => { const s = OP.liteSetting(), on = s === 'on' || (s === 'auto' && OP.gpuInfo().soft); document.documentElement.toggleAttribute('data-lite', on); return on; };
+OP.setLite = v => { try { if (v === 'auto') localStorage.removeItem('eduvia.lite'); else localStorage.setItem('eduvia.lite', v); } catch (e) {} return OP.applyLite(); };
+OP.applyLite();
 
 /* ---------- router ---------- */
 OP.makeApp = cfg => {

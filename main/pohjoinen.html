@@ -1888,6 +1888,38 @@ tr:hover .row-flag, .row-flag:focus-visible { opacity: 1; }
 @media (min-width: 1260px) { .ad-banner { width: 728px; height: 90px; } }
 @media (max-width: 480px) { .sticky-ad.live .nat-tag { display: none; } }
 
+/* ---------- press feedback (2026-12-14): every click target presses in while held, like .btn above ----------
+   Only the pressed element itself (a data-act/data-go button or link, an answer, a menu link): :active also matches the
+   ancestors of what is pressed, so containers are left out on purpose, or a whole card would shrink under its button.
+   Elements with their own press (.btn, .dans, .ck) or a transform of their own (rotated duel side, flip cards) keep theirs.
+   The press uses the separate translate/scale properties, which add to an element's own transform instead of replacing
+   it: the sidebar's collapse button is centred with transform: translateY(-50%) and jumped half its height down. */
+:is(button[data-act], a[data-act], a[data-go], button[data-go], [role="button"][data-act], .ans, .nav a, .tabbar a):active:not(:disabled):not(.btn, .dans, .ck, .flip, .link, .link-btn, .fr-fab) {
+  translate: 0 1px; scale: .985; }
+.fr-fab:active { scale: .94; }
+
+/* ---------- coins in the top bar (2026-12-14): when the amount changes, the number runs from the old value to the
+   new one (coinChip() in a/app.js) and the chip bumps: up with a gold ring, down with a small dip ---------- */
+.chip.coin-up { animation: coinUp .6s cubic-bezier(.2, .9, .25, 1.2); }
+.chip.coin-up .coin-ic { animation: coinSpin .6s ease; }
+.chip.coin-down { animation: coinDown .4s ease; }
+@keyframes coinUp { 30% { transform: scale(1.12); box-shadow: 0 0 0 3px color-mix(in srgb, #f2b705 40%, transparent); } }
+@keyframes coinSpin { 50% { transform: rotateY(180deg); } }
+@keyframes coinDown { 35% { transform: translateY(2px) scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .chip.coin-up, .chip.coin-up .coin-ic, .chip.coin-down { animation: none; } }
+
+/* ---------- light mode (2026-12-14, OP.applyLite in shared/ui.js): a browser without hardware acceleration draws on the
+   CPU, so everything that moves or blends is turned off: animations (an entry animation then shows its end state,
+   moving gradients and spinning frames stand still), transitions and blur. Profiili → Ulkoasu → Kevyt tila. ---------- */
+:root[data-lite] *, :root[data-lite] *::before, :root[data-lite] *::after { animation: none !important; transition: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; scroll-behavior: auto !important; }
+:root[data-lite] body::before, :root[data-lite] body::after { display: none; }
+.lite-bar p { margin: 2px 0 0; }
+.lite-set { display: grid; gap: 8px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.lite-set h3 { margin: 0; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+.lite-set p { margin: 0; }
+.lite-set .seg { max-width: 420px; }
+
 </style>
 <style>
 /* A3 · Opintie Lumo: everything in Opintie (A), ads included, dressed in prototype C's look.
@@ -2511,12 +2543,12 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../shared/course-hard.js?v=c62235a855"></script>
 <script src="../shared/course-review.js?v=ff7ec1501c"></script>
 <script src="../shared/course-math.js?v=98f1e1793d"></script>
-<script src="../shared/engine.js?v=cd9bcac43e"></script>
-<script src="../shared/ui.js?v=c9c008f486"></script>
+<script src="../shared/engine.js?v=5ded2df1f1"></script>
+<script src="../shared/ui.js?v=ac57d1bcf0"></script>
 <script src="../shared/ads.js?v=212f006b74"></script>
 <script src="../shared/tour.js?v=334630f9cd"></script>
-<script src="../a/banner-art.js?v=37c1ca76b4"></script>
-<script src="../a/cosmetics.js?v=3780f9f01f"></script>
+<script src="../a/banner-art.js?v=ec32a77b6e"></script>
+<script src="../a/cosmetics.js?v=0d5f01f088"></script>
 <script src="../a/progress.js?v=463739320f"></script>
 <script src="../a/yo-tasks.js?v=4fbf6b8c75"></script>
 <script src="../a/schools-data.js?v=d49ac6de0b"></script>
@@ -2524,6 +2556,6 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../a/mathed.js?v=5d98ac4a54"></script>
 <script src="../a/calc.js?v=1b8fb52c09"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=9d3b15c4a9"></script>
+<script src="../a/app.js?v=0d456c0ea1"></script>
 </body>
 </html>

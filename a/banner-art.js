@@ -12,9 +12,15 @@ OP.BANNER_ART = {
   jarvi: { ratio: 4.986, src: pic('jarvi') },
   kuusikko: { ratio: 4.986, src: pic('kuusikko') },
   auringonlasku: { ratio: 5.099, src: pic('auringonlasku') },
-  kaupunkiyo: { ratio: 5.114, src: pic('kaupunkiyo') },
+  /* 2026-12-14: new simpler city night (ChatGPT), new file name so browsers don't keep the old cached picture */
+  kaupunkiyo: { ratio: 5.056, src: pic('kaupunkiyo-2') },
   kaavat: { ratio: 5.028, src: pic('kaavat') },
   tahdet: { ratio: 5.158, src: pic('tahdet') },
-  revontulet: { ratio: 5.158, src: pic('revontulet') }
+  revontulet: { ratio: 5.158, src: pic('revontulet') },
+  /* 2026-12-14: made with ChatGPT (2172x724, cropped to 1800x356 like the others) */
+  kirjasto: { ratio: 5.056, src: pic('kirjasto') },
+  lumimetsa: { ratio: 5.056, src: pic('lumimetsa') },
+  saaristo: { ratio: 5.056, src: pic('saaristo') },
+  tunturi: { ratio: 5.056, src: pic('tunturi') }
 };
 })();

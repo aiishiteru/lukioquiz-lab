@@ -70,7 +70,23 @@ const themeOpt = (t, on, act) => `<button class="theme-opt ${on ? 'on' : ''}" ro
     <span class="theme-sw" aria-hidden="true" style="--a:${themeSw(t)[0]};--b:${themeSw(t)[1]};--c:${themeSw(t)[2]}"><i></i><i></i><i></i></span><span class="theme-txt"><b>${t.name}</b><span class="muted xs">${t.desc}</span></span>${on ? ic('check', 16) : ''}</button>`;
 const themeCard = () => `<section class="card theme-card" id="sec-theme"><h2>${ic('palette', 20)} Ulkoasu</h2><p class="muted sm">Valitse teema. Valinta tallentuu tähän selaimeen.</p>
   ${labUi() ? '<p class="muted xs">Tällä prototyyppisivulla on omat värit: Seepia ja Korkea kontrasti näkyvät vaaleana ja Metsä tummana.</p>' : ''}
-  <div class="theme-grid" role="radiogroup" aria-label="Teema">${THEMES.map(t => themeOpt(t, themeId() === t.id, `data-act="setTheme" data-t="${t.id}"`)).join('')}</div></section>`;
+  <div class="theme-grid" role="radiogroup" aria-label="Teema">${THEMES.map(t => themeOpt(t, themeId() === t.id, `data-act="setTheme" data-t="${t.id}"`)).join('')}</div>${liteSet()}</section>`;
+/* light mode (2026-12-14): OP.applyLite in shared/ui.js turns it on by itself when the browser draws without hardware
+   acceleration; here it can be set on or off by hand, and liteBar() tells how to turn acceleration on (once, until Selvä) */
+const LITE_OPTS = [['auto', 'Automaattinen'], ['on', 'Päällä'], ['off', 'Pois']];
+const liteSet = () => { const v = OP.liteSetting(), soft = OP.gpuInfo().soft;
+  const now = v === 'auto' ? (soft ? 'Tämä selain piirtää ilman laitteistokiihdytystä, joten kevyt tila on nyt päällä.' : 'Laitteistokiihdytys on käytössä, joten animaatiot ovat päällä.') : v === 'on' ? 'Kevyt tila on päällä.' : 'Kevyt tila on pois päältä.';
+  return `<div class="lite-set"><h3>${ic('zap', 18)} Kevyt tila</h3><p class="muted sm">Ilman animaatioita ja läpikuultavia pintoja, jotta sivu toimii sujuvasti hitaallakin koneella. ${now}</p>
+    <div class="seg" role="radiogroup" aria-label="Kevyt tila">${LITE_OPTS.map(([k, t]) => `<button class="${v === k ? 'on' : ''}" role="radio" aria-checked="${v === k}" data-act="setLite" data-v="${k}">${t}</button>`).join('')}</div></div>`; };
+const liteHow = () => { const u = navigator.userAgent;
+  if (/Edg\//.test(u)) return 'Edgessä: Asetukset → Järjestelmä ja suorituskyky → Käytä grafiikkakiihdytystä, kun se on käytettävissä.';
+  if (/OPR\/|Opera|OPX\//.test(u)) return 'Operassa: Asetukset → Järjestelmä → Käytä laitteistokiihdytystä, kun se on käytettävissä.';
+  if (/Firefox\//.test(u)) return 'Firefoxissa: Asetukset → Yleiset → Suorituskyky: poista valinta kohdasta Käytä suositeltuja suorituskykyasetuksia ja valitse Käytä laitteistokiihdytystä, kun mahdollista.';
+  if (/Chrome\//.test(u)) return 'Chromessa: Asetukset → Järjestelmä → Käytä grafiikkakiihdytystä, kun se on käytettävissä.';
+  return 'Ota selaimen asetuksista käyttöön laitteistokiihdytys (grafiikkakiihdytys).'; };
+const liteSeen = () => { try { return !!localStorage.getItem('eduvia.liteNote'); } catch (e) { return true; } };
+const liteBar = () => !OP.liteAuto() || liteSeen() ? '' : `<div class="news-bar lite-bar" role="status">${ic('zap', 18)}<div class="grow"><b>Selaimesi laitteistokiihdytys on pois päältä, joten sivu voi tuntua hitaalta</b>
+  <p class="muted sm">Eduvia on nyt kevyessä tilassa ilman animaatioita. Saat sen sujuvammaksi näin: ${liteHow()} Käynnistä selain sen jälkeen uudelleen.</p></div><button class="btn sm" data-act="liteSeen">Selvä</button></div>`;
 /* invented friend challenges for the prototypes; accounts have none until real challenges exist */
 const CHALLENGES = store.account ? [] : [{ from: 'Emma Nieminen', key: 'hi.0.1', target: 1280 }, { from: 'Elias Saarinen', key: 'ke.1.0', target: 1150 }];
 
@@ -117,6 +133,24 @@ const pAvatar = (name, size = 32) => `<span class="av av-o" style="--s:${size}px
 const code = s => `<span class="code" style="--sc:${s.color}">${esc(s.code)}</span>`;
 const bar = (pct, cls = '') => `<span class="bar ${cls}"><i style="width:${pct}%"></i></span>`;
 const coinIc = s => `<span class="coin-ic" style="width:${s}px;height:${s}px"></span>`;
+/* coins in the top bar (2026-12-14): after every redraw coinChip() compares the coins with what the chip last showed; on a
+   change the number runs to the new value (a redraw meanwhile picks up where it was, from COINS.shown) and the chip bumps
+   (.coin-up / .coin-down, a/style.css). The first draw, and reduced motion, show the amount as it is. */
+const COINS = { shown: null, from: 0, to: 0, t0: 0, raf: 0 };
+const coinChip = () => {
+  const now = S().coins;
+  if (COINS.shown == null || OP.reducedMotion()) { COINS.shown = COINS.to = now; const e = document.getElementById('coin-n'); if (e) e.textContent = fmt(now); return; }
+  if (now !== COINS.to) {
+    COINS.from = COINS.shown; COINS.to = now; COINS.t0 = performance.now();
+    const c = document.querySelector('.chip.coins'); if (c) { c.classList.remove('coin-up', 'coin-down'); void c.offsetWidth; c.classList.add(now > COINS.from ? 'coin-up' : 'coin-down'); }
+  }
+  if (COINS.shown === COINS.to) return;
+  cancelAnimationFrame(COINS.raf);
+  const ms = Math.min(1200, 500 + Math.abs(COINS.to - COINS.from) * 2);
+  const step = t => { const k = Math.min(1, (t - COINS.t0) / ms), v = Math.round(COINS.from + (COINS.to - COINS.from) * (1 - Math.pow(1 - k, 3)));
+    COINS.shown = v; const e = document.getElementById('coin-n'); if (e) e.textContent = fmt(v); if (k < 1) COINS.raf = requestAnimationFrame(step); };
+  COINS.raf = requestAnimationFrame(step);
+};
 /* messages to everyone from the admin page: shown above every page until closed */
 /* (2026-12-10) they live in the profile's Ilmoitukset tab with unclaimed weekly prizes; a short reminder shows above
    every page while there is something new, except on the inbox itself */
@@ -529,7 +563,7 @@ function layout(body, app) {
     <div class="side-card">
       <div class="sc-row">${ic('flame', 18, 'flame')}<b>${S().dayStreak} päivän putki</b></div>
       ${streakClaimable().length ? `<a href="#" class="sc-gift" data-go="profile" data-sec="streak">${ic('gift', 15)}Putkipalkinto odottaa</a>` : ''}
-      <p>${restToday() ? `<b>${esc(restToday())}:</b> lepopäivä, putki on turvassa.` : 'Opiskele tänään, niin putki jatkuu. Viikonloput ja lomat eivät katkaise sitä.'}</p>
+      <p>${restToday() ? `<b>${esc(restToday())}:</b> lepopäivä, putki on turvassa.` : (S().lastDay === OP.today() ? 'Putki jatkuu tältä päivältä. Viikonloput ja lomat eivät katkaise sitä.' : 'Vastaa tänään yhteenkin kysymykseen, niin putki jatkuu. Viikonloput ja lomat eivät katkaise sitä.')}</p>
       <div class="week">${['ma', 'ti', 'ke', 'to', 'pe', 'la', 'su'].map((d, i) => { const k = OP.dayKey(OP.daysAgo((new Date().getDay() + 6) % 7 - i)); const on = (S().activity[k] || 0) > 0, rest = OP.restDay(k, S()); return `<span class="${on ? 'on' : ''} ${rest && !on ? 'rest' : ''} ${k === OP.today() ? 'now' : ''}" title="${rest ? esc(OP.restReason(k, S())) + ': lepopäivä' : ''}">${d}</span>`; }).join('')}</div>
     </div>
   </aside>
@@ -544,12 +578,12 @@ function layout(body, app) {
         ${AGG ? `<button class="chip energy ${premium() ? 'inf' : energy().left ? '' : 'empty'}" data-act="energyInfo" title="Energia: yksi visa maksaa 1${nextEnergy() ? ', +1 ' + nextEnergy() + ' päästä' : ''}">${ic('zap', 16)}${premium() ? '∞' : `${energy().left}/${ENERGY_FREE}`}</button>` : ''}
         ${LUMO ? `<a class="chip landing-chip" href="${LANDING}" title="Esittelysivu" aria-label="Esittelysivu">${ic('sparkle', 16)}</a>` : ''}
         <span class="chip" title="Päivän putki">${ic('flame', 16, 'flame')}${S().dayStreak}</span>
-        <a class="chip" href="#" data-go="shop" title="Kolikot">${coinIc(16)}${fmt(S().coins)}</a>
+        <a class="chip coins" href="#" data-go="shop" title="Kolikot">${coinIc(16)}<span id="coin-n">${fmt(COINS.shown == null ? S().coins : COINS.shown)}</span></a>
         ${(X => `<a class="chip lvl ${X.m > 1 ? 'has-xpx' : ''}" href="#" data-go="profile" title="Taso ${L.level} · ${L.toNext} XP seuraavaan${X.m > 1 ? ` · ${esc(X.why)}` : ''}" aria-label="Taso ${L.level}, ${L.toNext} XP seuraavaan tasoon${X.m > 1 ? `, ${multTxt(X.m)} XP päällä` : ''}"><span class="ring" style="--p:${L.pct}">${L.level}</span>${X.m > 1 ? `<i class="xp-x" aria-hidden="true">${multTxt(X.m)}</i>` : ''}</a>`)(xpMult())}
         <div class="me-wrap"><button class="me" data-act="profileMenu" aria-label="Käyttäjävalikko" aria-haspopup="menu" aria-expanded="${!!ui.menu}">${avatar(34)}${inboxBadge()}</button>${ui.menu ? profileMenu() : ''}</div>
       </div>
     </header>
-    <div class="content-row">${skyAd(app)}<main class="content" id="main">${newsBars(app)}${inviteBars()}${eventBar()}${body}</main></div>
+    <div class="content-row">${skyAd(app)}<main class="content" id="main">${liteBar()}${newsBars(app)}${inviteBars()}${eventBar()}${body}</main></div>
   </div>
   ${stickyBanner(app)}
   ${friendsFab(app)}
@@ -2319,12 +2353,15 @@ function proPage() {
 /* ---------------- home header: personal greeting + "Tänään" card ---------------- */
 const nextYo = () => yoMine().map(id => ({ s: OP.subject(id), d: OP.yoDate(id) })).filter(x => x.d).sort((a, b) => a.d.localeCompare(b.d))[0] || null;
 const dayGoal = () => S().ext.goal || 20;
+/* the day streak grows with the day's first answer (OP.streakDay, shared/engine.js; 2026-12-14), not by opening the app */
+const streakToast = grew => { if (grew && S().dayStreak > 1) OP.toast(`${ic('flame', 16)} ${S().dayStreak} päivän putki jatkuu`, 'good'); };
 function helloText() {
   const s = S(), name = OP.firstName(s.name), n = s.dayStreak, today = s.activity[OP.today()] || 0, rest = restToday();
   if (today >= dayGoal()) return [`Päivän tavoite täynnä, ${name}! 🎉`, `${today} kysymystä tänään. Kaikki tästä eteenpäin on bonusta.`];
   if (today > 0) return [`Hyvää työtä, ${name}!`, `${today}/${dayGoal()} kysymystä tehty tänään. Vielä ${dayGoal() - today}, niin päivän tavoite täyttyy.`];
-  if (rest) return [`${name}, tänään on lepopäivä`, `${rest}: ${n} päivän putkesi on turvassa. Yksi visa silti kasvattaa sitä.`];
-  if (n > 1) return [`${name}, pidä ${n} päivän putki käynnissä 🔥`, 'Yksi visa riittää tänään putken jatkamiseen.'];
+  if (s.lastDay === OP.today() && n > 1) return [`${name}, ${n} päivän putki jatkuu 🔥`, 'Putki on tältä päivältä kunnossa. Visa kasvattaa vielä päivän tavoitetta.'];
+  if (rest) return [`${name}, tänään on lepopäivä`, `${rest}: ${n} päivän putkesi on turvassa. Yksi vastaus silti kasvattaa sitä.`];
+  if (n > 1) return [`${name}, pidä ${n} päivän putki käynnissä 🔥`, 'Vastaa tänään yhteenkin kysymykseen, esimerkiksi visaan tai päivän kysymykseen, niin putki jatkuu.'];
   return [`Mitä opiskellaan tänään, ${name}?`, 'Aloita yhdellä visalla, se vie noin kolme minuuttia.'];
 }
 function helloPills() {
@@ -2379,7 +2416,7 @@ const ytCheck = () => {
   if (ok) { T.ok++; T.streak++; T.best = Math.max(T.best, T.streak); } else { T.streak = 0; T.missed.push({ q: T.base, at: T.n }); }
   noteAnswer(T.base, ok);
   const gx = OP.evXp(ok ? 4 : 1); s.xp += gx; if (ok) s.coins += OP.evCoins(2); s.activity[t] = (s.activity[t] || 0) + 1; s.xpDay[t] = (s.xpDay[t] || 0) + gx;
-  s.stats.answered++; if (ok) s.stats.correct++;
+  s.stats.answered++; if (ok) s.stats.correct++; streakToast(OP.streakDay(s));
   const e = s.ext, sid = T.base.chapter.course.subject.id; e.ytCount = e.ytCount || {}; e.ytCount[sid] = (e.ytCount[sid] || 0) + 1; store.save(); app.refresh();
 };
 const ytGo = () => { ytNext(ui.yt); app.refresh(); };
@@ -2473,7 +2510,7 @@ const startQuiz = opts => {
   const skip = ui.skipInter || opts.mock; ui.skipInter = false; /* and never in front of paid content */
   if (!skip && !CLEAN && OP.shouldInterstitial(store)) { app.refresh(); OP.interstitial(store, { subjectId: opts.subjectId, onDone: go }); } else go();
 };
-const finish = () => { ui.result = OP.finishQuiz(store, ui.quiz); OP.noteQuizDone(store);
+const finish = () => { ui.result = OP.finishQuiz(store, ui.quiz); OP.noteQuizDone(store); streakToast(ui.result.streakUp);
   /* an invited new user: the server pays the invite reward when this progress is saved; show it soon after */
   if (store.account && ui.ref && ui.ref.invited && ui.ref.invited.status === 'pending') setTimeout(() => OP.auth.push().then(() => loadRefs()).catch(() => {}), 1500);
   ui.quiz.log.forEach(l => { const q = ui.quiz.questions[l.qi]; if (q && !q.retry) { noteAnswer(q, l.correct); if (l.self) qSeen()[q.id].self = 1; } });
@@ -2698,6 +2735,8 @@ const actions = {
   opsToggle(d) { ui.opsOpen = ui.opsOpen === d.c ? null : d.c; app.refresh(); },
   courseExam(d) { const c = OP.course(d.c); startQuiz({ subjectId: c.subject.id, courseId: c.id, length: Math.min(20, c.qCount), timer: 30, difficulty: 'all', exam: true }); },
   lvToggle() { ui.lvOpen = !ui.lvOpen; app.refresh(); },
+  setLite(d) { OP.setLite(d.v); app.refresh(); },
+  liteSeen() { try { localStorage.setItem('eduvia.liteNote', String(Date.now())); } catch (e) {} app.refresh(); },
   lvPage(d) { const step = Number(d.d) || 0; ui.lvFrom = step ? lvFrom(lv().level) + step * (LV_PAGE - 1) : null; app.refresh(); },
   proGift() { if (!proGiftDue()) return; const s = S(); s.coins += OP.PRO_GIFT.coins; s.inv.freeze = (s.inv.freeze || 0) + OP.PRO_GIFT.freeze; s.ext.proGift = OP.today().slice(0, 7); store.save();
     OP.toast(`${ic('gift', 16)} Pro-kuukausilahja: +${OP.PRO_GIFT.coins} kolikkoa ja putkisuoja`, 'good'); OP.confetti(['#f2b705', '#fff3b0', '#a855f7']); app.refresh(); },
@@ -2722,8 +2761,8 @@ const actions = {
   qotdPick(d) { if (qotdDone()) return; ui.qotd.sel = Number(d.i); app.refresh(); },
   qotdCheck() { const Q = OP.qotd(), sel = ui.qotd && ui.qotd.sel; if (sel == null || qotdDone()) return;
     const ok = sel === Q.q.correct, coins = OP.evCoins(ok ? 50 : 10), xp = OP.evXp(ok ? 20 : 5);
-    S().ext.qotd = { date: OP.today(), choice: sel, ok }; S().coins += coins; S().xp += xp; store.save(); qotdStatLoad();
-    OP.toast(`${coinIc(16)} +${coins} kolikkoa · +${xp} XP`, 'good'); if (ok) OP.confetti(['#3a57e8', '#ffcd1f', '#12965a']); app.refresh(); },
+    S().ext.qotd = { date: OP.today(), choice: sel, ok }; S().coins += coins; S().xp += xp; const grew = OP.streakDay(S()); store.save(); qotdStatLoad();
+    OP.toast(`${coinIc(16)} +${coins} kolikkoa · +${xp} XP`, 'good'); streakToast(grew); if (ok) OP.confetti(['#3a57e8', '#ffcd1f', '#12965a']); app.refresh(); },
   claimStreak(d) { const r = OP.STREAK_REWARDS.find(x => x.d === Number(d.d)); if (!r || !streakClaimable().includes(r)) return;
     const e = S().ext; e.stClaimed = (e.stClaimed || []).concat(r.d); grantReward(r); store.save();
     OP.toast(`${ic('gift', 16)} ${r.d} päivän putkipalkinto: +${fmt(r.coins)} kolikkoa${r.item ? ' ja ' + esc(r.item.name) : ''}`, 'good'); OP.confetti(['#f97316', '#facc15', '#dc2626']); app.refresh(); },
@@ -3046,6 +3085,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
       document.querySelectorAll('[data-tyck]').forEach(cb => { cb.onchange = () => { const i = Number(cb.dataset.i); T.checks = cb.checked ? [...new Set(T.checks.concat(i))] : T.checks.filter(v => v !== i);
         const sc = document.getElementById('ty-sc'); if (sc) sc.textContent = `${T.checks.length} / ${(OP.quizCurrent(ui.quiz).x.crit || []).length} kriteeriä`; }; });
     }
+    coinChip();
     if (app.view === 'results' && ui.result && !ui.result.shown) { ui.result.shown = true; OP.countUp(document.getElementById('rs'), ui.result.sum.score); if (ui.result.leveled || ui.result.sum.accuracy >= 80) OP.confetti(['#3a57e8', '#ffcd1f', '#12965a', '#ff7a59']); }
     else if (app.view === 'results' && ui.result) { const e = document.getElementById('rs'); if (e) e.textContent = fmt(ui.result.sum.score); }
     const sh = document.querySelector('.sheet .btn.primary'); if (sh && ui.sheet && !ui.sheetFocused) { ui.sheetFocused = true; sh.focus({ preventScroll: true }); } if (!ui.sheet) ui.sheetFocused = false;

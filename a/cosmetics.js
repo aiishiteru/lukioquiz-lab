@@ -28,9 +28,13 @@ const banners = [
   B('vihko', 'Ruutuvihko', 300, 'c', 'linear-gradient(#ffffff, #f3f6ff), repeating-linear-gradient(0deg, transparent 0 21px, rgba(54,83,230,.18) 21px 22px), repeating-linear-gradient(90deg, transparent 0 21px, rgba(54,83,230,.18) 21px 22px)'),
   B('jarvi', 'Järvimaisema', 450, 'c', 'linear-gradient(180deg, #9fd3ff 0%, #d7efff 45%, #2f6f9f 46%, #1d4f7a 100%)'),
   B('kuusikko', 'Kuusikko', 480, 'c', 'linear-gradient(180deg, #c9e4d2, #8fbfa1 55%, #2b5d43 56%, #173d2b)'),
+  B('lumimetsa', 'Lumimetsä', 500, 'c', 'linear-gradient(180deg, #8fa8f0, #f3c6c8 45%, #c9d4f5 60%, #7f95d8)'),
+  B('kirjasto', 'Kirjasto', 520, 'c', 'linear-gradient(180deg, #3b2f6b, #5b3f8c 55%, #b86a3c 56%, #6b3a2a)'),
   B('auringonlasku', 'Auringonlasku', 900, 'r', 'linear-gradient(120deg, #ff7e5f, #feb47b 45%, #7b4397)'),
+  B('saaristo', 'Saaristo', 950, 'r', 'linear-gradient(180deg, #9b5fc0, #ff7e8a 50%, #f6a85c 56%, #6a4c9c)'),
   B('kaupunkiyo', 'Kaupunkiyö', 1000, 'r', 'linear-gradient(180deg, #0b1026 0%, #1b2353 60%, #f0b400 61%, #1b2353 63%)'),
   B('kaavat', 'Kaavataulu', 1050, 'r', 'radial-gradient(circle at 20% 30%, rgba(255,255,255,.08) 0 2px, transparent 3px) 0 0/40px 40px, linear-gradient(135deg, #1f3d2f, #0f2a1f)'),
+  B('tunturi', 'Tunturi', 1100, 'r', 'linear-gradient(180deg, #a89be8, #f2a7c9 50%, #d9dcf7 62%, #8c8fd6)'),
   B('tahdet', 'Tähtitaivas', 1600, 'e', 'radial-gradient(circle, #fff 0 1px, transparent 2px) 0 0/34px 34px, radial-gradient(circle, rgba(255,255,255,.6) 0 1px, transparent 2px) 17px 11px/46px 46px, linear-gradient(160deg, #0b1026, #2a1b4d 60%, #4b2a6b)'),
   B('revontulet', 'Revontulet', 2500, 'e', 'linear-gradient(120deg, #052e2b, #0d9488, #22d3ee, #7c3aed, #052e2b)', true),
   B('kulta', 'Kultainen sali', 6600, 'l', 'linear-gradient(120deg, #3b2a05, #c8961e, #fff0b3, #c8961e, #3b2a05)', true)];

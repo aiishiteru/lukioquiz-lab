@@ -467,21 +467,32 @@ function rollDay(st) {
     s.weekScore = 0; s.ext.weekly = {}; s.weekId = wk; }
   if (s.daily.date !== t) s.daily = { date: t, prog: {}, claimed: {} };
   if (s.ads.date !== t) s.ads = { date: t, n: 0 };
-  if (s.lastDay !== t) {
-    /* days skipped since the last visit; rest days (weekends, holidays) never count as missed when the
-       prototype defines OP.restDay (Opintie: a/schools.js) */
-    const missed = [];
-    if (s.lastDay && s.lastDay < t) {
-      const d = new Date(s.lastDay + 'T12:00:00');
-      for (let i = 0; i < 400; i++) { d.setDate(d.getDate() + 1); const k = OP.dayKey(d); if (k >= t) break; if (!(OP.restDay && OP.restDay(k, s))) missed.push(k); }
-    }
-    if (!s.lastDay) s.dayStreak = 1;
-    else if (missed.length === 0) s.dayStreak++;
-    else if (missed.length === 1 && (s.inv.freeze || 0) > 0) { s.inv.freeze--; s.dayStreak++; s.ext.freezeUsed = t; } /* one missed school day covered by streak protection */
-    else s.dayStreak = 1;
-    s.lastDay = t;
-  }
+  /* the day streak (2026-12-14): opening the app no longer counts as a day. Here, on load, a streak that can no longer be
+     saved shows as broken (0); it grows only in OP.streakDay, when the player answers (quiz, YO practice, question of the day).
+     s.lastDay = the last day with an answer. */
+  if (s.lastDay && s.lastDay < t) { const m = missedDays(s, t); if (m.length > 1 || (m.length === 1 && !((s.inv.freeze || 0) > 0))) s.dayStreak = 0; }
 }
+/* school days without an answer between s.lastDay and today; rest days (weekends, holidays) never count as missed when
+   the prototype defines OP.restDay (Opintie: a/schools.js) */
+function missedDays(s, t) {
+  const missed = [];
+  if (s.lastDay && s.lastDay < t) {
+    const d = new Date(s.lastDay + 'T12:00:00');
+    for (let i = 0; i < 400; i++) { d.setDate(d.getDate() + 1); const k = OP.dayKey(d); if (k >= t) break; if (!(OP.restDay && OP.restDay(k, s))) missed.push(k); }
+  }
+  return missed;
+}
+/* the first answer of the day continues (or starts) the streak; returns true when it grew today */
+OP.streakDay = s => {
+  const t = OP.today(); if (s.lastDay === t) return false;
+  const missed = missedDays(s, t);
+  if (!s.lastDay) s.dayStreak = 1;
+  else if (missed.length === 0) s.dayStreak = (s.dayStreak || 0) + 1;
+  else if (missed.length === 1 && (s.inv.freeze || 0) > 0) { s.inv.freeze--; s.dayStreak = (s.dayStreak || 0) + 1; s.ext.freezeUsed = t; } /* one missed school day covered by streak protection */
+  else s.dayStreak = 1;
+  s.lastDay = t;
+  return true;
+};
 
 OP.rollDay = rollDay;
 
@@ -554,6 +565,7 @@ OP.finishQuiz = (store, quiz) => {
   if (!st.played.includes(sid)) st.played.push(sid);
   const t = OP.today();
   s.activity[t] = (s.activity[t] || 0) + sum.total; s.xpDay[t] = (s.xpDay[t] || 0) + xp;
+  const streakUp = sum.total > 0 && OP.streakDay(s);
   const prevPb = s.pb[quiz.key] || 0, isPb = sum.score > prevPb;
   if (isPb) s.pb[quiz.key] = sum.score;
   s.history.unshift({ id: 'h' + Date.now(), key: quiz.key, label: quiz.label, subjectId: sid, score: sum.score, correct: sum.correct, total: sum.total, ts: Date.now() });
@@ -570,7 +582,7 @@ OP.finishQuiz = (store, quiz) => {
   const levelCoins = (after.level - before.level) * 50; s.coins += levelCoins; coins += 0;
   const newAch = checkAch(store);
   store.save();
-  return { sum, xp, coins, levelCoins, boosted, event, perfect, before, after, leveled: after.level > before.level, newAch, isPb, prevPb, dailyNew, bonusClaimed: false };
+  return { sum, xp, coins, levelCoins, boosted, event, perfect, before, after, leveled: after.level > before.level, newAch, isPb, prevPb, dailyNew, streakUp, bonusClaimed: false };
 };
 
 /* ---------- shop, inventory, ads ---------- */
