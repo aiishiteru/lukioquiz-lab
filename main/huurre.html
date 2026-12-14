@@ -1935,6 +1935,14 @@ tr:hover .row-flag, .row-flag:focus-visible { opacity: 1; }
 .lite-set p { margin: 0; }
 .lite-set .seg { max-width: 420px; }
 
+/* duel page: monthly season board, wins only (2026-12-14) */
+.duel-season { margin-top: 18px; } .duel-season h2 { display: flex; gap: 8px; align-items: center; } .duel-season h2 .ic { color: var(--accent); }
+.duel-season .table { margin-top: 10px; width: 100%; } .duel-season td.has-ban span { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .duel-season .ds-unit { display: none; } .duel-season .table th, .duel-season .table td { padding-left: 6px; padding-right: 6px; } .ds-champ { white-space: normal; } }
+.ds-empty { display: flex; gap: 10px; align-items: center; padding: 14px; border-radius: 12px; border: 1px dashed var(--line); color: var(--muted); }
+.ds-last { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.ds-champ { font-size: .9rem; white-space: nowrap; }
+
 </style>
 <style>
 /* A3 · Opintie Lumo: everything in Opintie (A), ads included, dressed in prototype C's look.
@@ -2576,10 +2584,10 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../a/progress.js?v=c6a549b732"></script>
 <script src="../a/yo-tasks.js?v=4fbf6b8c75"></script>
 <script src="../a/schools-data.js?v=a61951ebdf"></script>
-<script src="../a/schools.js?v=bf6ce89780"></script>
+<script src="../a/schools.js?v=833952ad4c"></script>
 <script src="../a/mathed.js?v=5d98ac4a54"></script>
 <script src="../a/calc.js?v=1b8fb52c09"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=cd47024c5b"></script>
+<script src="../a/app.js?v=4a355167fd"></script>
 </body>
 </html>

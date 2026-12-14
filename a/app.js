@@ -373,6 +373,46 @@ function duelReward(hits, won) {
   const before = OP.levelInfo(s.xp).level; s.xp += xp; s.coins += coins;
   return { xp, coins, leveled: OP.levelInfo(s.xp).level > before, left: DUEL_REWARDS_PER_DAY - s.ext.duelDay.n };
 }
+/* monthly duel seasons (2026-12-14): wins in online duels (room or random opponent) count for the calendar month's
+   season; at most DUEL_SEASON_DAY_CAP a day, so a rematch loop cannot farm the board. Stored in state.ext.duelSeason
+   { id: 'YYYY-MM', w, day, n } and, when a new month starts, the old one in ext.duelLast { id, w }; the server reads both
+   (supabase/migrations/20261214100000_duel_seasons.sql) */
+const DUEL_SEASON_DAY_CAP = 20;
+const FI_MONTHS = ['tammikuu', 'helmikuu', 'maaliskuu', 'huhtikuu', 'toukokuu', 'kesäkuu', 'heinäkuu', 'elokuu', 'syyskuu', 'lokakuu', 'marraskuu', 'joulukuu'];
+const seasonId = () => OP.today().slice(0, 7);
+const seasonPrev = id => { let [y, m] = id.split('-').map(Number); if (!--m) { m = 12; y--; } return `${y}-${String(m).padStart(2, '0')}`; };
+const seasonName = id => { const [y, m] = id.split('-').map(Number); return `${FI_MONTHS[m - 1].replace(/^./, c => c.toUpperCase())} ${y}`; };
+function seasonWins(prev) {
+  const s = S(), id = prev ? seasonPrev(seasonId()) : seasonId(), d = s.ext.duelSeason, l = s.ext.duelLast;
+  return d && d.id === id ? d.w || 0 : prev && l && l.id === id ? l.w || 0 : 0;
+}
+function duelSeasonWin() {
+  const s = S(), id = seasonId(), t = OP.today(); let d = s.ext.duelSeason;
+  if (!d || d.id !== id) { if (d && d.w) s.ext.duelLast = { id: d.id, w: d.w }; d = s.ext.duelSeason = { id, w: 0 }; }
+  if (d.day !== t) { d.day = t; d.n = 0; }
+  if (d.n >= DUEL_SEASON_DAY_CAP) return false;
+  d.n++; d.w++; return true;
+}
+function duelSeasonBoard() {
+  const id = seasonId(), sc = mySchool(), lvl = OP.levelInfo(S().xp).level, pop = OP.population();
+  const meRow = v => ({ me: true, name: myOnlineName(), level: lvl, school: sc && sc.id, value: v });
+  const ranked = (key, mine) => pop.filter(p => p[key] > 0).map(p => Object.assign({}, p, { value: p[key] })).concat(mine ? [meRow(mine)] : [])
+    .sort((a, b) => b.value - a.value || (a.me ? -1 : b.me ? 1 : 0)).map((r, i) => Object.assign(r, { rank: i + 1 }));
+  const rows = ranked('duelWins', seasonWins()), me = rows.find(r => r.me), last = ranked('duelLast', seasonWins(true)).slice(0, 3);
+  const [y, m] = id.split('-').map(Number), left = Math.max(1, Math.ceil((new Date(y, m, 1) - Date.now()) / 864e5));
+  const row = r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td>
+    <td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(30) : rowAvatar(r, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)</b>${rowTags(titleInfo(S().equipped.title), r.level)}` : `<b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}`}</span>${whoClose(r)}${r.me ? '' : rowFlag(r)}</td>
+    <td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>
+    <td class="r"><b>${fmt(r.value)}</b><span class="muted xs ds-unit"> ${r.value === 1 ? 'voitto' : 'voittoa'}</span></td></tr>`;
+  return `<section class="card duel-season"><div class="sec-h"><h2>${ic('trophy', 20)}Kausi: ${seasonName(id)}</h2><span class="pill">${left === 1 ? 'Päättyy tänään' : `${left} päivää jäljellä`}</span></div>
+    <p class="muted sm">Kaksintaistelujen tulostaulu: vain voitot lasketaan. Netissä pelatut ottelut (huone tai satunnainen vastustaja) kerryttävät voittoja, enintään ${DUEL_SEASON_DAY_CAP} päivässä. Uusi kausi alkaa joka kuun ensimmäisenä päivänä.</p>
+    ${rows.length ? `<table class="table"><thead><tr><th>#</th><th>Pelaaja</th><th class="hide-sm">Lukio</th><th class="r">Voitot</th></tr></thead><tbody>
+      ${rows.slice(0, 10).map(row).join('')}${me && me.rank > 10 ? `<tr class="gap"><td colspan="4">…</td></tr>${row(me)}` : ''}</tbody></table>`
+      : `<p class="ds-empty">${ic('sword', 18)}Tällä kaudella ei ole vielä voittoja. Voita ottelu netissä, niin nouset kärkeen.</p>`}
+    ${me ? '' : rows.length ? `<p class="muted xs">Et ole vielä taululla: voita kaksintaistelu netissä tällä kaudella.</p>` : ''}
+    ${last.length ? `<div class="ds-last"><span class="muted xs">Edellinen kausi, ${seasonName(seasonPrev(id))}:</span>${last.map(r => `<span class="ds-champ">${['🥇', '🥈', '🥉'][r.rank - 1]} <b>${r.me ? 'Sinä' : esc(r.name)}</b> ${fmt(r.value)}</span>`).join('')}</div>` : ''}
+  </section>`;
+}
 function finishDuel() {
   const G = ui.duelGame, [a, b] = G.players;
   G.winner = a.score !== b.score ? (a.score > b.score ? 0 : 1) : G.cfg.mode === 'acc' && a.timeSum !== b.timeSum ? (a.timeSum < b.timeSum ? 0 : 1) : null;
@@ -1151,6 +1191,7 @@ function onlineAnswer(i) {
 function onlineFinishLocal() {
   const G = ui.og; netClearTimers(); stopDuelTimer();
   const me = G.players[G.me], s = S(), reward = duelReward(me.hits, G.winner === G.me);
+  reward.season = G.winner === G.me ? duelSeasonWin() : null;
   const oppI = 1 - G.me;
   s.ext.duels = [{ mode: G.meta.mode, label: G.meta.label, sid: G.meta.sid, online: true, names: [G.names[G.me], G.names[oppI]], scores: [me.score, G.players[oppI].score], winner: G.winner == null ? null : G.winner === G.me ? 0 : 1, ts: Date.now() }].concat(s.ext.duels || []).slice(0, 20);
   store.save();
@@ -1461,6 +1502,7 @@ function duelSetup() {
       ${touch ? '' : `<p class="touch-warn">${ic('x', 15)}Tällä laitteella ei näytä olevan kosketusnäyttöä, joten tämä tila ei toimi kunnolla.</p>`}
       <div class="row wrap"><input id="d-n1" class="input" maxlength="16" value="${esc(cfg.names[1])}" aria-label="Vastustajan nimi" placeholder="Vastustajan nimi"><button class="btn ${touch ? 'primary' : ''}" data-act="duelStart">${ic('sword', 16)}${touch ? 'Aloita' : 'Aloita silti'}${cost}</button></div></div>` : ''}
   </div>
+  ${duelSeasonBoard()}
   ${duelHistory()}`;
 }
 /* public queue: searching (host side, nobody in the room yet) */
@@ -1577,7 +1619,7 @@ function duelResult() {
     <div class="vs">${G.players.map((p, i) => `<div class="vs-p ${w === i ? 'win' : ''}">${G.online ? avatarRaw(remoteCos(G.cos[i], p.name), 56) : `<span class="pl-badge p${i + 1} big">P${i + 1}</span>`}<b>${G.online ? nameFx(p.name, remoteCos(G.cos[i], p.name).effect) : esc(p.name)}</b>${G.online ? titleChip(remoteCos(G.cos[i], p.name).title, 'sm') : ''}<span class="vs-score">${p.score}</span>${w === i ? `<span class="pill good">${ic('crown', 14)}Voittaja</span>` : ''}</div>`).join('<span class="vs-mid">–</span>')}</div>
     ${w == null || (G.cfg.mode === 'acc' && a.score === b.score) ? `<p class="muted sm">${w == null ? 'Sama määrä oikeita ja yhtä nopeat.' : 'Sama määrä oikein, nopeampi voitti.'}</p>` : ''}
     <p class="duel-reward">${rw.capped ? `${esc(a.name)}: päivän ${DUEL_REWARDS_PER_DAY} palkittua kaksintaistelua on pelattu. Palkinnot taas huomenna, pelata voi silti.`
-      : `${esc(a.name)}: <b>+${rw.xp} XP</b> · <b>+${rw.coins} kolikkoa</b>${rw.leveled ? ` · <b>uusi taso!</b>` : ''}${rw.left === 0 ? `<span class="muted xs"> · päivän viimeinen palkittu kaksintaistelu</span>` : ''}`}</p>
+      : `${esc(a.name)}: <b>+${rw.xp} XP</b> · <b>+${rw.coins} kolikkoa</b>${rw.leveled ? ` · <b>uusi taso!</b>` : ''}${rw.left === 0 ? `<span class="muted xs"> · päivän viimeinen palkittu kaksintaistelu</span>` : ''}`}${rw.season === true ? `<br><b>+1 voitto</b> kauteen ${seasonName(seasonId())} (yhteensä ${seasonWins()})` : rw.season === false ? `<br><span class="muted xs">Päivän ${DUEL_SEASON_DAY_CAP} kausivoittoa on jo laskettu. Huomenna taas.</span>` : ''}</p>
   </section>
   <div class="grid-2">
     <section class="card"><h2>Kierrokset</h2><table class="table"><thead><tr><th>#</th><th>Kysymys</th><th class="r">${esc(a.name)}</th><th class="r">${esc(b.name)}</th></tr></thead><tbody>
