@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head>
+<head><script>(() => { const H = '3318ecc0d863cf25d667b780961f6679c6be088d7a0184a6a136f6499cb1ba93', K = 'eduvia.labOpen'; let ok = false; try { ok = localStorage.getItem(K) === H; } catch (e) {}
+  if (ok) return; const d = document.documentElement; d.style.visibility = 'hidden';
+  const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('eduvia-lab:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  const show = () => { const w = document.createElement('div'); w.id = 'lab-lock'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'lab-lock-h');
+    w.innerHTML = '<style>#lab-lock{visibility:visible;position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;background:#eef1f4;color:#121c2c;font:15px/1.5 system-ui,sans-serif}#lab-lock form{width:min(340px,100%);display:grid;gap:12px;background:#fcfdfe;padding:24px;border-radius:8px;box-shadow:0 0 0 1px rgba(18,28,44,.12)}#lab-lock h1{margin:0;font-size:19px}#lab-lock p{margin:0;color:#5a6577;font-size:14px}#lab-lock input{font:inherit;padding:10px 12px;border-radius:6px;border:1px solid rgba(18,28,44,.25);background:#fff;color:inherit}#lab-lock button{font:inherit;font-weight:600;padding:10px 12px;border:0;border-radius:6px;background:#1d4ed8;color:#fff;cursor:pointer}#lab-lock .err{color:#b42318}@media (prefers-color-scheme:dark){#lab-lock{background:#0a1220;color:#e3eaf5}#lab-lock form{background:#101a2a;box-shadow:0 0 0 1px rgba(160,190,240,.13)}#lab-lock p{color:#8594aa}#lab-lock input{background:#0a1220;border-color:rgba(160,190,240,.25)}#lab-lock button{background:#2848b8}#lab-lock .err{color:#ff8a80}}</style>'
+      + '<form><h1 id="lab-lock-h">Eduvian prototyypit</h1><p>Prototyypit ovat testaajille. Kirjoita salasana.</p><input type="password" autocomplete="current-password" aria-label="Salasana" required><p class="err" role="alert" hidden>Väärä salasana.</p><button>Avaa</button></form>';
+    document.body.appendChild(w); const f = w.querySelector('form'), i = w.querySelector('input'), e = w.querySelector('.err'); i.focus();
+    f.onsubmit = async ev => { ev.preventDefault(); if (await sha(i.value) === H) { try { localStorage.setItem(K, H); } catch (x) {} w.remove(); d.style.visibility = ''; } else { e.hidden = false; i.select(); } }; };
+  if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); })();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eduvia – tyylivaihtoehdot (etusivu)</title>
