@@ -7,7 +7,7 @@ const AGG = window.OP_MODE === 'aggressive';
 /* window.OP_MODE = 'clean' (set by a3/index.html): the same product with no ads at all and nothing to buy for money */
 const CLEAN = window.OP_MODE === 'clean';
 /* brand: Eduvia (renamed from Opintie 2026-11-24); same mark in shared/eduvia-logo.svg and as each page's favicon */
-const LOGO = '<svg class="logo-mark" viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="edv1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a2df0"/><stop offset=".45" stop-color="#8b5cf6"/><stop offset="1" stop-color="#b98af8"/></linearGradient><linearGradient id="edv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a22e0"/><stop offset=".6" stop-color="#7244f5"/><stop offset="1" stop-color="#b18af7"/></linearGradient></defs><path fill="url(#edv1)" d="M2 82C1 52 9 28 33 17C50 9 74 7 100 0C98 22 88 39 66 44C48 48 22 46 2 82Z"/><path fill="url(#edv2)" d="M2 92C12 72 30 59 52 58C64 57 74 56 85 54C81 72 70 85 52 85C34 85 16 84 2 92Z"/></svg>';
+const LOGO = '<svg class="logo-mark" viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="edv1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".45" stop-color="#5b8cf8"/><stop offset="1" stop-color="#86a8ff"/></linearGradient><linearGradient id="edv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset=".6" stop-color="#3b6cf0"/><stop offset="1" stop-color="#6f95fa"/></linearGradient></defs><path fill="url(#edv1)" d="M2 82C1 52 9 28 33 17C50 9 74 7 100 0C98 22 88 39 66 44C48 48 22 46 2 82Z"/><path fill="url(#edv2)" d="M2 92C12 72 30 59 52 58C64 57 74 56 85 54C81 72 70 85 52 85C34 85 16 84 2 92Z"/></svg>';
 /* window.OP_MODE = 'lumo' (set by a3/index.html): A's product and ads with prototype C's look (a3/style.css) */
 const LUMO = window.OP_MODE === 'lumo' || CLEAN;
 /* the landing page: a3/landing.html next to the app in the repo, eduvia.fi/ when published (tools/build-private.mjs sets
@@ -1246,7 +1246,7 @@ function schoolList(q) {
 function srHits(schools, sc) {
   const q = (ui.srQ || '').trim(); if (!q) return '';
   const ids = new Set(OP.searchSchools(q).slice(0, 8).map(s => s.id)), hits = schools.filter(r => ids.has(r.school.id));
-  return hits.length ? hits.map(r => `<li class="${sc && r.school.id === sc.id ? 'me' : ''}"><span class="rk">${r.rank}</span><span class="grow"><b>${markHit(r.school.name, q)}</b><span class="muted xs">${esc(r.school.city)} · ${r.students} ${r.students === 1 ? 'opiskelija' : 'opiskelijaa'}</span></span><b>${r.avg}</b></li>`).join('')
+  return hits.length ? hits.map(r => `<li class="pick ${sc && r.school.id === sc.id ? 'me' : ''}"><button type="button" class="sr-pick" data-act="bSchool" data-id="${r.school.id}"><span class="rk">${r.rank}</span><span class="grow"><b>${markHit(r.school.name, q)}</b><span class="muted xs">${esc(r.school.city)} · ${r.students} ${r.students === 1 ? 'opiskelija' : 'opiskelijaa'}</span></span><b>${r.avg}</b></button></li>`).join('')
     : `<li class="muted sm">Ei osumia</li>`;
 }
 /* curriculum panel for complete courses (shared/course-*.js): goals, progress per goal, course exam */
@@ -1857,13 +1857,17 @@ function friendPop() {
     cos: f.cos && typeof f.cos === 'object' ? Object.assign({}, f.cos, { streak: f.streak || 0 }) : null });
 }
 function board() {
-  const fon = frBoardOn(), scope = ui.bscope === 'friends' && !fon ? 'school' : ui.bscope || 'school', metric = ui.bmetric || 'tasksWeek', sc = mySchool(), M = OP.METRICS[metric];
+  const fon = frBoardOn(), metric = ui.bmetric || 'tasksWeek', sc = mySchool(), M = OP.METRICS[metric];
+  /* 'other' (2026-12-14): another school's board, opened from Lukioiden kärki or its search; no own row there */
+  const osc = ui.bscope === 'other' && ui.bSchool && ui.bSchool !== (sc && sc.id) ? OP.school(ui.bSchool) : null;
+  const scope = osc ? 'other' : ui.bscope === 'other' || (ui.bscope === 'friends' && !fon) ? 'school' : ui.bscope || 'school';
   if (fon && Date.now() - (FR.boardTry || 0) > 20000) { FR.boardTry = Date.now(); frLoad(); } /* throttled: frLoad refreshes the page */
   const fpop = fon && FR.list ? friendPop() : null, nfr = fpop ? fpop.length : 0;
-  const rows = OP.schoolBoard(store, scope, metric, fpop), me = rows.find(r => r.me);
+  const rows = osc ? OP.population().filter(p => p.school === osc.id).map(r => Object.assign({}, r, { value: r[metric] || 0 })).sort((a, b) => b.value - a.value).map((r, i) => Object.assign(r, { rank: i + 1 }))
+    : OP.schoolBoard(store, scope, metric, fpop), me = rows.find(r => r.me);
   const other = OP.schoolBoard(store, scope === 'school' ? 'all' : 'school', metric).find(r => r.me);
-  const wide = scope !== 'school', cols = wide ? 4 : 3;
-  const schools = OP.schoolRanking(store), mySc = schools.find(r => r.school.id === (sc && sc.id));
+  const wide = scope === 'all' || scope === 'friends', cols = wide ? 4 : 3;
+  const schools = OP.schoolRanking(store), mySc = schools.find(r => r.school.id === (sc && sc.id)), oRank = osc && schools.find(r => r.school.id === osc.id);
   const row = r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td>
     <td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(30) : rowAvatar(r, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)</b>${rowTags(titleInfo(S().equipped.title), r.level)}` : `<b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}`}</span>${whoClose(r)}${rowFlag(r)}</td>
     ${wide ? `<td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>` : ''}
@@ -1872,15 +1876,16 @@ function board() {
   const table = scope === 'friends' && !fpop ? `<section class="card"><p class="muted sm">${FR.err ? esc(FR.err) : '<span class="spinner sm"></span> Ladataan kavereita…'}</p></section>`
     : frEmpty ? `<section class="card fb-empty">${ic('users', 28)}<h2>Ei vielä kavereita</h2><p class="muted sm">Lisää kavereita, niin näet täällä, miten pärjäät heitä vastaan. Kaverin voi lisätä nimimerkillä tai hänen profiilistaan.</p><button class="btn primary" data-act="frToggle">${ic('plus', 16)}Lisää kaveri</button></section>`
     : `<section class="card flush"><table class="table"><thead><tr><th>#</th><th>${scope === 'friends' ? 'Kaveri' : 'Opiskelija'}</th>${wide ? '<th class="hide-sm">Lukio</th>' : ''}<th class="r">${M.short}</th></tr></thead><tbody>
-      ${rows.slice(0, scope === 'friends' ? 50 : 15).map((r, i) => row(r) + (i === 7 && scope !== 'friends' && !premium() ? `<tr class="ad-row"><td colspan="${cols}">${nativeAd(null, 'board', 'flat')}</td></tr>` : '')).join('')}
-      ${me.rank > (scope === 'friends' ? 50 : 15) ? `<tr class="gap"><td colspan="${cols}">…</td></tr>${row(me)}` : ''}</tbody></table></section>`;
-  return `<div class="page-h"><div><p class="eyebrow">Tulostaulu</p><h1>${scope === 'school' ? esc(sc ? sc.name : 'Oma lukio') : scope === 'friends' ? 'Kaverit' : 'Koko Suomi'}</h1>
-    <p class="lead">${frEmpty || (scope === 'friends' && !fpop) ? `Vertaa tuloksiasi kavereihisi · ${M.name.toLowerCase()}` : `Olet sijalla <b>${me.rank}</b> / ${rows.length} · ${M.name.toLowerCase()}${scope === 'school' ? ` · koko Suomessa #${other.rank}` : ` · lukiossasi #${other.rank}`}`}</p></div>
+      ${rows.slice(0, scope === 'school' || scope === 'all' ? 15 : 50).map((r, i) => row(r) + (i === 7 && scope !== 'friends' && !premium() ? `<tr class="ad-row"><td colspan="${cols}">${nativeAd(null, 'board', 'flat')}</td></tr>` : '')).join('')}
+      ${me && me.rank > (scope === 'friends' ? 50 : 15) ? `<tr class="gap"><td colspan="${cols}">…</td></tr>${row(me)}` : ''}${!rows.length ? `<tr><td colspan="${cols}" class="muted sm">Tästä lukiosta ei ole vielä ketään tulostaululla.</td></tr>` : ''}</tbody></table></section>`;
+  return `<div class="page-h"><div><p class="eyebrow">Tulostaulu</p><h1>${osc ? esc(osc.name) : scope === 'school' ? esc(sc ? sc.name : 'Oma lukio') : scope === 'friends' ? 'Kaverit' : 'Koko Suomi'}</h1>
+    <p class="lead">${osc ? `${esc(osc.city)} · ${rows.length} ${rows.length === 1 ? 'opiskelija' : 'opiskelijaa'}${oRank && oRank.students ? ` · lukioiden kärjessä #${oRank.rank}` : ''} · ${M.name.toLowerCase()}` : frEmpty || (scope === 'friends' && !fpop) ? `Vertaa tuloksiasi kavereihisi · ${M.name.toLowerCase()}` : `Olet sijalla <b>${me.rank}</b> / ${rows.length} · ${M.name.toLowerCase()}${scope === 'school' ? ` · koko Suomessa #${other.rank}` : ` · lukiossasi #${other.rank}`}`}</p></div>
     <a href="#" class="btn wk-link" data-go="weekly">${ic('target', 16)}Viikkohaaste${weekPending().length ? ` <i class="ib-badge in">${weekPending().length}</i>` : ''}</a></div>
   <div class="scope-toggle ${fon ? 'three' : ''}" role="tablist">
     <button class="${scope === 'school' ? 'on' : ''}" data-act="bscope" data-k="school">${ic('home', 18)}<span><b>Oma lukio</b><span class="xs">${esc(sc ? sc.name : '')}</span></span></button>
     <button class="${scope === 'all' ? 'on' : ''}" data-act="bscope" data-k="all">${ic('globe', 18)}<span><b>Koko Suomi</b><span class="xs">${OP.population().length + 1} opiskelijaa · ${OP.SCHOOLS.length} lukiota</span></span></button>
     ${fon ? `<button class="${scope === 'friends' ? 'on' : ''}" data-act="bscope" data-k="friends">${ic('users', 18)}<span><b>Kaverit</b><span class="xs">${fpop ? `${nfr} ${nfr === 1 ? 'kaveri' : 'kaveria'}` : 'Ladataan…'}</span></span></button>` : ''}</div>
+  ${osc ? `<div class="other-sc" role="status">${ic('search', 18)}<span class="grow">Katselet lukion <b>${esc(osc.name)}</b> tulostaulua.</span><button type="button" class="btn primary" data-act="bscope" data-k="school">${ic('home', 16)}Takaisin omaan lukioon</button></div>` : ''}
   <div class="filters">${Object.entries(OP.METRICS).map(([k, m]) => `<button class="fchip ${metric === k ? 'on' : ''}" data-act="bmetric" data-k="${k}">${m.name}</button>`).join('')}</div>
   <div class="grid-2">
     ${table}
@@ -1890,8 +1895,9 @@ function board() {
       <section class="card"><div class="sec-h"><h2>Lukioiden kärki</h2><span class="muted xs">tehtävää / opiskelija tällä viikolla · ${schools.length} lukiota</span></div>
         <label class="search sr-search">${ic('search', 16)}<input id="sr-q" type="search" placeholder="Etsi lukion sijoitus" autocomplete="off" value="${esc(ui.srQ || '')}"></label>
         <ol class="school-rank" id="sr-hits">${srHits(schools, sc)}</ol>
-        <ol class="school-rank sr-top" ${ui.srQ ? 'hidden' : ''}>${schools.slice(0, 5).map(r => `<li class="${sc && r.school.id === sc.id ? 'me' : ''}"><span class="rk">${r.rank}</span><span class="grow"><b>${esc(r.school.name)}</b><span class="muted xs">${esc(r.school.city)} · ${r.students} ${r.students === 1 ? 'opiskelija' : 'opiskelijaa'}</span></span><b>${r.avg}</b></li>`).join('')}
-        ${mySc && mySc.rank > 5 ? `<li class="gap">…</li><li class="me"><span class="rk">${mySc.rank}</span><span class="grow"><b>${esc(mySc.school.name)}</b><span class="muted xs">Lukiosi</span></span><b>${mySc.avg}</b></li>` : ''}</ol></section>
+        <ol class="school-rank sr-top" ${ui.srQ ? 'hidden' : ''}>${schools.slice(0, 5).map(r => `<li class="pick ${sc && r.school.id === sc.id ? 'me' : ''}"><button type="button" class="sr-pick" data-act="bSchool" data-id="${r.school.id}"><span class="rk">${r.rank}</span><span class="grow"><b>${esc(r.school.name)}</b><span class="muted xs">${esc(r.school.city)} · ${r.students} ${r.students === 1 ? 'opiskelija' : 'opiskelijaa'}</span></span><b>${r.avg}</b></button></li>`).join('')}
+        ${mySc && mySc.rank > 5 ? `<li class="gap">…</li><li class="pick me"><button type="button" class="sr-pick" data-act="bSchool" data-id="${mySc.school.id}"><span class="rk">${mySc.rank}</span><span class="grow"><b>${esc(mySc.school.name)}</b><span class="muted xs">Lukiosi</span></span><b>${mySc.avg}</b></button></li>` : ''}</ol>
+        <p class="muted xs">Avaa lukion tulostaulu napauttamalla sitä.</p></section>
       ${(() => { const pbs = Object.entries(S().pb).map(([k, v]) => ({ ch: OP.chapter(k) || null, k, v })).filter(x => x.ch).sort((a, b) => b.v - a.v).slice(0, 5);
         return `<section class="card"><h2>Omat ennätykset</h2><ul class="pbs">${pbs.map(x => `<li>${code(x.ch.subject)}<span class="grow">${esc(x.ch.name)}</span><b>${fmt(x.v)}</b><button class="icon-btn sm" data-act="setup" data-ch="${x.k}" aria-label="Pelaa uudelleen">${ic('play', 14)}</button></li>`).join('')}</ul></section>`; })()}
     </aside>
@@ -2662,6 +2668,7 @@ const actions = {
   schoolConfirm() { const sc = OP.school(ui.schoolPick); if (!sc) return; S().ext.school = sc.id; S().ext.schoolAt = Date.now(); store.save(); ui.schoolGate = false; ui.schoolPick = null;
     OP.toast(`${ic('check', 16)} Tervetuloa, ${esc(sc.name)}!`, 'good'); app.refresh(); startGates(); },
   bscope(d) { ui.bscope = d.k; app.refresh(); },
+  bSchool(d) { const own = mySchool(); ui.bscope = own && d.id === own.id ? 'school' : 'other'; ui.bSchool = d.id; app.refresh(); window.scrollTo({ top: 0 }); },
   wscope(d) { ui.wscope = d.k; app.refresh(); },
   bmetric(d) { ui.bmetric = d.k; app.refresh(); },
   toggleLocal() { ui.localOpen = !ui.localOpen; app.refresh(); },
@@ -2964,27 +2971,58 @@ const PAGE_SAVED = (() => { try { const x = JSON.parse(sessionStorage.getItem(PA
    Not signed in: Eduvia opens on the home page with an empty account that is never saved, and a note at the top. Any
    other action (a link, button, field, another view) opens the sign-in dialog on top; signing in or creating an account
    reloads the page as that user. The landing page, privacy policy and terms links still work. */
-/* a guest may also open the live leaderboard (whole Finland, no own row) and switch its metric (2026-12-12) */
-const GUEST_GO = ['home', 'board'], GUEST_ACT = ['bmetric'];
-function guestBoard() {
-  const metric = ui.bmetric || 'tasksWeek', M = OP.METRICS[metric];
-  const rows = OP.population().map(r => Object.assign({}, r, { value: r[metric] || 0 })).sort((a, b) => b.value - a.value).slice(0, 50);
-  const schools = OP.schoolRanking(store).slice(0, 10);
-  const loading = !rows.length && !OP.BOARDS_ERR && !ui.gbTried;
-  const body = OP.BOARDS_ERR && !rows.length ? '<p class="muted sm">Tulostaulu ei ole juuri nyt saatavilla. Yritä hetken päästä uudelleen.</p>'
-    : loading ? '<p class="muted sm"><span class="spinner sm"></span> Ladataan tulostaulua…</p>'
-    : !rows.length ? '<p class="muted sm">Tulostaululla ei ole vielä ketään.</p>'
-    : `<table class="table"><thead><tr><th>#</th><th>Opiskelija</th><th class="hide-sm">Lukio</th><th class="r">${M.short}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="rk ${i < 3 ? 'top' + (i + 1) : ''}">${i + 1}</td>
-      <td class="has-ban">${rowBanner(r)}<span class="who">${rowAvatar(r, 30)}<span><b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}</span></span></td>
-      <td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>
-      <td class="r"><b>${metric === 'streak' ? `${fmt(r.value)}🔥` : fmt(r.value)}</b><span class="muted xs"> ${metric === 'streak' ? '' : M.unit}</span></td></tr>` + (i === 7 && !noAds() ? `<tr class="ad-row"><td colspan="4">${nativeAd(null, 'board', 'flat')}</td></tr>` : '')).join('')}</tbody></table>`;
-  return `<div class="page-h"><div><p class="eyebrow">Tulostaulu</p><h1>Koko Suomi</h1><p class="lead">Eduvian opiskelijat · ${esc(M.name.toLowerCase())}. Kirjaudu, niin näet oman sijoituksesi ja lukiosi.</p></div>
-    <button type="button" class="btn primary" data-guest="register">${ic('user', 16)}Luo tunnus</button></div>
-  <div class="filters">${Object.entries(OP.METRICS).map(([k, m]) => `<button class="fchip ${metric === k ? 'on' : ''}" data-act="bmetric" data-k="${k}">${m.name}</button>`).join('')}</div>
-  <div class="grid-2"><section class="card flush gb-table">${body}</section>
-    <aside class="stack"><section class="card"><div class="sec-h"><h2>Lukioiden kärki</h2><span class="muted xs">tehtävää / opiskelija tällä viikolla</span></div>
-      ${schools.length ? `<ol class="school-rank">${schools.map(r => `<li><span class="rk">${r.rank}</span><span class="grow"><b>${esc(r.school.name)}</b><span class="muted xs">${esc(r.school.city || '')}</span></span><b>${r.avg}</b></li>`).join('')}</ol>` : '<p class="muted sm">Ei vielä lukioita.</p>'}</section></aside></div>`;
+/* a guest may also open the live leaderboard (whole Finland, no own row) and switch its metric (2026-12-12),
+   and since 2026-12-14 any school's board: Koko Suomi / Lukio toggle, a school search and clickable "Lukioiden kärki".
+   The rows are the same public leaderboard (it has every player's school), filtered here; no extra server call. */
+const GUEST_GO = ['home', 'board'], GUEST_ACT = ['bmetric', 'gbScope', 'gbSchool'];
+/* schools a guest can pick: with a search the hits (any school), without one the schools that have Eduvia players */
+function gbSchoolList(q) {
+  const rank = OP.schoolRanking(store), by = {}; rank.forEach(r => { by[r.school.id] = r; });
+  const list = (q || '').trim() ? OP.searchSchools(q).slice(0, 20) : rank.filter(r => r.students > 0).slice(0, 20).map(r => r.school);
+  if (!list.length) return `<p class="muted sm sg-empty">${(q || '').trim() ? `Ei osumia haulle "${esc(q)}". Kokeile kunnan nimeä.` : 'Ei vielä lukioita tulostaululla.'}</p>`;
+  return list.map(sc => { const r = by[sc.id], n = r ? r.students : 0;
+    return `<button type="button" class="sg-item" data-act="gbSchool" data-id="${sc.id}">${ic('home', 18)}<span class="grow"><b>${markHit(sc.name, q || '')}</b><span class="muted xs">${markHit(sc.city, q || '')} · ${n ? `${n} ${n === 1 ? 'opiskelija' : 'opiskelijaa'}` : 'ei vielä opiskelijoita'}</span></span>${ic('right', 16)}</button>`; }).join('');
 }
+function guestBoard() {
+  const metric = ui.bmetric || 'tasksWeek', M = OP.METRICS[metric], scope = ui.gbScope === 'school' ? 'school' : 'all';
+  const sc = scope === 'school' && ui.gbSchool ? OP.school(ui.gbSchool) : null;
+  const all = OP.population().filter(r => !sc || r.school === sc.id);
+  const rows = all.map(r => Object.assign({}, r, { value: r[metric] || 0 })).sort((a, b) => b.value - a.value).slice(0, 50);
+  const ranking = OP.schoolRanking(store), schools = ranking.slice(0, 10), scRank = sc && ranking.find(r => r.school.id === sc.id);
+  const loading = !OP.population().length && !OP.BOARDS_ERR && !ui.gbTried;
+  const wide = !sc, cols = wide ? 4 : 3;
+  const table = OP.BOARDS_ERR && !rows.length ? '<p class="muted sm">Tulostaulu ei ole juuri nyt saatavilla. Yritä hetken päästä uudelleen.</p>'
+    : loading ? '<p class="muted sm"><span class="spinner sm"></span> Ladataan tulostaulua…</p>'
+    : !rows.length ? `<p class="muted sm">${sc ? 'Tästä lukiosta ei ole vielä ketään tulostaululla.' : 'Tulostaululla ei ole vielä ketään.'}</p>`
+    : `<table class="table"><thead><tr><th>#</th><th>Opiskelija</th>${wide ? '<th class="hide-sm">Lukio</th>' : ''}<th class="r">${M.short}</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td class="rk ${i < 3 ? 'top' + (i + 1) : ''}">${i + 1}</td>
+      <td class="has-ban">${rowBanner(r)}<span class="who">${rowAvatar(r, 30)}<span><b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}</span></span></td>
+      ${wide ? `<td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>` : ''}
+      <td class="r"><b>${metric === 'streak' ? `${fmt(r.value)}🔥` : fmt(r.value)}</b><span class="muted xs"> ${metric === 'streak' ? '' : M.unit}</span></td></tr>` + (i === 7 && !noAds() ? `<tr class="ad-row"><td colspan="${cols}">${nativeAd(null, 'board', 'flat')}</td></tr>` : '')).join('')}</tbody></table>`;
+  /* Lukio chosen but no school yet: the school search takes the table's place */
+  const pickSchool = scope === 'school' && !sc;
+  const main = pickSchool ? `<section class="card gb-pick"><h2>Valitse lukio</h2>
+      <label class="search sr-search gb-free">${ic('search', 16)}<input id="gb-q" class="gb-free" type="search" placeholder="Hae lukion nimellä tai kunnalla" autocomplete="off" value="${esc(ui.gbQ || '')}"></label>
+      <div class="sg-list gb-list" id="gb-list">${gbSchoolList(ui.gbQ || '')}</div></section>`
+    : `<section class="card flush gb-table">${table}</section>`;
+  const title = sc ? esc(sc.name) : scope === 'school' ? 'Lukion tulostaulu' : 'Koko Suomi';
+  const lead = sc ? `${esc(sc.city)} · ${all.length} ${all.length === 1 ? 'opiskelija' : 'opiskelijaa'}${scRank && scRank.students ? ` · lukioiden kärjessä #${scRank.rank}` : ''} · ${esc(M.name.toLowerCase())}`
+    : scope === 'school' ? 'Katso minkä tahansa lukion tulostaulu. Kirjaudu, niin näet oman sijoituksesi.'
+    : `Eduvian opiskelijat · ${esc(M.name.toLowerCase())}. Kirjaudu, niin näet oman sijoituksesi ja lukiosi.`;
+  return `<div class="page-h"><div><p class="eyebrow">Tulostaulu</p><h1>${title}</h1><p class="lead">${lead}</p></div>
+    <button type="button" class="btn primary" data-guest="register">${ic('user', 16)}Luo tunnus</button></div>
+  <div class="scope-toggle" role="tablist">
+    <button class="${scope === 'all' ? 'on' : ''}" data-act="gbScope" data-k="all">${ic('globe', 18)}<span><b>Koko Suomi</b><span class="xs">${OP.population().length} opiskelijaa</span></span></button>
+    <button class="${scope === 'school' ? 'on' : ''}" data-act="gbScope" data-k="school">${ic('home', 18)}<span><b>Lukio</b><span class="xs">${sc ? esc(sc.name) : 'Valitse lukio'}</span></span></button></div>
+  ${sc ? `<p class="gb-change"><button type="button" class="btn ghost sm" data-act="gbSchool" data-id="">${ic('search', 14)}Vaihda lukio</button></p>` : ''}
+  ${pickSchool ? '' : `<div class="filters">${Object.entries(OP.METRICS).map(([k, m]) => `<button class="fchip ${metric === k ? 'on' : ''}" data-act="bmetric" data-k="${k}">${m.name}</button>`).join('')}</div>`}
+  <div class="grid-2">${main}
+    <aside class="stack"><section class="card"><div class="sec-h"><h2>Lukioiden kärki</h2><span class="muted xs">tehtävää / opiskelija tällä viikolla</span></div>
+      ${schools.length ? `<ol class="school-rank">${schools.map(r => `<li class="pick ${sc && r.school.id === sc.id ? 'me' : ''}"><button type="button" class="sr-pick" data-act="gbSchool" data-id="${r.school.id}"><span class="rk">${r.rank}</span><span class="grow"><b>${esc(r.school.name)}</b><span class="muted xs">${esc(r.school.city || '')}</span></span><b>${r.avg}</b></button></li>`).join('')}</ol>
+      <p class="muted xs">Avaa lukion tulostaulu napauttamalla sitä.</p>` : '<p class="muted sm">Ei vielä lukioita.</p>'}</section></aside></div>`;
+}
+Object.assign(actions, {
+  gbScope(d) { ui.gbScope = d.k; app.refresh(); },
+  gbSchool(d) { ui.gbScope = 'school'; ui.gbSchool = d.id || null; if (!d.id) ui.gbQ = ''; app.refresh(); window.scrollTo({ top: 0 }); } });
 if (GUEST) views.board = guestBoard;
 if (GUEST) { const home0 = views.home; views.home = (p, a) => `<section class="guest-note" aria-label="Vieraana">
   <div><b>Selaat Eduviaa vieraana.</b> Kirjaudu tai luo ilmainen tunnus, niin voit harjoitella, ja edistymisesi tallentuu tilillesi.</div>
@@ -3004,7 +3042,7 @@ function guestMode(app) {
     dlg.append(box, x); document.body.appendChild(dlg);
     OP.auth.loginScreen(box, { mode, lead: 'Kirjaudu Eduvia-tunnuksellasi tai luo ilmainen tunnus, niin pääset harjoittelemaan. Edistymisesi tallentuu tilillesi.' });
   };
-  const free = el => el.closest('.guest-auth, .op-toasts, .op-ad, .landing-btn, .landing-chip, a[href*="tietosuoja"], a[href*="kayttoehdot"]');
+  const free = el => el.closest('.guest-auth, .op-toasts, .op-ad, .landing-btn, .landing-chip, .gb-free, a[href*="tietosuoja"], a[href*="kayttoehdot"]'); /* .gb-free: the guest board's school search */
   const ACTIVE = 'a, button, input, select, textarea, label, summary, [data-go], [data-act], [role="button"], [role="tab"], [tabindex], math-field';
   document.addEventListener('click', e => {
     const g = e.target.closest('[data-guest]');
@@ -3015,7 +3053,7 @@ function guestMode(app) {
     e.preventDefault(); e.stopImmediatePropagation(); signIn();
   }, true);
   /* a field reached with the keyboard */
-  document.addEventListener('focusin', e => { if (!dlg && e.target.closest('#app input, #app textarea, #app select, #app math-field')) { e.target.blur(); signIn(); } }, true);
+  document.addEventListener('focusin', e => { if (!dlg && !e.target.closest('.gb-free') && e.target.closest('#app input, #app textarea, #app select, #app math-field')) { e.target.blur(); signIn(); } }, true);
   /* views opened any other way (?view=, the browser's back button, code) */
   const go0 = app.go;
   app.go = (v, p, o) => GUEST_GO.includes(v) ? go0(v, p, o) : signIn();
@@ -3031,6 +3069,8 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
     if (store.account && ['home', 'board', 'weekly', 'profile'].includes(app.view)) loadWeekAndBoards();
     if (store.account) OP.loadEvents().then(ch => { if (ch) app.refresh(); });
     if (store.account && app.view === 'pro' && !ui.refLoading) { ui.refLoading = true; loadRefs().finally(() => { ui.refLoading = false; }); }
+    const gbq = document.getElementById('gb-q'); /* guest board school search (2026-12-14) */
+    if (gbq) gbq.oninput = () => { ui.gbQ = gbq.value; document.getElementById('gb-list').innerHTML = gbSchoolList(gbq.value); };
     const srq = document.getElementById('sr-q');
     if (srq) srq.oninput = () => { ui.srQ = srq.value; const sc = mySchool(), schools = OP.schoolRanking(store);
       document.getElementById('sr-hits').innerHTML = srHits(schools, sc); const top = document.querySelector('.sr-top'); if (top) top.hidden = !!srq.value.trim(); };

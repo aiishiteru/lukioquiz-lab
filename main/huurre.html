@@ -12,7 +12,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Eduvia · Huurre (arkisto)</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2092%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22edv1%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%235a2df0%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%238b5cf6%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b98af8%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22edv2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234a22e0%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%237244f5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23b18af7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23edv1)%22%20d%3D%22M2%2082C1%2052%209%2028%2033%2017C50%209%2074%207%20100%200C98%2022%2088%2039%2066%2044C48%2048%2022%2046%202%2082Z%22%2F%3E%3Cpath%20fill%3D%22url(%23edv2)%22%20d%3D%22M2%2092C12%2072%2030%2059%2052%2058C64%2057%2074%2056%2085%2054C81%2072%2070%2085%2052%2085C34%2085%2016%2084%202%2092Z%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2092%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22edv1%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%235b8cf8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2386a8ff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22edv2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231e40af%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%233b6cf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236f95fa%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23edv1)%22%20d%3D%22M2%2082C1%2052%209%2028%2033%2017C50%209%2074%207%20100%200C98%2022%2088%2039%2066%2044C48%2048%2022%2046%202%2082Z%22%2F%3E%3Cpath%20fill%3D%22url(%23edv2)%22%20d%3D%22M2%2092C12%2072%2030%2059%2052%2058C64%2057%2074%2056%2085%2054C81%2072%2070%2085%2052%2085C34%2085%2016%2084%202%2092Z%22%2F%3E%3C%2Fsvg%3E">
 <style>
 /* Eduvia fonts, served from eduvia.fi itself instead of Google Fonts (no visitor IPs go to Google).
    Instrument Serif, Geist and Geist Mono (SIL Open Font License 1.1), latin + latin-ext subsets, downloaded from
@@ -1037,6 +1037,13 @@ button.item-pv:disabled { cursor: default; }
 .mr-v { display: flex; flex-direction: column; align-items: flex-end; min-width: 48px; } .mr-v b { font-variant-numeric: tabular-nums; }
 .school-rank { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .school-rank li { display: flex; gap: 10px; align-items: center; padding: 8px; border-radius: 10px; font-size: 14px; }
+.school-rank li.pick { padding: 0; } .sr-pick { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.sr-pick:hover, .sr-pick:focus-visible { background: var(--accent-soft); } /* guest board: schools open their board (2026-12-14) */
+/* signed in, another school's board: a clear way back to one's own school (2026-12-14) */
+.other-sc { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); background: var(--accent-soft); }
+.other-sc > .ic { color: var(--accent); flex: none; } .other-sc .grow { display: block; min-width: 12em; } .other-sc .grow b { display: inline; }
+@media (max-width: 560px) { .other-sc .btn { width: 100%; justify-content: center; } }
+.gb-pick h2 { margin-bottom: 10px; } .gb-pick .sg-list { margin-top: 10px; max-height: 520px; } .gb-change { margin: -4px 0 0; }
 .school-rank li.me { background: var(--accent-soft); } .school-rank li.gap { justify-content: center; color: var(--muted); padding: 0; }
 .school-rank b { font-variant-numeric: tabular-nums; }
 
@@ -2536,10 +2543,10 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 </head>
 <body>
 <div id="app"></div>
-<script src="../shared/supabase-config.js?v=1c739d6991"></script>
-<script src="../shared/auth.js?v=e575ec14c5"></script>
-<script src="../shared/data.js?v=824b33a9cf"></script>
-<script src="../shared/course-ena-base.js?v=8b2f4e7a02"></script>
+<script src="../shared/supabase-config.js?v=04c16d8ae0"></script>
+<script src="../shared/auth.js?v=5338f1ef73"></script>
+<script src="../shared/data.js?v=072017c51d"></script>
+<script src="../shared/course-ena-base.js?v=4d5c180abb"></script>
 <script src="../shared/course-ena.js?v=4a70d51f3e"></script>
 <script src="../shared/course-enb.js?v=199ca88b3e"></script>
 <script src="../shared/course-gen.js?v=5f0b965304"></script>
@@ -2562,17 +2569,17 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../shared/course-math.js?v=98f1e1793d"></script>
 <script src="../shared/engine.js?v=5ded2df1f1"></script>
 <script src="../shared/ui.js?v=ac57d1bcf0"></script>
-<script src="../shared/ads.js?v=212f006b74"></script>
-<script src="../shared/tour.js?v=334630f9cd"></script>
-<script src="../a/banner-art.js?v=ec32a77b6e"></script>
-<script src="../a/cosmetics.js?v=84eafa3e12"></script>
-<script src="../a/progress.js?v=463739320f"></script>
+<script src="../shared/ads.js?v=ce5e9fe0ad"></script>
+<script src="../shared/tour.js?v=54cc52c36d"></script>
+<script src="../a/banner-art.js?v=c2d19fe2fe"></script>
+<script src="../a/cosmetics.js?v=745998d25e"></script>
+<script src="../a/progress.js?v=c6a549b732"></script>
 <script src="../a/yo-tasks.js?v=4fbf6b8c75"></script>
-<script src="../a/schools-data.js?v=d49ac6de0b"></script>
-<script src="../a/schools.js?v=64b0624f0a"></script>
+<script src="../a/schools-data.js?v=a61951ebdf"></script>
+<script src="../a/schools.js?v=bf6ce89780"></script>
 <script src="../a/mathed.js?v=5d98ac4a54"></script>
 <script src="../a/calc.js?v=1b8fb52c09"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=0d456c0ea1"></script>
+<script src="../a/app.js?v=cd47024c5b"></script>
 </body>
 </html>
