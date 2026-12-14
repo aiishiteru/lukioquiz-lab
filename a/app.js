@@ -122,10 +122,14 @@ function profileCard(o = {}, extra = '') {
   return `<section class="pcard">
     <div class="pc-banner ${ban && ban.anim ? 'anim' : ''} ${ban && ban.ratio ? 'art' : ''}" style="${ban ? `background:${ban.bg}${ban.ratio ? `;aspect-ratio:${ban.ratio}` : ''}${ban.bsz ? `;--bsz:${ban.bsz}` : ''}` : ''}"></div>
     <div class="pc-body">${avatar(96, eq)}
-      <div class="pc-id"><h1 class="pc-name">${nameFx(S().name, eq.effect)}</h1>${titleChip(titleInfo(eq.title), 'lg')}
+      <div class="pc-id"><h1 class="pc-name">${nameFx(S().name, eq.effect)}${myStaff()}</h1>${titleChip(titleInfo(eq.title), 'lg')}
         <p class="muted sm pc-school">${mySchool() ? `${ic('home', 14)}${esc(mySchool().name)}${ic('lock', 12, 'pc-lock')}` : esc(S().city)}${S().grade ? ' · ' + esc(S().grade) : ''}</p><span class="pc-tags">${lvChip(L.level)}${premium() && !CLEAN ? '<span class="pro-badge">PRO</span>' : ''}</span></div>
       <div class="pc-streak" style="--tc:${st.color}"><span class="pc-fire">🔥</span><b>${n}</b><span>päivän putki</span></div>${extra}</div></section>`;
 }
+/* admin shield badge (the Ylläpito button's shield icon) after an admin's nickname (2026-12-14): others' rows from leaderboard().admin, friends and profiles from
+   fr_card().admin (supabase/migrations/20261214120000_admin_wipe_and_staff_badge.sql), my own from OP.ACCOUNT.admin */
+const staffChip = on => on ? `<span class="staff-chip" role="img" title="Eduvian ylläpitäjä" aria-label="Ylläpitäjä">${ic('shield', 14)}</span>` : '';
+const myStaff = () => staffChip(!!(ACC() && ACC().admin));
 /* leaderboard rows: title chip with the same level chip as on the profile under it (2026-12-12) */
 const rowTags = (title, level) => `<span class="row-tags">${titleChip(title, 'sm')}${level ? lvChip(level, 'sm') : ''}</span>`;
 const lvChip = (n, cls = '') => { const r = OP.levelRank(n); return `<span class="lv-chip ${r.anim ? 'anim' : ''} ${cls}" style="--rc:${r.color}">Taso ${n} · ${r.name}</span>`; };
@@ -401,7 +405,7 @@ function duelSeasonBoard() {
   const rows = ranked('duelWins', seasonWins()), me = rows.find(r => r.me), last = ranked('duelLast', seasonWins(true)).slice(0, 3);
   const [y, m] = id.split('-').map(Number), left = Math.max(1, Math.ceil((new Date(y, m, 1) - Date.now()) / 864e5));
   const row = r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td>
-    <td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(30) : rowAvatar(r, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)</b>${rowTags(titleInfo(S().equipped.title), r.level)}` : `<b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}`}</span>${whoClose(r)}${r.me ? '' : rowFlag(r)}</td>
+    <td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(30) : rowAvatar(r, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)${myStaff()}</b>${rowTags(titleInfo(S().equipped.title), r.level)}` : `<b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}`}</span>${whoClose(r)}${r.me ? '' : rowFlag(r)}</td>
     <td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>
     <td class="r"><b>${fmt(r.value)}</b><span class="muted xs ds-unit"> ${r.value === 1 ? 'voitto' : 'voittoa'}</span></td></tr>`;
   return `<section class="card duel-season"><div class="sec-h"><h2>${ic('trophy', 20)}Kausi: ${seasonName(id)}</h2><span class="pill">${left === 1 ? 'Päättyy tänään' : `${left} päivää jäljellä`}</span></div>
@@ -755,7 +759,7 @@ function remoteCos(c, name) {
    keep plain initials */
 const rowCos = r => r.cos ? remoteCos(r.cos, r.name) : null;
 const rowAvatar = (r, size) => { const c = rowCos(r); return c ? avatarRaw(c, size) : pAvatar(r.name, size); };
-const rowName = r => { const c = rowCos(r); return c ? nameFx(r.name, c.effect) : esc(r.name); };
+const rowName = r => { const c = rowCos(r); return (c ? nameFx(r.name, c.effect) : esc(r.name)) + staffChip(r.admin); };
 const rowBanner = r => { const id = r.me ? S().equipped.banner : r.cos && okId(r.cos.banner, 'banner'), b = id && OP.item(id);
   return b ? `<span class="row-ban" aria-hidden="true" style="background:${b.bg}"></span>` : ''; };
 const cleanName = n => String(n || 'Pelaaja').replace(/[\u0000-\u001f]/g, '').trim().slice(0, 16) || 'Pelaaja';
@@ -877,7 +881,7 @@ function frRow(r) {
     : r.rel === 'outgoing' ? `<button class="btn sm ghost" data-act="frRemove" data-n="${n}" ${FR.busy ? 'disabled' : ''}>Peru</button>`
     : r.online ? `<button class="btn sm" data-act="frDuel" data-n="${n}" title="Haasta kaksintaisteluun">${ic('sword', 14)}Haasta</button>` : '';
   return `<li class="fr-row ${r.online ? 'is-on' : ''}"><a href="#" class="fr-who" data-act="openUser" data-n="${n}"><span class="fr-av">${avatarRaw(c, 36)}${r.online ? '<i class="fr-dot" aria-hidden="true"></i>' : ''}</span>
-    <span class="fr-txt"><b>${nameFx(r.nickname, c.effect)}</b><span class="xs ${r.online ? 'fr-on' : 'muted'}">${frStatusTxt(r)}</span></span></a><span class="fr-btns">${btns}</span></li>`;
+    <span class="fr-txt"><b>${nameFx(r.nickname, c.effect)}${staffChip(r.admin)}</b><span class="xs ${r.online ? 'fr-on' : 'muted'}">${frStatusTxt(r)}</span></span></a><span class="fr-btns">${btns}</span></li>`;
 }
 function friendsPanel() {
   if (!FR.open || !frOk()) return '';
@@ -1001,7 +1005,7 @@ function userPage() {
   <section class="pcard up-card">
     <div class="pc-banner ${ban && ban.anim ? 'anim' : ''} ${ban && ban.ratio ? 'art' : ''}" style="${ban ? `background:${ban.bg}${ban.ratio ? `;aspect-ratio:${ban.ratio}` : ''}${ban.bsz ? `;--bsz:${ban.bsz}` : ''}` : ''}"></div>
     <div class="pc-body"><span class="fr-av up-av">${avatarRaw(c, 96)}${d.online ? '<i class="fr-dot lg" aria-hidden="true"></i>' : ''}</span>
-      <div class="pc-id"><h1 class="pc-name">${nameFx(d.nickname, c.effect)}</h1>${titleChip(c.title, 'lg')}
+      <div class="pc-id"><h1 class="pc-name">${nameFx(d.nickname, c.effect)}${staffChip(d.admin)}</h1>${titleChip(c.title, 'lg')}
         <p class="muted sm pc-school">${sc ? `${ic('home', 14)}${esc(sc.name)}` : ''}${joined ? `${sc ? ' · ' : ''}Eduviassa ${esc(joined)} alkaen` : ''}</p>
         <span class="pc-tags">${lvChip(L.level)}${rel === 'friend' ? (d.online ? '<span class="pill ok up-on">Paikalla nyt</span>' : d.today ? '<span class="pill">Paikalla tänään</span>' : '') : ''}</span></div>
       <div class="pc-streak" style="--tc:${st.color}"><span class="pc-fire">🔥</span><b>${d.streak || 0}</b><span>päivän putki</span></div></div>
@@ -1911,7 +1915,7 @@ function board() {
   const wide = scope === 'all' || scope === 'friends', cols = wide ? 4 : 3;
   const schools = OP.schoolRanking(store), mySc = schools.find(r => r.school.id === (sc && sc.id)), oRank = osc && schools.find(r => r.school.id === osc.id);
   const row = r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td>
-    <td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(30) : rowAvatar(r, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)</b>${rowTags(titleInfo(S().equipped.title), r.level)}` : `<b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}`}</span>${whoClose(r)}${rowFlag(r)}</td>
+    <td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(30) : rowAvatar(r, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)${myStaff()}</b>${rowTags(titleInfo(S().equipped.title), r.level)}` : `<b>${rowName(r)}</b>${rowTags((rowCos(r) || {}).title, r.level)}`}</span>${whoClose(r)}${rowFlag(r)}</td>
     ${wide ? `<td class="hide-sm muted sm">${esc((OP.school(r.school) || {}).name || '')}</td>` : ''}
     <td class="r"><b>${metric === 'streak' ? `${fmt(r.value)}🔥` : fmt(r.value)}</b><span class="muted xs"> ${metric === 'streak' ? '' : M.unit}</span></td></tr>`;
   const frEmpty = scope === 'friends' && !nfr;
@@ -1945,7 +1949,7 @@ function board() {
     </aside>
   </div>`;
 }
-const trow = r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td><td><span class="who">${r.me ? avatar(30) : pAvatar(r.name, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)</b>${titleChip(titleInfo(S().equipped.title), 'sm')}` : `<b>${esc(r.name)}</b>${r.title ? `<span class="muted xs">${esc(r.title)}</span>` : ''}`}</span></span></td><td class="hide-sm muted">${esc(r.city)}</td><td class="r"><b>${fmt(r.score)}</b></td></tr>`;
+const trow = r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td><td><span class="who">${r.me ? avatar(30) : pAvatar(r.name, 30)}<span>${r.me ? `<b>${nameFx(r.name, S().equipped.effect)} (sinä)${myStaff()}</b>${titleChip(titleInfo(S().equipped.title), 'sm')}` : `<b>${esc(r.name)}${staffChip(r.admin)}</b>${r.title ? `<span class="muted xs">${esc(r.title)}</span>` : ''}`}</span></span></td><td class="hide-sm muted">${esc(r.city)}</td><td class="r"><b>${fmt(r.score)}</b></td></tr>`;
 const SLOTS = [['title', 'Titteli', 'award'], ['banner', 'Banneri', 'layers'], ['effect', 'Nimitehoste', 'sparkle'], ['color', 'Väri', 'user'], ['frame', 'Kehys', 'target']];
 /* nickname (accounts only): shown everywhere instead of the real name; rules are enforced by the server */
 function nickCard() {
@@ -2132,8 +2136,8 @@ function weekly() {
       ${wf && !FR.list ? `<section class="card"><p class="muted sm">${FR.err ? esc(FR.err) : '<span class="spinner sm"></span> Ladataan kavereita…'}</p></section>`
         : wf && !nfr ? `<section class="card fb-empty">${ic('users', 28)}<h2>Ei vielä kavereita</h2><p class="muted sm">Lisää kavereita, niin näet, miten pärjäät heitä vastaan viikkohaasteessa.</p><button class="btn primary" data-act="frToggle">${ic('plus', 16)}Lisää kaveri</button></section>`
         : `<section class="card flush"><table class="table"><thead><tr><th>#</th><th>${wf ? 'Kaveri' : 'Opiskelija'}</th><th class="hide-sm">Kaupunki</th><th class="r">Oikein</th></tr></thead><tbody>
-        ${trows.slice(0, cap).map(r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td><td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(28) : rowAvatar(r, 28)}<span><b>${r.me ? nameFx(r.name, S().equipped.effect) : rowName(r)}</b>${rowTags(r.me ? titleInfo(S().equipped.title) : (rowCos(r) || {}).title, r.me ? lv().level : r.level)}</span>${whoClose(r)}</td><td class="hide-sm muted">${esc(r.city || '')}</td><td class="r"><b>${r.value}</b></td></tr>`).join('')}
-        ${tme.rank > cap ? `<tr class="gap"><td colspan="4">…</td></tr><tr class="me"><td class="rk">${tme.rank}</td><td><span class="who">${avatar(28)}<b>${nameFx(me.name, S().equipped.effect)}</b></span></td><td class="hide-sm muted">${esc(me.city)}</td><td class="r"><b>${me.value}</b></td></tr>` : ''}</tbody></table></section>`}
+        ${trows.slice(0, cap).map(r => `<tr class="${r.me ? 'me' : ''}"><td class="rk ${r.rank <= 3 ? 'top' + r.rank : ''}">${r.rank}</td><td class="has-ban">${rowBanner(r)}${whoOpen(r)}${r.me ? avatar(28) : rowAvatar(r, 28)}<span><b>${r.me ? nameFx(r.name, S().equipped.effect) + myStaff() : rowName(r)}</b>${rowTags(r.me ? titleInfo(S().equipped.title) : (rowCos(r) || {}).title, r.me ? lv().level : r.level)}</span>${whoClose(r)}</td><td class="hide-sm muted">${esc(r.city || '')}</td><td class="r"><b>${r.value}</b></td></tr>`).join('')}
+        ${tme.rank > cap ? `<tr class="gap"><td colspan="4">…</td></tr><tr class="me"><td class="rk">${tme.rank}</td><td><span class="who">${avatar(28)}<b>${nameFx(me.name, S().equipped.effect)}${myStaff()}</b></span></td><td class="hide-sm muted">${esc(me.city)}</td><td class="r"><b>${me.value}</b></td></tr>` : ''}</tbody></table></section>`}
     </div>
     <aside class="stack">
       ${OP.WEEKLY.past.length ? `<section class="card"><h2>Aiemmat viikot</h2>${OP.WEEKLY.past.map(w => { const got = (S().ext.earned || []).includes('weekly:' + w.id), on = S().equipped.title === 'weekly:' + w.id, canClaim = w.server ? !!w.title && !w.claimed && !w.review : !got;

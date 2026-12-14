@@ -133,12 +133,17 @@ const push = async () => {
 if (typeof addEventListener === 'function') addEventListener('online', () => { if (session && syncStore && syncInfo().dirty) push().catch(() => {}); });
 const schedulePush = () => { clearTimeout(pushTimer); pushTimer = setTimeout(() => push().catch(() => {}), 2500); };
 
-const GRANT_TXT = { coins: 'kolikkoa', xp: 'XP', hint: 'vihjettä', freeze: 'putkisuojaa', reset_week: 'viikon pisteet nollattu', reset_all: 'pisteet nollattu', streak: 'päivän putki' };
+const GRANT_TXT = { coins: 'kolikkoa', xp: 'XP', hint: 'vihjettä', freeze: 'putkisuojaa', reset_week: 'viikon pisteet nollattu', reset_all: 'pisteet nollattu', streak: 'päivän putki', reset_full: 'edistymisesi nollattiin, aloitat alusta' };
 const applyGrants = async (store) => {
-  const s = store.s, seen = (s.ext && s.ext.grantSeen) || 0;
+  const seen = (store.s.ext && store.s.ext.grantSeen) || 0;
   const list = await rest('grants?select=id,kind,amount,note,created_at&id=gt.' + seen + '&order=id.asc&limit=500');
   if (!list || !list.length) return [];
-  list.forEach(g => {
+  /* "Aloita alusta" on the admin page (public.admin_wipe_user, 2026-12-14): the server emptied the saved progress and deleted
+     the older grants; this device starts from a fresh account state too, and only grants after the reset still apply */
+  const wipe = list.map(g => g.kind).lastIndexOf('reset_full');
+  if (wipe >= 0) { store.reset(); store.s.ext = store.s.ext || {}; }
+  const s = store.s;
+  list.slice(wipe + 1).forEach(g => {
     const n = g.amount | 0;
     if (g.kind === 'coins') s.coins = Math.max(0, (s.coins || 0) + n);
     else if (g.kind === 'xp') s.xp = Math.max(0, (s.xp || 0) + n);

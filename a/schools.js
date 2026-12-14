@@ -79,6 +79,7 @@ OP.loadBoards = (force) => {
         tasksWeek: r.tasks_week || 0, tasksAll: r.tasks_all || 0, streak: r.streak || 0, scoreWeek: r.score_week || 0, scoreAll: r.score_all || 0,
         challenge: r.challenge_week || 0,
         duelWins: r.duel_wins || 0, duelLast: r.duel_last || 0, /* monthly duel season (20261214100000_duel_seasons.sql) */
+        admin: !!r.admin, /* YLLÄPITO badge (20261214120000_admin_wipe_and_staff_badge.sql) */
         /* equipped cosmetics (catalog ids, 20261209090000_leaderboard_cosmetics.sql); missing before that migration runs */
         cos: r.cos && typeof r.cos === 'object' ? Object.assign({}, r.cos, { streak: r.streak || 0 }) : null };
     });
