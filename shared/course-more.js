@@ -1703,5 +1703,1358 @@ M('ENB39', 3, [
   Q('A notice says: "The pool is closed for cleaning until 3 p.m." When can you swim?', ['after 3 p.m.', 'before 3 p.m., while the cleaners are still working in the pool', 'not today', 'only in the morning'], 2, 'Until 3 p.m. = kello 15 asti. Sen jälkeen allas aukeaa.')
 ]);
 
+/* ---------- Historia (2. erä) ---------- */
+M('HI1', 1, [
+  Q('Mitä historiantutkimuksessa tarkoitetaan aikalaislähteellä?', ['lähdettä, joka on syntynyt tutkittavien tapahtumien aikaan', 'myöhemmin kirjoitettua tutkimusta tapahtumista', 'lähdettä, jonka on laatinut ammattihistorioitsija', 'arkeologista löytöä, jonka ikä on määritetty radiohiilellä'], 1, 'Aikalaislähde on peräisin samalta ajalta kuin tapahtumat. Se ei silti ole automaattisesti luotettava, vaan sitä arvioidaan lähdekritiikillä.'),
+  Q('Miksi historiankirjoitus muuttuu, vaikka menneisyys ei muutu?', ['uudet lähteet, menetelmät ja kysymykset tuottavat uusia tulkintoja', 'vanhat tutkimukset hävitetään säännöllisesti arkistoista', 'historian tapahtumien päivämäärät tarkentuvat joka vuosikymmen', 'valtio päättää vaalien jälkeen, mitkä tulkinnat menneisyydestä opetetaan kouluissa'], 2, 'Historia on tulkintaa. Kun löytyy uusia lähteitä ja tutkijat kysyvät uusia kysymyksiä, käsitys menneisyydestä tarkentuu ja muuttuu.')
+]);
+M('HI1', 2, [
+  Q('Miksi maanviljelyn omaksuminen lisäsi väestöä?', ['samalta alalta saatiin enemmän ravintoa kuin keräilemällä', 'viljaravinto oli monipuolisempaa kuin metsästäjien ravinto', 'tartuntataudit vähenivät, kun ihmiset asettuivat aloilleen', 'työtä tarvittiin vähemmän kuin metsästyksessä ja keräilyssä'], 2, 'Viljelyllä samalta maa-alalta voitiin ruokkia moninkertaisesti enemmän ihmisiä. Ravinto tosin yksipuolistui ja taudit lisääntyivät tiiviissä asutuksessa.'),
+  Q('Mihin varhaisten jokilaaksokulttuurien kastelujärjestelmät johtivat yhteiskunnassa?', ['tarvittiin organisointia, mikä vahvisti keskushallintoa', 'yksittäiset perheet irtautuivat kylien yhteisöistä', 'paimentolaisuus yleistyi jokien varsilla', 'kaupankäynti naapurikansojen kanssa lakkasi, koska omaa ruokaa oli riittävästi'], 2, 'Laajat kastelukanavat vaativat työn johtamista ja vesivarojen jakamista. Tämä vahvisti hallitsijoiden ja virkamiesten asemaa esimerkiksi Mesopotamiassa ja Egyptissä.')
+]);
+M('HI1', 3, [
+  Q('Mikä oli Silkkitien merkitys antiikin ja keskiajan maailmalle?', ['se yhdisti Kiinan, Keski-Aasian ja Välimeren kaupan ja kulttuurit', 'se oli Rooman valtakunnan rakentama sotilastie Kiinaan', 'sitä pitkin kulki pääasiassa orjakauppa Afrikasta Eurooppaan ja Lähi-itään', 'se oli meritie Intiasta Arabian niemimaan ympäri'], 1, 'Silkkitie oli kauppareittien verkosto. Sitä pitkin liikkuivat silkin ja mausteiden lisäksi uskonnot, keksinnöt ja myös taudit.')
+]);
+M('HI1', 4, [
+  Q('Mitä Tordesillasin sopimuksella (1494) sovittiin?', ['uudet alueet jaettiin Espanjan ja Portugalin kesken', 'Espanja luovutti Pohjois-Amerikan siirtomaansa Englannille ja Ranskalle', 'orjakauppa kiellettiin Atlantilla', 'Portugali sai yksinoikeuden Kiinan kauppaan'], 2, 'Paavin välityksellä vedettiin raja, jonka länsipuoli kuului Espanjalle ja itäpuoli Portugalille. Siksi Brasiliassa puhutaan portugalia.'),
+  Q('Mikä seuraus Euroopan ja Amerikan kohtaamisella oli Amerikan alkuperäisväestölle?', ['väestö romahti etenkin eurooppalaisten tuomien tautien vuoksi', 'väestö kasvoi uusien viljelykasvien ansiosta', 'alkuperäiskansat saivat eurooppalaisten valtioiden kansalaisuuden', 'alkuperäiskansojen kielet syrjäyttivät espanjan'], 1, 'Isorokko, tuhkarokko ja influenssa tappoivat suuren osan väestöstä, koska heillä ei ollut niille vastustuskykyä. Lisäksi väkivalta ja pakkotyö tuhosivat yhteisöjä.')
+]);
+M('HI1', 5, [
+  Q('Mitä ludiitit vastustivat 1800-luvun alun Englannissa?', ['koneita, jotka veivät käsityöläisten työpaikat', 'naisten äänioikeutta', 'rautateiden rakentamista maaseudun peltojen halki', 'kirkon valtaa koulutuksessa'], 2, 'Ludiitit olivat tekstiilityöläisiä, jotka rikkoivat kutomakoneita. Sana tarkoittaa nykyään yleisemmin uutta tekniikkaa vastustavaa.')
+]);
+M('HI1', 6, [
+  Q('Mitä Bretton Woodsin järjestelmä (1944) tarkoitti maailmantaloudelle?', ['kiinteitä valuuttakursseja, joiden ankkurina oli dollari', 'kaikkien tullien ja kaupan esteiden poistamista Euroopan maiden välillä', 'yhteisen valuutan käyttöönottoa länsimaissa', 'kultakannan lopullista hylkäämistä'], 3, 'Valuutat sidottiin dollariin ja dollari kultaan. Samalla perustettiin Kansainvälinen valuuttarahasto ja Maailmanpankki. Järjestelmä purkautui 1970-luvun alussa.')
+]);
+M('HI2', 1, [
+  Q('Mitä tarkoitetaan valtatasapainolla kansainvälisessä politiikassa?', ['mikään valtio tai liittouma ei pääse ylivoimaiseksi', 'kaikilla valtioilla on yhtä suuri armeija', 'suurvallat päättävät asiat yksimielisesti', 'pienet valtiot ovat aina puolueettomia'], 2, 'Valtatasapainossa valtiot liittoutuvat niin, että yksikään ei voi hallita muita. Ajatus ohjasi Euroopan politiikkaa Wienin kongressista lähtien.'),
+  Q('Mikä on realismin keskeinen ajatus kansainvälisessä politiikassa?', ['valtiot tavoittelevat omaa turvallisuuttaan ja valtaansa', 'kansainväliset järjestöt ja niiden sopimukset ohjaavat valtioiden toimintaa', 'kauppa tekee sodat mahdottomiksi', 'yhteiset arvot ratkaisevat valtioiden päätökset'], 2, 'Realismin mukaan maailmassa ei ole valtioiden yläpuolista valtaa, joten valtiot huolehtivat itse turvallisuudestaan. Liberalismi taas korostaa yhteistyötä ja instituutioita.')
+]);
+M('HI2', 3, [
+  Q('Mikä oli Kansainliiton keskeinen heikkous?', ['Yhdysvallat ei liittynyt, eikä liitolla ollut omaa sotavoimaa', 'se kielsi jäseniltään kaikki asevoimat', 'siihen kuului vain voittajavaltioita', 'sen päätökset tehtiin yksinkertaisella enemmistöllä ilman suurvaltojen veto-oikeutta'], 2, 'Kansainliitto perustettiin 1920 rauhan turvaamiseksi. Ilman Yhdysvaltoja ja tehokkaita pakotteita se ei pystynyt estämään Japanin, Italian ja Saksan hyökkäyksiä.'),
+  Q('Mikä käynnisti vuoden 1929 suuren laman?', ['New Yorkin pörssiromahdus', 'ensimmäisen maailmansodan sotakorvausten maksun loppuminen', 'Saksan inflaatio vuonna 1923', 'Neuvostoliiton viljavienti länteen'], 1, 'Lokakuun 1929 pörssiromahdus aloitti pankkikriisien ja työttömyyden kierteen. Lama levisi lainojen ja kaupan kautta lähes koko maailmaan.')
+]);
+M('HI2', 4, [
+  Q('Mikä oli Molotov–Ribbentrop-sopimuksen salaisen lisäpöytäkirjan sisältö?', ['Itä-Euroopan jako Saksan ja Neuvostoliiton etupiireihin', 'Saksan ja Neuvostoliiton yhteinen hyökkäys Britanniaan ja sen siirtomaihin', 'Puolan itsenäisyyden takaaminen', 'juutalaisten siirtäminen Neuvostoliittoon'], 2, 'Elokuun 1939 hyökkäämättömyyssopimuksen salaisessa pöytäkirjassa muun muassa Suomi, Baltian maat ja Itä-Puola merkittiin Neuvostoliiton etupiiriin.')
+]);
+M('HI2', 6, [
+  Q('Mitä Intian ja Pakistanin itsenäistyminen 1947 aiheutti?', ['suuren väestönsiirron ja väkivallan uskontoryhmien välillä', 'Intian liittymisen Neuvostoliiton liittolaiseksi', 'Britannian siirtomaavallan jatkumisen Pakistanissa vielä vuosikymmeniä', 'kastijärjestelmän lakkauttamisen'], 2, 'Jako uskonnon perusteella pakotti miljoonat hindut, muslimit ja sikhit pakenemaan. Väkivallassa kuoli satojatuhansia ihmisiä.')
+]);
+M('HI3', 1, [
+  Q('Miksi vuoden 1863 valtiopäivät olivat merkittävät?', ['valtiopäivät kokoontuivat ensimmäistä kertaa yli 50 vuoteen', 'niissä säädettiin yleinen äänioikeus', 'niissä Suomi julistautui itsenäiseksi', 'niissä lakkautettiin säätyjärjestelmä ja perustettiin yksikamarinen eduskunta'], 2, 'Aleksanteri II kutsui valtiopäivät koolle 1863. Sen jälkeen ne kokoontuivat säännöllisesti, ja lainsäädäntöä uudistettiin laajasti.'),
+  Q('Mikä seuraus oli kunnallishallinnon erottamisella seurakunnista 1860-luvulla?', ['maalaiskunnat ja kaupungit saivat omat päätöselimensä', 'kirkko menetti oikeuden pitää väestökirjanpitoa ja vihkiä avioliittoja', 'kunnat alkoivat maksaa pappien palkat', 'kirkollisvero lakkautettiin'], 3, 'Kunnallisasetukset (maalaiskunnat 1865, kaupungit 1873) loivat paikallisen itsehallinnon, joka oli erillään seurakunnan hallinnosta.')
+]);
+M('HI3', 2, [
+  Q('Miten Neuvosto-Venäjä suhtautui Suomen itsenäisyysjulistukseen?', ['kansankomissaarien neuvosto tunnusti itsenäisyyden 31.12.1917', 'se kieltäytyi tunnustamasta itsenäisyyttä vuoteen 1920 asti', 'se tunnusti itsenäisyyden vasta Tarton rauhassa', 'se tunnusti vain Suomen punaisen hallituksen'], 2, 'Leninin johtama kansankomissaarien neuvosto tunnusti itsenäisyyden vuodenvaihteessa. Pian sen jälkeen tunnustuksen antoivat mm. Ranska, Ruotsi ja Saksa.'),
+  Q('Mikä oli sisällissodan jälkeisten vankileirien suurin kuolinsyy?', ['nälkä ja taudit', 'teloitukset taisteluiden aikana', 'pakkotyö Venäjällä', 'pakomatkalla sattuneet onnettomuudet'], 2, 'Vankileireillä kuoli vuonna 1918 noin 12 000 ihmistä, useimmat aliravitsemukseen ja tauteihin kuten espanjantautiin ja lavantautiin.')
+]);
+M('HI3', 3, [
+  Q('Mitä Tarton rauhassa 1920 sovittiin?', ['Suomen ja Neuvosto-Venäjän rajasta; Petsamo liitettiin Suomeen', 'Itä-Karjalan liittämisestä Suomeen', 'Suomen ja Ruotsin rajasta Ahvenanmaalla ja Tornionjoella', 'Suomen liittymisestä Kansainliittoon'], 2, 'Tarton rauha vahvisti itärajan. Suomi sai Petsamon ja jäämerelle pääsyn, mutta luopui Repolan ja Porajärven pitäjistä.'),
+  Q('Mitä kieltolaki (1919–1932) Suomessa kielsi?', ['alkoholijuomien valmistuksen ja myynnin', 'tupakan myynnin ja mainonnan alle 18-vuotiaille', 'työskentelyn sunnuntaisin', 'kommunistisen puolueen toiminnan'], 1, 'Kieltolaki lisäsi salakuljetusta ja trokausta. Se kumottiin kansanäänestyksen jälkeen, ja Alko perustettiin 1932.')
+]);
+M('HI3', 4, [
+  Q('Miksi Suomi hakeutui Saksan rinnalle ennen jatkosotaa?', ['se pelkäsi uutta Neuvostoliiton hyökkäystä ja halusi tukea', 'Saksa uhkasi miehittää Suomen', 'Suomen eduskunta oli natsienemmistöinen', 'Britannia vaati Suomea liittymään Saksan puolelle sotaan'], 2, 'Välirauhan aikana Neuvostoliiton painostus jatkui. Saksa näytti ainoalta tukijalta, ja saksalaisjoukkojen kauttakulku sovittiin 1940.'),
+  Q('Mitä Lapin sota (1944–1945) oli?', ['Suomen sotaa saksalaisjoukkojen karkottamiseksi Lapista', 'Neuvostoliiton hyökkäystä Pohjois-Suomeen Petsamon kautta', 'Ruotsin ja Suomen rajakiistaa', 'Norjan vastarintaliikkeen sotaa Suomessa'], 1, 'Välirauhan ehtojen mukaan Suomen piti ajaa saksalaiset maasta. Vetäytyessään saksalaiset polttivat suuren osan Lapin rakennuksista.')
+]);
+M('HI3', 5, [
+  Q('Mitä YYA-sopimus (1948) velvoitti Suomea tekemään?', ['puolustamaan aluettaan, jos Saksa tai sen liittolainen hyökkää sen kautta', 'liittymään Varsovan liittoon', 'sijoittamaan pysyvästi Neuvostoliiton joukkoja ja tukikohtia maahan', 'luopumaan omasta armeijasta'], 2, 'Ystävyys-, yhteistoiminta- ja avunantosopimus sitoi Suomen torjumaan hyökkäyksen Neuvostoliittoa vastaan Suomen alueen kautta, tarvittaessa Neuvostoliiton avulla.'),
+  Q('Mitä yöpakkasilla (1958) tarkoitetaan?', ['Neuvostoliiton painostusta, joka kaatoi Fagerholmin hallituksen', 'kovaa talvea, joka aiheutti nälänhädän', 'Suomen ja Ruotsin välistä kauppakiistaa', 'presidentti Kekkosen virkakauden jatkamista eduskunnan säätämällä poikkeuslailla'], 2, 'Neuvostoliitto vastusti hallitusta, johon kuului sen vastustamia poliitikkoja. Se jäädytti kaupan ja kutsui lähettiläänsä pois, ja hallitus erosi.')
+]);
+M('HI3', 6, [
+  Q('Mitä 1990-luvun alun lama aiheutti Suomessa?', ['suurtyöttömyyden ja pankkikriisin', 'markan liittämisen dollariin', 'Suomen eron EFTAsta ilman korvaavaa sopimusta', 'hyvinvointipalvelujen lakkauttamisen kokonaan'], 1, 'Neuvostokaupan romahdus, velkaantuminen ja korkea korko johtivat laajaan työttömyyteen. Valtio tuki pankkeja miljardeilla.'),
+  Q('Miksi peruskoulu-uudistus (1970-luku) oli tärkeä?', ['se antoi kaikille saman pohjakoulutuksen asuinpaikasta riippumatta', 'se lakkautti lukiot ja ammattikoulut ja pidensi oppivelvollisuutta', 'se teki yliopisto-opinnoista pakollisia', 'se siirsi koulut kirkon hallintaan'], 2, 'Peruskoulu korvasi kansakoulun ja oppikoulun rinnakkaisjärjestelmän. Uudistuksen tavoite oli koulutuksellinen tasa-arvo.')
+]);
+M('HI4', 1, [
+  Q('Mikä oli Ateenan demokratian keskeinen rajoitus?', ['naiset, orjat ja muukalaiset eivät saaneet osallistua', 'vain ylimystö sai äänestää', 'kokous kokoontui vain sodan aikana', 'kansankokouksen päätökset vahvisti aina Ateenan kuningas'], 1, 'Ateenan suora demokratia koski vain täysivaltaisia miespuolisia kansalaisia. Suuri osa väestöstä jäi päätöksenteon ulkopuolelle.')
+]);
+M('HI4', 2, [
+  Q('Mikä oli Rooman tasavallan senaatin asema?', ['ylimystön neuvosto, jolla oli suuri vaikutusvalta politiikkaan', 'kansan suoraan valitsema lakia säätävä kokous', 'keisarin henkivartiokunta', 'pappien kokous, joka valitsi ylipapin ja päätti uskonnollisista juhlista'], 2, 'Senaatti koostui entisistä virkamiehistä ja ylimystöstä. Se ohjasi ulkopolitiikkaa ja raha-asioita, vaikka virallisesti se antoi vain neuvoja.'),
+  Q('Mitä Milanon ediktillä vuonna 313 säädettiin?', ['kristityt saivat harjoittaa uskontoaan vapaasti', 'kristinuskosta tuli Rooman ainoa sallittu uskonto', 'Rooma jaettiin itäiseen ja läntiseen osaan', 'pakanalliset temppelit suljettiin'], 2, 'Keisari Konstantinus salli kristinuskon. Valtionuskonnoksi siitä tuli vasta Theodosiuksen aikana 380-luvulla.')
+]);
+M('HI4', 3, [
+  Q('Mikä oli luostareiden merkitys keskiajan kulttuurille?', ['ne säilyttivät ja kopioivat antiikin ja kirkon tekstejä', 'ne olivat kuninkaiden sotilastukikohtia', 'ne ylläpitivät kaupankäyntiä rahoittavia pankkeja ja rahanvaihtoa', 'ne kielsivät kaiken kirjallisen työn'], 1, 'Munkit kopioivat käsikirjoituksia, pitivät kouluja ja kehittivät maataloutta. Ilman luostareita moni antiikin teksti olisi kadonnut.'),
+  Q('Miksi Bagdadin Viisauden talo oli tärkeä?', ['siellä käännettiin ja kehitettiin kreikkalaista tiedettä arabiaksi', 'se oli abbasidikalifien sotilaskoulu', 'se oli islamin pyhin moskeija', 'se oli ristiretkeläisten Jerusalemiin perustama kirjasto'], 2, 'Abbasidiajan Bagdadissa käännettiin kreikkalaisia, persialaisia ja intialaisia teoksia. Myöhemmin tieto siirtyi arabian kautta Eurooppaan.')
+]);
+M('HI4', 5, [
+  Q('Mikä on romantiikan tyypillinen piirre 1800-luvun taiteessa?', ['tunteiden, luonnon ja kansallisen menneisyyden korostaminen', 'järjen ja tarkan symmetrian ihannointi', 'arkisen työläiselämän ja kaupunkien valokuvamainen kuvaus', 'antiikin sääntöjen tarkka noudattaminen'], 2, 'Romantiikka reagoi valistuksen järkeisuskoon. Se ihannoi tunteita, luontoa ja kansanperinnettä, mikä tuki myös kansallisuusaatetta.')
+]);
+M('HI4', 6, [
+  Q('Mikä oli ekspressionismin tavoite taiteessa?', ['ilmaista sisäisiä tunteita vääristämällä muotoja ja värejä', 'jäljentää luontoa mahdollisimman tarkasti', 'kuvata valon ja värien vaihtelua ulkona nopeasti maalaamalla', 'palata keskiajan uskonnolliseen taiteeseen'], 2, 'Ekspressionismi, esimerkiksi Munchin Huuto, korosti tunnetta todellisuuden kuvaamisen sijaan.'),
+  Q('Mitä postmodernismi kyseenalaistaa?', ['yhden kaikenkattavan totuuden ja suuret kertomukset', 'tieteellisen tutkimuksen julkisen rahoituksen ja yliopistojen aseman', 'demokratian ja vaalit', 'taiteen yksityisen omistuksen'], 3, 'Postmodernismi korostaa näkökulmien moninaisuutta ja leikittelee tyyleillä. Se epäilee "suuria kertomuksia", kuten ajatusta jatkuvasta edistyksestä.')
+]);
+M('HI5', 1, [
+  Q('Miksi Suomen kivikautiset asuinpaikat sijaitsevat nykyään usein kaukana rannasta?', ['maankohoaminen on nostanut muinaiset rannat ylemmäs', 'kivikauden ihmiset välttelivät vesistöjä', 'merenpinta on noussut jääkauden jälkeen', 'asuinpaikat siirrettiin myöhemmin sisämaahan tulvien vuoksi'], 2, 'Jääkauden jälkeen maa on kohonnut, ja muinaiset rantaviivat ovat nyt kymmeniä metrejä merenpinnan yläpuolella. Siksi rannan korkeus auttaa ajoittamaan asuinpaikkoja.'),
+  Q('Mistä Suomen pronssikauden rannikkoasutuksen tunnistaa maisemassa?', ['rannikon röykkiöhaudoista eli hiidenkiukaista', 'kalliomaalauksista sisävesien rannoilla', 'jatulintarhoista eli rantakallioille kootuista kivilabyrinteistä', 'linnavuorten puulinnoista'], 2, 'Pronssikaudella rannikon ylimpiin kohtiin koottiin kivistä hautaröykkiöitä. Esimerkiksi Sammallahdenmäki on maailmanperintökohde.')
+]);
+M('HI5', 2, [
+  Q('Mikä oli Turun tuomiokirkon merkitys keskiajan Suomessa?', ['piispanistuin ja hengellisen hallinnon keskus', 'Ruotsin kuninkaan asuinlinna', 'Hansa-liiton kauppakonttori', 'Novgorodin kauppiaiden tulliasema ja varasto'], 1, 'Turku oli piispan istuin 1200-luvulta lähtien. Kirkko oli tärkeä hallinnon, koulutuksen ja kulttuurin keskus.'),
+  Q('Mitä maaoikeus ja kaupunkioikeus olivat?', ['Ruotsin valtakunnan yhteisiä lakikokoelmia 1300-luvulta', 'kirkon asettamia veroja', 'Novgorodin hallinnon lakeja Karjalassa', 'kuninkaan henkilökohtaisia maalahjoituksia aatelille ja luostareille'], 3, 'Maunu Eerikinpojan maanlaki (n. 1350) ja kaupunkilaki yhtenäistivät oikeudenkäyttöä koko valtakunnassa, myös Suomessa.')
+]);
+M('HI5', 4, [
+  Q('Miksi Turun akatemia perustettiin 1640?', ['kouluttamaan pappeja ja virkamiehiä valtakunnan tarpeisiin', 'kouluttamaan upseereita ja insinöörejä Venäjää vastaan käytävään sotaan', 'kääntämään Raamattua suomeksi', 'tutkimaan Lapin luonnonvaroja'], 2, 'Suurvalta tarvitsi koulutettuja virkamiehiä ja pappeja. Akatemia on Helsingin yliopiston edeltäjä.'),
+  Q('Mitä isoviha tarkoittaa?', ['Venäjän miehitystä Suomessa suuren Pohjan sodan aikana', 'nälkävuosia 1690-luvulla', 'ruttoepidemiaa Turussa', 'Ruotsin ja Tanskan välistä sotaa Suomen rannikolla'], 1, 'Vuosina 1713–1721 Venäjä miehitti Suomen. Väkivalta, vangitseminen ja pako jättivät pitkät jäljet, erityisesti Pohjanmaalle.')
+]);
+M('HI5', 5, [
+  Q('Mitä Anjalan liitto (1788) tavoitteli?', ['upseerit vastustivat Kustaa III:n sotaa ja halusivat rauhaa Venäjän kanssa', 'talonpojat vaativat lisää edustusta valtiopäiville', 'porvaristo vaati Turun tekemistä koko valtakunnan pääkaupungiksi ja kauppavapautta', 'papisto vastusti uskonnonvapautta'], 3, 'Suomalaiset upseerit lähettivät keisarinnalle kirjeen rauhan puolesta. Kuningas käytti tapausta vahvistaakseen omaa valtaansa.'),
+  Q('Miksi Haminan rauha (1809) oli Suomen historian käännekohta?', ['Ruotsi luovutti Suomen Venäjälle', 'Suomi itsenäistyi Ruotsista', 'Venäjä palautti Viipurin Ruotsille', 'Ruotsi ja Venäjä jakoivat Lapin'], 1, 'Suomen sodan päätteeksi Suomi siirtyi Venäjän yhteyteen. Jo Porvoon valtiopäivillä samana vuonna Suomesta tuli autonominen suuriruhtinaskunta.')
+]);
+M('HI5', 6, [
+  Q('Miksi Helsinki tehtiin pääkaupungiksi 1812?', ['se oli lähempänä Pietaria ja kauempana Ruotsin vaikutuksesta', 'Turku oli tuhoutunut Suomen sodan taisteluissa lähes kokonaan', 'Helsingissä oli Suomen ainoa satama', 'keisari halusi asua Viaporissa'], 2, 'Keisari halusi pääkaupungin lähemmäs Pietaria. Turun palo 1827 siirsi myös yliopiston Helsinkiin.'),
+  Q('Mitä J. V. Snellmanin toiminta tavoitteli?', ['suomen kielen nostamista sivistyksen ja hallinnon kieleksi', 'Suomen liittämistä takaisin Ruotsiin', 'venäjän kielen nostamista hallinnon ja koulujen kieleksi', 'kirkon ja valtion erottamista'], 1, 'Snellman korosti kansallista kieltä ja sivistystä. Vuoden 1863 kieliasetus aloitti suomen kielen siirtymisen viralliseksi kieleksi.')
+]);
+M('HI6', 2, [
+  Q('Mikä on konfutselaisuuden keskeinen ajatus?', ['yhteiskunnan harmonia, perhesuhteet ja vanhempien kunnioitus', 'jälleensyntymän kierteestä vapautuminen', 'yhden jumalan palvonta ja profeetan opetusten tarkka seuraaminen', 'kastijärjestelmän ylläpitäminen'], 2, 'Kungfutsen opetus korosti hierarkkisia suhteita, kuten vanhemman ja lapsen tai hallitsijan ja alamaisen, sekä sivistystä ja virkakoulutusta.')
+]);
+M('HI6', 3, [
+  Q('Miksi Jerusalem on monelle uskonnolle tärkeä?', ['se on pyhä kaupunki juutalaisille, kristityille ja muslimeille', 'se on islamin ainoa pyhä kaupunki', 'se oli Rooman valtakunnan itäisen osan pääkaupunki', 'se on hindulaisuuden syntypaikka'], 1, 'Jerusalemissa ovat Länsimuuri, Pyhän haudan kirkko ja Kalliomoskeija. Kaupungin asema on yhä kiistelty.'),
+  Q('Mitä Ottomaanien valtakunnan millet-järjestelmä tarkoitti?', ['uskonnolliset yhteisöt saivat hoitaa omia asioitaan', 'kaikki alamaiset pakotettiin kääntymään islamiin', 'valtakunta jaettiin kieliryhmien mukaisiin osavaltioihin', 'ulkomaalaiset kauppiaat saivat verovapauden'], 3, 'Kristityt ja juutalaiset muodostivat omia yhteisöjään, joilla oli oma johto ja oikeus esimerkiksi avioliittoasioissa, kunhan ne maksoivat veroa.')
+]);
+M('HI6', 4, [
+  Q('Mikä oli Malin kuningaskunnan vaurauden perusta keskiajalla?', ['kulta- ja suolakauppa Saharan poikki', 'orjakauppa Atlantin yli', 'öljyn vienti Eurooppaan', 'puuvillaviljely ja sen vienti Niilin laaksosta'], 2, 'Mansa Musan aikana 1300-luvulla Mali oli tunnettu kullastaan. Timbuktusta tuli kaupan ja islamilaisen oppineisuuden keskus.')
+]);
+M('HI6', 5, [
+  Q('Mistä inkojen valtakunta tunnetaan?', ['laajasta tieverkosta ja solmunarukirjanpidosta (quipu)', 'kuvakirjoituksesta ja kalenterista, jonka väitettiin päättyvän 2012', 'Tenochtitlánin saarikaupungista', 'rautatyökaluista ja hevosarmeijasta'], 2, 'Inkat hallitsivat Andeilla teillä, varastoilla ja quipu-naruilla. Tenochtitlán oli atsteekkien kaupunki.')
+]);
+M('HI6', 6, [
+  Q('Mikä on inuiittien perinteinen elinkeino?', ['merinisäkkäiden ja karibun metsästys sekä kalastus', 'poronhoito ja maanviljely', 'riisinviljely ja karjanhoito', 'kaupankäynti turkiksilla eurooppalaisten kauppiaiden kanssa'], 1, 'Arktinen ympäristö ei salli viljelyä, joten inuiitit elivät hylkeen-, valaan- ja karibunpyynnistä. Poronhoito on saamelaisten perinteinen elinkeino.')
+]);
+M('HI7', 1, [
+  Q('Miksi kaupungistuminen kiihtyi 1800-luvulla Euroopassa?', ['tehtaat tarjosivat työtä ja maaseudulla oli liikaväestöä', 'maaseudulla kiellettiin asuminen', 'kaupungeissa ei ollut tauteja', 'valtio maksoi kaupunkiin muuttajille palkkion ja asunnon'], 1, 'Maatalous ei elättänyt kasvavaa väestöä, ja teollisuus tarvitsi työvoimaa. Kaupungeissa asumisolot olivat aluksi kurjat.')
+]);
+M('HI7', 2, [
+  Q('Mikä yhdistää Wienin kongressia (1815) ja YK:n perustamista (1945)?', ['suursodan jälkeen pyrittiin luomaan pysyvä rauhanjärjestys', 'molemmat jakoivat Afrikan siirtomaat', 'molemmat kielsivät ydinaseet', 'molemmissa Venäjä jätettiin kokonaan neuvottelujen ulkopuolelle'], 2, 'Napoleonin sotien ja toisen maailmansodan jälkeen voittajat rakensivat järjestelmän, jolla sodat pyrittiin estämään.'),
+  Q('Mikä päätti kylmän sodan?', ['Itä-Euroopan kommunististen hallintojen kaatuminen ja Neuvostoliiton hajoaminen', 'Yhdysvaltojen tappio Vietnamissa', 'Kuuban ohjuskriisin ratkeaminen', 'Kiinan liittyminen NATOon'], 1, 'Berliinin muuri murtui 1989 ja Neuvostoliitto hajosi 1991. Kahden suurvallan vastakkainasettelu päättyi.')
+]);
+M('HI7', 3, [
+  Q('Miten Suomen ulkopoliittinen asema muuttui 1990-luvulla?', ['Suomi liittyi Euroopan unioniin 1995', 'Suomi liittyi NATOon 1992', 'Suomi solmi uuden YYA-sopimuksen Venäjän kanssa', 'Suomi erosi YK:sta'], 1, 'Neuvostoliiton hajottua YYA-sopimus päättyi ja Suomi haki EU:n jäsenyyttä. NATOon Suomi liittyi vasta 2023.')
+]);
+/* ---------- Yhteiskuntaoppi (2. erä) ---------- */
+M('YH1', 1, [
+  Q('Mitä huoltosuhde kuvaa?', ['kuinka monta työvoiman ulkopuolista on yhtä työllistä kohden', 'kuinka monta lasta perheissä on keskimäärin', 'kuinka suuri osa väestöstä on eläkkeellä', 'kuinka paljon hyvinvointialueet käyttävät rahaa vanhuspalveluihin asukasta kohden'], 2, 'Taloudellinen huoltosuhde lasketaan jakamalla työvoiman ulkopuolella olevat ja työttömät työllisten määrällä. Väestön ikääntyessä huoltosuhde heikkenee.')
+]);
+M('YH1', 2, [
+  Q('Mikä on eduskunnan perustuslakivaliokunnan tehtävä?', ['arvioida lakiehdotusten suhdetta perustuslakiin', 'tuomita ministereitä virkarikoksista', 'valvoa tuomioistuinten päätöksiä', 'valita korkeimman oikeuden ja hallinto-oikeuksien tuomarit'], 2, 'Suomessa ei ole perustuslakituomioistuinta, vaan lakien perustuslainmukaisuutta valvotaan etukäteen perustuslakivaliokunnassa.'),
+  Q('Mitä oikeusvaltioperiaate edellyttää?', ['julkisen vallan käytön on perustuttava lakiin', 'tuomioistuinten tuomarit valitaan vaaleilla', 'hallitus voi poiketa laeista poikkeusoloissa vapaasti', 'kansalaisten on tunnettava kaikki lait'], 1, 'Oikeusvaltiossa kaikki, myös viranomaiset, ovat lain alaisia. Perustuslain 2 §:n mukaan julkisen vallan käytön tulee perustua lakiin.')
+]);
+M('YH1', 3, [
+  Q('Mitä tarkoitetaan universalismilla hyvinvointivaltiossa?', ['palvelut ja etuudet kuuluvat kaikille, ei vain vähävaraisille', 'palvelut tuottaa aina yksityinen sektori', 'etuudet ovat kaikille täsmälleen saman suuruisia tuloista ja varallisuudesta riippumatta', 'jokainen maksaa palvelunsa itse'], 2, 'Pohjoismainen malli perustuu siihen, että esimerkiksi koulutus, terveydenhuolto ja lapsilisä koskevat koko väestöä.'),
+  Q('Mitä palkkatasa-arvolla tarkoitetaan?', ['samasta ja samanarvoisesta työstä maksetaan sama palkka sukupuolesta riippumatta', 'kaikilla aloilla maksetaan sama palkka', 'palkat sidotaan koulutuksen pituuteen', 'naisille maksetaan valtion varoista erillistä korvausta palkkaerosta'], 2, 'Tasa-arvolaki kieltää palkkasyrjinnän. Suomessa naisten keskiansio on silti selvästi miesten keskiansiota pienempi, osin alojen eriytymisen vuoksi.')
+]);
+M('YH1', 4, [
+  Q('Mikä on vaalikoneen tarkoitus?', ['auttaa äänestäjää löytämään omia näkemyksiä vastaavia ehdokkaita', 'laskea vaalitulokset vaalipäivänä', 'mahdollistaa äänestäminen verkossa', 'tarkistaa ehdokkaiden vaalikelpoisuus ennen kuin ehdokaslistat vahvistetaan'], 1, 'Vaalikone vertaa käyttäjän vastauksia ehdokkaiden vastauksiin. Se on apuväline, eikä se kerro ehdokkaan todellisesta toiminnasta.')
+]);
+M('YH1', 6, [
+  Q('Mikä on kansalaisaloitteen edellytys, jotta eduskunta käsittelee sen?', ['vähintään 50 000 äänioikeutetun kannatus kuudessa kuukaudessa', 'kunnanvaltuuston hyväksyntä', 'vähintään 100 kansanedustajan allekirjoitus ja puhemiehen hyväksyntä', 'presidentin suostumus'], 2, 'Kansalaisaloitteen eduskunta käsittelee, jos 50 000 äänioikeutettua kannattaa sitä puolen vuoden aikana. Eduskunta päättää itse, hyväksyykö se aloitteen.'),
+  Q('Mitä algoritminen sisällönvalinta sosiaalisessa mediassa voi aiheuttaa?', ['käyttäjä näkee yhä enemmän omia näkemyksiään vahvistavaa sisältöä', 'kaikki käyttäjät näkevät täsmälleen samat uutiset samassa järjestyksessä', 'virheelliset tiedot poistuvat automaattisesti', 'mainonta loppuu kokonaan'], 2, 'Algoritmit suosivat sisältöä, johon käyttäjä reagoi. Tämä voi synnyttää kuplia, joissa erilaiset näkökulmat jäävät näkymättä.')
+]);
+M('YH2', 2, [
+  Q('Mitä luottotiedon menettäminen voi tarkoittaa nuorelle?', ['vuokra-asunnon, puhelinliittymän tai lainan saaminen vaikeutuu', 'verotus nousee automaattisesti', 'opintotuki ja asumistuki lakkautetaan pysyvästi kaikilta', 'pankkitili suljetaan välittömästi'], 1, 'Maksuhäiriömerkintä jää rekisteriin vuosiksi. Moni vuokranantaja ja yritys tarkistaa luottotiedot ennen sopimusta.')
+]);
+M('YH2', 4, [
+  Q('Mikä on osakeyhtiön osakkaan vastuu yhtiön veloista?', ['osakas voi menettää vain sijoittamansa pääoman', 'osakas vastaa veloista koko omaisuudellaan', 'osakkaat jakavat yhtiön velat tasan omistusosuudesta riippumatta', 'osakas vastaa veloista vain verottajalle'], 2, 'Osakeyhtiössä vastuu on rajattu sijoitukseen. Toiminimellä toimiva yrittäjä vastaa yrityksen veloista henkilökohtaisesti.')
+]);
+M('YH2', 5, [
+  Q('Mitä Euroopan keskuspankki tekee, kun inflaatio on liian nopeaa?', ['nostaa ohjauskorkoa', 'laskee ohjauskorkoa', 'painaa lisää euroseteleitä', 'alentaa jäsenmaiden arvonlisäveroa'], 2, 'Korkojen nousu hillitsee lainanottoa ja kulutusta, mikä hidastaa hintojen nousua. EKP:n tavoite on noin kahden prosentin inflaatio.')
+]);
+M('YH3', 1, [
+  Q('Mitä tarkoittaa ulkoistaminen globaalissa taloudessa?', ['yritys siirtää toimintoja toiselle yritykselle, usein halvempien kustannusten maahan', 'yritys myy tuotteitaan ulkomaille', 'valtio kansallistaa yrityksiä', 'yritys hankkii kaikki raaka-aineensa ja osansa kotimaasta'], 2, 'Esimerkiksi vaatteiden valmistus tai asiakaspalvelu siirretään maihin, joissa työvoima on halvempaa.')
+]);
+M('YH3', 2, [
+  Q('Mikä on Euroopan neuvosto (Council of Europe)?', ['EU:sta erillinen järjestö, joka valvoo ihmisoikeuksia', 'EU:n jäsenmaiden ministerien kokous, joka hyväksyy EU:n lait', 'EU:n valtionpäämiesten huippukokous', 'Euroopan keskuspankin johtokunta'], 3, 'Euroopan neuvostoon kuuluu 46 maata. Sen alainen Euroopan ihmisoikeustuomioistuin toimii Strasbourgissa. Nimi sekoitetaan usein EU:n toimielimiin.')
+]);
+M('YH3', 4, [
+  Q('Mikä EU:n toimielin tekee aloitteet uusiksi EU-säädöksiksi?', ['Euroopan komissio', 'Euroopan parlamentti', 'Eurooppa-neuvosto', 'EU:n tuomioistuin'], 1, 'Komissiolla on lähes yksinomainen aloiteoikeus. Parlamentti ja neuvosto käsittelevät ja hyväksyvät säädökset.')
+]);
+M('YH3', 5, [
+  Q('Mitä yhteinen maatalouspolitiikka (CAP) tekee?', ['tukee maataloutta ja maaseutua EU:n budjetista', 'määrää jokaisen tilan tuotantomäärät ja myyntihinnat vuosittain', 'kieltää maataloustuotteiden tuonnin', 'siirtää maatilat valtion omistukseen'], 2, 'Maatalouspolitiikka on yksi EU:n budjetin suurimmista menoeristä. Tuet on nykyään sidottu myös ympäristötoimiin.')
+]);
+M('YH3', 6, [
+  Q('Mitä Naton peruskirjan 5. artikla sisältää?', ['hyökkäys yhtä jäsenmaata vastaan katsotaan hyökkäykseksi kaikkia vastaan', 'jäsenmaiden on käytettävä puolustukseen tasan 2 % BKT:sta', 'jäsenmaat eivät saa omistaa ydinaseita', 'Nato puolustaa sotilaallisesti myös kaikkia EU:n ulkopuolisia kumppanimaitaan'], 2, 'Artikla 5 on Naton yhteisen puolustuksen ydin. Sitä on käytetty kerran, vuoden 2001 terrori-iskujen jälkeen.')
+]);
+M('YH4', 1, [
+  Q('Mikä on hovioikeuden asema Suomen tuomioistuinjärjestelmässä?', ['se käsittelee valitukset käräjäoikeuden ratkaisuista', 'se on ylin tuomioistuin rikosasioissa', 'se käsittelee vain hallintoasioita', 'se ratkaisee kaikki riita-asiat ensimmäisenä asteena'], 1, 'Yleisten tuomioistuinten portaat ovat käräjäoikeus, hovioikeus ja korkein oikeus. Hallintoasiat käsitellään hallinto-oikeuksissa.')
+]);
+M('YH4', 2, [
+  Q('Mitä kuluttajalla on oikeus tehdä verkkokaupasta ostetulle tuotteelle?', ['peruuttaa kauppa 14 päivän kuluessa ilman syytä', 'palauttaa tuote vuoden kuluessa ilman syytä', 'saada tuote aina ilmaiseksi, jos toimitus myöhästyy', 'vaihtaa tuote toiseen kauppaan'], 1, 'Etämyynnissä kuluttajalla on 14 päivän peruuttamisoikeus. Kivijalkakaupassa vastaavaa lakisääteistä oikeutta ei ole.'),
+  Q('Saako toisen ottamaa valokuvaa julkaista omalla somekanavalla vapaasti?', ['ei ilman lupaa, koska kuvaajalla on tekijänoikeus kuvaan', 'kyllä, jos kuva on jo julkaistu internetissä julkisella tilillä', 'kyllä, jos kuvaajan nimi mainitaan', 'kyllä, jos tili on yksityinen'], 2, 'Tekijänoikeus syntyy automaattisesti. Lähteen mainitseminen ei korvaa lupaa, ellei kyse ole esimerkiksi lainauksesta tai avoimesta lisenssistä.')
+]);
+M('YH4', 3, [
+  Q('Kuka perii, jos vainajalta jää puoliso ja lapsia eikä testamenttia ole?', ['lapset perivät, puoliso saa avio-oikeuden perusteella osuuden ja voi jäädä asumaan kotiin', 'puoliso perii kaiken', 'valtio perii puolet', 'vainajan vanhemmat perivät ensin, ja lapset saavat lakiosan vasta heidän jälkeensä'], 3, 'Rintaperilliset eli lapset ovat ensisijaisia perillisiä. Leski saa ensin osituksessa avio-oikeuden mukaisen osuuden ja voi pitää yhteisen kodin hallinnassaan.')
+]);
+M('YH4', 4, [
+  Q('Mikä on koeajan tarkoitus työsuhteessa?', ['kumpikin osapuoli voi purkaa sopimuksen helpommin ensimmäisten kuukausien aikana', 'työntekijä tekee työtä ilman palkkaa', 'työnantaja voi muuttaa palkkaa ja työaikaa vapaasti ilman neuvottelua', 'työntekijä ei ole vakuutettu'], 2, 'Koeaika on enintään kuusi kuukautta. Purkaminen ei silti saa perustua syrjiviin syihin.'),
+  Q('Mitä vuokralaisen on tehtävä, jos asunnossa ilmenee vesivahinko?', ['ilmoitettava viipymättä vuokranantajalle tai isännöitsijälle', 'korjattava vahinko itse omalla kustannuksellaan ennen kuin siitä ilmoitetaan', 'lopetettava vuokranmaksu kokonaan', 'muutettava pois ilman irtisanomisaikaa'], 1, 'Vuokralaisella on ilmoitusvelvollisuus vahingoista. Viivyttely voi tehdä hänestä korvausvelvollisen.')
+]);
+M('YH4', 5, [
+  Q('Mistä iästä alkaen Suomessa voi saada rangaistuksen rikoksesta?', ['15 vuoden iästä', '12 vuoden iästä', '18 vuoden iästä', '16 vuoden iästä'], 1, 'Rikosoikeudellinen vastuuikä on 15 vuotta. Nuorempi voi silti joutua vahingonkorvausvastuuseen.')
+]);
+M('YH5', 1, [
+  Q('Mikä erottaa parlamentarismia presidenttivallasta?', ['hallituksen on nautittava parlamentin luottamusta', 'presidentti nimittää ja erottaa ministerit vapaasti', 'parlamentilla ei ole budjettivaltaa', 'kansa valitsee pääministerin suoraan'], 2, 'Suomessa hallitus voi kaatua epäluottamuslauseeseen. Yhdysvalloissa presidentti ja hallinto eivät ole kongressin luottamuksen varassa.')
+]);
+M('YH5', 2, [
+  Q('Mitä inflaatio tekee säästöjen ostovoimalle, jos korko on inflaatiota pienempi?', ['ostovoima heikkenee', 'ostovoima kasvaa', 'ostovoima pysyy samana', 'säästöt kasvavat inflaation verran'], 2, 'Jos hinnat nousevat nopeammin kuin säästöjen korko, rahalla saa vuoden päästä vähemmän kuin nyt. Puhutaan negatiivisesta reaalikorosta.'),
+  Q('Mikä seuraavista on julkisen talouden menoerä Suomessa?', ['sosiaaliturva ja eläkkeet', 'yritysten osakkeenomistajilleen maksamat osingot', 'arvonlisävero', 'kotitalouksien säästöt'], 1, 'Sosiaaliturva on julkisen talouden suurin menoerä. Arvonlisävero on tulo.')
+]);
+M('YH5', 3, [
+  Q('Missä Euroopan unionin tuomioistuin sijaitsee?', ['Luxemburgissa', 'Strasbourgissa', 'Haagissa', 'Brysselissä'], 2, 'EU:n tuomioistuin on Luxemburgissa. Strasbourgissa toimii Euroopan ihmisoikeustuomioistuin ja Haagissa Kansainvälinen tuomioistuin.'),
+  Q('Mitä tarkoittaa, että EU-asetus on suoraan sovellettavaa oikeutta?', ['se on voimassa jäsenmaissa sellaisenaan ilman kansallista lakia', 'jäsenmaa voi päättää itse, noudattaako se asetusta omassa lainsäädännössään', 'se koskee vain EU:n toimielimiä', 'se on suositus eikä velvoita ketään'], 3, 'Asetus sitoo kaikkia sellaisenaan. Direktiivi taas on pantava täytäntöön kansallisella lailla.')
+]);
+/* ---------- Biologia (2. erä) ---------- */
+M('BI1', 1, [
+  Q('Mitä tarkoitetaan biologisella tiedolla, joka on vertaisarvioitu?', ['muut alan tutkijat ovat arvioineet tutkimuksen ennen julkaisua', 'tutkimus on toistettu vähintään kahdessa eri maassa sijaitsevassa laboratoriossa', 'tutkimuksen tulos on lopullinen totuus', 'tutkimuksen on rahoittanut valtio'], 2, 'Vertaisarviointi parantaa tutkimusten laatua, mutta tieteellinen tieto voi silti tarkentua uusien tulosten myötä.')
+]);
+M('BI1', 2, [
+  Q('Mitkä kolme ominaisuutta kaikilla soluilla on?', ['solukalvo, perintöaines (DNA) ja ribosomit', 'tuma, mitokondriot ja soluseinä', 'soluseinä, viherhiukkaset ja vakuoli', 'tuma, solulima, golgin laite ja solulimakalvosto'], 2, 'Kaikki solut, myös bakteerit, rajautuvat solukalvoon, sisältävät DNA:ta ja valmistavat proteiineja ribosomeissa.')
+]);
+M('BI1', 3, [
+  Q('Mistä mutaatiot aiheutuvat?', ['DNA:n kopiointivirheistä tai esimerkiksi säteilyn ja kemikaalien vaikutuksesta', 'yksilön elämänsä aikana harjoittamista taidoista', 'ravinnosta saadun DNA:n siirtymisestä soluihin', 'luonnonvalinnan suunnitelmallisesta ohjauksesta, joka tuottaa tarvittavia muutoksia'], 2, 'Mutaatiot ovat satunnaisia. Luonnonvalinta ei luo niitä, vaan valikoi olemassa olevaa muuntelua.')
+]);
+M('BI1', 5, [
+  Q('Mikä oli kasvien maalle siirtymisen kannalta tärkeä sopeuma?', ['vahakerros eli kutikula, joka estää kuivumista', 'kukat ja hedelmät', 'kyky liikkua veteen', 'siemenet, jotka itävät vain vedessä tai märässä maaperässä'], 2, 'Ensimmäiset maakasvit tarvitsivat suojaa kuivumista vastaan. Kukat kehittyivät vasta paljon myöhemmin.'),
+  Q('Mikä seuraavista oli ihmisen evoluutiossa varhainen muutos verrattuna muihin ihmisapinoihin?', ['kaksijalkainen kävely', 'kielen ja kirjoituksen kehitys', 'tulen käyttö', 'maanviljely'], 2, 'Kaksijalkaisuus kehittyi miljoonia vuosia ennen aivojen voimakasta kasvua. Tulen käyttö ja kieli tulivat myöhemmin.')
+]);
+M('BI1', 6, [
+  Q('Mitä tarkoittaa, että lintujen ja nisäkkäiden yhteinen esi-isä oli matelijamainen eläin?', ['linnut ja nisäkkäät polveutuvat samasta kantamuodosta', 'linnut ovat kehittyneet nisäkkäistä', 'nisäkkäät ovat kehittyneet linnuista', 'nykyiset matelijat muuttuvat vähitellen linnuiksi ja nisäkkäiksi'], 3, 'Evoluutio ei ole tikapuut. Nykyiset lajit ovat toistensa "serkkuja", eivät esi-isiä.')
+]);
+M('BI2', 1, [
+  Q('Mitä tarkoittaa tuottajien perustuotanto?', ['yhteyttämällä sidotun energian määrää ekosysteemissä', 'kuluttajien syömän ravinnon määrää', 'hajottajien soluhengityksessä vapauttaman hiilidioksidin määrää', 'ekosysteemin eläinmäärää'], 2, 'Perustuotanto on kaiken ekosysteemin muun elämän energian lähde. Se on suurinta trooppisissa sademetsissä ja koralliriutoilla.'),
+  Q('Mikä on typensitojabakteerien merkitys?', ['ne muuttavat ilman typen kasveille käyttökelpoiseen muotoon', 'ne vapauttavat maaperän typpeä takaisin ilmakehään typpikaasuna', 'ne hajottavat kuolleita eläimiä', 'ne sitovat hiilidioksidia meriin'], 2, 'Esimerkiksi palkokasvien juurinystyröissä elävät bakteerit sitovat typpeä. Denitrifikaatiobakteerit taas palauttavat typpeä ilmaan.')
+]);
+M('BI2', 3, [
+  Q('Mitä tarkoitetaan avainlajilla?', ['lajia, jonka vaikutus ekosysteemiin on paljon runsauttaan suurempi', 'ekosysteemin yleisintä lajia', 'uhanalaista lajia, jota suojellaan', 'vieraslajia, joka valtaa elinympäristön alkuperäisiltä lajeilta'], 3, 'Esimerkiksi majava muokkaa patoillaan kokonaisia vesistöjä, vaikka majavia on vähän.')
+]);
+M('BI3', 1, [
+  Q('Mitä sinilevien massaesiintymät Itämerellä kertovat?', ['vedessä on runsaasti ravinteita, erityisesti fosforia', 'meren suolapitoisuus on noussut', 'meressä on liian vähän happea kaloille ja muille eläimille', 'vesi on poikkeuksellisen puhdasta'], 2, 'Rehevöityminen lisää levien kasvua. Lämpimät ja tyynet kesät suosivat sinileväkukintoja.')
+]);
+M('BI3', 2, [
+  Q('Mikä on suurin luonnon monimuotoisuutta heikentävä tekijä maailmanlaajuisesti?', ['elinympäristöjen muuttuminen ja häviäminen', 'meteoriitit', 'tulivuorenpurkaukset', 'eläintarhojen ja museoiden keräilytoiminta'], 1, 'Maankäytön muutos, kuten metsien raivaaminen pelloiksi, on IPBES:n mukaan suurin uhka. Muita ovat liikakäyttö, ilmastonmuutos, saasteet ja vieraslajit.')
+]);
+M('BI4', 1, [
+  Q('Mikä on entsyymien tehtävä solussa?', ['ne nopeuttavat kemiallisia reaktioita kulumatta itse', 'ne varastoivat perintötietoa', 'ne kuljettavat happea ja hiilidioksidia verenkierrossa', 'ne muodostavat solukalvon'], 1, 'Entsyymit ovat yleensä proteiineja. Niiden toiminta riippuu muodosta, jota esimerkiksi lämpö ja pH muuttavat.'),
+  Q('Mikä on fosfolipidien rooli solussa?', ['ne muodostavat solukalvon kaksoiskerroksen', 'ne varastoivat energiaa tärkkelyksenä kasvisolun plastideissa', 'ne kantavat perintötiedon', 'ne katalysoivat reaktioita'], 2, 'Fosfolipidin vesihakuinen pää ja vesipakoiset hännät järjestyvät vedessä kaksoiskerrokseksi.')
+]);
+M('BI4', 2, [
+  Q('Mistä aineesta sienten soluseinä koostuu pääosin?', ['kitiinistä', 'selluloosasta', 'tärkkelyksestä', 'kollageenista'], 2, 'Sienten soluseinässä on kitiiniä, samaa ainetta kuin hyönteisten ulkotoisessa. Kasvien soluseinä on selluloosaa.')
+]);
+M('BI4', 4, [
+  Q('Mitä fotosynteesin valoreaktioissa tuotetaan?', ['ATP:tä, NADPH:ta ja happea', 'glukoosia ja hiilidioksidia', 'tärkkelystä ja vettä', 'maitohappoa ja etanolia'], 2, 'Valoreaktiot hajottavat vettä, jolloin vapautuu happea. ATP:tä ja NADPH:ta käytetään Calvinin kierrossa sokerin valmistukseen.')
+]);
+M('BI4', 5, [
+  Q('Mitä tapahtuu meioosissa tekijäinvaihdunnassa (crossing over)?', ['vastinkromosomit vaihtavat keskenään DNA-jaksoja', 'kromosomien määrä kaksinkertaistuu', 'solu jakautuu kahdeksi identtiseksi tytärsoluksi', 'mitokondriot jakautuvat'], 2, 'Tekijäinvaihdunta tapahtuu meioosin ensimmäisessä profaasissa ja lisää sukusolujen perinnöllistä muuntelua.')
+]);
+M('BI4', 6, [
+  Q('Mitä tarkoittaa kodominanssi?', ['molemmat alleelit näkyvät ilmiasussa', 'dominoiva alleeli peittää resessiivisen', 'alleelit sekoittuvat välimuodoksi', 'geeni ei ilmene lainkaan'], 2, 'Esimerkiksi AB-veriryhmässä sekä A- että B-antigeeni ovat punasolujen pinnalla.')
+]);
+M('BI5', 1, [
+  Q('Mikä on rustokudoksen tehtävä nivelissä?', ['vähentää kitkaa ja vaimentaa iskuja', 'tuottaa verisoluja', 'liikuttaa luita supistumalla hermoimpulssin tullessa', 'yhdistää lihakset luihin'], 1, 'Nivelrusto peittää luiden päät. Jänteet yhdistävät lihakset luihin ja nivelsiteet luut toisiinsa.'),
+  Q('Mikä tarvitaan luurankolihaksen supistumiseen?', ['kalsiumioneja ja ATP:tä', 'insuliinia ja glukagonia', 'hemoglobiinia ja rautaa', 'sappihappoja'], 2, 'Hermoimpulssi vapauttaa kalsiumia, jolloin aktiini- ja myosiinisäikeet liukuvat lomittain. ATP antaa energian.')
+]);
+M('BI5', 2, [
+  Q('Mitä myeliinituppi tekee hermosolussa?', ['nopeuttaa hermoimpulssin kulkua', 'tuottaa välittäjäaineita', 'vastaanottaa ärsykkeitä toisista hermosoluista', 'ravitsee hermosolua'], 2, 'Myeliinitupen vuoksi impulssi hyppää Ranvierin kuroumasta toiseen. MS-taudissa myeliini vaurioituu.'),
+  Q('Minkä hormonin puute aiheuttaa tyypin 1 diabeteksen?', ['insuliinin', 'kortisolin', 'tyroksiinin', 'adrenaliinin'], 1, 'Tyypin 1 diabeteksessa immuunijärjestelmä tuhoaa haiman insuliinia tuottavat solut.')
+]);
+M('BI5', 3, [
+  Q('Missä suurin osa ravintoaineista imeytyy?', ['ohutsuolessa', 'mahalaukussa', 'paksusuolessa', 'ruokatorvessa'], 1, 'Ohutsuolen nukkalisäkkeet suurentavat imeytymispintaa. Paksusuolessa imeytyy lähinnä vettä ja suoloja.'),
+  Q('Mikä on munuaisen nefronin tehtävä?', ['suodattaa verta ja muodostaa virtsaa', 'tuottaa sappea', 'varastoida glykogeenia ja rasvaa nälän varalle', 'tuottaa punasoluja'], 2, 'Nefronissa veri suodattuu alkuvirtsaksi, josta suurin osa vedestä ja hyödyllisistä aineista imeytyy takaisin.')
+]);
+M('BI5', 5, [
+  Q('Miten elimistö reagoi kehon lämmön noustessa liikaa?', ['ihon verisuonet laajenevat ja hikoilu lisääntyy', 'ihon verisuonet supistuvat', 'lihakset alkavat väristä lämmön tuottamiseksi', 'aineenvaihdunta kiihtyy'], 1, 'Hien haihtuminen ja ihon lisääntynyt verenvirtaus luovuttavat lämpöä. Väristys tuottaa lämpöä kylmässä.')
+]);
+M('BI6', 1, [
+  Q('Miten bakteerit voivat siirtää antibioottiresistenssiä toisilleen?', ['plasmidien välityksellä', 'meioosissa', 'itiöiden ja sukusolujen avulla', 'yhteyttämällä'], 2, 'Plasmidit ovat pieniä rengasmaisia DNA-molekyylejä, joita bakteerit voivat siirtää konjugaatiossa toisille bakteereille.')
+]);
+M('BI6', 3, [
+  Q('Mitä PCR-menetelmällä tehdään?', ['monistetaan tiettyä DNA-jaksoa miljoonia kopioita', 'erotellaan proteiineja ja DNA-paloja koon mukaan sähkökentässä', 'katkaistaan DNA tietystä kohdasta', 'siirretään geeni kasviin'], 1, 'Polymeraasiketjureaktiossa DNA kahdentuu toistuvissa lämpötilasykleissä. Menetelmää käytetään esim. koronatesteissä.')
+]);
+M('BI6', 4, [
+]);
+M('BI6', 5, [
+  Q('Mitä tarkoitetaan biojalostamolla?', ['laitosta, joka valmistaa biomassasta polttoaineita ja kemikaaleja', 'laboratoriota, joka kloonaa eläimiä', 'jalostusohjelmaa kotieläimille', 'kasvihuonetta, jossa kasvatetaan geenimuunneltuja kasveja'], 2, 'Biojalostamo voi käyttää raaka-aineena esimerkiksi metsäteollisuuden sivuvirtoja tai jätettä.')
+]);
+M('BI7', 1, [
+  Q('Mikä yhdistää mitoosia ja DNA:n kahdentumista?', ['ennen mitoosia DNA kahdentuu, jotta tytärsolut saavat täyden kopion', 'DNA kahdentuu mitoosin jälkeen', 'mitoosi vähentää DNA:n määrää puoleen, ja se kahdentuu vasta tytärsolussa', 'DNA kahdentuu vain sukusoluissa'], 2, 'Interfaasissa DNA kahdentuu. Mitoosissa sisarkromatidit erkanevat eri tytärsoluihin.'),
+  Q('Miksi muuntelu on evoluution edellytys?', ['luonnonvalinta voi suosia vain ominaisuuksia, joissa on eroja', 'muuntelu tekee kaikista yksilöistä samanlaisia', 'muuntelu estää mutaatioita', 'muuntelu syntyy vasta silloin, kun ympäristö muuttuu ja sitä tarvitaan'], 1, 'Jos kaikki yksilöt olisivat perimältään samanlaisia, ympäristö ei voisi valikoida yhtä ominaisuutta toisen sijaan.')
+]);
+M('BI7', 2, [
+  Q('Miksi energian määrä vähenee ravintoketjun jokaisella tasolla?', ['suurin osa energiasta kuluu elintoimintoihin ja vapautuu lämpönä', 'energia muuttuu aineeksi', 'hajottajat ottavat suurimman osan energiasta ennen seuraavaa tasoa', 'energia palaa tuottajille'], 1, 'Vain noin kymmenesosa energiasta siirtyy seuraavalle tasolle. Siksi ravintoketjut ovat lyhyitä.'),
+  Q('Mitä vieraslaji tarkoittaa?', ['ihmisen tahallaan tai tahattomasti uudelle alueelle levittämää lajia', 'lajia, joka on levinnyt luonnostaan uudelle alueelle', 'kaikkia harvinaisia lajeja', 'lajia, joka elää vain eläintarhoissa tai kasvitieteellisissä puutarhoissa'], 2, 'Haitallinen vieraslaji, kuten espanjansiruetana tai jättipalsami, voi syrjäyttää alkuperäisiä lajeja.')
+]);
+M('BI7', 3, [
+  Q('Mitä rokote tekee elimistössä?', ['käynnistää immuunivasteen ja muistisolujen muodostumisen ilman tautia', 'tuhoaa taudinaiheuttajat suoraan', 'korvaa potilaan valkosolut', 'antaa elimistöön valmiita vasta-aineita, jotka säilyvät siellä pysyvästi'], 1, 'Rokotteen jälkeen elimistöllä on muistisoluja, jotka tunnistavat taudinaiheuttajan nopeasti oikean tartunnan sattuessa.'),
+  Q('Miten geenimuunneltu organismi eroaa jalostetusta?', ['siihen on muokattu tai siirretty geenejä suoraan geenitekniikalla', 'se on syntynyt risteyttämällä kahta lajiketta', 'se ei voi lisääntyä', 'se on aina vaarallinen terveydelle ja kielletty kaikissa EU-maissa'], 2, 'Perinteisessä jalostuksessa valitaan ja risteytetään yksilöitä. Geenitekniikalla geenejä voidaan muokata kohdennetusti, myös lajien yli.')
+]);
+/* ---------- Psykologia (2. erä) ---------- */
+M('PS1', 1, [
+  Q('Mikä erottaa psykologian arkipsykologiasta?', ['psykologia perustaa väitteensä järjestelmälliseen tutkimukseen', 'psykologia tutkii vain mielenterveyshäiriöitä ja niiden hoitoa terapiassa', 'arkipsykologia on aina väärässä', 'psykologia ei käytä havaintoja'], 1, 'Arkikäsitykset voivat osua oikeaan, mutta psykologia testaa ne tutkimuksella ja tarkistaa tulosten luotettavuuden.'),
+  Q('Mitä Wilhelm Wundt teki vuonna 1879?', ['perusti ensimmäisen psykologisen laboratorion Leipzigiin', 'kehitti psykoanalyysin', 'kehitti ensimmäisen älykkyystestin koululaisten arviointiin', 'löysi ehdollistumisen koirilla'], 2, 'Wundtin laboratorion perustamista pidetään tieteellisen psykologian alkuna. Psykoanalyysi on Freudin, ehdollistuminen Pavlovin.')
+]);
+M('PS1', 2, [
+  Q('Mitä välittäjäaineet tekevät hermostossa?', ['välittävät viestin hermosolusta toiseen synapsissa', 'kuljettavat happea aivoihin', 'muodostavat hermosolun aksonia ympäröivän eristekerroksen', 'tuottavat sähköä aksonissa'], 1, 'Välittäjäaineet, kuten dopamiini ja serotoniini, vapautuvat synapsirakoon ja kiinnittyvät seuraavan solun reseptoreihin.'),
+  Q('Mitä psyykkinen näkökulma tarkastelee?', ['ajatuksia, tunteita, motiiveja ja muita mielen sisäisiä tekijöitä', 'aivojen rakennetta, hormoneja ja perimän vaikutusta', 'kulttuurin arvoja ja normeja', 'yhteiskunnan taloutta'], 1, 'Psykologiassa ihmistä tarkastellaan psyykkisestä, biologisesta ja sosiokulttuurisesta näkökulmasta. Ne täydentävät toisiaan.')
+]);
+M('PS1', 3, [
+  Q('Mitä sosiaaliset normit tarkoittavat?', ['ryhmän kirjoittamattomia ja kirjoitettuja käyttäytymissääntöjä', 'yksilön persoonallisuuden piirteitä', 'aivojen sosiaalisia alueita', 'kaikissa kulttuureissa täsmälleen samoina pysyviä tapoja ja tottumuksia'], 1, 'Normit ohjaavat esimerkiksi tervehtimistä ja pukeutumista. Ne vaihtelevat kulttuureittain ja muuttuvat ajan myötä.'),
+  Q('Mitä palautuminen tarkoittaa hyvinvoinnin kannalta?', ['kuormituksesta toipumista esimerkiksi levolla ja unella', 'täysin stressitöntä elämää', 'ainoastaan liikunnan lisäämistä vapaa-ajalla ja koulupäivän aikana', 'ruokavalion muuttamista'], 1, 'Kuormitus ei ole haitallista, jos palautumiselle jää riittävästi aikaa. Pitkään jatkuva palautumaton kuormitus heikentää hyvinvointia.')
+]);
+M('PS1', 4, [
+  Q('Mikä on työmuistin keskeinen ominaisuus?', ['sen kapasiteetti on rajallinen', 'se säilyttää tietoa vuosikymmeniä', 'se tallentaa aistitiedon sekunnin murto-osaksi', 'sillä ei ole kapasiteettirajaa'], 1, 'Työmuistissa voi pitää kerrallaan vain muutamaa asiaa. Pitkäkestoisen muistin kapasiteetti on käytännössä rajaton.')
+]);
+M('PS1', 5, [
+  Q('Miksi hajautettu harjoittelu on tehokkaampaa kuin päntääminen?', ['kertaukset pitkin aikaa vahvistavat muistijälkiä paremmin', 'aivot oppivat vain yöllä', 'päntääminen vahingoittaa aivosoluja', 'hajautettu harjoittelu vie yhteensä vähemmän aikaa, joten jaksaa paremmin'], 2, 'Jaksotettu kertaaminen eli spacing-efekti parantaa pitkäaikaista muistamista selvästi verrattuna yhteen pitkään lukukertaan.')
+]);
+M('PS2', 2, [
+  Q('Mitä turvallinen kiintymyssuhde tarkoittaa?', ['lapsi luottaa siihen, että hoitaja vastaa hänen tarpeisiinsa', 'lapsi ei koskaan itke erossa hoitajasta', 'lapsi kiintyy kaikkiin tuttuihin aikuisiin täsmälleen samalla tavalla', 'lapsi ei tarvitse hoitajaa leikkiessään'], 1, 'Turvallisesti kiintynyt lapsi uskaltaa tutkia ympäristöä ja hakee hoitajasta lohtua tarvittaessa.')
+]);
+M('PS2', 3, [
+  Q('Miksi vertaisryhmä on nuorelle tärkeä?', ['se tukee identiteetin rakentumista ja sosiaalisten taitojen kehitystä', 'se korvaa vanhemmat kokonaan', 'se estää kaikki riskikäyttäytymiset', 'se ratkaisee koulumenestyksen ja tulevan ammatinvalinnan'], 1, 'Nuoruudessa ystävien merkitys kasvaa. Kuuluminen ryhmään on tärkeää minäkuvalle.')
+]);
+M('PS2', 4, [
+  Q('Mitä Piaget tarkoitti objektin pysyvyydellä?', ['ymmärrystä siitä, että esine on olemassa, vaikka sitä ei näe', 'kykyä laskea esineitä', 'kykyä ymmärtää toisen näkökulma', 'ymmärrystä siitä, että aineen määrä säilyy, vaikka sen muoto muuttuu'], 1, 'Objektin pysyvyys kehittyy sensomotorisessa vaiheessa noin ensimmäisen ikävuoden aikana.')
+]);
+M('PS2', 5, [
+  Q('Mitä Marcia tarkoitti identiteetin "lukkiutumisella"?', ['nuori sitoutuu arvoihin tai valintoihin ilman omaa pohdintaa', 'nuori etsii aktiivisesti eri vaihtoehtoja', 'nuori on saavuttanut kypsän identiteetin pitkän pohdinnan ja kokeilujen jälkeen', 'nuori ei ole kiinnostunut valinnoista'], 3, 'Lukkiutunut identiteetti perustuu usein vanhempien valintoihin. Marcian muut tilat ovat hajanainen, moratorio ja saavutettu identiteetti.'),
+  Q('Miksi nuoret ovat alttiimpia riskinottoon kuin aikuiset?', ['palkkiojärjestelmä kehittyy nopeammin kuin säätelevä otsalohko', 'nuorilla ei ole tunteita', 'nuoret eivät ymmärrä vaaroja lainkaan', 'riskinotto on vain kavereilta ja mediasta opittua käyttäytymistä'], 2, 'Nuoruudessa aivojen palkkiojärjestelmä on herkkä. Kaverien läsnäolo lisää riskinottoa entisestään.')
+]);
+M('PS2', 6, [
+  Q('Mitä pitkittäistutkimus tarkoittaa kehityspsykologiassa?', ['samoja ihmisiä tutkitaan useaan kertaan vuosien ajan', 'eri-ikäisiä ihmisiä tutkitaan yhdellä kertaa', 'tutkitaan yhtä ihmistä yhdellä kertaa', 'eri-ikäisiä eläimiä tutkitaan laboratoriossa ja tuloksia verrataan ihmisiin'], 1, 'Pitkittäistutkimus näyttää muutoksen yksilössä. Poikittaistutkimus vertaa eri-ikäisiä ryhmiä samaan aikaan.')
+]);
+M('PS3', 1, [
+  Q('Mitä tarkoitetaan alhaalta ylös -tiedonkäsittelyllä?', ['havainto rakentuu aistien välittämästä tiedosta', 'odotukset ja aiemmat tiedot ohjaavat havaintoa', 'tieto siirtyy pitkäkestoisesta muistista työmuistiin', 'aivot käsittelevät ensin abstraktia tietoa'], 2, 'Ylhäältä alas -käsittelyssä taas aiemmat tiedot ja odotukset vaikuttavat siihen, miten aistitietoa tulkitaan.')
+]);
+M('PS3', 2, [
+  Q('Mitä tarkoittaa automatisoitunut toiminta?', ['harjoittelun myötä tehtävä vaatii vähän tietoista tarkkaavaisuutta', 'tehtävä tehdään ilman aivoja', 'tehtävä on synnynnäinen refleksi, jota ei tarvitse harjoitella', 'tehtävää ei voi oppia'], 2, 'Esimerkiksi kokenut kuljettaja voi ajaa ja puhua samaan aikaan, koska ajaminen on automatisoitunut.')
+]);
+M('PS3', 3, [
+  Q('Mitä proseduraalinen muisti sisältää?', ['taitoja, kuten pyöräilyn tai soittamisen', 'tietoa faktoista', 'muistoja omista kokemuksista ja niiden ajasta ja paikasta', 'juuri luetun puhelinnumeron'], 1, 'Proseduraalinen muisti on implisiittistä eli tiedostamatonta. Semanttinen ja episodinen muisti ovat eksplisiittisiä.'),
+  Q('Miksi muistikuva voi muuttua jälkikäteen?', ['muistaminen on rakentamista, ja uusi tieto voi sekoittua muistoon', 'muistot tallentuvat aina täsmälleen kuin videona, mutta haalistuvat vähitellen', 'aivot poistavat muistoja satunnaisesti', 'muistot muuttuvat vain unessa'], 2, 'Loftusin tutkimukset osoittivat, että kysymysten sanamuoto voi muuttaa silminnäkijän muistikuvaa.')
+]);
+M('PS3', 4, [
+  Q('Mitä heuristiikat ovat päätöksenteossa?', ['nopeita nyrkkisääntöjä, jotka voivat johtaa virheisiin', 'tarkkoja matemaattisia laskelmia todennäköisyyksistä ja hyödyistä', 'tunteiden kokonaan sivuuttamista', 'aina oikeita päätöksiä'], 1, 'Esimerkiksi saatavuusheuristiikassa todennäköisyyttä arvioidaan sen mukaan, kuinka helposti esimerkkejä tulee mieleen.')
+]);
+M('PS3', 5, [
+  Q('Mikä on aivokurkiaisen tehtävä?', ['yhdistää aivopuoliskot toisiinsa', 'säätelee unta', 'tuottaa hormoneja ja säätelee niiden eritystä verenkiertoon', 'ohjaa hengitystä'], 1, 'Aivokurkiaisen kautta aivopuoliskot vaihtavat tietoa. Sen katkaisemista on tutkittu ns. jaetut aivot -tutkimuksissa.')
+]);
+M('PS3', 6, [
+  Q('Mikä on riippumaton muuttuja kokeellisessa tutkimuksessa?', ['tutkijan muuttama tekijä, jonka vaikutusta tutkitaan', 'tulos, jota mitataan', 'koehenkilöiden ikä', 'tutkimuksen hypoteesi eli tutkijan ennuste tuloksesta'], 1, 'Esimerkiksi unen määrä voi olla riippumaton muuttuja ja muistitestin tulos riippuva muuttuja.')
+]);
+M('PS4', 1, [
+  Q('Mikä on amygdalan eli mantelitumakkeen keskeinen tehtävä?', ['uhkien nopea tunnistaminen ja pelkoreaktio', 'kielen tuottaminen', 'liikkeiden hienosäätö', 'näköhavaintojen ja kasvojen tunnistamisen käsittely'], 1, 'Amygdala reagoi uhkiin nopeasti, jopa ennen kuin tilanne tiedostetaan.')
+]);
+M('PS4', 2, [
+  Q('Mitä tarkoittaa ongelmakeskeinen stressinhallinta?', ['stressin aiheuttajaan pyritään vaikuttamaan suoraan', 'stressin aiheuttama tunne pyritään rauhoittamaan esimerkiksi rentoutumalla', 'stressiä vältellään kokonaan', 'stressin olemassaolo kielletään'], 2, 'Esimerkiksi koeahdistukseen auttaa ongelmakeskeisesti lukusuunnitelma, tunnekeskeisesti rentoutuminen.'),
+  Q('Mikä on kriisin sokkivaiheen tyypillinen piirre?', ['tapahtuneen todellisuutta on vaikea ymmärtää', 'ihminen alkaa suunnitella tulevaisuutta', 'ihminen on jo käsitellyt kokemuksen kokonaan ja palannut arkeen', 'ihminen tuntee vain iloa'], 1, 'Kriisin vaiheita ovat sokki, reaktio, käsittely ja uudelleen suuntautuminen. Vaiheet eivät aina etene suoraviivaisesti.')
+]);
+M('PS4', 3, [
+  Q('Mitä REM-unessa tapahtuu?', ['nähdään vilkkaita unia ja silmät liikkuvat nopeasti', 'aivot ovat täysin passiiviset', 'lihakset ovat erityisen jännittyneet', 'uni on syvimmillään ja aivosähkökäyrä hidasta'], 2, 'REM-unessa aivot ovat aktiiviset mutta lihakset lamassa. Syvä uni näkyy hitaina aaltoina.')
+]);
+M('PS4', 5, [
+  Q('Mitä kognitiivinen psykoterapia keskittyy muuttamaan?', ['haitallisia ajattelutapoja ja niihin liittyvää toimintaa', 'lapsuuden unia', 'aivojen rakennetta ja välittäjäaineiden toimintaa lääkkeillä', 'perimää'], 1, 'Kognitiivisessa terapiassa tunnistetaan kielteisiä automaattisia ajatuksia ja harjoitellaan uusia tapoja toimia.')
+]);
+M('PS4', 6, [
+  Q('Mitä tarkoittaa korrelaatio psykologisessa tutkimuksessa?', ['kahden muuttujan yhteisvaihtelua', 'todistettua syy-seuraussuhdetta', 'koeryhmän ja kontrolliryhmän eroa', 'tutkimuksen toistettavuutta'], 1, 'Korrelaatio ei todista syy-yhteyttä. Taustalla voi olla kolmas tekijä, joka vaikuttaa molempiin.')
+]);
+M('PS5', 1, [
+  Q('Mitä kaksostutkimuksissa verrataan?', ['identtisiä ja epäidenttisiä kaksosia keskenään', 'adoptoituja lapsia heidän biologisiin vanhempiinsa', 'eri-ikäisiä sisaruksia', 'kaksosia ja ystäviä'], 2, 'Jos ominaisuus on identtisillä kaksosilla samankaltaisempi kuin epäidenttisillä, perimällä on sen vaihtelussa osuutta.')
+]);
+M('PS5', 2, [
+  Q('Mikä on psykodynaamisen näkökulman keskeinen ajatus?', ['tiedostamattomat prosessit vaikuttavat käyttäytymiseen', 'persoonallisuus koostuu mitattavista piirteistä', 'ihminen pyrkii luonnostaan kasvuun ja itsensä toteuttamiseen', 'käyttäytyminen on vain opittua'], 2, 'Freudista alkanut psykodynaaminen näkökulma korostaa lapsuuden kokemuksia ja tiedostamatonta.')
+]);
+M('PS5', 5, [
+  Q('Mitä Aschin konformisuuskokeet osoittivat?', ['moni myötäilee ryhmää, vaikka ryhmä on selvästi väärässä', 'ihmiset vastustavat aina ryhmän painetta', 'auktoriteetit eivät vaikuta käyttäytymiseen, jos tehtävä on helppo', 'yksin ollessa tehdään enemmän virheitä'], 2, 'Viivanpituustehtävässä noin kolmasosa vastauksista mukautui ryhmän väärään vastaukseen.'),
+  Q('Mitä sivustakatsojailmiö tarkoittaa?', ['mitä useampi on paikalla, sitä epätodennäköisemmin kukaan auttaa', 'ihmiset auttavat aina enemmän ja nopeammin, kun paikalla on muitakin', 'sivustakatsojat tekevät rikoksia', 'yksin oleva ei koskaan auta'], 1, 'Vastuu hajaantuu, kun moni on paikalla. Ilmiö vähenee, jos joku osoittaa avunpyynnön suoraan yhdelle henkilölle.')
+]);
+M('PS6', 1, [
+  Q('Mitä tarkoittaa tutkimuksen yleistettävyys?', ['voidaanko tulokset soveltaa laajempaan joukkoon kuin tutkittuihin', 'onko tutkimus julkaistu', 'onko tutkimus eettisesti hyväksytty ja tutkimuslupa myönnetty', 'kuinka nopeasti tutkimus tehtiin'], 2, 'Yleistettävyyteen vaikuttavat otoksen koko ja edustavuus.')
+]);
+M('PS6', 2, [
+  Q('Miten vanhemmat voivat tukea lapsen kielen kehitystä?', ['puhumalla, lukemalla ja vastaamalla lapsen ääntelyyn', 'välttämällä puhetta, jotta lapsi oppii itse', 'käyttämällä vain ruutuja', 'korjaamalla jokaisen lapsen sanoman virheen tiukasti ja heti'], 1, 'Vuorovaikutus on kielen kehityksen ydin. Lukeminen laajentaa sanavarastoa.'),
+  Q('Miten otsalohko liittyy tarkkaavaisuuteen?', ['se ohjaa tavoitteellista keskittymistä ja estää häiriöitä', 'se käsittelee näköhavaintoja', 'se säätelee hengitystä', 'se tuottaa unihormonia ja säätelee vuorokausirytmiä'], 2, 'Otsalohko on toiminnanohjauksen keskus. Sen kypsyminen jatkuu noin 25-vuotiaaksi.')
+]);
+M('PS6', 3, [
+  Q('Mitä sosiaalinen tuki tekee stressin kannalta?', ['se suojaa stressin haitallisilta vaikutuksilta', 'se lisää stressiä aina', 'sillä ei ole vaikutusta', 'se poistaa stressin aiheuttajat automaattisesti'], 1, 'Läheisten tuki auttaa tulkitsemaan tilannetta ja jakamaan kuormaa. Yksinäisyys on terveysriski.'),
+  Q('Mikä on psykoedukaation tarkoitus mielenterveyden hoidossa?', ['antaa potilaalle ja läheisille tietoa häiriöstä ja sen hoidosta', 'korvata lääkehoito kokonaan', 'diagnosoida häiriö ilman haastattelua pelkän kyselylomakkeen perusteella', 'tutkia aivoja kuvantamalla'], 2, 'Kun häiriön luonne ymmärretään, hoitoon sitoudutaan paremmin ja oireita tunnistetaan ajoissa.')
+]);
+/* ---------- Maantiede (2. erä) ---------- */
+M('GE1', 1, [
+  Q('Mitä aluemaantiede tutkii?', ['tietyn alueen luonnon ja ihmistoiminnan kokonaisuutta', 'pelkästään kivilajien syntyä', 'vain väestötilastoja ilman yhteyttä paikkaan tai luonnonoloihin', 'avaruuden planeettoja'], 2, 'Maantiede yhdistää luonnon- ja ihmismaantiedettä. Aluemaantiede tarkastelee, miten ne kietoutuvat yhteen tietyllä alueella.'),
+  Q('Miksi karttaan valitaan aina jokin projektio?', ['pallomaista Maata ei voi esittää tasolla ilman vääristymiä', 'projektio tekee kartasta värillisen', 'projektio lisää karttaan korkeuskäyrät ja rinteiden jyrkkyyden', 'projektio on pakollinen vain merikartoissa'], 2, 'Jokainen projektio vääristää pinta-aloja, muotoja, etäisyyksiä tai suuntia. Valinta riippuu käyttötarkoituksesta.')
+]);
+M('GE1', 3, [
+  Q('Mikä on hirmumyrskyn syntymisen edellytys?', ['lämmin merivesi, noin 26 °C tai lämpimämpi', 'kylmä merivirta', 'korkea vuoristo', 'kuiva ja kuuma aavikkoilma'], 2, 'Hirmumyrskyt saavat energiansa lämpimästä merestä haihtuvasta vedestä. Maalle tultuaan ne heikkenevät.'),
+  Q('Mikä edistää aavikoitumista Sahelin alueella?', ['liikalaidunnus, puiden hakkuu ja kuivuuskaudet', 'runsaat sateet ja tulvat', 'metsien istuttaminen', 'kaupunkien ja satamien rakentaminen rannikolle'], 1, 'Kun kasvipeite häviää, maaperä kuivuu ja eroosio lisääntyy. Ilmastonmuutos voi pidentää kuivia kausia.')
+]);
+M('GE2', 1, [
+  Q('Mitä tarkoittaa päiväntasaus?', ['päivä ja yö ovat kaikkialla lähes yhtä pitkiä', 'aurinko ei laske napapiirin pohjoispuolella koko vuorokautena', 'on vuoden pisin päivä', 'kuu peittää auringon'], 1, 'Kevät- ja syyspäiväntasauksena aurinko paistaa kohtisuoraan päiväntasaajalle. Päivänseisaus on vuoden pisin tai lyhin päivä.')
+]);
+M('GE2', 2, [
+  Q('Millainen sää liittyy yleensä korkeapaineeseen?', ['selkeä ja poutainen sää', 'sateinen ja tuulinen sää', 'ukkosmyrskyt', 'jatkuva sumu'], 1, 'Korkeapaineessa ilma laskeutuu ja lämpenee, jolloin pilvet hajoavat. Matalapaineeseen liittyy nousevaa ilmaa ja sateita.')
+]);
+M('GE2', 3, [
+  Q('Mitä El Niño -ilmiö tarkoittaa?', ['Tyynen valtameren itäosan pintaveden poikkeuksellista lämpenemistä', 'Atlantin hirmumyrskykautta', 'Intian monsuunisateiden alkua ja niiden aiheuttamia tulvia', 'Golfvirran pysähtymistä'], 3, 'El Niño muuttaa sateita ja lämpötiloja laajasti, esimerkiksi aiheuttaa kuivuutta Australiassa ja sateita Etelä-Amerikan länsirannikolla.')
+]);
+M('GE2', 4, [
+  Q('Mitä tapahtuu valtamerilaattojen erkanemissaumassa?', ['syntyy uutta merenpohjaa magman noustessa', 'valtamerilaatta painuu mannerlaatan alle', 'syntyy poimuvuoristo', 'laatat liukuvat toistensa ohi'], 2, 'Esimerkiksi Keski-Atlantin selänteellä laatat erkanevat ja Islanti sijaitsee tämän sauman päällä.'),
+  Q('Mistä tsunami tavallisimmin syntyy?', ['merenalaisesta maanjäristyksestä', 'voimakkaasta myrskystä', 'vuorovedestä', 'jäätikön nopeasta sulamisesta'], 1, 'Kun merenpohja siirtyy äkillisesti, koko vesipatsas liikkuu. Aalto on avomerellä matala mutta nousee korkeaksi rannikolla.')
+]);
+M('GE3', 1, [
+  Q('Mitä väestöpyramidin leveä pohja kertoo?', ['syntyvyys on korkea ja väestö nuori', 'väestö on ikääntynyt', 'maahan muuttaa paljon eläkeläisiä', 'kuolleisuus on matala kaikissa ikäryhmissä'], 1, 'Leveäpohjainen pyramidi on tyypillinen esimerkiksi monille Saharan eteläpuolisen Afrikan maille.'),
+  Q('Mitä tarkoitetaan kokonaishedelmällisyysluvulla?', ['keskimääräistä lasten määrää naista kohden', 'vuoden aikana syntyneiden lasten määrää tuhatta asukasta kohden', 'syntyneiden ja kuolleiden erotusta', 'avioliittojen määrää vuodessa'], 2, 'Väestö uusiutuu, jos luku on noin 2,1. Suomessa luku on ollut viime vuosina selvästi alle 1,5.')
+]);
+M('GE3', 2, [
+  Q('Mitä tarkoittaa työperäinen maahanmuutto?', ['muuttoa toiseen maahan työn vuoksi', 'pakoa sodan vuoksi', 'opiskelijavaihtoa', 'paluumuuttoa synnyinmaahan eläkkeelle jäätyä'], 1, 'Työperäinen maahanmuutto on yksi keino vastata ikääntymisen aiheuttamaan työvoimapulaan.'),
+  Q('Mikä on saamelaisten asema Suomessa?', ['he ovat Euroopan unionin alueen ainoa alkuperäiskansa, ja heillä on kielellinen ja kulttuurinen itsehallinto', 'he ovat Suomen virallinen enemmistö pohjoisessa', 'heillä ei ole erityisasemaa laissa', 'he ovat kansallinen vähemmistö ilman omaa kieltä'], 3, 'Perustuslaki turvaa saamelaisten oikeuden kieleensä ja kulttuuriinsa. Saamelaiskäräjät edustaa heitä.')
+]);
+M('GE3', 3, [
+  Q('Mitä tarkoittaa slummiutuminen?', ['kaupunkiin syntyy köyhiä, puutteellisesti rakennettuja asuinalueita', 'kaupungin keskusta autioituu', 'kaupunki kasvaa ylöspäin pilvenpiirtäjinä, kun maa-alaa ei ole', 'kaupunki muuttuu maaseuduksi'], 1, 'Nopea kaupungistuminen ilman riittävää asuntotuotantoa ja infrastruktuuria synnyttää slummeja.')
+]);
+M('GE3', 4, [
+  Q('Mikä on uusiutumaton luonnonvara?', ['öljy', 'metsä', 'kalakanta', 'tuulivoima'], 1, 'Öljy muodostuu miljoonien vuosien aikana. Metsät ja kalat uusiutuvat, jos niitä ei käytetä liikaa.')
+]);
+M('GE3', 5, [
+  Q('Mitä kiertotalous tavoittelee?', ['materiaalit pysyvät käytössä mahdollisimman pitkään ja jätettä syntyy vähän', 'kaikki tuotteet poltetaan energiaksi', 'tuotteet valmistetaan aina uusista raaka-aineista, jotta laatu pysyy hyvänä', 'jätteet viedään kehitysmaihin'], 1, 'Kiertotaloudessa korjataan, jaetaan ja kierrätetään. Se on vastakohta "ota, valmista, hävitä" -mallille.'),
+  Q('Miksi teollisuutta on siirtynyt Kiinaan ja Kaakkois-Aasiaan?', ['halvempi työvoima ja suuret markkinat', 'alueella ei ole lainkaan ympäristölakeja', 'Euroopassa on kielletty teollisuus', 'alueella on maailman ainoat rautamalmiesiintymät'], 2, 'Yritykset hakevat kustannussäästöjä ja kasvavia markkinoita. Kiinassa palkat ovat kuitenkin nousseet.')
+]);
+M('GE3', 6, [
+  Q('Mitä tarkoittaa logistinen keskus?', ['paikkaa, jossa tavaravirrat kootaan ja jaetaan eteenpäin', 'kaupungin vanhaa keskustaa, jossa kauppa ja palvelut sijaitsevat', 'yliopistokampusta', 'maatilaa'], 1, 'Suuret satamat, kuten Rotterdam, ja lentokentät ovat logistisia keskuksia maailmankaupassa.'),
+  Q('Mikä on kontin merkitys globalisaatiossa?', ['vakiokokoinen kontti teki tavarankuljetuksesta halpaa ja nopeaa', 'kontit korvasivat lentoliikenteen kokonaan', 'kontit lisäsivät satamatyöntekijöiden määrää, koska lastaus hidastui', 'konttia käytetään vain öljyn kuljetukseen'], 2, 'Konttiliikenne laski kuljetuskustannuksia merkittävästi 1960-luvulta lähtien ja mahdollisti globaalit tuotantoketjut.')
+]);
+M('GE4', 1, [
+  Q('Mitä tarkoittaa kartan mittakaava 1:50 000?', ['1 cm kartalla on 500 m maastossa', '1 cm kartalla on 50 km maastossa', '1 cm kartalla on 5 km maastossa', '1 cm kartalla on 50 m maastossa'], 2, '50 000 cm on 500 metriä. Mitä suurempi luku jakajana, sitä pienempi mittakaava.')
+]);
+M('GE4', 2, [
+  Q('Mitä tarkoittaa puskurivyöhykeanalyysi paikkatieto-ohjelmassa?', ['kohteen ympärille rajataan tietyn levyinen alue', 'kahden eri karttatason asettaminen päällekkäin ja yhdistäminen', 'kartan värien muuttaminen', 'satelliittikuvan tarkentaminen'], 2, 'Esimerkiksi voidaan selvittää, montako asukasta asuu 500 metrin päässä bussipysäkistä.')
+]);
+M('GE4', 3, [
+  Q('Mistä tunnistaa ilmakuvasta harjun?', ['pitkänomaisesta, usein metsäisestä selänteestä, jonka varrella on soranottopaikkoja', 'pyöreästä järvestä', 'suorakulmaisista pelloista', 'jyrkästä, paljaasta merenrantakalliosta'], 2, 'Harjut ovat jäätikköjokien kerrostamia ja kulkevat usein jäätikön perääntymissuuntaan.')
+]);
+M('GE4', 4, [
+  Q('Mikä on hyvän maantieteellisen tutkimuskysymyksen piirre?', ['siihen voi vastata aineistolla ja se liittyy paikkaan tai alueeseen', 'siihen voi vastata lyhyesti kyllä tai ei ilman erillistä aineistoa', 'se koskee vain mielipiteitä', 'se on mahdollisimman laaja'], 2, 'Esimerkiksi "Miten väestörakenne eroaa kaupungin eri osissa?" on rajattu ja tutkittavissa.')
+]);
+M('GE4', 5, [
+  Q('Miten kansalainen voi vaikuttaa kaavoitukseen?', ['jättämällä mielipiteen tai muistutuksen kaavaluonnoksesta', 'äänestämällä jokaisesta kaavasta kunnallisessa kansanäänestyksessä', 'kaavoja ei voi kommentoida', 'ostamalla tontin'], 1, 'Lain mukaan osallisilla on oikeus osallistua kaavan valmisteluun.')
+]);
+M('GE4', 6, [
+  Q('Miksi sääsovellus on esimerkki geomediasta?', ['se esittää paikkaan sidottua tietoa digitaalisesti', 'se tuottaa itse sään', 'se on paperikartta', 'se ei käytä sijaintia, vaan näyttää saman sään kaikille'], 1, 'Geomedialla tarkoitetaan paikkaan liittyvää mediaa, jota käytämme arjessa, kuten navigaattoreita ja karttapalveluja.')
+]);
+M('GE5', 1, [
+  Q('Miksi Islannissa on paljon tulivuoria?', ['se sijaitsee laattojen erkanemissaumassa ja kuuman pisteen päällä', 'se sijaitsee Euraasian ja Pohjois-Amerikan laattojen törmäysvyöhykkeellä', 'se on muodostunut koralliriutoista', 'se on syntynyt jäätikön kasaamana'], 2, 'Keski-Atlantin selänne ja kuuma piste tuottavat runsaasti magmaa. Islannin geoterminen energia perustuu tähän.'),
+  Q('Mikä on luonnonriskien ja haavoittuvuuden yhteys?', ['sama luonnonilmiö aiheuttaa suuremmat tuhot köyhillä alueilla', 'luonnonilmiöt ovat aina samankokoisia kaikkialla, joten tuhotkin ovat samat', 'vauraus lisää haavoittuvuutta', 'haavoittuvuus riippuu vain ilmastosta'], 2, 'Rakennusten laatu, varoitusjärjestelmät ja pelastuspalvelut vaikuttavat siihen, kuinka pahoja seuraukset ovat.')
+]);
+M('GE5', 2, [
+  Q('Mitä reilu kauppa tavoittelee?', ['parempia hintoja ja työoloja kehittyvien maiden tuottajille', 'ilmaisia tuotteita kuluttajille', 'kaupan kieltämistä kehitysmaista, joissa työolot ovat huonot', 'mahdollisimman halpaa tuotantoa'], 1, 'Reilun kaupan sertifikaatti takaa vähimmäishinnan ja yhteisöpalkkion esimerkiksi kahvin ja banaanin tuottajille.')
+]);
+M('GE5', 3, [
+  Q('Miksi on tärkeää tarkistaa tilaston lähde ja ajankohta?', ['tilastot voivat olla vanhentuneita tai eri tavoin laskettuja', 'kaikki tilastot ovat aina virheellisiä', 'tilaston lähde ei vaikuta luotettavuuteen, jos luvut ovat tarkkoja', 'tilastoja ei saa käyttää vertailuun'], 1, 'Esimerkiksi väestötiedot muuttuvat, ja eri järjestöt voivat määritellä käsitteitä eri tavoin.')
+]);
+
+/* ---------- Uskonto, ET, äidinkieli, filosofia, terveystieto (2. erä, Codex) ---------- */
+M('UE1', 1, [
+  Q('Mitä siirtymäriitti merkitsee osallistujalle?', ['Sosiaalisen aseman muutosta', 'Vuodenkierron taitekohtaa', 'Pyhäkön uudelleenvihkimistä', 'Yhteisön syntymäpäivää'], 2, 'Esimerkiksi aikuistumisriitissä yhteisö tunnustaa jäsenensä uuden aseman.'),
+  Q('Mitä liminaalivaiheessa oleva vihittävä kokee rituaaliteorian mukaan?', ['Hän on kahden aseman välissä', 'Hän on palannut entiseen rooliinsa', 'Hän johtaa jo seuraavaa vihkimystä', 'Hän on saanut uuden arvonimen'], 3, 'Vanha asema on jätetty ja uuteen vasta siirrytään.')
+]);
+
+M('UE1', 2, [
+  Q('Miten sama ryhmä voi olla enemmistö maakunnassa ja vähemmistö koko maassa?', ['Alueiden väestörakenteet eroavat', 'Väestönlaskennan vuosi vaihtuu', 'Jäsenyyden ehdot muuttuvat', 'Uskontokunnan nimi vaihtuu'], 2, 'Osuus riippuu siitä, minkä alueen väestöön ryhmää verrataan.'),
+  Q('Mikä on katsomuksellisen moniarvoisuuden esimerkki?', ['Eri vakaumukset saavat julkista tilaa', 'Valtio valitsee yhden sallitun opin', 'Kansalaisilta edellytetään samaa uskoa', 'Yksi yhteisö päättää muiden opeista'], 1, 'Moniarvoisuus antaa tilaa rinnakkaisille katsomuksille.')
+]);
+
+M('UE1', 3, [
+  Q('Kuka yhdistetään perimätiedossa Jerusalemin ensimmäisen temppelin rakentamiseen?', ['Salomo', 'Daavid', 'Abraham', 'Samuel'], 2, 'Kuninkaiden kirjoissa rakennushankkeen toteuttaa Daavidin poika Salomo.'),
+  Q('Mihin tapahtumaan käsite Babylonian pakkosiirtolaisuus viittaa?', ['Juudan asukkaiden karkotuksiin', 'Heprealaisten lähtöön Egyptistä', 'Kristittyjen pakoon Roomasta', 'Mekan kauppiaiden muuttoon'], 2, 'Babylonian hallitsijat siirsivät osan Juudan väestöstä Mesopotamiaan.')
+]);
+
+M('UE1', 4, [
+  Q('Mikä Raamatun kirja koostuu pitkälti rukouksista ja ylistyslauluista?', ['Psalmit', 'Sananlaskut', 'Tuomarien kirja', 'Apostolien teot'], 1, 'Psalmeihin kuuluu myös valituslauluja.')
+]);
+
+M('UE1', 5, [
+  Q('Mikä juhla aloittaa juutalaisen uuden vuoden syksyllä?', ['Roš hašana', 'Šavuot', 'Purim', 'Hanukka'], 2, 'Juhlaan kuuluu perinteisesti oinaansarvesta tehdyn torven soitto.'),
+  Q('Mihin mezuza tavallisesti kiinnitetään?', ['Ovenpieleen', 'Rukousviittaan', 'Kirjakääröön', 'Juhlapöytään'], 2, 'Pieni kotelo sisältää Tooran kohtia pergamentille kirjoitettuina.')
+]);
+
+M('UE1', 6, [
+  Q('Mitä juhlaa vietetään ramadanin päättyessä?', ['Id al-fitr', 'Id al-adha', 'Ašura', 'Mawlid'], 1, 'Id al-fitr on paaston päättymisen juhla.'),
+  Q('Miksi ramadan alkaa eri vuosina eri kohdassa suomalaista kalenteria?', ['Islamilainen vuosi seuraa kuun vaiheita', 'Juhla sidotaan kevätpäiväntasaukseen', 'Ajankohta riippuu sadon kypsymisestä', 'Kuukaudet vuorottelevat vuodenaikojen mukaan'], 2, 'Kaksitoista kuunkiertoa kestää vähemmän kuin aurinkovuosi.')
+]);
+
+M('UE2', 1, [
+  Q('Mikä päätös liittyy Milanon sopimukseen vuonna 313?', ['Kristityt saivat harjoittaa uskoaan', 'Kristinuskosta tuli ainoa sallittu uskonto', 'Rooman piispa sai maallisen vallan', 'Kirkko jakautui kahteen osaan'], 2, 'Konstantinus ja Licinius vahvistivat uskonnollisen suvaitsevaisuuden periaatetta.'),
+  Q('Mikä maa omaksui kristinuskon valtionuskonnoksi jo 300-luvun alussa?', ['Armenia', 'Norja', 'Bulgaria', 'Unkari'], 1, 'Armenian kääntyminen kuuluu kristinuskon varhaiseen historiaan Kaukasuksella.')
+]);
+
+M('UE2', 2, [
+  Q('Mitä katolinen kanonisaatio tarkoittaa?', ['Pyhäksi julistamista', 'Papiksi vihkimistä', 'Luostariin liittymistä', 'Hiippakunnan perustamista'], 2, 'Kanonisaatiossa kirkko tunnustaa vainajan pyhäksi.'),
+  Q('Mihin sääntökuntaan Ignatius Loyola liittyy perustajana?', ['Jesuiittoihin', 'Benediktiineihin', 'Dominikaaneihin', 'Fransiskaaneihin'], 3, 'Jeesuksen seura tunnetaan muun muassa koulutustyöstään.')
+]);
+
+M('UE2', 3, [
+  Q('Miten ortodoksisessa kirkossa toimitaan tavallisesti kastetun ja mirhavoidellun vauvan kohdalla?', ['Hän voi osallistua ehtoolliseen', 'Hän odottaa ensimmäistä rippiään', 'Hän odottaa lukutaidon oppimista', 'Hän käy ensin rippikoulun'], 2, 'Myös pienet lapset osallistuvat ehtoolliselle.'),
+  Q('Mikä on panihida?', ['Vainajien muistopalvelus', 'Pääsiäisyön ristisaatto', 'Kirkon vihkimistoimitus', 'Paaston aloitusateria'], 2, 'Palveluksessa rukoillaan edesmenneiden puolesta.')
+]);
+
+M('UE2', 4, [
+  Q('Mikä kaupunki oli Lutherin toiminnan keskus yliopisto-opettajana?', ['Wittenberg', 'Geneve', 'Zürich', 'Canterbury'], 2, 'Luther opetti Wittenbergin yliopistossa Raamatun selitysoppia.')
+]);
+
+M('UE2', 5, [
+  Q('Missä kaupungissa Azusa Streetin herätys alkoi?', ['Los Angelesissa', 'Chicagossa', 'New Yorkissa', 'San Franciscossa'], 2, 'Vuonna 1906 alkanut herätys vauhditti helluntailaisuuden leviämistä.'),
+  Q('Millä nimellä Jehovan todistajien kokoustila tunnetaan?', ['Valtakunnansali', 'Seurakuntakoti', 'Rukoushuone', 'Temppelisali'], 1, 'Valtakunnansaleissa kokoonnutaan muun muassa tutkimaan Raamattua.')
+]);
+
+M('UE2', 6, [
+  Q('Mitä kirkkojen välinen saarnatuoliyhteys mahdollistaa?', ['Toisen kirkon pappi voi saarnata', 'Kirkot valitsevat yhteisen piispan', 'Seurakunnat yhdistävät taloutensa', 'Kirkot ottavat saman nimen'], 2, 'Yhteys koskee oikeutta julistaa sanaa toisen kirkon jumalanpalveluksessa.'),
+  Q('Mikä on kristittyjen ykseyden rukousviikon päämäärä?', ['Lähentää eri kirkkokuntien jäseniä', 'Laatia uusi yhteinen raamatunkäännös', 'Valita kirkkojen yhteinen johto', 'Yhtenäistää kirkkovuoden värit'], 2, 'Viikon aikana järjestetään yhteisiä hartauksia yli kirkkokuntarajojen.')
+]);
+
+M('UE3', 1, [
+  Q('Kuka on Ramayana-eepoksen päähenkilön puoliso?', ['Sita', 'Radha', 'Lakšmi', 'Parvati'], 2, 'Kertomuksen keskeinen juonilinja on Raman matka pelastamaan Sita.'),
+  Q('Mikä eläin tunnetaan Shivan ratsuna nimeltä Nandi?', ['Härkä', 'Leijona', 'Norsu', 'Riikinkukko'], 2, 'Shivan temppelissä Nandin patsas katsoo usein kohti pyhäkköä.')
+]);
+
+M('UE3', 2, [
+  Q('Mitä jainalainen oppi anekantavada korostaa?', ['Todellisuuden monitahoisuutta', 'Maailman kertaluonteista luomista', 'Kaikkien sielujen ykseyttä', 'Papiston erehtymättömyyttä'], 3, 'Yksittäinen näkökulma tavoittaa vain osan todellisuudesta.'),
+  Q('Mitä sikhi tekee harjoittaessaan sevaa esimerkiksi keittiössä?', ['Palvelee muita pyyteettömästi', 'Valmistautuu yksinäiseen paastoon', 'Opettelee pyhää tekstiä ulkoa', 'Suorittaa pyhiinvaellusta'], 2, 'Vapaaehtoinen työ yhteisön hyväksi on yksi sevan muoto.')
+]);
+
+M('UE3', 3, [
+  Q('Mitä Buddha torjui opettaessaan keskitietä?', ['Nautinnonhalun ja ankaran itsekidutuksen', 'Opiskelun ja käytännön harjoittelun', 'Myötätunnon ja viisauden tavoittelun', 'Yksinäisyyden ja yhteisöllisyyden'], 2, 'Keskitie välttää sekä aistinautintoihin uppoutumista että äärimmäistä askeesia.'),
+  Q('Mitä Vinaya käsittelee buddhalaisessa tekstiperinteessä?', ['Luostariyhteisön sääntöjä', 'Buddhan aiempia elämiä', 'Maallikkohallitsijoiden lakeja', 'Temppelien rakennustapoja'], 3, 'Vinaya ohjaa munkkien ja nunnien elämää.')
+]);
+
+M('UE3', 4, [
+  Q('Miten keisarillisen Kiinan virkatutkinnot levittivät kungfutselaisuutta?', ['Kokeissa vaadittiin klassikoiden tuntemusta', 'Kokeet järjestettiin suvun kotialttarilla', 'Tutkinnon sai vain luostarin jäsen', 'Virka periytyi opettajan pojalle'], 2, 'Virkaan pyrkivät opiskelivat kungfutselaisia tekstejä.')
+]);
+
+M('UE3', 5, [
+  Q('Mitä japanilaisella pyhäköllä tehdään ema-laatalle?', ['Siihen kirjoitetaan toive', 'Siitä luetaan päivän ennustus', 'Sillä kerätään pesuvettä', 'Siihen kääritään suitsuke'], 2, 'Puulaatta ripustetaan pyhäkköalueelle.'),
+  Q('Mitä japanilaisessa obon-juhlassa muistetaan?', ['Edesmenneitä sukulaisia', 'Keisarin kruunajaisia', 'Buddhan syntymää', 'Kevään ensimmäistä päivää'], 1, 'Perheet voivat käydä haudoilla ja sytyttää lyhtyjä.')
+]);
+
+M('UE3', 6, [
+  Q('Mistä wiccan vuodenpyörä jäsentyy?', ['Vuodenaikojen taitekohdista', 'Perustajan elämänvaiheista', 'Hallitsijoiden valtakausista', 'Viikon rukoushetkistä'], 2, 'Juhlakiertoon kuuluu esimerkiksi päivänseisauksia.'),
+  Q('Mitä suullisen perinteen toisistaan poikkeavat kertomusversiot auttavat tutkimaan?', ['Perinteen muuntumista eri tilanteissa', 'Kertojien tarkkoja syntymävuosia', 'Kertomuksen alkuperäistä sanamäärää', 'Kuulijoiden määrää eri vuosisatoina'], 2, 'Kertoja voi sovittaa esityksensä yleisöön ja paikalliseen ympäristöön.')
+]);
+
+M('UE4', 1, [
+  Q('Mitä kohorttivaikutus tarkoittaa kirkkoon kuulumista tutkittaessa?', ['Saman sukupolven erityispiirre säilyy iän karttuessa', 'Jäsenosuus laskee kaikissa ikäryhmissä samana vuonna', 'Ihmiset liittyvät kirkkoon aina tietyssä iässä', 'Alueiden erot katoavat kuntaliitoksessa'], 2, 'Syntymävuosiltaan läheisiä ihmisiä voivat yhdistää yhteiset kokemukset.'),
+  Q('Mikä kuvaa uskonnon yhteiskunnallista eriytymistä Suomessa?', ['Kouluhallinto irtautui kirkon ohjauksesta', 'Seurakunnat siirtyivät verkkoviestintään', 'Jumalanpalveluksen kieli uudistui', 'Kirkkokuoroon liittyi uusia jäseniä'], 2, 'Eriytymisessä yhteiskunnan osa-alueet saavat itsenäisiä tehtäviä.')
+]);
+
+M('UE4', 2, [
+  Q('Mikä asia kuuluu uskonnollisen yhteisön sisäiseen päätösvaltaan?', ['Oman opin määrittelyä', 'Kunnan verojen määräämistä', 'Yleisten vaalien järjestämistä', 'Valtion rajojen valvontaa'], 2, 'Yhteisö päättää itse uskonsa sisällöstä.'),
+  Q('Mikä erottaa vakaumuksen ilmaisemisen ihmisen sisäisestä vakaumuksesta uskonnonvapauden kannalta?', ['Ilmaisua voidaan tietyin ehdoin rajoittaa', 'Sisäinen vakaumus vaatii rekisteröitymisen', 'Ilmaisu on suojattu vain yksityiskodissa', 'Vakaumus on sidottu kansalaisuuteen'], 3, 'Uskonnon harjoittamista voidaan rajoittaa esimerkiksi muiden oikeuksien suojaamiseksi.')
+]);
+
+M('UE4', 3, [
+  Q('Miten moniuskontoisen tilan käyttöä helpottaa siirrettävä kalustus?', ['Tilan voi järjestää eri käytäntöihin sopivaksi', 'Kaikki tilaisuudet saavat saman sisällön', 'Käyttäjien vakaumukset voidaan tunnistaa jo tilaan saavuttaessa', 'Juhlien ajankohdat yhtenäistyvät'], 1, 'Esimerkiksi lattiatilan tarve vaihtelee eri tilaisuuksissa.'),
+  Q('Miten uskonnollisen juhlan vaikutusta kaupan arkeen voisi tutkia?', ['Vertaamalla myyntiä juhlaa edeltävinä ja tavallisina viikkoina', 'Vertaamalla kauppojen perustamisvuosia eri kaupunginosissa', 'Laskemalla seurakuntien työntekijät kunnittain', 'Luokittelemalla rakennuksia tyylikausittain'], 2, 'Ajallinen vertailu auttaa havaitsemaan juhlaan liittyviä kulutustottumuksia.')
+]);
+
+M('UE4', 4, [
+  Q('Mikä oli itkuvirsien tehtävä karjalaisissa hautajaisissa?', ['Ilmaista surua ja saattaa vainajaa', 'Ennustaa seuraavan vuoden satoa', 'Vahvistaa kylien välinen sopimus', 'Nimetä suvun uusi päämies'], 2, 'Rituaalinen itku jäsensi eroa vainajasta.'),
+  Q('Miksi karhusta käytettiin nimiä kuten mesikämmen?', ['Eläimen suoraa nimeämistä vältettiin', 'Sillä ilmaistiin karhun tarkka ikä', 'Nimi kertoi metsästäjän suvun', 'Nimi osoitti vuodenajan'], 2, 'Kiertoilmaisujen taustalla oli muun muassa karhuun liittyvä kunnioitus ja pelko.')
+]);
+
+M('UE4', 5, [
+  Q('Mitä keskiaikainen kymmenys tarkoitti?', ['Kirkolle maksettua veroa', 'Kymmenen kylän pitäjää', 'Papin koulutuksen vaihetta', 'Paaston viimeistä viikkoa'], 2, 'Kymmenyksiä suoritettiin esimerkiksi viljana.'),
+  Q('Missä kaupungissa toimi keskiaikainen dominikaanikonventti Suomessa?', ['Turussa', 'Oulussa', 'Helsingissä', 'Jyväskylässä'], 1, 'Turun dominikaanit harjoittivat saarna- ja opetustyötä keskiajalla.')
+]);
+
+M('UE4', 6, [
+  Q('Miten sisäinen uskontokritiikki eroaa ulkoisesta?', ['Arvostelu nousee oman perinteen piiristä', 'Arvostelu käsittelee vain rakennuksia', 'Arvostelu julkaistaan nimettömänä', 'Arvostelu perustuu kyselytietoon'], 2, 'Jäsen voi vedota yhteisön omiin arvoihin vaatiessaan uudistuksia.'),
+  Q('Mitä dialogin osallistuja tekee varmistaessaan ymmärtäneensä toista oikein?', ['Muotoilee kuulemansa uudelleen ja pyytää vahvistusta', 'Esittelee oman vastaväitteensä ennen puheenvuoron loppua', 'Kokoaa ryhmän näkemykset enemmistöpäätökseksi', 'Selittää puhujan motiivit tämän taustan perusteella'], 2, 'Vahvistuksen pyytäminen antaa toiselle mahdollisuuden korjata tulkintaa.')
+]);
+
+M('UE5', 1, [
+  Q('Mitä votiiviesineen lahjoittaja usein ilmaisee?', ['Kiitosta saamastaan avusta', 'Oikeuttaan johtaa toimitusta', 'Jäsenyyttään käsityöläiskillassa', 'Aikomustaan vaihtaa ammattia'], 2, 'Pyhäkköön tuotu lahja voi täyttää aiemmin annetun lupauksen.'),
+  Q('Mitä provenienssia selvittävä tutkija jäljittää temppeliveistoksesta?', ['Omistus- ja siirtohistoriaa', 'Kiven mineraalikoostumusta', 'Kuvan mittasuhteiden järjestelmää', 'Veistäjän työmenetelmiä'], 3, 'Esineen kulkureitti voi selvittää, miten se päätyi museoon.')
+]);
+
+M('UE5', 2, [
+  Q('Mistä apostoli Pietarin tunnistaa usein kirkkotaiteessa?', ['Avaimista', 'Simpukasta', 'Harpuista', 'Kivitauluista'], 2, 'Avaimet viittaavat evankeliumin kohtaan taivasten valtakunnan avaimista.'),
+  Q('Mikä on triptyykki?', ['Kolmiosainen kuvateos', 'Kolmiääninen kirkkolaulu', 'Kolmikerroksinen kellotorni', 'Kolmihaarainen kynttilänjalka'], 2, 'Monissa alttaritriptyykeissä keskikuvaa reunustavat avattavat siivet.')
+]);
+
+M('UE5', 3, [
+  Q('Mihin kirkon saarnatuolia on käytetty?', ['Puheen pitämiseen', 'Kasteveden säilytykseen', 'Kuoron harjoitteluun', 'Kellojen soittamiseen'], 1, 'Korotettu paikka auttoi kuulijoita näkemään ja kuulemaan puhujan.'),
+  Q('Mikä on moskeijan minbar?', ['Puhujan koroke', 'Peseytymisallas', 'Kupolin tukikaari', 'Sisäpihan portti'], 2, 'Minbarilta pidetään esimerkiksi perjantaisaarna.')
+]);
+
+M('UE5', 4, [
+  Q('Mikä erottaa oratorion perinteisestä oopperaesityksestä?', ['Se esitetään yleensä ilman näyttämötoimintaa', 'Siinä lauletaan tavallisesti ilman säestystä', 'Se koostuu pelkistä soitinosuuksista', 'Sen esittää aina yksi laulaja'], 2, 'Oratorio kertoo tarinan usein kuoron, solistien ja orkesterin voimin.'),
+  Q('Mitä tarkoittaa virren säkeistömuotoisuus musiikissa?', ['Sama sävelmä toistuu eri sanoilla', 'Jokaisella rivillä vaihtuu sävellaji', 'Kukin laulaja esittää oman melodiansa', 'Säestys korvaa joka toisen säkeen'], 3, 'Useita säkeistöjä lauletaan saman melodian mukaan.')
+]);
+
+M('UE5', 5, [
+  Q('Mihin mytologiaan viittaus Ragnarökiin pelissä johtaa?', ['Skandinaaviseen', 'Egyptiläiseen', 'Kreikkalaiseen', 'Mesopotamialaiseen'], 1, 'Ragnarök kuvaa jumalten ja maailman kohtalonhetkiä pohjoismaisessa tarustossa.'),
+  Q('Mitä feeniksin nousu tuhkasta tavallisesti symboloi?', ['Uudistumista tuhon jälkeen', 'Vallan siirtymistä perilliselle', 'Kohtalon vääjäämättömyyttä', 'Paluuvaellusta kotiseudulle'], 2, 'Myyttisen linnun uusi elämä tekee siitä uudelleensyntymisen vertauskuvan.')
+]);
+
+M('UE5', 6, [
+  Q('Kenen kertomukseen viittaa maalaus miehestä suuren kalan sisällä?', ['Joonan', 'Danielin', 'Elian', 'Joosefin'], 2, 'Joona joutuu mereen paetessaan saamaansa tehtävää.'),
+  Q('Mikä kohtaus on kuvassa, jossa opetuslapset tunnistavat matkakumppaninsa tämän murtaessa leipää?', ['Ateria Emmauksessa', 'Häät Kaanassa', 'Vuorisaarna', 'Ruokkimisihme järven rannalla'], 2, 'Luukkaan evankeliumissa matkakumppaniksi paljastuu ylösnoussut Jeesus.')
+]);
+
+M('UE6', 1, [
+  Q('Mitä käytännöllinen teologia voi tutkia?', ['Saarnan vastaanottoa seurakunnassa', 'Antiikin käsikirjoitusten sukulaisuuksia', 'Heprean verbien kehitystä', 'Kolminaisuusopin loogista rakennetta'], 2, 'Ala tarkastelee esimerkiksi jumalanpalveluselämää ja sielunhoitoa.'),
+  Q('Mitä uskontomaantieteilijä voi selvittää paikkatietoaineistolla?', ['Pyhäkköjen sijoittumista suhteessa asutukseen', 'Pyhiinvaeltajien yksityisiä rukousaiheita', 'Käsikirjoituksen kirjoittajan sanavalintoja', 'Uskontunnustuksen sisäistä johdonmukaisuutta'], 3, 'Kartalle yhdistetyt aineistot havainnollistavat alueellisia suhteita.')
+]);
+
+M('UE6', 2, [
+  Q('Mikä tekee katsomuskyselystä paneelitutkimuksen?', ['Samat ihmiset vastaavat eri ajankohtina', 'Vastaajat keskustelevat ennen vastaamista', 'Kysymykset laaditaan asiantuntijaryhmässä', 'Tulokset julkistetaan keskustelussa'], 2, 'Paneeli mahdollistaa yksilöiden katsomusten muutosten seurannan.'),
+  Q('Mitä tarkoittaa haastattelun litterointi?', ['Puheen kirjoittamista tekstiksi', 'Vastaajien valintaa arpomalla', 'Teemojen vertailua ryhmittäin', 'Kysymysten kokeilua ennakkoon'], 2, 'Kirjattu puhe helpottaa aineiston tarkkaa analyysia.')
+]);
+
+M('UE6', 3, [
+  Q('Mikä verkkohartauden ominaisuus tukee eriaikaista osallistumista?', ['Tallenteen katselu jälkikäteen', 'Suoran lähetyksen yhteislaulu', 'Reaaliaikainen äänestys', 'Yhtäaikainen videopuhelu'], 1, 'Tallenteen voi avata itselle sopivaan aikaan.'),
+  Q('Mikä osoittaa uskonnollisen auktoriteetin muuttumista verkossa?', ['Seuratut maallikot alkavat ohjata opin tulkintaa', 'Saarnan tallenteen kuvan- ja äänenlaatu paranee selvästi', 'Lehti vaihtaa painotaloa', 'Lähetysaika siirtyy iltaan'], 2, 'Verkossa näkyvyys voi antaa vaikutusvaltaa ilman virallista asemaa.')
+]);
+
+M('UE6', 4, [
+  Q('Mitä uutisotsikon ilmaus ”erämaavaellus päättyi” vihjaa joukkueesta?', ['Pitkä menestyksetön kausi loppui', 'Joukkue siirtyi ulkoharjoitteluun', 'Pelaajat perustivat uuden seuran', 'Kilpailumatkat lyhenivät'], 2, 'Kielikuva ammentaa israelilaisten pitkästä matkasta kohti luvattua maata.'),
+  Q('Mitä otsikon ”mannaa matkailuyrittäjille” sana manna kuvaa?', ['Tervetullutta apua', 'Raskasta velvoitetta', 'Ennalta sovittua maksua', 'Ratkaisematonta riitaa'], 2, 'Raamatun kertomuksessa kansa saa mannaa ravinnoksi autiomaassa.')
+]);
+
+M('UE6', 5, [
+  Q('Mitä kehystämisen tutkija vertaa kahdesta samaa moskeijahanketta käsittelevästä uutisesta?', ['Esitetäänkö hanke tila- vai arvokysymyksenä', 'Kumpi juttu julkaistiin aikaisemmin aamulla', 'Kuinka monta merkkiä ingressit sisältävät', 'Paljonko lehtien tilaukset maksavat'], 3, 'Kehys ohjaa sitä, millaisena ongelmana asia esitetään.'),
+  Q('Mitä uutisten henkilöityminen tarkoittaa kirkkovaaleja käsiteltäessä?', ['Huomio keskittyy ehdokkaiden elämäntarinoihin', 'Jutuissa verrataan puolueiden vaaliohjelmia', 'Tilastot esitetään vaalipiireittäin', 'Lehti julkaisee äänestysohjeet'], 2, 'Henkilöitymisessä yksilöt nousevat asiakysymysten edelle.')
+]);
+
+M('UE6', 6, [
+  Q('Mikä on sovittelijan tehtävä katsomuskiistassa?', ['Auttaa osapuolia löytämään yhteinen ratkaisu', 'Antaa osapuolia sitova tuomio kuultuaan molempia osapuolia', 'Päättää oikeasta opintulkinnasta', 'Edustaa kiistan suurinta ryhmää'], 2, 'Sovittelussa ratkaisu pyritään rakentamaan osapuolten omista lähtökohdista.'),
+  Q('Miksi vanha kuva tuhotusta pyhäköstä voi johtaa harhaan uuden kiistan uutisessa?', ['Se voi näyttää todisteelta tuoreesta tapahtumasta', 'Se voi muuttaa rakennuksen alkuperäistä käyttötarkoitusta', 'Se voi osoittaa kuvaajan kuuluneen yhteisöön', 'Se voi vahvistaa uutisen ajoituksen oikeaksi'], 2, 'Aitokin kuva voi antaa väärän käsityksen, jos sen ajankohta jää kertomatta.')
+]);
+
+M('UE7', 1, [
+  Q('Mitä yhteistä on synagogalla ja moskeijalla käytön kannalta?', ['Molemmissa kokoonnutaan rukoilemaan', 'Molemmissa toimitetaan ehtoollinen', 'Molemmissa luetaan messu latinaksi', 'Molemmissa kastetaan vastasyntyneitä'], 1, 'Molemmat tilat toimivat myös opetuksen paikkoina.'),
+  Q('Miten uskontotieteilijä voi tutkia pyhiinvaelluksen ruumiillisuutta?', ['Selvittämällä kävelyn ja väsymyksen merkitystä', 'Vertaamalla eri vuosisatojen jäsenrekistereitä', 'Ajoittamalla matkakertomusten käsikirjoituksia', 'Luokittelemalla uskontojen syntyalueita'], 2, 'Ruumiillisuuden tutkimus tarkastelee kehon kokemuksia osana uskonnon harjoittamista.')
+]);
+
+M('UE7', 2, [
+  Q('Mitä yhteistä on buddhalaisella sanghalla ja kristillisellä luostarilaitoksella, kun sangha ymmärretään suppeasti?', ['Molemmissa on sääntöihin sitoutuneita luostariyhteisöjä', 'Molemmissa seurataan samaa pyhien kirjoitusten kokoelmaa', 'Molemmissa johtaja valitaan perimyksen kautta', 'Molemmissa palvotaan yhtä luojajumalaa'], 2, 'Sangha tarkoittaa suppeassa merkityksessä munkkien ja nunnien yhteisöä.'),
+  Q('Mikä yhdistää Varanasia ja Amritsaria uskonnon näkökulmasta?', ['Ne ovat tärkeitä pyhiinvaelluskaupunkeja', 'Ne ovat saman uskonnon syntypaikkoja', 'Ne ovat buddhalaisen luostarielämän keskuksia Tiibetissä', 'Ne ovat islamin kaksi pyhintä kaupunkia'], 2, 'Varanasi on tärkeä hinduille ja Amritsar sikheille.')
+]);
+
+M('UE7', 3, [
+  Q('Mitä kansalaisuskonnolla voidaan kuvata itsenäisyyspäivän vietossa?', ['Kansallisten tunnusten saamaa pyhän kaltaista asemaa', 'Vaalipiirien vaikutusta juhlan televisiointiin', 'Kirkon jäsenmaksujen käyttöä juhlien järjestelyissä', 'Juhlapäivän määräytymistä kirkkovuoden mukaan'], 2, 'Yhteiset rituaalit voivat antaa kansakunnalle erityistä symbolista merkitystä.'),
+  Q('Mitä tutkitaan vertaamalla kirkkoa konserttisalina ja jumalanpalveluspaikkana?', ['Saman tilan erilaisia käyttötapoja ja merkityksiä', 'Kahden rakennustyylin historiallista alkuperää', 'Seurakuntien taloudellisia eroja', 'Konserttien suosiota eri maissa'], 2, 'Tilanteen tarkoitus vaikuttaa siihen, miten vierailijat toimivat ja kokevat tilan.')
+]);
+
+M('ET1', 1, [
+  Q('Mikä väite ilmaisee käsityksen todellisuuden luonteesta?', ['Kaikki olemassa oleva on aineellista', 'Luontoa tulee kunnioittaa', 'Ihmisen on hyvä olla utelias', 'Ystävyys on rikkautta arvokkaampaa'], 2, 'Väite koskee sitä, millaisia asioita on olemassa.'),
+  Q('Mikä havainto osoittaa ristiriidan ihanteen ja toiminnan välillä?', ['Rehellisyyttä korostava väärentää tuloksia', 'Kilpailua arvostava osallistuu turnaukseen', 'Luonnosta kiinnostunut retkeilee', 'Rauhaa puolustava sovittelee riitaa'], 1, 'Ihmisen teot voivat poiketa hänen julkilausutuista arvoistaan.')
+]);
+
+M('ET1', 2, [
+  Q('Mikä kumoaisi väitteen ”Jokainen vapaaehtoinen tavoittelee mainetta”?', ['Yksi vapaaehtoinen, jota maine ei motivoi', 'Useita vapaaehtoisia, jotka saavat kiitosta', 'Yksi palkattu työntekijä, joka karttaa mainetta', 'Moni vapaaehtoinen, joka tunnetaan hyvin'], 2, 'Yleispätevän väitteen kumoamiseen riittää yksi vastaesimerkki.'),
+  Q('”Hän on täysi-ikäinen, joten hän saa osallistua.” Mikä piilevä oletus tekee päätelmästä pätevän?', ['Kaikki täysi-ikäiset saavat osallistua', 'Vain täysi-ikäiset saavat osallistua', 'Osa osallistujista on täysi-ikäisiä', 'Monet aikuiset haluavat osallistua'], 3, 'Ensimmäinen ehto tekee täysi-ikäisyydestä riittävän perusteen.')
+]);
+
+M('ET1', 3, [
+  Q('Kuka kokee rooliristiriidan?', ['Tuomarin pitäisi arvioida ystävänsä suoritus puolueettomasti, mutta ystävä odottaa suosintaa', 'Valmentaja ja joukkue haluavat molemmat kehittää yhteistyötä harjoituksissa', 'Oppilas ehtii samana iltana sekä harjoituksiin että kokeeseen, vaikka aikataulu on tiukka', 'Muusikko soittaa samaa teosta kahdessa ryhmässä'], 1, 'Ystävän ja tuomarin rooleihin kohdistuu keskenään ristiriitaisia odotuksia.')
+]);
+
+M('ET1', 4, [
+  Q('Mikä erottaa elämäntyytyväisyyden hetkellisestä mielihyvästä?', ['Oman elämän arviointi kokonaisuutena', 'Kokemuksen poikkeuksellinen voimakkuus', 'Tunteen näkyminen kasvonilmeissä', 'Aistimuksen välitön palkitsevuus'], 2, 'Ihminen voi arvioida elämänsä hyväksi vaikeanakin päivänä.'),
+  Q('Mitä Nozickin kokemuskone haastaa pohtimaan?', ['Riittääkö hyvään elämään miellyttävä kokemus', 'Voiko mielihyvää vertailla eri ikäryhmissä', 'Päättävätkö ihmiset aina järkiperäisesti', 'Säilyykö muisti ihmisen vanhetessa'], 3, 'Ajatuskoe erottaa simuloidut kokemukset asioiden todellisesta tekemisestä.')
+]);
+
+M('ET1', 5, [
+  Q('Mikä on moraalisesti ansiokas mutta velvollisuuden ylittävä teko?', ['Vapaaehtoinen uhraus yli vaaditun', 'Sovitun velan maksu ajallaan', 'Pakollisen tehtävän suorittaminen', 'Toiselta lainatun esineen palautus'], 2, 'Etiikassa tällaisia ylimääräisiä hyviä tekoja kutsutaan supererogatorisiksi.'),
+  Q('Mitä sääntöutilitaristi arvioi pohtiessaan salaisuuden säilyttämistä?', ['Yleisen käytännön vaikutusta hyvinvointiin', 'Tämän yhden teon välitöntä hyötyä tekijälle', 'Salaisuuden kertojan luonteenlaatua', 'Kiellon riippumattomuutta seurauksista'], 3, 'Arvioinnin kohteena ovat säännön yleisen noudattamisen seuraukset.')
+]);
+
+M('ET1', 6, [
+  Q('Mikä aiheuttaa eturistiriidan stipendilautakunnassa?', ['Arvioija käsittelee oman lapsensa hakemusta', 'Hakemukset luetaan satunnaisessa järjestyksessä', 'Hakijoille annetaan sama määräaika', 'Perusteet julkaistaan etukäteen'], 1, 'Henkilökohtainen suhde voi vaarantaa puolueettoman arvioinnin.'),
+  Q('Mikä tekee anteeksipyynnöstä vastuun tunnustavan?', ['Tekijä nimeää aiheuttamansa vahingon', 'Tekijä ihmettelee toisen herkkyyttä', 'Tekijä vertaa virhettään muiden tekoihin', 'Tekijä kiistää oman osuutensa'], 2, 'Vastuun ottaminen edellyttää oman toiminnan vaikutusten tunnistamista.')
+]);
+
+M('ET2', 1, [
+  Q('Mikä on epävirallinen sanktio?', ['Kaveripiirin paheksunta', 'Tuomioistuimen määräämä sakko', 'Kilpailulautakunnan päätös', 'Viranomaisen kirjallinen varoitus'], 2, 'Ryhmän reaktio voi ohjata käytöstä ilman virallista menettelyä.'),
+  Q('Mikä ryhmä toimii nuoren viiteryhmänä ilman jäsenyyttä?', ['Ammattilaiset, joiden tapoja hän jäljittelee', 'Matkustajat, joiden vieressä hän istuu bussissa', 'Asukkaat, joiden nimiä hän ei tunne', 'Ohikulkijat, joita hän ei huomaa'], 2, 'Viiteryhmä tarjoaa mittapuun omalle toiminnalle.')
+]);
+
+M('ET2', 2, [
+  Q('Mitä republikaaninen vapauskäsitys painottaa?', ['Riippumattomuutta toisen mielivallasta', 'Kaikkien toiveiden välitöntä toteutumista', 'Velvoitteiden puuttumista yhteiselämästä', 'Valtion päätösten yksimielisyyttä'], 3, 'Jo mahdollisuus puuttua mielivaltaisesti toisen elämään voi kaventaa vapautta.'),
+  Q('Miksi salattu olennainen tieto heikentää suostumuksen arvoa?', ['Valinta perustuu puutteelliseen käsitykseen', 'Valinta joudutaan tekemään yhdessä', 'Päätöksestä tulee julkinen ja kaikkien nähtävä', 'Päätöstä voi myöhemmin muuttaa'], 2, 'Tietoinen suostumus edellyttää mahdollisuutta ymmärtää valinnan merkitys.')
+]);
+
+M('ET2', 3, [
+  Q('Mitä menettelytapojen oikeudenmukaisuus koskee kilpailussa?', ['Miten voittaja valitaan', 'Mihin palkinto käytetään', 'Miten yleisö viihtyy', 'Kuinka kallis palkinto on'], 2, 'Esimerkiksi johdonmukaiset arviointiperusteet koskevat päätöksentekotapaa.'),
+  Q('Mikä on tasajaon mukainen tapa jakaa harjoitustilaa?', ['Jokaiselle ryhmälle yhtä monta tuntia', 'Eniten aikaa suurimmalle ryhmälle', 'Pisin vuoro kilpailun voittajalle', 'Lisävuoroja uusille ryhmille'], 2, 'Tasajaossa jokainen jakoyksikkö saa samansuuruisen osuuden.')
+]);
+
+M('ET2', 4, [
+  Q('Mikä on suoran demokratian muoto?', ['Sitova kansanäänestys', 'Valtuuston kokous', 'Hallituksen neuvottelu', 'Eduskunnan valiokuntatyö'], 1, 'Kansalaiset ratkaisevat asiakysymyksen itse.'),
+  Q('Miten esityslistan laatija voi käyttää valtaa jo ennen äänestystä?', ['Jättämällä aiheen käsittelyn ulkopuolelle', 'Laskemalla hyväksytyt äänet uudelleen', 'Allekirjoittamalla valmiin pöytäkirjan', 'Julkaisemalla äänestystuloksen'], 3, 'Käsiteltävien vaihtoehtojen rajaaminen vaikuttaa mahdollisiin päätöksiin.')
+]);
+
+M('ET2', 5, [
+  Q('Mitä ihmisoikeuksien keskinäinen riippuvuus tarkoittaa?', ['Yksi oikeus tukee toisen toteutumista', 'Kaikilla oikeuksilla on sama historia', 'Oikeudet on kirjattu samaan asiakirjaan', 'Yksi oikeus korvaa muut oikeudet'], 2, 'Koulutus voi esimerkiksi helpottaa poliittista osallistumista.'),
+  Q('Mikä tilanne koskee erityisesti yhdistymisvapautta?', ['Henkilöt perustavat katsomusseuran', 'Toimittaja kirjoittaa pääkirjoituksen', 'Matkailija vaihtaa asuinpaikkaa', 'Opiskelija valitsee oppikirjan'], 1, 'Yhdistymisvapaus mahdollistaa järjestäytymisen yhteisen asian ympärille.')
+]);
+
+M('ET2', 6, [
+  Q('Mitä palkattoman hoivatyön tekeminen näkyväksi edellyttää ajankäyttötutkimuksessa?', ['Myös läheisten auttamiseen käytetty aika kirjataan', 'Vain verotettavat ansiot lasketaan yhteen', 'Työsopimukset jaotellaan keston ja työajan mukaan', 'Ammattiliitot luokitellaan aloittain'], 2, 'Ajankäyttö paljastaa työtä, josta ei synny palkkatietoja.'),
+  Q('Mikä erottaa boikotin tavallisesta ostamatta jättämisestä?', ['Pyrkimys vaikuttaa toimijan käytäntöihin', 'Tuotteen tilapäinen loppuminen kaupasta', 'Tuotteen unohtuminen ostoslistalta', 'Kuluttajan rahojen loppuminen'], 2, 'Boikotissa ostamisesta pidättäytyminen toimii painostuskeinona.')
+]);
+
+M('ET3', 1, [
+  Q('Mikä on esimerkki hiljaisesta tiedosta käsityöperinteessä?', ['Saven sopivan kosteuden tunteminen sormissa', 'Saven hinnan lukeminen kaupan hinnastosta', 'Valmistusvuoden tarkistaminen leimasta', 'Työpajan osoitteen etsiminen kartalta'], 1, 'Kokemuksen kautta opittua taitoa voi olla vaikea kuvata sanoilla.'),
+  Q('Miten tutkija tekee tiheän kuvauksen silmäniskusta?', ['Selvittää eleen merkityksen kyseisessä seurassa', 'Mittaa silmäluomen liikkeen millisekunteina', 'Laskee silmäniskut kaikista tallenteista', 'Piirtää silmän rakenteen yksityiskohtaisesti'], 3, 'Tiheä kuvaus liittää toiminnan sen kulttuuriseen asiayhteyteen.')
+]);
+
+M('ET3', 2, [
+  Q('Miten paikkaidentiteetti näkyy muuttaneen puheessa?', ['Vanha kotikylä on yhä osa sitä, kuka olen', 'Uusi asunto on edellistä lähempänä keskustaa', 'Junamatka kestää entistä pidempään', 'Kylän väkiluku on laskenut'], 2, 'Paikka voi säilyä osana minuutta muuton jälkeen.'),
+  Q('Mitä diasporan käsitteellä tarkastellaan?', ['Hajallaan asuvan ryhmän yhteyttä lähtöseutuun', 'Saman kylän perheiden välisiä ikäeroja', 'Työyhteisön sisäistä tehtävänjakoa', 'Perheen vuosittaista lomamatkaa naapurimaahan'], 2, 'Yhteistä alkuperää voidaan vaalia yli valtioiden rajojen.')
+]);
+
+M('ET3', 3, [
+  Q('Mitä kielipesässä pyritään vahvistamaan?', ['Kielen siirtymistä pienille lapsille', 'Aikuisten ammattisanaston hallintaa', 'Konekäännösten laatua', 'Viranomaistekstien luettavuutta'], 1, 'Lapset omaksuvat uhanalaista kieltä arjen toiminnassa.'),
+  Q('Mikä aineisto kertoo parhaiten suomalaisen koulun monikielisistä käytännöistä välitunneilla?', ['Havainnot oppilaiden keskusteluista', 'Kunnan virallisten kielten luettelo', 'Koulun kielikurssien tuntimäärät', 'Oppikirjojen julkaisukielet'], 2, 'Arjessa käytettyjen kielten kirjo voi poiketa hallinnollisista luokituksista.')
+]);
+
+M('ET3', 4, [
+  Q('Mikä esimerkki kuvaa sanattoman viestinnän tulkintaeroa?', ['Hiljaisuus tulkitaan joko kunnioitukseksi tai torjunnaksi', 'Sana kirjoitetaan kahdella tavalla eri sanakirjoissa', 'Puhuja vaihtaa kieltä kesken lauseen', 'Tulkin työvuoro siirtyy iltaan'], 2, 'Eleiden ja taukojen merkitys vaihtelee tilanteittain.'),
+  Q('Mikä auttaa erottamaan yksilöllisen tavan ryhmän laajasta käytännöstä?', ['Useiden jäsenten tarkastelu eri tilanteissa', 'Yhden henkilön ensivaikutelman korostaminen', 'Ryhmän nimen alkuperän selvittäminen', 'Yksittäisen tapauksen tarkka ajoitus'], 3, 'Ryhmän sisäinen vaihtelu näkyy vertailemalla useita havaintoja.')
+]);
+
+M('ET3', 5, [
+  Q('Miten suoratoistopalvelun valikoima ja todellinen näkyvyys eroavat?', ['Vain osa tarjonnasta päätyy suosituksiin', 'Kaikki teokset julkaistaan samana päivänä', 'Tekstitys muuttaa elokuvan alkuperämaan', 'Katsojat maksavat eri valuutoilla'], 2, 'Laajakin valikoima voi jäädä käyttäjälle osittain näkymättömäksi.'),
+  Q('Mitä tarkoittaa kulttuurinen viive teknologian muuttuessa?', ['Normit mukautuvat hitaammin kuin tekniikka kehittyy', 'Kansainvälinen lähetys saapuu eri aikavyöhykkeelle', 'Museon näyttely avataan suunniteltua myöhemmin', 'Elokuvan käännös valmistuu ensi-illan jälkeen'], 2, 'Esimerkiksi uuden viestintätavan pelisäännöt voivat vakiintua vasta vuosien päästä.')
+]);
+
+M('ET3', 6, [
+  Q('Mitä kaanonin muodostuminen tarkoittaa kirjallisuudessa?', ['Osa teoksista vakiintuu erityisen arvostetuiksi', 'Kaikkien teosten hinnat yhdenmukaistetaan', 'Kirjojen painokset numeroidaan uudelleen', 'Kirjailijat liittyvät samaan järjestöön'], 2, 'Koulujen ja kustantajien valinnat vaikuttavat siihen, mitä luetaan sukupolvesta toiseen.'),
+  Q('Mikä antaa vähemmistöyhteisölle päätösvaltaa sitä käsittelevässä näyttelyssä?', ['Yhteisö valitsee esiteltävät kertomukset', 'Yhteisö saa kutsun näyttelyn avajaisiin', 'Museo kertoo yhteisölle kävijämäärän', 'Yhteisö saa kopion esitteestä'], 1, 'Sisältöjen valinta antaa mahdollisuuden vaikuttaa omaan julkiseen kuvaan.')
+]);
+
+M('ET4', 1, [
+  Q('Mitä eroa on katsomuksen kuvaamisella ja sen oikeuttamisella?', ['Jälkimmäisessä esitetään perusteita sen hyväksymiselle', 'Jälkimmäisessä selvitetään kannattajien asuinalueet', 'Edellisessä todistetaan oppi oikeaksi', 'Edellisessä päätetään opin arvo'], 2, 'Kuvaileva tutkimus voi esittää katsomuksen sisällön arvioimatta sen totuutta.'),
+  Q('Mikä on maailmankatsomusten vertailussa käytettävän ihannetyypin tehtävä?', ['Pelkästää olennaisia piirteitä vertailua varten', 'Valita moraalisesti paras katsomus malliksi', 'Kuvata yhden henkilön kaikki uskomukset', 'Ennustaa liikkeen tuleva jäsenmäärä'], 3, 'Ihannetyyppi on tutkijan rakentama käsitteellinen apuväline.')
+]);
+
+M('ET4', 2, [
+  Q('Kuka kirjoitti teoksen Naisten oikeuksien puolustus?', ['Mary Wollstonecraft', 'Simone de Beauvoir', 'Hannah Arendt', 'Virginia Woolf'], 2, 'Wollstonecraft sovelsi valistuksen järjen ja tasa-arvon ihanteita naisten koulutukseen.'),
+  Q('Mitä humanistien tunnus ad fontes kehotti tekemään?', ['Palaamaan alkuperäisiin lähteisiin', 'Noudattamaan uusinta kommentaaria', 'Luopumaan antiikin kielten opiskelusta', 'Turvautumaan suullisiin huhuihin'], 2, 'Tekstejä pyrittiin tutkimaan niiden alkukielillä.')
+]);
+
+M('ET4', 3, [
+  Q('Miksi onnistunut ennuste ei yksin osoita teoriaa oikeaksi?', ['Kilpaileva teoria voi ennustaa saman tuloksen', 'Ennuste on aina pelkkä arvovalinta', 'Jokainen uusi havainto kumoaa sitä edeltävän teorian', 'Teoria voi käsitellä vain menneisyyttä'], 2, 'Teorioita erottelee paremmin koe, jossa niiden ennusteet poikkeavat.'),
+  Q('Mikä on apuoletus kaukoputkella tehtävässä teoriakokeessa?', ['Laitteen optiikka toimii oletetulla tavalla', 'Tutkittava teoria on lopullisesti todistettu', 'Tutkija on saanut palkinnon työstään', 'Tähtitieteen historia alkaa antiikista'], 3, 'Havainnon tulkinta edellyttää oletuksia myös mittausvälineestä.')
+]);
+
+M('ET4', 4, [
+  Q('Mitä reformismi painottaa yhteiskunnan muuttamisessa?', ['Asteittaisia uudistuksia', 'Äkillistä vallankumousta', 'Kaiken päätöksenteon jäädyttämistä', 'Palautumista säätyjakoon'], 2, 'Reformisti pyrkii muutoksiin esimerkiksi lainsäädäntöä uudistamalla.'),
+  Q('Mikä on poliittisen manifestin tavallinen tehtävä?', ['Julkistaa liikkeen tavoitteet', 'Kirjata kokouksen puheenvuorot', 'Vahvistaa vaalipiirien rajat', 'Luetteloida jäsenmaksut'], 2, 'Manifesti esittelee ohjelman ja voi kutsua ihmisiä sen kannattajiksi.')
+]);
+
+M('ET4', 5, [
+  Q('Mikä tekee katsomuksen alkuperään vetoamisesta virhepäätelmän?', ['Väitteen syntytavasta päätellään sen totuus', 'Väitteen rinnalle esitetään vaihtoehtoinen selitys', 'Väitteen tausta ajoitetaan lähteistä', 'Väitteen sisältö määritellään tarkasti'], 2, 'Lapsena opittu käsitys voi olla tosi tai epätosi.'),
+  Q('Mitä yhteistä lähtökohtaa kaksi eri tavoin perusteltua auttamisvelvollisuutta voi ilmentää?', ['Jaettua arvoa erilaisista perusteluista huolimatta', 'Yhteistä käsitystä maailman synnystä', 'Saman auktoriteetin tunnustamista', 'Täydellistä yksimielisyyttä kaikista etiikan kysymyksistä'], 2, 'Ihmiset voivat pitää huolenpitoa tärkeänä eri katsomuksellisista syistä.')
+]);
+
+M('ET4', 6, [
+  Q('Mikä arjen ratkaisu ilmentää katsomuksellista harkintaa ruokailussa?', ['Ruoka valitaan eläinten arvoa koskevan vakaumuksen mukaan', 'Ruoka valitaan sen mukaan, mikä valmistuu nopeimmin', 'Aterian koko sovitetaan nälän tunteeseen', 'Ruokalaji arvotaan listalta'], 1, 'Käsitys ihmisen suhteesta eläimiin voi ohjata päivittäisiä valintoja.'),
+  Q('Mitä katsomuksellista jatkuvuutta perheen juhlatavoissa voi havaita vakaumuksen muuttuessa?', ['Tuttu laulu säilyy mutta saa uuden merkityksen', 'Kaikki vanhat tavat korvataan uusilla kerralla', 'Yhteiset juhlat lopetetaan kokonaan', 'Perhe luopuu kaikista lauluista'], 2, 'Vanha tapa voi jatkua esimerkiksi sukumuistona.')
+]);
+
+M('ET5', 1, [
+  Q('Mikä ongelma syntyy, jos uskonnottomuutta tutkitaan vain ateistiyhdistyksen jäseniltä?', ['Järjestäytymättömien kokemukset jäävät sivuun', 'Kysely tavoittaa liikaa uskonnollisia johtajia', 'Vastaajat eivät voi kertoa kokemuksistaan', 'Jäsenmäärää ei voi selvittää'], 2, 'Yhdistyksen jäsenet ovat valikoitunut osa uskonnottomista.'),
+  Q('Mitä sosiaalisen suotavuuden vinouma voi aiheuttaa katsomushaastattelussa?', ['Vastaaja mukautuu luulemiinsa odotuksiin', 'Haastattelija kadottaa äänitallenteen', 'Tutkija arpoo osallistujat luettelosta', 'Vastaaja ymmärtää kysymyksen väärin'], 3, 'Hyväksynnän tavoittelu voi muuttaa ilmoitettua kantaa.')
+]);
+
+M('ET5', 2, [
+  Q('Mitä uskonnollisen perinteen leviämisestä voi päätellä kauppareittien varrelta löytyvistä samanlaisista pyhäköistä?', ['Kauppayhteydet ovat mahdollinen välityskanava', 'Kaikilla rakentajilla oli sama äidinkieli', 'Perinne syntyi jokaisella paikalla itsenäisesti', 'Kaikki kauppiaat tunnustivat samaa uskoa'], 2, 'Löytöjen sijainti antaa aiheen tutkia kulttuurisia kontakteja.'),
+  Q('Miten kalliin sitoumuksen teoria selittää vaativaa uskonnollista rituaalia?', ['Vaivannäkö voi viestiä sitoutumisesta ryhmään', 'Rituaali muuttaa uskon taloudelliseksi sopimukseksi', 'Kustannukset ratkaisevat opin totuuden', 'Rituaalin hinta määrää sen iän'], 2, 'Vaativaan toimintaan osallistuminen voi vahvistaa muiden luottamusta.')
+]);
+
+M('ET5', 3, [
+  Q('Miksi Kiinan ja pienen saaren uskontotilastoissa kannattaa erottaa osuus ja lukumäärä?', ['Väestöpohjat ovat erikokoiset', 'Uskonnot ovat kaikkialla yhtä yleisiä', 'Jäsenyys vaihtuu vuodenaikojen mukaan', 'Kyselyt mittaavat vain ikää'], 1, 'Pienikin suhteellinen osuus voi tarkoittaa suurta ihmisjoukkoa.'),
+  Q('Miten usean perinteen samanaikainen harjoittaminen haastaa kyselyä, jossa saa valita yhden uskonnon?', ['Osa uskonnollisista sidoksista jää kirjaamatta', 'Vastaaja kirjataan automaattisesti kahdesti', 'Kyselyyn tulee liikaa vastausvaihtoehtoja', 'Kaikki vastaukset muuttuvat vertailukelpoisiksi'], 2, 'Yksi valinta ei tavoita rinnakkaisia sitoumuksia.')
+]);
+
+M('ET5', 4, [
+  Q('Mikä erottaa uskonnon tutkimisen sen harjoittamisesta koulussa?', ['Rukousta analysoidaan tekstinä', 'Rukous lausutaan hartautena', 'Ryhmä hiljentyy yhteiseen rukoukseen', 'Opettaja johtaa siunaustoimituksen'], 2, 'Tekstin rakenteen tutkiminen palvelee tiedollista oppimistavoitetta.'),
+  Q('Miten valtion tunnustuksellisuus voi näkyä sen symboleissa?', ['Valtion tunnuksessa viitataan virallisesti tiettyyn uskoon', 'Yksityishenkilö ripustaa kotiinsa uskonnollisen kuvan', 'Paikallinen kuoro esittää kirkkomusiikkia', 'Matkailija käy historiallisessa pyhäkössä'], 2, 'Julkisen vallan itse käyttämä tunnus voi ilmaista valtion suhdetta uskontoon.')
+]);
+
+M('ET5', 5, [
+  Q('Mikä erottaa moraalisen perustelun tavan yleisyyttä koskevasta havainnosta?', ['Se antaa syyn pitää tekoa oikeana', 'Se luettelee teon yleisimmät muodot', 'Se kertoo tavan levinneisyysalueen', 'Se ajoittaa tavan synnyn'], 2, 'Yleisyys ei yksin ratkaise hyväksyttävyyttä.'),
+  Q('Miksi yhden uskonnollisen johtajan lausunto ei ratkaise yhteisön jäsenten moraalikantoja?', ['Jäsenet voivat tulkita ohjeita eri tavoin', 'Lausunto koskee aina vain menneisyyttä', 'Jäsenet eivät tunne yhteisönsä opetuksia', 'Johtajalla ei voi olla vaikutusvaltaa'], 2, 'Virallisen opetuksen ja jäsenten näkemysten suhde on empiirinen kysymys.')
+]);
+
+M('ET5', 6, [
+  Q('Mikä kysymys jättää puhujalle tilaa määritellä oman suhteensa juhlaan?', ['Mitä tämä päivä merkitsee sinulle?', 'Miksi kaikki teillä juhlivat samoin?', 'Miksi olet luopunut tavoistasi?', 'Kuka pakottaa sinut juhlimaan?'], 1, 'Avoin kysymys ei oleta tiettyä suhdetta perinteeseen.'),
+  Q('Mitä dialogin fasilitaattori tekee?', ['Huolehtii keskustelun tasapuolisesta etenemisestä', 'Päättää lopuksi oikean katsomuksen', 'Laatii kaikille osallistujille yhteisen uskontunnustuksen', 'Edustaa suurinta katsomusryhmää'], 2, 'Ohjaaja esimerkiksi jakaa puheenvuoroja.')
+]);
+
+M('ET6', 1, [
+  Q('Mitä tulevaisuuspyörän uloimmille kehille merkitään?', ['Muutoksen välillisiä seurauksia', 'Tutkittavan ilmiön aikaisempia nimiä', 'Osallistujien yhteystietoja', 'Ennusteiden virhemarginaaleja'], 2, 'Menetelmässä tarkastellaan myös seurausten seurauksia.'),
+  Q('Mikä on itseään kumoava ennuste?', ['Varoitus ruuhkasta saa ihmiset vaihtamaan reittiä ja ruuhka jää syntymättä', 'Ennustettu ruuhka syntyy, koska tietöiden valmistuminen myöhästyy', 'Liikenne vähenee pyhäpäivänä odotetusti', 'Sääennuste epäonnistuu mittausvirheen vuoksi'], 3, 'Ennusteen julkistaminen muuttaa käyttäytymistä ja estää ennustetun tapahtuman.')
+]);
+
+M('ET6', 2, [
+  Q('Mikä on esimerkki käyttäjää harhaan ohjaavasta käyttöliittymästä?', ['Tilaus jatkuu, vaikka painike näyttää peruutukselta', 'Tilaushinta näkyy selvästi ennen oston vahvistamista', 'Asiakas saa selkeän kuitin', 'Tilaaja voi vaihtaa tekstikokoa'], 1, 'Harhaanjohtava suunnittelu voi saada käyttäjän toimimaan vastoin aikomustaan.'),
+  Q('Mitä suunnitellun vanhenemisen eettinen arviointi koskee?', ['Tuotteen käyttöiän tarkoituksellista lyhentämistä', 'Käyttäjän taitojen karttumista ajan myötä', 'Muotoilun historiallisten esikuvien valintaa', 'Tuotteen ikärajan ilmoittamista'], 2, 'Lyhyeksi suunniteltu käyttöikä voi lisätä jätettä ja hankintakuluja.')
+]);
+
+M('ET6', 3, [
+  Q('Mitä laajentuneen mielen teoria ehdottaa muistivihkosta?', ['Se voi toimia osana ihmisen muistijärjestelmää', 'Se pystyy muodostamaan itsenäisiä aikomuksia', 'Se tekee kaikki muistot yhtä luotettaviksi', 'Se poistaa tarpeen ymmärtää lukemaansa'], 3, 'Jatkuvasti käytetty ulkoinen apuväline voi osallistua ajatteluprosessiin.'),
+  Q('Mitä taitojen rapautumista automaation seurauksena kuvaa?', ['Navigaattoria käyttävä unohtaa kartanluvun', 'Oppija löytää verkosta karttakurssin', 'Matkailija vertailee kahta eri reittiä', 'Kartoittaja oppii uuden ohjelman'], 2, 'Harjoittelun väheneminen voi heikentää aiemmin hallittua taitoa.')
+]);
+
+M('ET6', 4, [
+  Q('Mikä havainnollistaa kulutuksen rebound-ilmiötä?', ['Säästeliäämmällä autolla ajetaan entistä enemmän', 'Vanha auto korjataan uuden ostamisen sijaan', 'Matkoja yhdistetään polttoaineen säästämiseksi', 'Työmatka lyhenee muuton jälkeen'], 2, 'Käytön lisääntyminen syö osan tehokkuuden tuomasta säästöstä.'),
+  Q('Mitä ennallistamisella tavoitellaan ojitetulla suolla?', ['Luontaisen vesitalouden palautumista', 'Turpeen noston tehostamista', 'Puiden kasvun nopeuttamista lannoitteilla', 'Rakennusmaan kuivattamista'], 2, 'Tavoitteena on palauttaa suolle ominaisia ekologisia prosesseja.')
+]);
+
+M('ET6', 5, [
+  Q('Mikä on esimerkki rajat ylittävästä ulkoisvaikutuksesta?', ['Päästöt heikentävät ilmanlaatua naapurimaassa', 'Ostaja maksaa sovitun hinnan tuontituotteesta', 'Kuljetusyhtiö laskuttaa tavaran toimittajaa', 'Yritys maksaa palkkaa työntekijälle'], 2, 'Haitta kohdistuu myös kaupan ulkopuolisiin ihmisiin.'),
+  Q('Mitä paikallinen omistajuus tarkoittaa kehityshankkeessa?', ['Alueen asukkaat määrittelevät tavoitteita ja johtavat toimintaa', 'Rahoittaja päättää hankkeen sisällön ja tilaa paikallisen käännöksen', 'Ulkopuoliset päättävät tavoitteet ennen vierailua', 'Tulokset esitellään vain rahoittajille'], 3, 'Omistajuus liittyy todelliseen päätösvaltaan.')
+]);
+
+M('ET6', 6, [
+  Q('Mikä on toteutusaikomus opiskelutavoitteen tueksi?', ['Kun pääsen kotiin, avaan oppikirjan', 'Toivon innostuvani opiskelusta tulevaisuudessa', 'Arvostan monipuolista koulutusta', 'Pidän oppimista tärkeänä'], 1, 'Toteutusaikomus yhdistää tietyn tilanteen konkreettiseen tekoon.'),
+  Q('Mitä minäpystyvyys koskee tulevaisuuden suunnittelussa?', ['Uskoa omiin kykyihin tietyssä tehtävässä', 'Tehtävän yhteiskunnallista arvostusta', 'Tavoitteen suosiota ystävien kesken', 'Hankkeen kustannuksia'], 2, 'Käsitys omasta pystyvyydestä vaikuttaa siihen, mihin ihminen ryhtyy.')
+]);
+
+M('ET7', 1, [
+  Q('Kaksi yhtä huolimatonta kuljettajaa arvioidaan eri tavoin, koska vain toiselle sattuu vahinko. Mikä ongelma korostuu?', ['Moraalinen onni', 'Kulttuurinen relativismi', 'Eettinen egoismi', 'Arvojen yhteismitallisuus'], 3, 'Sattuma vaikuttaa siihen, kuinka moitittavana toimintaa pidetään.'),
+  Q('Mitä hyvän elämän ulottuvuutta yksinäisyys suoraan koskee, vaikka tulot ja asuminen ovat kunnossa?', ['Koettua yhteyttä muihin', 'Aineellista elintasoa', 'Poliittista vapautta', 'Ympäristön turvallisuutta'], 2, 'Toivotun ja koetun läheisyyden ero voi aiheuttaa yksinäisyyttä.')
+]);
+
+M('ET7', 2, [
+  Q('Mitä kahden eri katsomuksen hautajaisista voi vertailla ottamatta kantaa kuolemanjälkeiseen elämään?', ['Miten omaiset osallistuvat vainajan muistamiseen', 'Kummassa perinteessä käsitys ikuisuudesta on oikea', 'Kumman rukous tavoittaa vainajan', 'Kumpi takaa sielun säilymisen'], 2, 'Osallistumista voi tutkia havainnoimalla toimituksia.'),
+  Q('Mikä on aineettoman perinteen säilyttämistä käytännössä?', ['Mestari opettaa oppilaalle perinteisen laulutavan', 'Museo hankkii vanhan nuottitelineen', 'Arkisto korjaa vanhan rakennuksensa katon', 'Keräilijä ostaa soittimen'], 1, 'Taito pysyy elävänä, kun se siirtyy uusille tekijöille.')
+]);
+
+M('ET7', 3, [
+  Q('Kunta antaa asukkaille päätösvallan osasta investointirahoja. Mistä on kyse?', ['Osallistuvasta budjetoinnista', 'Kunnallisen verotuksen kilpailutuksesta', 'Palvelujen yksityistämisestä', 'Viranhaltijoiden nimittämisestä'], 2, 'Asukkaat voivat ehdottaa ja valita rahoitettavia kohteita.'),
+  Q('Mikä päätös jättää eniten liikkumavaraa, jos tilantarve tulevaisuudessa muuttuu?', ['Rakennetaan muunneltavia tiloja', 'Sidotaan tilat yhteen pysyvään käyttöön', 'Luovutaan kaikista laajennusvaroista', 'Estetään tilojen jakaminen osiin'], 2, 'Muunneltavuus mahdollistaa eri käyttötarkoituksia myöhemmin.')
+]);
+
+M('ÄI1', 1, [
+  Q('Mihin tekstilajiin merkintä ”Päätettiin siirtää asia seuraavaan kokoukseen” sopii parhaiten?', ['Pöytäkirjaan', 'Kokouskutsuun', 'Vaalimainokseen', 'Ansioluetteloon'], 1, 'Merkintä dokumentoi tehdyn päätöksen.'),
+  Q('Mikä erottaa henkilöhaastattelun kysymys–vastausmuodossa kirjoitetusta neuvontapalstasta?', ['Tavoitteena on esitellä haastateltavaa', 'Vastaukset annetaan kokonaisin virkkein', 'Kysymykset edeltävät vastauksia', 'Puheenvuorot erotetaan toisistaan'], 2, 'Sama rakenne voi palvella eri viestintätarkoituksia.')
+]);
+
+M('ÄI1', 2, [
+  Q('Mitä ilmaus ”jopa johtaja saapui” vihjaa?', ['Johtajan tulo oli odottamatonta', 'Johtaja saapui ensimmäisenä', 'Johtaja oli ainoa osallistuja', 'Saapuminen tapahtui myöhään'], 2, 'Fokuspartikkeli jopa merkitsee asian jollakin tavalla yllättäväksi.'),
+  Q('Mitä virkkeen ”Täällä se alkoi silloin” ymmärtäminen vaatii erityisesti?', ['Paikan ja ajan viittausten selvittämistä', 'Verbien taivutusluokkien tunnistamista', 'Sanojen etymologian selvittämistä', 'Lauseen tavumäärän tarkistamista'], 3, 'Täällä ja silloin saavat täsmällisen merkityksensä asiayhteydestä.')
+]);
+
+M('ÄI1', 3, [
+  Q('Mihin käänteistä jäsentelyä käytetään luonnoksen arvioinnissa?', ['Toteutuneen rakenteen hahmottamiseen', 'Otsikon sanojen aakkostamiseen', 'Lähteiden julkaisuvuosien tarkistamiseen', 'Päätöskappaleen ulkoa opetteluun'], 2, 'Jokaisen kirjoitetun kappaleen pääasian kirjaaminen paljastaa aukkoja ja toistoa.'),
+  Q('Mikä palaute koskee tekstin kokonaisrakennetta?', ['Ratkaisua käsitellään ennen ongelman esittelyä', 'Toisen virkkeen verbi on väärässä aikamuodossa', 'Kuvatekstistä puuttuu piste', 'Nimi on kirjoitettu pienellä'], 1, 'Palaute käsittelee asioiden esittämisjärjestystä.')
+]);
+
+M('ÄI1', 4, [
+  Q('Lähde toteaa, että muutos saattaa auttaa. Mikä referaatti säilyttää varmuusasteen?', ['Kirjoittajan mukaan muutos voi auttaa', 'Kirjoittajan mukaan muutos auttaa aina', 'Kirjoittaja osoittaa muutoksen tehon', 'Kirjoittaja kiistää hyödyn'], 2, 'Mahdollisuutta ilmaiseva voi säilyttää lähteen varauksen.'),
+  Q('Maanantaina Aino sanoi ”Palaan huomenna.” Miten asia referoidaan perjantaina ajan viittaus säilyttäen?', ['Aino sanoi palaavansa tiistaina', 'Aino sanoi palaavansa huomenna', 'Aino sanoi palanneensa sunnuntaina', 'Aino sanoi palaavansa perjantaina'], 2, 'Huominen määräytyy alkuperäisen puhehetken mukaan.')
+]);
+
+M('ÄI1', 5, [
+  Q('Mitä otsikko ”Ollako vai eikö olla etänä” lainaa Hamletista?', ['Kysymyksen tunnistettavan muodon', 'Tapahtumapaikan kuvauksen', 'Päähenkilön koko elämäntarinan', 'Näytelmän loppuratkaisun'], 2, 'Tuttu rakenne liittää arkisen valinnan kuuluisaan pohdintaan.'),
+  Q('Kenen arvio kuuluu sanassa ”onneksi” virkkeessä ”Johto ilmoitti, että remontti alkaa, onneksi vasta kesällä”, jos loppu on toimittajan lisäys?', ['Toimittajan', 'Johdon', 'Rakennuttajan', 'Kesätyöntekijöiden'], 3, 'Lisäys tuo uutiseen välitetyn tiedon rinnalle toisen äänen.')
+]);
+
+M('ÄI1', 6, [
+  Q('Mikä on luvun ja yksikön yleiskielinen merkintä?', ['Viisi kilometriä eli 5 km', 'Viisi kilometriä eli 5km', 'Viisi kilometriä eli 5-km', 'Viisi kilometriä eli 5 Km'], 1, 'Lukuarvon ja yksikön tunnuksen väliin tulee väli.'),
+  Q('Miten omistus ilmaistaan kirjoitetussa yleiskielessä?', ['Meidän ehdotuksemme hyväksyttiin', 'Meidän ehdotus hyväksyttiin', 'Meidän ehdotuksensa hyväksyttiin', 'Meidän ehdotukseni hyväksyttiin'], 2, 'Meidän-pronominin pariksi tulee omistusliite -mme.')
+]);
+
+M('ÄI2', 1, [
+  Q('Mikä sanapari osoittaa vokaalin keston erottavan merkityksiä suomessa?', ['Tuli ja tuuli', 'Mato ja matto', 'Talo ja talon', 'Puu ja suu'], 2, 'Sanoissa tuli ja tuuli vaihtuu vain ensimmäisen vokaalin kesto.'),
+  Q('Mikä on sanan taloissamme viimeisen osan -mme tehtävä?', ['Ilmaista monikon ensimmäistä persoonaa omistajana', 'Merkitä esineiden lukumäärää monikolliseksi', 'Ilmaista sijaintia sisäpuolella', 'Osoittaa liikkeen lähtöpaikka'], 3, 'Muodossa talo-i-ssa-mme monikon tunnus ja sijapääte edeltävät omistusliitettä.')
+]);
+
+M('ÄI2', 2, [
+  Q('Mikä kartan osa kertoo, mitä eri värit merkitsevät?', ['Merkkien selite', 'Mittakaava', 'Pohjoisnuoli', 'Julkaisuvuosi'], 1, 'Selite yhdistää värit niiden kuvaamiin asioihin.'),
+  Q('Mitä katkoviiva sarjakuvan puhekuplan reunana voi ilmaista, kun hahmo puhuu salaa?', ['Kuiskausta', 'Huutoa', 'Ajankulua', 'Paikanvaihdosta'], 2, 'Graafinen valinta voi kuvata äänen voimakkuutta.')
+]);
+
+M('ÄI2', 3, [
+  Q('Mitä rinnakkaiskielisyys tarkoittaa yliopistossa?', ['Useita kieliä käytetään samoilla toiminta-alueilla', 'Kukin kieli varataan vain yhdelle oppiaineelle', 'Kaikki opetus siirretään yhdelle kielelle', 'Kielet asetetaan ikäjärjestykseen'], 2, 'Esimerkiksi tutkimuksesta voidaan viestiä sekä suomeksi että englanniksi.'),
+  Q('Mitä kielitieteessä tarkoittaa käyttöalan menetys?', ['Kieltä lakataan käyttämästä tietyssä tehtävässä', 'Kieleen lainataan sanoja muista kielistä', 'Kielen puhujat muuttavat toiseen kaupunginosaan', 'Kielen taivutus yksinkertaistuu'], 3, 'Kieli voi säilyä kotona mutta väistyä esimerkiksi tieteestä.')
+]);
+
+M('ÄI3', 1, [
+  Q('Mikä on metaviestintää ryhmässä?', ['”Puhummeko nyt toistemme päälle?”', '”Mitä tämä hanke maksaisi?”', '”Missä tapaamme huomenna?”', '”Kuinka pitkä raportista tulee?”'], 2, 'Metaviestinnässä keskustellaan itse viestinnästä.'),
+  Q('Mikä palaute erottaa havainnon henkilön luonteen arvioinnista?', ['”Keskeytit puheenvuoroni kahdesti.”', '”Olet hämmästyttävän kärsimätön.”', '”Olet ryhmän itsekeskeisin jäsen.”', '”Et taida piitata muista.”'], 1, 'Havainto koskee yksilöitävää toimintaa.')
+]);
+
+M('ÄI3', 2, [
+  Q('Mitä ele tekee ilmauksessa ”Se oli näin leveä”, kun puhuja levittää käsiään?', ['Täydentää puuttuvan mittatiedon', 'Kumoaa juuri puhutun väitteen', 'Siirtää vuoron kuulijalle', 'Päättää keskustelun'], 2, 'Käsien etäisyys näyttää, mihin näin viittaa.'),
+  Q('Mikä on kysymyksen ”Onko sinulla hetki aikaa?” tehtävä ennen avun pyytämistä?', ['Tunnustella pyynnön edellytyksiä', 'Kuitata jo saatu apu', 'Korjata aiempi väärinkäsitys', 'Torjua esitetty ehdotus'], 3, 'Esijakso valmistelee varsinaista pyyntöä.')
+]);
+
+M('ÄI3', 3, [
+  Q('Mikä on kielellistä lähentymistä keskustelussa?', ['Puhuja omaksuu kumppaninsa puhenopeuden', 'Puhuja siirtyy istumaan kumppaninsa viereen', 'Puhuja vaihtaa aihetta kesken tarinan', 'Puhuja päättää tapaamisen'], 2, 'Lähentymisessä puhetavat muuttuvat samankaltaisemmiksi.'),
+  Q('Mikä sana viestii tuttavallisesta suhteesta isovanhempaan?', ['Mummo', 'Huoltaja', 'Sukulainen', 'Perheenjäsen'], 1, 'Mummo on arkinen ja usein läheisyyttä ilmaiseva nimitys.')
+]);
+
+M('ÄI4', 1, [
+  Q('Mitä lukijan odotushorisonttiin kuuluu ennen romaanin avaamista?', ['Aiemmista lukukokemuksista syntyneitä oletuksia', 'Teoksen kaikkien henkilöhahmojen todelliset motiivit', 'Kirjailijan toteutumattomat suunnitelmat', 'Kustantajan salaiset myyntitavoitteet'], 2, 'Esimerkiksi tutun lajityypin piirteet ohjaavat ennakko-odotuksia.'),
+  Q('Miksi salapoliisiromaanin toinen lukukerta voi muuttaa alun tulkintaa?', ['Ratkaisun tunteva huomaa aiemmin sivuuttamiaan vihjeitä', 'Alun tapahtumajärjestys vaihtuu jokaisella lukukerralla', 'Kertoja vaihtuu automaattisesti lukijan mukana', 'Lajityyppi muuttuu tietokirjaksi'], 2, 'Lopun tunteminen antaa yksityiskohdille uusia merkityksiä.')
+]);
+
+M('ÄI4', 2, [
+  Q('Minkä lajin tunnistaa päivätyistä viesteistä, joita henkilöt lähettävät toisilleen läpi teoksen?', ['Kirjeromaanin', 'Päiväkirjan', 'Näytelmäarvostelun', 'Matkaoppaan'], 1, 'Kirjeromaanissa kirjeenvaihto kuljettaa kertomusta.'),
+  Q('Mikä on faabelille ominainen yhdistelmä?', ['Inhimillistetyt eläimet ja opetus', 'Historialliset asiakirjat ja lähdeviitteet', 'Runomitta ja sankarin sukuluettelo', 'Näyttämöohjeet ja kuorolaulu'], 2, 'Eläinsadun avulla käsitellään usein ihmisten ominaisuuksia.')
+]);
+
+M('ÄI4', 3, [
+  Q('Mitä ilmaus ”Seuraavat kymmenen vuotta jääkööt kertomatta” merkitsee kerronnan kestossa?', ['Ellipsiä', 'Kohtausta', 'Kuvailevaa taukoa', 'Hidastusta'], 3, 'Ellipsissä ajanjakso ohitetaan esittämättä sen tapahtumia.'),
+  Q('Miten päähenkilön kokemukset esitetään yksikön toisessa persoonassa?', ['Tapahtumat kerrotaan sinämuodossa', 'Kertojia on kaksi peräkkäin', 'Tapahtumat sijoittuvat menneisyyteen', 'Päähenkilöstä käytetään hän-pronominia'], 2, 'Esimerkiksi ”Avaat oven ja astut sisään” asettaa puhutellun kokijan asemaan.')
+]);
+
+M('ÄI4', 4, [
+  Q('Mikä tehokeino toistuu säkeiden ”Sinua odotan / talvea odotan” lopussa?', ['Epifora', 'Anafora', 'Alkusointu', 'Personifikaatio'], 2, 'Epiforassa sama sana tai sanaryhmä toistuu jaksojen lopussa.'),
+  Q('Mikä tuottaa draamallista ironiaa?', ['Katsoja tietää ansasta, jota hahmo ei aavista', 'Hahmo kertoo yleisölle vitsin esiripun sulkeuduttua', 'Kaksi hahmoa kertoo saman uutisen yhtä aikaa', 'Lavastus vaihtuu kesken vuorosanan'], 2, 'Yleisö ymmärtää tilanteesta enemmän kuin hahmo.')
+]);
+
+M('ÄI4', 5, [
+  Q('Miten pelin haarautuva juoni näkyy pelaajalle?', ['Valinta avaa eri tapahtumaketjuja', 'Taustamusiikin voimakkuus vaihtelee', 'Pelin kuvan tarkkuus muuttuu', 'Ohjain värisee liikkeessä'], 1, 'Valinnat voivat viedä tarinaa eri suuntiin.'),
+  Q('Mitä elokuvan tarinamaailmaan kuuluva ääni on?', ['Hahmon avaamasta radiosta soiva laulu', 'Vain katsojalle kuuluva jännitysmusiikki', 'Lopputekstien päälle lisätty tunnussävel', 'Ulkopuolisen selostajan kommentti'], 2, 'Tarinan henkilötkin voivat kuulla radion.')
+]);
+
+M('ÄI4', 6, [
+  Q('Mihin marxilainen kirjallisuudentutkimus kiinnittäisi erityistä huomiota tehdasromaanissa?', ['Omistajien ja työväen valtasuhteisiin', 'Kertojan aikamuotojen ja näkökulman vaihteluun', 'Runollisten vertausten rytmiin', 'Käsikirjoituksen musteen ikään'], 3, 'Luokka ja tuotantosuhteet ovat lähestymistavan keskeisiä käsitteitä.'),
+  Q('Mitä reseptiohistoriaa tutkiva etsii vanhoista sanomalehdistä?', ['Teoksen saamia aikalaisarvioita', 'Kirjapainon koneiden teknisiä tietoja', 'Paperin hintojen muutoksia', 'Kirjailijan kotikunnan karttoja'], 2, 'Reseptio tarkoittaa teoksen vastaanottoa.')
+]);
+
+M('ÄI5', 1, [
+  Q('Mikä on toimituksellinen sidonnaisuus jutussa paikallisyrityksestä?', ['Toimittaja omistaa yrityksen osakkeita', 'Toimittaja haastattelee yrityksen johtajaa', 'Toimittaja lukee yrityksen tilinpäätöstä', 'Toimittaja kuvaa yrityksen toimitiloja'], 2, 'Taloudellinen etu voi vaarantaa riippumattomuuden.'),
+  Q('Miten lavastettu uutiskuva erotetaan tapahtumapaikalla otetusta dokumenttikuvasta lukijalle?', ['Kuvatekstissä kerrotaan lavastuksesta', 'Kuva muutetaan mustavalkoiseksi', 'Kuvan reunaan lisätään ohut kehys', 'Kuva rajataan neliöksi'], 1, 'Selkeä merkintä kertoo, miten kuva on syntynyt.')
+]);
+
+M('ÄI5', 2, [
+  Q('Mikä sana ilmaisee kirjoittajan arvottavaa suhtautumista lauseessa ”Valtuusto hyväksyi surkean ehdotuksen eilen”?', ['Surkean', 'Hyväksyi', 'Ehdotuksen', 'Eilen'], 2, 'Adjektiivi arvioi ehdotuksen laatua kielteisesti.'),
+  Q('Mikä tieto puuttuu otsikosta ”Kannatus kaksinkertaistui”, jos halutaan arvioida kannatuksen tasoa?', ['Lähtötilanteen kannatusosuus', 'Toimittajan työkokemuksen pituus', 'Artikkelin merkkimäärä', 'Lehden ilmestymistiheys'], 3, 'Suhteellinen muutos voi lähteä hyvin pienestä osuudesta.')
+]);
+
+M('ÄI5', 3, [
+  Q('Miten ilmaus ”vain kupillisen hinta päivässä” pyrkii vaikuttamaan?', ['Tekemällä kustannuksesta vähäisen tuntuisen', 'Korostamalla koko vuoden yhteenlaskettuja menoja', 'Todistamalla tuotteen kestävyyden', 'Vertaamalla eri valmistajien laatua'], 2, 'Pieni arkinen vertailukohta ohjaa huomion yksittäiseen päivään.'),
+  Q('Mitä tehokeinoa ilmaus ”rakennetaan siltoja sukupolvien välille” käyttää?', ['Konkreettista kuvaa yhteyden luomisesta', 'Tarkkaa tilastotietoa väestöryhmistä', 'Suoraa lainausta tutkimuksesta', 'Kirjaimellista rakennusohjetta'], 2, 'Silta toimii yhteistyön metaforana.')
+]);
+
+M('ÄI5', 4, [
+  Q('”Kukaan ei ole osoittanut väitettä vääräksi, joten se on tosi.” Mikä virhe tässä on?', ['Tietämättömyyteen vetoaminen', 'Vastustajan henkilöön hyökkääminen', 'Seurausten liioitteleminen', 'Käsitteen vaihtaminen kesken päättelyn'], 3, 'Vastanäytön puute ei yksin todista väitettä.'),
+  Q('Mihin analogia ”koulu on kuin puutarha, molemmat tarvitsevat hoitoa” perustuu?', ['Kahden asian oletettuun samankaltaisuuteen', 'Kahden tapahtuman ajalliseen järjestykseen', 'Käsitteen sanakirjamääritelmään', 'Enemmistön hyväksyntään'], 2, 'Analogia siirtää havainnon vertailukohteesta toiseen.')
+]);
+
+M('ÄI5', 5, [
+  Q('Miksi kolmen lehden yhtäpitävät jutut eivät välttämättä ole riippumattomia lähteitä?', ['Ne voivat perustua samaan uutistoimistotekstiin', 'Ne voivat ilmestyä samana viikonpäivänä ja samaan aikaan', 'Niissä voidaan käyttää samaa kirjasinta', 'Ne voivat olla yhtä pitkiä'], 1, 'Tieto voi palautua yhteen alkuperäiseen lähteeseen.'),
+  Q('Mitä kuvan CC BY -merkinnän BY-osa edellyttää käyttäjältä?', ['Tekijän ilmoittamista', 'Käytön rajaamista opetukseen', 'Kuvan säilyttämistä muuttamattomana', 'Erillisen käyttömaksun suorittamista'], 2, 'BY tarkoittaa nimeämisehtoa.')
+]);
+
+M('ÄI5', 6, [
+  Q('Mikä virke sisältää yksilöidyn toimenpidevaatimuksen?', ['Kunnan tulee avata kirjasto sunnuntaisin', 'Kunnan kirjasto on viihtyisä paikka', 'Moni lukija kaipaa rauhaa viikonloppuna', 'Kirjastoista on keskusteltu paljon'], 2, 'Virkkeessä nimetään sekä toimija että vaadittu teko.'),
+  Q('Mitä kysymys ”Kenen ääni jäi kuulematta?” auttaa erittelemään kaavoitusta koskevasta kannanotosta?', ['Näkökulmien valikoitumista', 'Virkkeiden keskipituutta', 'Rakennusten korkeuseroja', 'Julkaisun painosmäärää'], 2, 'Eri osapuolten näkyvyys vaikuttaa siihen, millainen kuva kiistasta syntyy.')
+]);
+
+M('ÄI6', 1, [
+  Q('Mikä otsikkopari kertoo syy–seurausjäsennyksestä?', ['”Mistä kiire syntyy?” ja ”Mihin se johtaa?”', '”Kiire ennen” ja ”Kiire nyt”', '”Kiire kotona” ja ”Kiire koulussa”', '”Kiire puolesta” ja ”Kiire vastaan”'], 1, 'Ensimmäinen kysymys etsii syitä ja toinen vaikutuksia.'),
+  Q('Mikä kysymys rajaa aiheen sekä tiettyyn ryhmään että ajankohtaan?', ['Miten abit rentoutuvat lukulomalla?', 'Miten suomalaiset viettävät vapaa-aikaa?', 'Miten nuoret palautuvat rasituksesta?', 'Miten arki muuttuu kesällä?'], 2, 'Abit määrittelee ryhmän ja lukuloma aikarajan.')
+]);
+
+M('ÄI6', 2, [
+  Q('Mikä kommentti pyytää palautetta juuri päättelyn aukosta?', ['”Miten selittäisin siirtymän havainnosta päätelmään?”', '”Onko lähdeluetteloni aakkosjärjestyksessä?”', '”Onko johdannon aikamuoto johdonmukainen?”', '”Erottuvatko väliotsikot riittävästi?”'], 2, 'Kysymys kohdistuu perustelun ja väitteen yhteyteen.'),
+  Q('Miten aineistoja yhdistävä kirjoittaja käsittelee kyselyä ja eri mieltä olevaa haastateltavaa täsmällisesti?', ['Erottaa ryhmän yleisen suuntauksen yksilön kokemuksesta', 'Toteaa haastateltavan kumonneen koko kyselyn tuloksen', 'Päättelee yhden haastattelun edustavan enemmistöä', 'Yhdistää lausumat yhden henkilön puheeksi'], 3, 'Yksilön kokemus voi poiketa ryhmän yleisimmästä vastauksesta.')
+]);
+
+M('ÄI6', 3, [
+  Q('Mikä muoto täydentää virkkeen ”Suhtaudun ehdotukseen ___”?', ['Myönteisesti', 'Myönteinen', 'Myönteistä', 'Myönteisyys'], 2, 'Adverbi ilmaisee suhtautumisen tapaa.'),
+  Q('Mikä verbi antaa täsmällisimmän kuvan hitaasta ja vaivalloisesta kävelystä?', ['Laahusti', 'Liikkui', 'Eteni', 'Kulki'], 1, 'Laahustaa kuvaa raskasta ja hidasta kulkua.')
+]);
+
+M('ÄI7', 1, [
+  Q('Mikä on esimerkki esiintyjän huomion suuntaamisesta tehtävään oman suorituksen tarkkailun sijasta?', ['Hän selvittää, ymmärsikö yleisö esimerkin', 'Hän miettii, näkyykö hänen käsiensä vapina yleisölle', 'Hän tarkkailee omaa punastumistaan', 'Hän arvioi äänensä miellyttävyyttä'], 2, 'Kuulijoiden ymmärtäminen liittyy puheen viestintätavoitteeseen.'),
+  Q('Mikä havainto antaa suoraa näyttöä kuulijoiden ennakkotiedoista?', ['Vastaukset esityksen alun sisältökysymykseen', 'Osallistujien istumajärjestys luentosalissa', 'Ilmoittautumisten ajallinen jakauma', 'Eturivin vapaiden paikkojen määrä'], 2, 'Vastaukset kertovat, mitä aiheesta jo tiedetään.')
+]);
+
+M('ÄI7', 2, [
+  Q('Mikä ilmaus ennakoi puheenvuoron rakennetta?', ['”Ensin käsittelen syitä, sitten seurauksia.”', '”Tilanne on mielestäni vakava.”', '”Luin eilen kiinnostavan tutkimuksen.”', '”Kiitos teille kaikille kutsusta.”'], 1, 'Kuulija saa etukäteen tiedon etenemisjärjestyksestä.'),
+  Q('Mitä saavutettavuutta parantavaa puhuja tekee kertoessaan ääneen kaavion päätrendin?', ['Välittää olennaisen tiedon myös kuvaa näkemättömille', 'Mahdollistaa kuvan värien tarkistamisen painossa', 'Poistaa tarpeen varmistaa tietojen alkuperä', 'Muuttaa havaintoaineiston mielipiteeksi'], 2, 'Sanallinen kuvaus täydentää näköön perustuvaa esitystä.')
+]);
+
+M('ÄI7', 3, [
+  Q('Mitä litteraatioon merkitty pitkä tauko osoittaa varmasti?', ['Puheessa on katkos', 'Puhuja vastustaa ehdotusta', 'Puhuja unohti sanottavansa', 'Puhuja häpeää vastaustaan'], 2, 'Tauon syy vaatii lisää tulkintaa.'),
+  Q('Miten haastattelun leikkaus voi muuttaa vastaajan kannan päinvastaiseksi sanoja muokkaamatta?', ['Liittämällä vastauksen eri kysymyksen perään', 'Tasoittamalla puheenvuorojen äänenvoimakkuutta', 'Poistamalla lopusta taustamelua', 'Lisäämällä alkuun ohjelman tunnuksen'], 3, 'Esimerkiksi kyllä-vastauksen merkitys riippuu kysymyksestä.')
+]);
+
+M('ÄI8', 1, [
+  Q('Mikä on kansanrunouden parallelismia?', ['”Lähdin mailta lapsuuteni, kuljin kotini pihoilta”', '”Lähdin aamulla kotoa ja saavuin illalla perille”', '”Kuka siellä kulkee, kysyi vanha mies”', '”Matka päättyi, sillä tie katkesi”'], 2, 'Jälkimmäinen jakso toistaa edellisen ajatuksen muunneltuna.'),
+  Q('Kuka kirjoitti näytelmän Kullervo 1800-luvulla?', ['Aleksis Kivi', 'Ilmari Kianto', 'Minna Canth', 'Juhani Aho'], 1, 'Kivi muokkasi kansanrunouden traagisen aiheen näyttämölle.')
+]);
+
+M('ÄI8', 2, [
+  Q('Mitä uutta kulkutapaa Matti ja Liisa lähtevät ihmettelemään Juhani Ahon romaanissa?', ['Junamatkustamista', 'Höyrylaivaliikennettä', 'Linja-automatkustamista', 'Raitiovaunuliikennettä'], 2, 'Rautatie kuvaa maaseudun ihmisten kohtaamista teknisen muutoksen kanssa.'),
+  Q('Kuka kirjoitti runokokoelman Dikter vuonna 1916?', ['Edith Södergran', 'Katri Vala', 'Elmer Diktonius', 'Hagar Olsson'], 3, 'Södergranin esikoiskokoelma uudisti ruotsinkielistä runoutta.')
+]);
+
+M('ÄI8', 3, [
+  Q('Mitä esinettä sotamies Joose Keppilä kuljettaa lomamatkallaan Veijo Meren romaanissa?', ['Köyttä', 'Matka-arkkua', 'Ompelukonetta', 'Seinäkelloa'], 2, 'Manillaköyden tapahtumat kiertyvät erikoisen matkatavaran ympärille.'),
+  Q('Mitä yhteiskunnallista ilmiötä Kalle Päätalon Iijoki-sarja valottaa päähenkilön elämän kautta?', ['Sosiaalista nousua köyhistä oloista', 'Aateliston vallan kasvua suuriruhtinaskunnassa', 'Keskiajan kauppiaiden järjestäytymistä', 'Ruotsin vallan ajan säätykiertoja'], 2, 'Omaelämäkerrallinen sarja kuvaa tietä köyhistä oloista kirjailijaksi.')
+]);
+
+M('ÄI8', 4, [
+  Q('Kuka kirjoitti romaanin Ennen päivänlaskua ei voi?', ['Johanna Sinisalo', 'Emmi Itäranta', 'Rosa Liksom', 'Leena Krohn'], 1, 'Sinisalon romaanissa suomalaisen kansanperinteen peikko elää nykymaailmassa.'),
+  Q('Mitä kaunokirjallisen tekstin suomentaja joutuu ratkaisemaan, jos alkuperäisteoksessa vaihdellaan suomea ja ruotsia?', ['Miten kielten välinen ero välittyy käännöksessä', 'Miten alkuperäisteoksen julkaisuvuosi muutetaan', 'Miten tekijän kansalaisuus määritellään', 'Miten painoksen koko lasketaan'], 2, 'Kielten vaihtelu voi ilmaista henkilösuhteita ja ryhmään kuulumista.')
+]);
+
+M('ÄI8', 5, [
+  Q('Mikä teos rakentuu ruttoa paenneiden nuorten kertomista tarinoista?', ['Boccaccion Decamerone', 'Cervantesin Don Quijote', 'Danten Jumalainen näytelmä', 'Goethen Nuoren Wertherin kärsimykset'], 2, 'Kehyskertomuksessa seurue vetäytyy Firenzestä maaseudulle.'),
+  Q('Minkä kirjallisen suuntauksen kokeisiin kuului automaattikirjoitus?', ['Surrealismin', 'Klassismin', 'Naturalismin', 'Valistusrealismin'], 3, 'Surrealistit pyrkivät tavoittamaan tiedostamattomia mielleyhtymiä.')
+]);
+
+M('ÄI8', 6, [
+  Q('Miten sarjajulkaiseminen sanomalehdessä voi näkyä romaanin rakenteessa?', ['Jaksot päättyvät usein jännittävään tilanteeseen', 'Jokainen luku esittelee uuden kirjailijan', 'Henkilöt nimetään lehden tilaajien ja toimittajien mukaan', 'Tapahtumat etenevät uutisten aikataulussa'], 2, 'Avoin jännite houkuttelee lukemaan seuraavankin osan.'),
+  Q('Mitä eroa saman teoksen ensipainoksen ja uusintapainoksen kansissa voi tutkia?', ['Miten teosta markkinoidaan eri aikojen lukijoille', 'Miten kirjailijan lapsuus on todellisuudessa kulunut', 'Miten jokainen lukija tulkitsee loppuratkaisun', 'Miten kertojan ikä on laskettu'], 2, 'Kansi ohjaa odotuksia jo ennen lukemista.')
+]);
+
+M('ÄI9', 1, [
+  Q('Mikä työviesti kertoo sekä vastuun että määräajan?', ['”Aino toimittaa luonnoksen tiistaihin mennessä.”', '”Luonnos olisi hyvä saada melko pian.”', '”Aino voisi joskus tarkistaa tekstin.”', '”Tiistaina puhutaan luonnoksesta.”'], 1, 'Nimetty tekijä ja ajankohta tekevät tehtävästä selkeän.'),
+  Q('Mitä suljetun viestintäkehän periaate edellyttää ohjeen antajalta vastaanottajan toistettua ohjeen?', ['Hän vahvistaa tai korjaa tulkinnan', 'Hän antaa seuraavan ohjeen heti', 'Hän siirtää vastuun sivulliselle', 'Hän lopettaa keskustelun vastaamatta'], 2, 'Vahvistus auttaa varmistamaan yhteisen ymmärryksen.')
+]);
+
+M('ÄI9', 2, [
+  Q('Mitä kokouksessa tarkoittaa asian pöydällepano?', ['Käsittelyn siirtämistä myöhemmäksi', 'Ehdotuksen lopullista hylkäämistä', 'Äänestyksen tuloksen julistamista', 'Keskustelun avaamista yleisölle'], 2, 'Asia jää odottamaan myöhempää käsittelyä.'),
+  Q('Mitä neuvottelun ankkurointivaikutus tarkoittaa?', ['Ensimmäinen tarjous ohjaa myöhempiä arvioita', 'Viimeinen tarjous mitätöi aiemmat ehdot', 'Osapuolet päättävät neuvottelupaikan yhdessä', 'Pöytäkirja vahvistaa sopimuksen ehdot'], 3, 'Aluksi mainittu summa voi muodostua vertailukohdaksi myöhemmille tarjouksille.')
+]);
+
+M('ÄI9', 3, [
+  Q('Mikä ilmaus osoittaa oman osuuden tiimityössä?', ['”Laadin ryhmällemme perehdytysohjeen.”', '”Hankkeemme valmistui onnistuneesti.”', '”Tiimissä oli seitsemän jäsentä.”', '”Meillä oli paljon tehtävää.”'], 1, 'Aktiivinen minämuoto yksilöi hakijan panoksen.'),
+  Q('Mitä portfoliolla voidaan osoittaa haastattelussa erityisen konkreettisesti?', ['Osaamisen kehittymistä työnäytteiden avulla', 'Työpaikan taloudellista tilaa ennen hakua', 'Muiden hakijoiden koulutustaustaa', 'Työnantajan tulevia henkilöstöpäätöksiä'], 2, 'Eri vaiheissa valmistuneet työt tekevät kehityksen näkyväksi.')
+]);
+
+M('ÄI9', 4, [
+  Q('Mitä väitteen rajausta ilmaus ”ainakin pienissä ryhmissä” tekee?', ['Täsmentää väitteen soveltamisalaa', 'Nimeää tiedon alkuperäisen lähteen', 'Kumoaa vastustajan perustelut', 'Osoittaa puhujan ammattiaseman'], 2, 'Rajaus kertoo, millaisiin tilanteisiin puhuja ottaa kantaa.'),
+  Q('Mikä yleisökysymys kohdistuu ehdotuksen toteuttamiskelpoisuuteen?', ['”Mistä saamme tarvittavat työntekijät?”', '”Kuka keksi hankkeen nimen?”', '”Miksi esityksen alussa oli musiikkia?”', '”Kenen ottama kansikuva on?”'], 2, 'Henkilöstön saatavuus vaikuttaa siihen, voiko suunnitelman toteuttaa.')
+]);
+
+M('ÄI9', 5, [
+  Q('Mikä kysymys auttaa erottamaan ongelman oireen sen syystä?', ['”Mikä työvaihe viivästyttää palautuksia?”', '”Kuinka monta palautusta myöhästyi?”', '”Milloin viimeisin myöhästyminen kirjattiin?”', '”Mihin myöhästymiset merkitään?”'], 2, 'Työvaiheen tunnistaminen voi paljastaa viiveen syntymekanismin.'),
+  Q('Miten nimellinen ryhmätekniikka vähentää ensimmäisen puhujan vaikutusta ideointiin?', ['Jäsenet kirjaavat ensin ideansa itsenäisesti', 'Puheenjohtaja ilmoittaa suosikkinsa aluksi', 'Ehdotukset tehdään aina ikäjärjestyksessä', 'Ensimmäinen idea otetaan vertailukohdaksi'], 3, 'Itsenäinen aloitus antaa tilaa erilaisille ratkaisuille.')
+]);
+
+M('ÄI9', 6, [
+  Q('Mikä jatkokysymys rakentuu suoraan väitteelle ”Pitkä matka estää osallistumisen”?', ['”Auttaisiko etäyhteys sinua osallistumaan?”', '”Kuka suunnitteli tapahtuman julisteen?”', '”Mitä tarjoilua muut toivovat?”', '”Onko tapahtumalla jo nimi?”'], 1, 'Kysymys tarttuu mainittuun esteeseen.'),
+  Q('Mikä on havaintoon perustuva arvio ryhmäkeskustelijan toiminnasta?', ['Hän yhdisti kahden puhujan ehdotukset', 'Hän halusi osoittaa olevansa muita viisaampi', 'Hän pelkäsi ryhmän kielteistä arviota', 'Hän ei välittänyt lopputuloksesta'], 2, 'Ehdotusten yhdistäminen on havaittavissa puheenvuorosta.')
+]);
+
+M('ÄI10', 1, [
+  Q('Mikä väite vaatii tuekseen tietoa vaikutuksista eikä pelkästä suosiosta?', ['Myöhempi kouluaamu parantaa keskittymistä', 'Enemmistö oppilaista kannattaa myöhäisempää alkua', 'Myöhäinen aloitus on kyselyn suosituin vaihtoehto', 'Moni opettaja pitää muutoksesta'], 2, 'Väite koskee keskittymisen muutosta.'),
+  Q('Mikä on selkeä toimintakehotus vetoomuksen loppuun?', ['”Allekirjoita vetoomus perjantaihin mennessä.”', '”Vetoomuksella on jo paljon kannattajia.”', '”Asia on ollut esillä perjantaista lähtien.”', '”Ratkaisu on lähellä.”'], 1, 'Imperatiivi ohjaa lukijaa tekemään tietyn teon.')
+]);
+
+M('ÄI10', 2, [
+  Q('Mikä kysymys avaa esseessä käsitteen sisäistä jännitettä?', ['”Voiko vapaaehtoisesta auttamisesta tulla velvollisuus?”', '”Montako vapaaehtoista tapahtumassa oli?”', '”Missä auttajat kokoontuivat?”', '”Milloin ilmoittautuminen avattiin?”'], 2, 'Vapaa valinta ja velvollisuus asettuvat pohdittavaan suhteeseen.'),
+  Q('Miten esseen lopun paluu alun bussipysäkille voi luoda kehärakenteen?', ['Sama tilanne näyttäytyy pohdinnan jälkeen uudessa valossa', 'Lopussa luetellaan kaikki käytetyt lähteet aikajärjestyksessä', 'Aloituksen tilalle kirjoitetaan uusi otsikko', 'Tekstin keskelle lisätään toinen esimerkki'], 2, 'Alun ja lopun yhteinen kuva kehystää käsittelyä.')
+]);
+
+M('ÄI10', 3, [
+  Q('Mitä romaanikatkelma voi suoraan osoittaa yksinäisyyttä käsittelevässä esseessä?', ['Miten henkilön ulkopuolisuutta kuvataan', 'Kuinka yleistä yksinäisyys on Suomessa', 'Miten tehokas uusi palvelu on väestötasolla', 'Kuinka paljon hoito maksaa vuodessa'], 2, 'Fiktio tarjoaa aineistoa kokemusten esittämisen analyysiin.'),
+  Q('Miksi kahden kyselyn prosenttiosuuksia ei voi rinnastaa suoraan, jos toisessa kysytään päivittäistä ja toisessa viikoittaista käyttöä?', ['Käytön yleisyys on määritelty eri tavoin', 'Vastaajien nimet on poistettu molemmista', 'Kyselyt on julkaistu samalla kielellä', 'Tulokset on pyöristetty kokonaisluvuiksi'], 3, 'Kysymysten aikarajat määrittävät eri käyttäjäryhmät.')
+]);
+
+M('ÄI10', 4, [
+  Q('Miten tekijä erottaa oman suomennoksensa julkaistusta käännöksestä lähdeviitteessä?', ['Lisää maininnan ”oma suomennos”', 'Merkitsee alkuteoksen nimen kursiivilla', 'Poistaa alkutekstin tekijän nimen', 'Lisää lainauksen ympärille sulkeet'], 2, 'Merkintä kertoo lukijalle, kuka vastaa sanamuodosta.'),
+  Q('Mitä hakulauseke ”nuoret OR nuoriso” hakee Boolen logiikassa?', ['Ainakin toisen hakusanan sisältävät osumat', 'Vain molemmat sanat sisältävät osumat', 'Vain sanat peräkkäin sisältävät osumat', 'Molemmat hakusanat pois jättävät osumat'], 1, 'OR yhdistää vaihtoehtoiset hakutermit.')
+]);
+
+M('ÄI10', 5, [
+  Q('Mikä on tarkoituksenmukainen välitavoite ennen kokonaista luonnosta?', ['Jokaiselle pääväitteelle on löytynyt perustelu', 'Jokainen pilkku on lopullisella paikallaan', 'Valmiin tekstin merkkimäärä tiedetään tarkasti', 'Lopullinen sanamuoto on lukittu'], 2, 'Välitavoitteen toteutumisen voi tarkistaa jo suunnitteluvaiheessa.'),
+  Q('Miksi keskeneräiseen luonnokseen voi merkitä hakasulkeisiin ”tarkista vuosiluku”?', ['Kirjoittaminen voi jatkua ja tarkistuskohta löytyy myöhemmin', 'Lukija saa valmiissa tekstissä päättää oikean vuosiluvun', 'Merkintä toimii sellaisenaan lähdeviitteenä', 'Vuosiluku muuttuu tyylikeinoksi'], 2, 'Väliaikainen merkintä auttaa erottamaan luonnostelun tarkistamisesta.')
+]);
+
+M('ÄI10', 6, [
+  Q('Mikä muoto on yleiskielinen käsky yhdelle lukijalle?', ['Ota yhteyttä', 'Ottaa yhteyttä', 'Otatte yhteyttä', 'Ottaisin yhteyttä'], 1, 'Ota on yksikön toisen persoonan imperatiivi.'),
+  Q('Mikä virke ilmaisee yksiselitteisesti, että juuri Eeva voitti?', ['Eeva kertoi Annalle omasta voitostaan', 'Eeva kertoi Annalle tämän voitosta', 'Eeva kuuli Annan voittaneen', 'Eeva onnitteli Annaa voitosta'], 3, 'Omasta voitostaan viittaa tässä lauseen subjektiin Eevaan.')
+]);
+
+M('ÄI11', 1, [
+  Q('Mitä ilmaus ”kuten edellä osoitin” tekee tutkimustekstissä?', ['Ohjaa lukijan aiempaan perusteluun', 'Esittelee ulkopuolisen asiantuntijan', 'Ilmaisee epäilyä tulosten pätevyydestä', 'Ennakoi seuraavaa tutkimuskysymystä'], 2, 'Teksti viittaa omaan aiempaan osaansa.'),
+  Q('Mitä otsikoiden ”Vesi loppui” ja ”Yritys tyhjensi säiliön” vertailu paljastaa?', ['Vain toinen nimeää tapahtumalle toimijan', 'Molemmat ilmaisevat tarkan vesimäärän', 'Vain ensimmäinen kertoo tapahtuman syyn', 'Molemmat nimeävät saman vastuunkantajan'], 2, 'Jälkimmäisessä yritys esitetään toiminnan tekijänä.')
+]);
+
+M('ÄI11', 2, [
+  Q('Mikä elokuvan kuvakoko tuo parhaiten näkyviin huulen pienen värähdyksen?', ['Erikoislähikuva', 'Puolikuva', 'Kokokuva', 'Yleiskuva'], 1, 'Erikoislähikuva rajaa huomion pieneen yksityiskohtaan.'),
+  Q('Miten näytön alareunan teksti ”arkistokuvaa” ohjaa uutisvideon tulkintaa?', ['Kuvamateriaali on peräisin aiemmalta ajalta', 'Haastateltava on pyytänyt nimettömyyttä', 'Video sisältää katsojien kommentteja', 'Toimittaja esiintyy suorassa lähetyksessä'], 2, 'Merkintä erottaa aiemman tallenteen ajankohtaisesta kuvasta.')
+]);
+
+M('ÄI11', 3, [
+  Q('Mitä kerronnassa tapahtuu, kun sama onnettomuus kerrotaan ensin lapsen ja sitten kuljettajan kokemana?', ['Yksi tapahtuma kerrotaan useaan kertaan', 'Useita tapahtumia kuvataan yhtenä tapana', 'Kerronta ohittaa ratkaisevan tapahtuman', 'Tarinan aika jatkuu keskeytyksettä'], 3, 'Kerronnan toistuvuus koskee tapahtumien ja kertomiskertojen suhdetta.'),
+  Q('Mitä näyttämöohje ”Hän repii kirjeen sanaakaan sanomatta” antaa näyttelijälle?', ['Konkreettisen fyysisen toiminnan', 'Tarkan tunteen nimeämisen', 'Repliikin äänenkorkeuden', 'Roolihahmon lapsuusmuiston'], 2, 'Ohje määrää teon mutta jättää sen motiivin tulkittavaksi.')
+]);
+
+M('ÄI11', 4, [
+  Q('Mitä lajiodotuksia hyödyntävä tulkinta kysyy rikosromaanin lopusta?', ['Miten ratkaisematon rikos rikkoo lukijan odotuksia?', 'Montako sivua viimeisessä luvussa on?', 'Missä kirjailija viimeisteli käsikirjoituksen?', 'Milloin kirja saapui painosta?'], 2, 'Rikoksen selvittäminen on monille dekkareille tyypillinen päätös.'),
+  Q('Mikä havainto haastaa tulkinnan, jonka mukaan meri merkitsee runossa yksinomaan vapautta?', ['Puhuja kutsuu merta myös vankilakseen', 'Puhuja kuvaa merellä purjehtimista', 'Puhuja kertoo aaltojen väristä', 'Puhuja mainitsee meren kahdesti'], 2, 'Vankilan kuva tuo mukaan vastakkaisen merkityksen.')
+]);
+
+M('ÄI11', 5, [
+  Q('Mikä tieto auttaa ratkaisemaan, keihin vaalipuheen ”me täällä” viittaa?', ['Puhujan ja kuulijoiden yhteinen tilanne', 'Äänitteen tekninen tallennusmuoto', 'Puheen keskimääräinen sanapituus', 'Litteroijan käyttämä kirjasintyyppi'], 1, 'Ryhmän rajat riippuvat puhujasta, yleisöstä ja paikasta.'),
+  Q('Miten yksityisen viestin julkaiseminen sanomalehdessä muuttaa sen viestintätilannetta?', ['Vastaanottajajoukko laajenee', 'Alkuperäinen kirjoitushetki siirtyy', 'Lähettäjän henkilöllisyys vaihtuu', 'Alkuperäinen sanajärjestys kääntyy'], 2, 'Samat sanat päätyvät alkuperäistä laajemmalle yleisölle.')
+]);
+
+M('ÄI11', 6, [
+  Q('Mikä aiheuttaa virkkeen ”Näin miehen kiikarilla” kaksitulkintaisuuden?', ['Kiikari voi olla havaintoväline tai miehen varuste', 'Verbi voi ilmaista mennyttä tai tulevaa aikaa', 'Miehen voi tulkita yksiköksi tai monikoksi', 'Puhuja voi olla ensimmäisessä tai toisessa persoonassa'], 3, 'Määritteen voi liittää joko näkemiseen tai mieheen.'),
+  Q('Miten sanajärjestys muuttuu, kun ”Liisa avasi oven” vaihtuu muotoon ”Oven avasi Liisa”?', ['Tekijä siirtyy loppuun ja voi korostua uutena tietona', 'Tekijä muuttuu tekemisen kohteeksi ja verbi passiiviksi', 'Virkkeen aikamuoto vaihtuu', 'Oven avaajaa ei enää nimetä'], 2, 'Suomessa sanajärjestys auttaa jäsentämään tuttua ja uutta tietoa.')
+]);
+
+M('ÄI12', 1, [
+  Q('Mitä virkkeen ”Vaikka satoi, jatkoimme” sivulause ilmaisee?', ['Odotuksenvastaista suhdetta', 'Toiminnan tarkoitusta', 'Tapahtuman seurausta', 'Epäsuoraa kysymystä'], 2, 'Sade olisi voinut keskeyttää toiminnan, mutta niin ei käynyt.'),
+  Q('Mikä on sanan ”kirjoittajaltakin” lopussa olevan -kin-aineksen nimitys?', ['Liitepartikkeli', 'Omistusliite', 'Sijapääte', 'Monikon tunnus'], 1, 'Liitepartikkeli -kin voi ilmaista merkityksen myös.')
+]);
+
+M('ÄI12', 2, [
+  Q('Mistä runon puhujan suora puhuttelu näkyy säkeessä ”Oi yö, kätke minut”?', ['Yölle osoitetusta käskystä', 'Puhujan nimen maininnasta', 'Menneen ajan verbimuodosta', 'Kahden puhujan vuorottelusta'], 2, 'Puhuja kääntyy yön puoleen kuin tämä voisi vastata.'),
+  Q('Romaanissa kirjailijahahmo pohtii juuri lukemasi luvun kirjoittamista. Mikä piirre korostuu?', ['Metafiktiivisyys', 'Dokumentaarisuus', 'Runomittaisuus', 'Aikajärjestys'], 3, 'Teos kiinnittää lukijan huomion omaan rakentumiseensa.')
+]);
+
+M('ÄI12', 3, [
+  Q('Mikä on virhe päätelmässä ”Koulun väri vaihtui ja arvosanat nousivat, joten uusi väri paransi oppimista”?', ['Ajallinen järjestys tulkitaan syyksi', 'Väite perustellaan puhujan asemalla', 'Vastapuolen näkemystä vääristellään', 'Valinta rajataan kahteen vaihtoehtoon'], 2, 'Muutkin tekijät voivat selittää arvosanojen nousua.'),
+  Q('Mikä puheenvuoro siirtää keskustelun ehdotusten vertailusta päätöksentekoon?', ['”Kumman vaihtoehdon valitsemme?”', '”Mitä muita ideoita vielä on?”', '”Miten ehdotukset eroavat hinnaltaan?”', '”Mistä alkuperäinen idea tuli?”'], 1, 'Kysymys pyytää ryhmää tekemään valinnan.')
+]);
+
+M('FI1', 1, [
+  Q('Mikä kysymys kuuluu erityisesti logiikan alaan?', ['Seuraako johtopäätös annetuista oletuksista?', 'Mikä tekee maisemasta kauniin?', 'Millainen on hyvä ystävä?', 'Onko aika olemassa ihmisestä riippumatta?'], 1, 'Logiikka tutkii pätevän päättelyn ehtoja.'),
+  Q('Miksi filosofinen keskustelu voi edistyä ilman yksimielistä vastausta?', ['Kiistan taustalla olevat oletukset tarkentuvat', 'Enemmistön kanta muuttuu keskustelussa todeksi', 'Käsitteiden väliset erot katoavat', 'Perustelut muuttuvat tarpeettomiksi'], 2, 'Erimielisyyden täsmällinen paikantaminen lisää ymmärrystä.')
+]);
+
+M('FI1', 2, [
+  Q('Mikä seuraa väitteestä ”Kaikki runoilijat eivät ole muusikoita”, kun sillä kiistetään kaikkien runoilijoiden muusikkous?', ['Ainakin yksi runoilija ei ole muusikko', 'Yksikään runoilija ei ole muusikko', 'Kaikki muusikot ovat runoilijoita', 'Joku muusikko ei ole runoilija'], 3, 'Yleisväitteen kielto edellyttää vähintään yhtä poikkeusta.'),
+  Q('Jos joko A tai B pätee ja A ei päde, mitä voidaan päätellä?', ['B pätee', 'B ei päde', 'A ja B pätevät yhdessä', 'Kumpikin on epätosi'], 2, 'Vaihtoehdoista vähintään yhden täytyy toteutua.')
+]);
+
+M('FI1', 3, [
+  Q('Mikä virhe on päätelmässä ”Jokainen koneen osa on kevyt, joten koko kone on kevyt”?', ['Koostumusvirhe', 'Kehäpäätelmä', 'Olkiukko', 'Vetoaminen perinteeseen'], 2, 'Osan ominaisuus ei aina siirry kokonaisuudelle.'),
+  Q('Mikä tekee kysymyksestä ”Oletko jo lopettanut kokeissa lunttaamisen?” latautuneen?', ['Se olettaa vastaajan luntanneen', 'Se sisältää kaksi eri aikamuotoa', 'Se pyytää määrittelemään kokeen', 'Se tarjoaa avoimen vastaustilan'], 2, 'Sekä kyllä että ei voidaan tulkita oletuksen hyväksymiseksi.')
+]);
+
+M('FI1', 4, [
+  Q('Mikä erottaa numeerisen identtisyyden laadullisesta samanlaisuudesta?', ['Kyse on yhdestä ja samasta oliosta', 'Kyse on kahdesta samanvärisestä esineestä', 'Olioilla on yhteinen valmistaja', 'Oliot kuuluvat samaan lajiin'], 3, 'Kaksi samanlaista kolikkoa ovat lukumääräisesti eri esineitä.'),
+  Q('Mikä on tyyppiesimerkki abstraktista oliosta?', ['Luku seitsemän', 'Taululle piirretty numero', 'Puinen laskutikku', 'Paperinen hintalappu'], 1, 'Luku erotetaan sen fyysisistä merkinnöistä.')
+]);
+
+M('FI1', 5, [
+  Q('Miten lumeasiantuntijuutta voi arvioida puhujan tutkinnosta huolimatta?', ['Selvittämällä, koskeeko osaaminen käsiteltävää alaa', 'Tarkistamalla, kuinka sujuvasti puhuja esiintyy', 'Vertaamalla puhujien seuraajamääriä', 'Laskemalla esityksessä käytetyt termit'], 2, 'Asiantuntemus on alakohtaista.'),
+  Q('Miksi vain onnistuneiden ennustusten julkaiseminen vaikeuttaa menetelmän arviointia?', ['Epäonnistumisten osuus jää tuntemattomaksi', 'Onnistumisten ajankohta muuttuu epäselväksi', 'Ennusteiden sisältö muuttuu jälkikäteen', 'Jokainen ennuste muuttuu epätodeksi'], 2, 'Valikoitu aineisto voi antaa liian myönteisen kuvan osuvuudesta.')
+]);
+
+M('FI1', 6, [
+  Q('Mikä on esimerkki käytännöllisestä osaamisesta erotuksena väitetiedosta?', ['Taito pysyä polkupyörällä tasapainossa', 'Tieto polkupyörän valmistusvuodesta', 'Väite renkaan materiaalista', 'Käsitys pyöräilyn historiasta'], 2, 'Taito ilmenee tekemisessä, vaikka tekijä ei osaisi selittää sitä.'),
+  Q('Mitä idealisaatio tarkoittaa fysiikan mallissa?', ['Ilmanvastuksen kaltaisen tekijän tietoista sivuuttamista', 'Kaikkien mittausten hyväksymistä yhtä tarkoiksi', 'Mallin julistamista lopulliseksi ja kiistattomaksi totuudeksi', 'Tutkimuksen moraalisen tavoitteen asettamista'], 3, 'Yksinkertaistava oletus auttaa eristämään tutkittavan vaikutuksen.')
+]);
+
+M('FI2', 1, [
+  Q('Mitä moraalinen toimijuus edellyttää eri tavalla kuin moraalisen huomion kohteena oleminen?', ['Kykyä arvioida omia tekoja moraalisesti', 'Kykyä herättää muissa myötätuntoa', 'Mahdollisuutta joutua vahingon kohteeksi', 'Riippuvuutta muiden huolenpidosta'], 2, 'Esimerkiksi vauvan etu voidaan ottaa huomioon, vaikka hän ei vielä vastaa teoistaan.'),
+  Q('Miten emotivisti tulkitsee lausuman ”Varastaminen on väärin”?', ['Puhuja ilmaisee paheksuntaansa', 'Puhuja kuvaa lain historiallista syntyä', 'Puhuja mittaa enemmistön mielipidettä', 'Puhuja tunnistaa luonnontieteellisen ominaisuuden'], 3, 'Emotivismi painottaa moraalilausumien tehtävää asenteiden ilmaisijoina.')
+]);
+
+M('FI2', 2, [
+  Q('Miten preferenssiutilitaristi arvioi päätöstä?', ['Sen perusteella, miten asianosaisten toiveet toteutuvat', 'Sen perusteella, noudattaako se vanhinta perinnettä', 'Tekijän luonteen jalouden perusteella', 'Tekijän yhteiskunnallisen aseman perusteella'], 2, 'Hyöty ymmärretään mieltymysten tai toiveiden täyttymisenä.'),
+  Q('Mitä W. D. Rossin alustaville velvollisuuksille voi tapahtua ristiriidassa?', ['Painavampi velvollisuus voi syrjäyttää toisen', 'Vanhin velvollisuus saa aina etusijan', 'Molemmat velvollisuudet lakkaavat pysyvästi', 'Velvollisuudet muuttuvat mielihyväksi'], 3, 'Tilanteessa on punnittava esimerkiksi auttamista ja lupauksen pitämistä.')
+]);
+
+M('FI2', 3, [
+  Q('Mitä kuolevaisuuden tiedostaminen voi selventää elämänvalinnoissa?', ['Mihin rajallisen aikansa haluaa käyttää', 'Kuinka pitkään kukin ihminen tulee elämään', 'Mikä tulevista tapahtumista on varma onnistuminen', 'Miten kaikki menetykset voi välttää'], 1, 'Ajan rajallisuuden pohtiminen voi auttaa asettamaan tavoitteita tärkeysjärjestykseen.'),
+  Q('Mitä mukautuvien mieltymysten ongelma osoittaa hyvän elämän arvioinnista?', ['Puutteet voivat kaventaa sitä, mitä ihminen osaa toivoa', 'Ihmiset tavoittelevat kaikkialla samoja asioita', 'Kaikki toiveet voimistuvat entisestään niiden täyttyessä', 'Hyvinvointi voidaan lukea suoraan tuloista'], 2, 'Vähään tyytyminen voi johtua vaihtoehtojen puutteesta.')
+]);
+
+M('FI2', 4, [
+  Q('Mitä tahallisuuden arviointi selvittää?', ['Oliko seuraus tekijän tavoitteena', 'Kuinka moni sai tietää seurauksesta', 'Mitä teko maksoi yhteiskunnalle', 'Kuinka pitkään seuraukset kestivät'], 2, 'Tavoiteltu seuraus erotetaan esimerkiksi ennakoimattomasta vahingosta.'),
+  Q('Mikä kuvaa akrasiaa eli tahdonheikkoutta?', ['Ihminen toimii vastoin omaa harkittua arviotaan', 'Ihminen muuttaa kantaansa uuden tiedon vuoksi', 'Ihminen ei tunne käytettävissä olevia vaihtoehtoja', 'Ihminen toimii ulkoisen pakon alaisena'], 3, 'Tekijä pitää toista vaihtoehtoa parempana mutta valitsee silti toisin.')
+]);
+
+M('FI2', 5, [
+  Q('Mikä erottaa eläinten hyvinvointia ja eläinoikeuksia painottavat perustelut toisistaan?', ['Jälkimmäiset voivat kiistää itse käyttöoikeuden', 'Jälkimmäiset koskevat vain eläinten terveyttä', 'Edelliset vaativat aina kaiken käytön lopettamista', 'Edelliset koskevat vain lajien säilymistä'], 2, 'Hyvinvointia voi parantaa hyväksyen käytön, jonka oikeusperustainen arvio torjuu.'),
+  Q('Mikä on ympäristöpäätöksen palautumattomuuteen liittyvä eettinen huoli?', ['Tulevilta ihmisiltä katoaa valinnan mahdollisuus', 'Päätöksen hinta on ilmaistu nykyrahassa', 'Päätös tehdään useassa kokouksessa', 'Eri alojen asiantuntijat käyttävät päätöksestä eri termejä'], 2, 'Esimerkiksi sukupuuttoa ei voi myöhemmin perua.')
+]);
+
+M('FI2', 6, [
+  Q('Mikä perustelu nojaa vastavuoroisuuteen?', ['Autan sinua, koska sinäkin autoit minua', 'Autan sinua, koska siitä maksetaan palkkaa', 'Autan sinua, koska muut katsovat', 'Autan sinua, koska lähden pian'], 1, 'Toisen aiempi teko annetaan perusteeksi vastata samalla tavoin.'),
+  Q('Mikä on rakenteellisen ja yksilöllisen vastuun erottamisen tarkoitus?', ['Tunnistaa sekä käytäntöjen että omien valintojen vaikutukset', 'Osoittaa, että vastuu kuuluu aina vain yhdelle henkilölle', 'Korvata moraalinen arvio taloudellisella laskelmalla', 'Vapauttaa kaikki toimijat vastuusta'], 2, 'Epäkohta voi syntyä monen toimijan noudattamista säännöistä.')
+]);
+
+M('FI3', 1, [
+  Q('Mitä tosiasiallisen vallan ja oikeutetun vallan ero havainnollistaa?', ['Totteleminen ei vielä osoita oikeutta käskeä', 'Oikeudenmukaista johtajaa totellaan aina', 'Vallan käyttö perustuu aina vaaleihin', 'Käskyvallan laajuus ratkaisee sen oikeutuksen'], 2, 'Ihminen voi totella pelon vuoksi pitämättä käskyä oikeutettuna.'),
+  Q('Mikä on hiljaiseen suostumukseen nojaavan valtioteorian ongelma?', ['Maasta lähteminen voi olla käytännössä mahdotonta', 'Kansalaiset voivat allekirjoittaa kirjallisia sopimuksia', 'Valtio voi järjestää vaaleja säännöllisesti', 'Ihmiset osaavat ilmaista kantansa ääneen'], 3, 'Jääminen ei välttämättä ilmaise vapaaehtoista hyväksyntää.')
+]);
+
+M('FI3', 2, [
+  Q('Mikä on esimerkki itsensä sitomisesta ennalta?', ['Pelaaja asettaa itselleen käyttörajan ennen peliä', 'Järjestäjä sulkee kaikki pelaajat ulos kesken pelin', 'Yleisö vaatii pelin lopettamista', 'Tuomari muuttaa kaikkien sääntöjä'], 2, 'Ihminen rajoittaa myöhempää toimintaansa aiemman harkintansa nojalla.'),
+  Q('Mitä Harry Frankfurtin toisen asteen halu koskee?', ['Sitä, mitä ihminen haluaisi haluta', 'Sitä, mitä ihminen söisi seuraavaksi', 'Sitä, missä järjestyksessä tarpeet syntyivät', 'Sitä, mitä toinen ihminen tavoittelee'], 3, 'Ihminen voi esimerkiksi toivoa pääsevänsä eroon halustaan tupakoida.')
+]);
+
+M('FI3', 3, [
+  Q('Mitä arpa jakoperusteena voi taata kahdelle yhtä ansioituneelle hakijalle?', ['Yhtä suuren mahdollisuuden tulla valituksi', 'Saman hyödyn toteutuneesta valinnasta', 'Valinnan eniten tarvitsevalle', 'Valinnan molemmille hakijoille'], 2, 'Reilu arvonta tasaa ennakkomahdollisuudet, vaikka vain yksi saa paikan.'),
+  Q('Mitä relationaalinen tasa-arvo ensisijaisesti koskee?', ['Ihmisten suhteita ilman alistavia arvoeroja', 'Täsmälleen saman rahasumman jakamista jokaiselle', 'Samanlaisten mieltymysten omaksumista', 'Työtehtävien täsmälleen samaa kestoa'], 3, 'Keskeistä on kohdata muut tasavertaisina yhteiskunnan jäseninä.')
+]);
+
+M('FI3', 4, [
+  Q('Mitä vaalisalaisuus suojaa?', ['Äänestäjän valinnan yksityisyyttä', 'Ehdokkaiden nimien salassapitoa', 'Äänestyspaikkojen sijaintitietoja', 'Puolueiden äänimäärien salaisuutta'], 1, 'Äänestäjän ei tarvitse paljastaa valintaansa muille.'),
+  Q('Mitä poliittinen tilivelvollisuus edellyttää päättäjältä?', ['Valmiutta perustella toimintansa arvioijille', 'Oikeutta välttää päätösten julkinen arviointi', 'Velvollisuutta kannattaa enemmistöä aina', 'Oikeutta valita omat äänestäjänsä'], 2, 'Vallankäyttäjän toimintaa voidaan arvioida ja hänet voidaan saattaa siitä vastuuseen.')
+]);
+
+M('FI3', 5, [
+  Q('Mitä meritokratian ihanne korostaa virkanimityksissä?', ['Osaamista ja saavutuksia', 'Perheen yhteiskunnallista asemaa', 'Pitkäaikaista puolueuskollisuutta', 'Valintaa satunnaisotannalla'], 2, 'Meritokraattinen peruste on henkilön oma ansio.'),
+  Q('Mikä ajatus on pasifismille ominainen?', ['Ristiriitojen ratkaiseminen väkivallattomasti', 'Politiikan alistaminen talouskasvulle', 'Kansallisen yhtenäisyyden korostaminen kaikessa päätöksenteossa', 'Asiantuntijoiden yksinvalta'], 2, 'Pasifismi vastustaa sotaa konfliktien ratkaisukeinona.')
+]);
+
+M('FI3', 6, [
+  Q('Mikä vallan muoto liittyy verkkoalustan oikeuteen määrätä näkyvyyden ehdoista?', ['Mahdollisuus säädellä julkisuuteen pääsyä', 'Mahdollisuus säätää valtakunnallisia lakeja', 'Oikeus ratkaista rikosoikeudellisia kiistoja', 'Oikeus kantaa kunnallisveroa'], 2, 'Alustan säännöt vaikuttavat siihen, ketkä tulevat kuulluiksi.'),
+  Q('Mitä yhteiskuntapoliittinen polkuriippuvuus tarkoittaa?', ['Aiemmat ratkaisut rajaavat nykyisiä vaihtoehtoja', 'Päätökset syntyvät toisistaan riippumatta', 'Kaikki valtiot kehittyvät samassa järjestyksessä', 'Tulevaisuuden päätökset tunnetaan varmasti'], 3, 'Esimerkiksi infrastruktuuri voi tehdä suunnan vaihtamisesta kallista.')
+]);
+
+M('FI4', 1, [
+  Q('Missä virkkeessä puhutaan sanasta eikä sen tavallisesta tarkoitteesta?', ['”Kissa” alkaa konsonantilla', 'Kissa nukkuu ikkunalaudalla', 'Kissa kehrää sylissä', 'Kissa jahtaa lelua'], 1, 'Lainausmerkit osoittavat, että tarkastellaan kielellistä ilmausta.'),
+  Q('Mikä on väitelauseen ”Jos sataa, tie kastuu” käänteinen väite, kun ehdon ja seurauksen paikat vaihdetaan?', ['Jos tie kastuu, sataa', 'Jos ei sada, tie ei kastu', 'Jos tie ei kastu, ei sada', 'Sataa ja tie kastuu'], 2, 'Käänteisessä väitteessä alkuperäisestä seurauksesta tulee ehto.')
+]);
+
+M('FI4', 2, [
+  Q('Mitä ristiriidattomuus yksin jättää avoimeksi fiktiivisen kartan tapauksessa?', ['Vastaako kartta mitään todellista aluetta', 'Voivatko kartan tiedot sopia yhteen', 'Onko kartassa keskenään ristiriitaisia tietoja', 'Sopiiko reitti kartan muihin merkintöihin'], 3, 'Sisäisesti johdonmukainen kartta voi kuvata keksittyä paikkaa.'),
+  Q('Mitä totuuden ja oikeutuksen ero mahdollistaa?', ['Hyvin perusteltu käsitys voi osoittautua vääräksi', 'Tosi väite tunnetaan aina varmasti', 'Perustelematon arvaus on välttämättä väärä, vaikka sattuisi osumaan', 'Todisteiden määrä määrää menneisyyden'], 2, 'Saatavilla oleva näyttö voi johtaa harhaan.')
+]);
+
+M('FI4', 3, [
+  Q('Mikä on Theseuksen laivan ajatuskokeen ydinkysymys?', ['Säilyykö esine samana osien vaihtuessa?', 'Voiko kone ajatella tietoisesti?', 'Onko luonnolla ihmisestä riippumatonta arvoa?', 'Miten aistihavainto oikeutetaan?'], 2, 'Koe tarkastelee identiteettiä ajallisen muutoksen läpi.'),
+  Q('Mitä Maryn huoneen ajatuskoe pyrkii selvittämään?', ['Tuoko värin kokeminen uutta tietoa kaiken fysikaalisen tiedon lisäksi?', 'Voiko värejä nimetä ilman yhteistä kieltä ja sovittuja värisanoja?', 'Muuttuuko valon nopeus eri värisissä huoneissa?', 'Tunnistavatko kaikki ihmiset värit samalla tavalla?'], 3, 'Ajatuskoe asettaa vastakkain kokemuksen ja sen täydellisen fysikaalisen kuvauksen.')
+]);
+
+M('FI4', 4, [
+  Q('Mikä on tiedollinen kumoaja havainnolle, jonka mukaan takki on punainen?', ['Tieto siitä, että huonetta valaisee punainen lamppu', 'Tieto siitä, että takki on valmistettu villasta', 'Tieto siitä, että omistaja pitää musiikista', 'Tieto siitä, että takki on uusi'], 2, 'Valaistus voi heikentää oikeutusta uskoa värivaikutelmaan.'),
+  Q('Mikä tieto perustuu ensisijaisesti omaan itsetarkkailuun?', ['Huomaan olevani epävarma', 'Näen puun taipuvan tuulessa', 'Luen sään sanomalehdestä', 'Kuulen kellon lyövän'], 1, 'Itsetarkkailu kohdistuu omiin mielentiloihin.')
+]);
+
+M('FI4', 5, [
+  Q('Mitä tutkimuksen ennakkorekisteröinti auttaa erottamaan?', ['Ennalta suunnitellut ja aineiston nähtyä syntyneet analyysit', 'Maksulliset ja ilmaiset tutkimusjulkaisut eri kirjastoissa', 'Kokeneet ja aloittelevat tutkijat', 'Kotimaiset ja ulkomaiset tutkimusryhmät'], 2, 'Suunnitelman ajoitus tekee myöhemmät muutokset näkyviksi.'),
+  Q('Mitä operationalisointi tarkoittaa luottamusta tutkittaessa?', ['Käsitteen kytkemistä havaittaviin mittareihin', 'Mittarin tulosten julistamista yleispäteviksi', 'Tutkittavien nimien poistamista aineistosta', 'Tutkimusryhmän työnjaon suunnittelua'], 3, 'Luottamusta voidaan mitata esimerkiksi tietyillä kyselyväittämillä.')
+]);
+
+M('FI4', 6, [
+  Q('Mikä on kontrafaktuaalinen kysymys tapahtuman selittämisessä?', ['Olisiko tulos muuttunut ilman lakkoa?', 'Kuinka monta ihmistä lakkoon osallistui?', 'Milloin lakko alkoi ja päättyi?', 'Kuka ilmoitti lakosta ensimmäisenä?'], 2, 'Kontrafaktuaali tarkastelee toteutumatta jäänyttä vaihtoehtoa.'),
+  Q('Miten kaksi tutkimusta voi päätyä eri tuloksiin ilman loogista ristiriitaa?', ['Vaikutus on erilainen eri ikäryhmissä', 'Toinen tutkimus julkaistaan eri fontilla', 'Lehdillä on erilaiset tilaushinnat', 'Tutkijoiden nimet ovat eri järjestyksessä'], 2, 'Eri ryhmiä koskevat väitteet voivat olla samanaikaisesti tosia.')
+]);
+
+M('FI5', 1, [
+  Q('Mikä seuraa väitteistä ”Jotkut opiskelijat ovat laulajia” ja ”Kaikki laulajat harjoittelevat”?', ['Jotkut opiskelijat harjoittelevat', 'Kaikki opiskelijat harjoittelevat', 'Kaikki harjoittelijat ovat opiskelijoita', 'Jotkut laulajat eivät opiskele'], 2, 'Laulajina toimivat opiskelijat kuuluvat myös harjoittelevien joukkoon.'),
+  Q('Miksi väite ”Ajattelen juuri nyt” kestää oman epäilemisensä?', ['Epäileminen on itsessään ajattelua', 'Epäileminen todistaa aistien luotettavuuden', 'Muut ihmiset vahvistavat väitteen', 'Väite perustuu aiempiin kokemuksiin'], 3, 'Väitteen epäileminen toteuttaa sen kuvaaman toiminnan.')
+]);
+
+M('FI5', 2, [
+  Q('Mikä esimerkki koskee laiminlyöntiä?', ['Valvoja jättää sovitun tarkastuksen tekemättä', 'Valvoja muuttaa tarkastuksen järjestystä', 'Valvoja kirjoittaa uuden ohjeen', 'Valvoja ilmoittaa puutteesta'], 1, 'Laiminlyönnissä velvoitettu teko jää tekemättä.'),
+  Q('Mitä kahden saman seurauksen tuottaneen teon motiivien vertailu selvittää?', ['Miksi tekijät toimivat niin kuin toimivat', 'Paljonko hyötyä teoista yhteensä koitui', 'Kuinka moni sai teoista tietää', 'Kuinka kauan seuraukset kestivät'], 2, 'Sama lopputulos voi syntyä esimerkiksi myötätunnosta tai palkkion toivosta.')
+]);
+
+M('FI5', 3, [
+  Q('Mikä erottaa päätöksen demokraattisen hyväksynnän sen taustaväitteen totuudesta?', ['Äänestys ratkaisee kannatuksen, mutta väite vaatii näyttöä', 'Äänestys tekee voittaneen väitteen aina todeksi', 'Yksimielisyys tekee väitteen tutkimisesta mahdotonta tai tarpeetonta', 'Vähemmistön väite on aina epätosi'], 2, 'Päätöksentekotapa ja tiedollinen perustelu ovat eri asioita.'),
+  Q('Mikä on esimerkki vallan hajauttamisesta alueellisesti?', ['Päätösvaltaa siirretään keskushallinnolta kunnille', 'Ministeriöt yhdistetään yhdeksi keskusvirastoksi', 'Paikalliset päätökset alistetaan ministeriölle', 'Kaikki alueet saavat yhden yhteisen johtajan'], 2, 'Alueellinen hajautus tuo päätösvaltaa paikallistasolle.')
+]);
+
+M('TE1', 1, [
+  Q('Mikä osoittaa, että toimintakyky riippuu myös ympäristöstä?', ['Hissi mahdollistaa pääsyn luokkaan liikuntarajoitteesta huolimatta', 'Oppilas saa tietää koulurakennuksen valmistumisvuoden ja arkkitehdin', 'Koulun nimi vaihtuu lukuvuoden alussa', 'Oppilas näkee kuvan uudesta luokasta'], 2, 'Esteetön ympäristö voi helpottaa osallistumista terveydentilan pysyessä samana.'),
+  Q('Mikä mittari kuvaa terveyteen liittyvää poissaoloa opiskelussa?', ['Sairauspoissaolopäivien määrä', 'Koulumatkan keskimääräinen kesto', 'Suoritettujen kurssien määrä', 'Opiskeluryhmän koko'], 1, 'Poissaolot kuvaavat yhtä terveysongelmien vaikutusta koulunkäyntiin.')
+]);
+
+M('TE1', 2, [
+  Q('Mitä elintapamuutoksen omaseuranta tarkoittaa?', ['Henkilö kirjaa päivittäiset kävelynsä', 'Ystävä kertoo omasta harjoittelustaan', 'Kunta rakentaa uuden kävelyreitin', 'Opettaja esittelee liikuntasuosituksen'], 2, 'Kirjaukset auttavat havaitsemaan oman käyttäytymisen säännönmukaisuuksia.'),
+  Q('Mikä on selviytymissuunnitelma liikkumistottumuksen tueksi?', ['”Jos sataa, kävelen kauppakeskuksessa.”', '”Haluaisin ulkoilla useammin ensi vuonna.”', '”Kävely on minusta mukava laji.”', '”Ystäväni kävelevät paljon.”'], 3, 'Suunnitelmassa ennakoidaan este ja valitaan vaihtoehtoinen toimintatapa.')
+]);
+
+M('TE1', 3, [
+  Q('Mitä terveysihanteiden historiallinen vaihtelu osoittaa?', ['Käsitys tavoiteltavasta kehosta riippuu osin ajasta', 'Ihmiskehon perusrakenne vaihtuu vuosikymmenittäin', 'Ihanteet perustuvat aina uusimpaan tutkimukseen', 'Kaikilla sukupolvilla on sama käsitys kunnosta'], 2, 'Eri aikoina on ihannoitu erilaisia kehon muotoja ja ominaisuuksia.'),
+  Q('Miten määrällinen itsen mittaaminen näkyy arjessa?', ['Omaa unta kuvataan sovelluksen pisteillä', 'Unesta keskustellaan läheisen kanssa', 'Makuuhuoneen sisustusta muutetaan', 'Iltasatu luetaan lapselle'], 2, 'Laitteen tuottama luku on arvio yhdestä hyvinvoinnin piirteestä.')
+]);
+
+M('TE1', 4, [
+  Q('Mikä arjen toiminta kehittää erityisesti tasapainon hallintaa?', ['Yhdellä jalalla seisominen', 'Puristusvoiman mittaaminen', 'Käsivarren ympäryksen mittaaminen', 'Istuen tehtävä sormien koukistus'], 1, 'Pieni tukipinta haastaa asennon säätelyä.'),
+  Q('Mitä sosiaalinen aikaerorasitus eli sosiaalinen jetlag kuvaa?', ['Arki- ja vapaapäivien unirytmien eroa', 'Pitkän lennon aiheuttamaa aikaerorasitusta', 'Vuodenaikojen valoisuuden eroa', 'Päivittäisten ruoka-aikojen lukumäärää'], 2, 'Sosiaalinen aikataulu voi siirtää unen ajankohtaa suhteessa vapaasti valittuun rytmiin.')
+]);
+
+M('TE1', 5, [
+  Q('Mikä kuvaa lisääntymisterveyteen liittyvää päätösvaltaa?', ['Mahdollisuus päättää omista lapsitoiveista', 'Kumppanin oikeus määrätä perheen koosta', 'Suvun oikeus päättää lasten hankinnasta', 'Yhteisön kaikille asettama lapsiluku'], 2, 'Ihmisellä on oikeus tehdä lisääntymistään koskevia valintoja.'),
+  Q('Mitä kuukautiskierron seurannassa tarkoitetaan kierron ensimmäisellä päivällä?', ['Kuukautisvuodon alkamispäivää', 'Kuukautisvuodon loppumispäivää', 'Ovulaation jälkeistä päivää', 'Seuraavia kuukautisia edeltävää päivää'], 1, 'Kierto lasketaan vuodon alusta seuraavan vuodon alkuun.')
+]);
+
+M('TE1', 6, [
+  Q('Mikä kuvaa opiskeluun liittyvää työn imua?', ['Tehtävään uppoutuminen ja innostus', 'Tehtävien lykkääminen pelon vuoksi', 'Jatkuva tarve todistaa oma arvo', 'Opiskelun kokeminen yhdentekeväksi'], 2, 'Opiskelun imuun kuuluvat tarmokkuus, omistautuminen ja uppoutuminen.'),
+  Q('Mitä itsemyötätuntoinen suhtautuminen epäonnistumiseen tarkoittaa?', ['Tunnistaa pettymyksen ja kohtelee itseään ystävällisesti', 'Päättelee yhden virheen kertovan omasta arvottomuudesta', 'Kiistää koko tapahtuman ja välttää palautetta', 'Vaatii itseltään virheettömyyttä seuraavalla kerralla'], 2, 'Itsemyötätunto sallii virheen myöntämisen ilman itsensä vähättelyä.')
+]);
+
+M('TE2', 1, [
+  Q('Mikä on sekoittava tekijä kahvinjuonnin ja väsymyksen yhteyttä tutkittaessa?', ['Vähäinen uni, joka lisää sekä kahvinjuontia että väsymystä', 'Haastattelulomakkeen väri, jota kaikki vastaajat pitävät samana', 'Julkaisukanavan nimi tutkimuksen valmistuttua', 'Tutkimusraportin sivumäärä'], 3, 'Yhteinen taustatekijä voi selittää havaitun yhteyden.'),
+  Q('Mikä vinouma syntyy, jos kuntokyselyyn vastaavat lähinnä liikunnasta innostuneet?', ['Valikoitumisharha', 'Muistiharha', 'Vahvistusharha', 'Ankkurointiharha'], 2, 'Vastaajien liikuntatottumukset voivat poiketa koko kohderyhmän tavoista.')
+]);
+
+M('TE2', 2, [
+  Q('Mitä kampanjan tavoittavuus kertoo?', ['Kuinka moni kohtasi viestin', 'Kuinka moni muutti tapojaan pysyvästi', 'Kuinka paljon sairastavuus väheni', 'Kuinka luotettava tutkimus oli'], 1, 'Viestin näkeminen on eri asia kuin käyttäytymisen muuttaminen.'),
+  Q('Miksi terveysohjeen ymmärrettävyyttä testataan pyytämällä lukijaa kuvaamaan sen sisältö omin sanoin?', ['Tulkinnan mahdolliset virheet tulevat esiin', 'Ohjeen tieteellinen näyttö vahvistuu', 'Lukijan terveydentila selviää tarkasti', 'Tekstin julkaisija voidaan tunnistaa'], 2, 'Omin sanoin kertominen paljastaa, millaiseksi viesti on ymmärretty.')
+]);
+
+M('TE2', 3, [
+  Q('Mikä asuinalueen ominaisuus vähentää auringon suoraa säteilyä jalankulkijaan keskipäivällä?', ['Jalkakäytävän ylle ulottuva puiden latvusto', 'Avoimelle aukiolle rakennettu leveä kiveys', 'Pysäköintialueen uusi asfalttipinta', 'Madallettu reunakiveys'], 2, 'Latvuston varjo katkaisee osan suorasta säteilystä.'),
+  Q('Mitä altistumisen kestoa koskeva tieto täydentää melututkimuksessa?', ['Tietoa äänen voimakkuudesta', 'Tietoa äänilähteen valmistajasta', 'Tietoa rakennuksen omistajasta', 'Tietoa kyselylomakkeen pituudesta'], 3, 'Melualtistuksen arvioinnissa tarvitaan sekä äänitasoa että altistumisaikaa.')
+]);
+
+M('TE2', 4, [
+  Q('Mikä on esimerkki työn kognitiivisesta kuormituksesta?', ['Keskeytykset katkaisevat jatkuvasti ajattelun', 'Painavan laatikon nostaminen kuormittaa selkää', 'Työhuoneen lämpötila nousee helteellä', 'Pitkä seisominen rasittaa jalkoja'], 2, 'Keskeytykset vaativat tarkkaavuuden siirtämistä ja tehtävän palauttamista mieleen.'),
+  Q('Mikä on työpaikan läheltä piti -tilanne?', ['Hyllyltä putoava laatikko ohittaa työntekijän täpärästi', 'Työntekijä lukee uuden työvuorolistan', 'Varastoon tilataan lisää hyllyjä ja turvakenkiä', 'Työväline palautetaan oikealle paikalle'], 1, 'Vaaratilanteesta olisi voinut aiheutua vahinkoa.')
+]);
+
+M('TE2', 5, [
+  Q('Miten negatiivinen vahvistaminen voi ylläpitää riippuvuuskäyttäytymistä?', ['Epämiellyttävä olo helpottaa hetkeksi toiminnan seurauksena', 'Toiminnasta seuraava rangaistus vähentää sen toistumista', 'Toiminnan ympärille muodostuu uusi ystäväpiiri', 'Henkilö saa osallistumisestaan palkinnon'], 3, 'Ikävän tuntemuksen poistuminen voi lisätä käyttäytymisen toistumista.'),
+  Q('Mikä on opittu tilannevihje riippuvuuden yhteydessä?', ['Tuttu paikka herättää halun toistaa toimintaa', 'Toiminnan kustannukset kirjataan tilastoon', 'Henkilö lukee riippuvuuden määritelmän', 'Palvelun aukioloaika lyhenee'], 2, 'Paikka on voinut yhdistyä aiemmin koettuun palkitsevaan vaikutukseen.')
+]);
+
+M('TE2', 6, [
+  Q('Mikä on pelaajan harha toisistaan riippumattomissa rahapelikierroksissa?', ['Tappiosarjan uskotaan lisäävän seuraavan voiton mahdollisuutta', 'Jokaisen kierroksen tulosta pidetään edellisistä riippumattomana', 'Pelaaja ymmärtää voivansa hävitä myös seuraavalla kierroksella', 'Pelaaja tietää sattuman vaikuttavan tulokseen'], 2, 'Aiemmat tulokset eivät muuta riippumattoman kierroksen voittotodennäköisyyttä.'),
+  Q('Mikä kuvaa rahapelien haittojen ulottumista pelaajan lähipiiriin?', ['Perheen yhteisiin menoihin varatut rahat kuluvat peleihin', 'Pelaaja tutustuu peliyhtiön julkaisemiin sääntöihin', 'Pelin ulkoasu vaihtuu päivityksessä', 'Pelien valikoima kasvaa verkkopalvelussa'], 2, 'Taloudelliset seuraukset voivat kohdistua myös niihin, jotka eivät pelaa.')
+]);
+
+M('TE3', 1, [
+  Q('Mitä historiallinen miasmateoria piti epidemioiden syynä?', ['Pilaantunutta ilmaa', 'Perittyjä geenivirheitä', 'Ravinnon vitamiinipuutoksia', 'Elimistön immuunireaktioita'], 2, 'Ennen mikrobiteorian vakiintumista tauteja selitettiin muun muassa pahanhajuisilla höyryillä.'),
+  Q('Mikä aineisto auttaa selvittämään menneiden vuosisatojen kuolleisuutta Suomessa?', ['Seurakuntien haudattujen luettelot', 'Kaupunkien rakennuspiirustukset', 'Sanomalehtien tilausilmoitukset', 'Maatilojen satokartat'], 1, 'Seurakunnat kirjasivat kuolleita jo ennen nykyisiä väestörekistereitä.')
+]);
+
+M('TE3', 2, [
+  Q('Mikä kuvaa endometrioosia?', ['Kohdun limakalvon kaltaista kudosta esiintyy kohdun ulkopuolella', 'Haiman insuliinia tuottavien solujen määrä vähenee', 'Keuhkoputket supistuvat ajoittain tulehduksen yhteydessä', 'Luun mineraalitiheys pienenee vähitellen'], 2, 'Endometrioosi on pitkäaikainen sairaus, johon voi liittyä voimakasta kuukautiskipua.'),
+  Q('Miten pitkäaikaissairauden esiintyvyys voi kasvaa, vaikka uusia tapauksia ei ilmaannu aiempaa enemmän?', ['Sairauden kanssa eletään entistä pidempään', 'Kaikki sairastuneet paranevat entistä nopeammin', 'Sairauden kesto lyhenee jokaisessa ikäryhmässä', 'Aiemmat tapaukset poistetaan rekisteristä'], 3, 'Esiintyvyys riippuu sekä uusien tapausten määrästä että sairauden kestosta.')
+]);
+
+M('TE3', 3, [
+  Q('Mitä endeemisyys tarkoittaa tautien alueellista esiintymistä kuvattaessa?', ['Tautia esiintyy alueella jatkuvasti tai tavanomaisesti', 'Tauti on hävinnyt pysyvästi kaikista maanosista', 'Tauti esiintyy ensimmäisen kerran ihmiskunnassa', 'Tauti aiheuttaa jokaiselle vakavat oireet'], 2, 'Endeemisyys kuvaa taudin vakiintunutta esiintymistä tietyssä väestössä.')
+]);
+
+M('TE3', 4, [
+  Q('Mikä kuvaa hoidon jatkuvuutta pitkäaikaissairaudessa?', ['Sama tiimi seuraa sovitun hoitosuunnitelman toteutumista', 'Jokainen käynti aloitetaan ilman tietoja aiemmasta hoidosta', 'Potilas saa eri toimipisteistä ristiriitaiset ohjeet', 'Seurantavastuu jää sopimatta'], 2, 'Jatkuvuutta tukevat tuttu hoitosuhde ja tiedon kulku.'),
+  Q('Mitä moniammatillinen yhteistyö voi tarkoittaa kuntoutuksessa?', ['Eri alojen ammattilaiset sopivat asiakkaan kanssa yhteiset tavoitteet', 'Sama ammattilainen kirjaa käynnin tiedot kahteen eri järjestelmään', 'Asiakas varaa itse uuden ajan samalle työntekijälle', 'Eri palvelut toimivat toisistaan tietämättä'], 2, 'Yhteistyössä yhdistetään useiden ammattien osaamista.')
+]);
+
+M('TE3', 5, [
+  Q('Mikä eettinen ongelma liittyy tutkimukseen, jossa hyödyt koituvat hyväosaisille ja riskit jäävät heikossa asemassa oleville?', ['Hyötyjen ja haittojen epäoikeudenmukainen jakautuminen', 'Tutkimuksen liian yksityiskohtainen raportointi', 'Tulosten julkaiseminen usealla kielellä', 'Tutkijoiden keskinäinen työnjako'], 3, 'Oikeudenmukaisuus koskee myös sitä, ketkä osallistuvat riskeihin ja ketkä hyötyvät.'),
+  Q('Miksi hoitovaihtoehdoista kertovan asiantuntijan taloudellinen yhteys valmistajaan on eettisesti merkittävä?', ['Oma etu voi vaikuttaa suosituksen puolueettomuuteen', 'Yhteys todistaa kaikki tutkimustulokset vääriksi', 'Yhteys takaa hoidon sopivuuden kaikille', 'Yhteys poistaa tarpeen kuulla potilasta'], 2, 'Eturistiriita on hyvä tunnistaa tietoa arvioitaessa.')
+]);
+
+M('TE3', 6, [
+  Q('Miksi kahden kunnan kuolleisuutta verrataan ikävakioituna?', ['Ikärakenteen vaikutus vertailuun pienenee', 'Kuolinsyyt voidaan päätellä ilman rekistereitä', 'Kuntien asukasluvut muuttuvat yhtä suuriksi', 'Kaikki elintapaerot poistuvat vertailusta'], 3, 'Ikävakiointi auttaa vertaamaan väestöjä, joissa ikäryhmien osuudet eroavat.')
+]);
+
+M('TE4', 1, [
+  Q('Mikä on esimerkki käytännöllisestä sosiaalisesta tuesta opiskelijalle?', ['Kaveri tuo poissaolon ajalta muistiinpanot', 'Opiskelija laatii itse lukujärjestyksen', 'Opiskelija pohtii omia tavoitteitaan', 'Opiskelija arvioi vireystilaansa'], 1, 'Kaverin konkreettinen apu helpottaa opiskeluun palaamista.'),
+  Q('Mikä kuvaa psykologista irrottautumista opiskelusta?', ['Opiskelija lakkaa vapaahetkellä miettimästä tehtäviä', 'Opiskelija kertaa kokeen aiheita mielessään lenkillä', 'Opiskelija tarkistaa työviestit elokuvan aikana', 'Opiskelija suunnittelee seuraavaa lukujaksoa'], 2, 'Irrottautumisessa tehtäviin liittyvä ajattelu keskeytyy.')
+]);
+
+M('TE4', 2, [
+  Q('Miksi koulumatkan liikenneturvallisuutta tutkiva kysyy myös läheltä piti -tilanteista?', ['Kaikki vaarapaikat eivät näy onnettomuustilastoissa', 'Matkojen pituudet voidaan päätellä vaaratilanteiden määrästä', 'Kulkutavan kysyminen käy tarpeettomaksi', 'Tilastot sisältävät vain onnistuneet matkat'], 2, 'Kokemustieto voi paljastaa vaaroja jo ennen vahinkoja.'),
+  Q('Mikä on esimerkki ympäristön yhteisvaikutuksesta liikuntatottumuksiin?', ['Lähipuisto ja kävelyseura helpottavat yhdessä ulkoilua', 'Liikkuja mittaa oman suorituksensa ajan kahdesti', 'Koulun salin pinta-ala ilmoitetaan esitteessä', 'Asukas muistaa lapsuuden liikuntatunnin'], 2, 'Rakennettu ja sosiaalinen ympäristö voivat tukea samaa toimintaa.')
+]);
+
+M('TE4', 3, [
+  Q('Miksi terveyspalvelun käyttömäärä ei suoraan kerro palvelun tarpeesta?', ['Osa tarvitsevista ei pääse palveluun', 'Jokainen käynti tarkoittaa uutta sairautta', 'Palvelun käyttäjät ovat aina samanikäisiä', 'Hoidon tarve on kaikissa kunnissa sama'], 2, 'Toteutuneet käynnit eivät sisällä tyydyttämätöntä tarvetta.'),
+  Q('Mikä vertailu auttaa erottamaan paikallisen terveyshankkeen vaikutuksen yleisestä kehityksestä?', ['Muutosta verrataan vastaavaan alueeseen ilman hanketta', 'Hankkeen lopun tulosta verrataan sen omaan tavoitelukuun', 'Hankkeen osallistujat luokitellaan sukunimen mukaan', 'Hankkeen menot jaetaan hallinnonaloittain'], 3, 'Vertailualue auttaa arvioimaan, mitä olisi voinut tapahtua ilman hanketta.')
+]);
+
 /*@END*/
 })();

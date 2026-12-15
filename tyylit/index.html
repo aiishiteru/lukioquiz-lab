@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="fi">
-<head><script>(() => { const H = '3318ecc0d863cf25d667b780961f6679c6be088d7a0184a6a136f6499cb1ba93', K = 'eduvia.labOpen'; let ok = false; try { ok = localStorage.getItem(K) === H; } catch (e) {}
+<head>
+<script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><script>(() => { const H = '3318ecc0d863cf25d667b780961f6679c6be088d7a0184a6a136f6499cb1ba93', K = 'eduvia.labOpen'; let ok = false; try { ok = localStorage.getItem(K) === H; } catch (e) {}
   if (ok) return; const d = document.documentElement; d.style.visibility = 'hidden';
   const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('eduvia-lab:' + t)))].map(b => b.toString(16).padStart(2, '0')).join('');
   const show = () => { const w = document.createElement('div'); w.id = 'lab-lock'; w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-labelledby', 'lab-lock-h');

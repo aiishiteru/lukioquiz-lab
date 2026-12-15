@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fi" data-ui="kide">
-<head><script>(() => { const q = location.search; let s = null; try { s = JSON.parse(localStorage.getItem('eduvia.session.v1')); } catch (e) { /* storage blocked */ }
+<head>
+<script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><script>(() => { const q = location.search; let s = null; try { s = JSON.parse(localStorage.getItem('eduvia.session.v1')); } catch (e) { /* storage blocked */ }
   const signedIn = !!(s && s.access_token && s.refresh_token && s.id);
   if (/[?&](ref|join|code|error)=/.test(q) || (signedIn && !/[?&]esittely(=|&|$)/.test(q))) location.replace('main/' + q + location.hash); })();</script>
 <meta charset="utf-8">
