@@ -411,7 +411,7 @@ function duelSeasonBoard() {
 }
 function finishDuel() {
   const G = ui.duelGame, [a, b] = G.players;
-  G.winner = a.score !== b.score ? (a.score > b.score ? 0 : 1) : G.cfg.mode === 'acc' && a.timeSum !== b.timeSum ? (a.timeSum < b.timeSum ? 0 : 1) : null;
+  G.winner = a.score !== b.score ? (a.score > b.score ? 0 : 1) : a.timeSum !== b.timeSum ? (a.timeSum < b.timeSum ? 0 : 1) : null; /* tie-break: smaller total time of the points won */
   /* rewards go to the device owner (player 1) */
   const s = S();
   G.reward = duelReward(a.hits, G.winner === 0);
@@ -723,7 +723,7 @@ function energySheet() {
    reported answer time against its own clock (arrival time minus the measured round trip), so a modified guest
    can neither read the answers nor claim impossibly fast times. The host is still the referee (peer to peer).
    Only catalog ids and numbers are exchanged for cosmetics, never raw CSS, and every incoming value is validated. */
-const NET = { peer: null, conn: null, role: null, code: null, status: 'idle', error: null, opp: null, timers: [], rtts: [], ping: null };
+const NET = { peer: null, conn: null, role: null, code: null, status: 'idle', error: null, opp: null, timers: [], rtts: [], ping: null, rdy: null, rdyEnd: 0 };
 const ONLINE_GRACE = 400; /* ms to wait for an even faster correct answer from the other player (latency fairness) */
 const loadPeerJs = () => window.Peer ? Promise.resolve() : new Promise((res, rej) => {
   const sc = document.createElement('script');
@@ -957,13 +957,35 @@ function pubRetry() {
   if (++PUB.tries > 3) { PUB.tries = 0; return netFail('Vastustajaan ei saatu yhteyttä. Koulun verkko voi estää yhteyden: kokeile toista verkkoa tai puhelimen jakamaa yhteyttä.'); }
   OP.toast('Vastustajaan ei saatu yhteyttä, etsitään uutta…'); hostRoom(true);
 }
-/* host: the paired player is in the room. Show the nickname the server gave, leave the queue, start by itself. */
+/* host: the paired player is in the room. Show the nickname the server gave, leave the queue, start the ready check. */
 function pubArrived() {
   PUB.tries = 0;
   const fix = n => { if (n && NET.opp) { NET.opp.name = cleanName(n); app.refresh(); } };
   if (PUB.nick) { fix(PUB.nick); pubStop(); }
   else if (PUB.on) frCall('duel_queue_ping', { wide_: PUB.wide }).then(r => { if (r && r.role === 'host') fix(r.nick); }).catch(() => {}).finally(pubStop);
-  netLater(() => { if (PUB.game && NET.role === 'host' && NET.opp && !ui.og) hostStart(); }, 2500);
+  pubReadyBegin(); app.refresh();
+}
+/* ready check (2026-12-15): both players press Valmis, the host starts the match when both are. After PUB_READY_MS the
+   player who pressed goes back to the queue and the one who did not gets a "not ready" screen; the opponent leaving
+   during the check counts the same. Peer-to-peer messages only ({t:'ready'}), no server change. */
+const PUB_READY_MS = 20000;
+const pubReadyPhase = () => PUB.game && !!NET.rdy && !ui.og;
+const pubMeReady = () => !!NET.rdy && NET.rdy[NET.role === 'host' ? 0 : 1];
+const pubReadyLeft = () => Math.max(0, Math.ceil((NET.rdyEnd - Date.now()) / 1000));
+function pubReadyBegin() {
+  NET.rdy = [false, false]; NET.rdyEnd = Date.now() + PUB_READY_MS;
+  const tick = () => { if (!pubReadyPhase()) return; if (Date.now() >= NET.rdyEnd) return pubReadyEnd();
+    const el = document.getElementById('rdy-t'); if (el) el.textContent = pubReadyLeft(); netLater(tick, 500); };
+  netLater(tick, 500);
+}
+function pubReady() {
+  if (!pubReadyPhase() || pubMeReady()) return;
+  NET.rdy[NET.role === 'host' ? 0 : 1] = true; netSend({ t: 'ready' }); pubReadyCheck();
+}
+function pubReadyCheck() { if (NET.role === 'host' && NET.rdy[0] && NET.rdy[1]) hostStart(); else app.refresh(); }
+function pubReadyEnd() {
+  if (pubMeReady()) { OP.toast('Vastustaja ei ollut valmis, etsitään uutta…'); return hostRoom(true); }
+  netReset(); NET.status = 'error'; NET.error = 'Et painanut Valmis ajoissa, joten ottelu peruttiin.'; app.refresh();
 }
 window.addEventListener('pagehide', () => { if (PUB.on && frOk()) frCall('duel_queue_leave', {}, { keepalive: true }).catch(() => {}); });
 /* ---------- another player's profile ---------- */
@@ -1043,12 +1065,13 @@ const frActions = {
 
 function netSend(msg) { try { if (NET.conn && NET.conn.open) NET.conn.send(msg); } catch (e) { /* ignore */ } }
 function netReset() {
+  NET.rdy = null; /* first: closing the connection below calls onOppLeft, which must not see a ready check */
   if (PUB.on) pubStop();
   frCancelInvite();
   netClearTimers(); stopDuelTimer(); clearInterval(NET.ping); NET.ping = null; NET.rtts = [];
   netSend({ t: 'bye' }); /* tell the other player right away; a dropped connection can take seconds to notice */
   try { if (NET.conn) NET.conn.close(); } catch (e) {} try { if (NET.peer) NET.peer.destroy(); } catch (e) {}
-  Object.assign(NET, { peer: null, conn: null, role: null, code: null, status: 'idle', error: null, opp: null }); ui.og = null;
+  Object.assign(NET, { peer: null, conn: null, role: null, code: null, status: 'idle', error: null, opp: null, rdy: null }); ui.og = null;
 }
 function netFail(msg) { NET.status = 'error'; NET.error = msg; app.refresh(); }
 function wireConn(conn) {
@@ -1147,7 +1170,7 @@ function hostEndRound() {
 }
 function hostFinish() {
   const G = ui.og, [a, b] = G.players;
-  G.winner = a.score !== b.score ? (a.score > b.score ? 0 : 1) : G.meta.mode === 'acc' && a.timeSum !== b.timeSum ? (a.timeSum < b.timeSum ? 0 : 1) : null;
+  G.winner = a.score !== b.score ? (a.score > b.score ? 0 : 1) : a.timeSum !== b.timeSum ? (a.timeSum < b.timeSum ? 0 : 1) : null; /* tie-break as in finishDuel */
   netSend({ t: 'end', winner: G.winner, players: G.players, log: G.log.map(l => ({ res: l.res, winner: l.winner })), keys: G.qs.map(q => ({ correct: q.correct, e: q.e })) });
   onlineFinishLocal();
 }
@@ -1200,6 +1223,7 @@ function onlineFinishLocal() {
 }
 function onOppLeft() {
   if (NET.status === 'idle' || NET.status === 'left') return;
+  if (pubReadyPhase() && pubMeReady()) return pubReadyEnd(); /* I was ready: back to the queue */
   const name = NET.opp ? NET.opp.name : 'Vastustaja';
   /* host, no match in progress: keep the room open for the next player */
   if (NET.role === 'host' && !PUB.game && (!ui.og || app.view === 'duelroom')) { NET.opp = null; NET.conn = null; NET.status = 'waiting'; ui.og = null; OP.toast(`${esc(name)} poistui, huone odottaa uutta pelaajaa`); return app.refresh(); }
@@ -1218,6 +1242,7 @@ function onNetData(m) {
     if (m.t === 'join' && !NET.opp) { NET.opp = { name: cleanName(m.name), cos: m.cos && typeof m.cos === 'object' ? m.cos : {} }; NET.status = 'ready';
       netSend({ t: 'lobby', host: myOnlineName(), cos: myCosIds(), mode: duelCfg().mode, label: (() => { const c = OP.course(duelCfg().courseId); return `${c.code} ${c.name}`; })() });
       OP.toast(`${esc(NET.opp.name)} liittyi huoneeseen`, 'good'); app.refresh(); if (PUB.game) pubArrived(); }
+    else if (m.t === 'ready' && pubReadyPhase()) { NET.rdy[1] = true; pubReadyCheck(); }
     else if (m.t === 'ans' && ui.og && Number(m.i) === ui.og.i) hostAnswer(1, m.choice, guestTime(m.time));
     else if (m.t === 'pong') { const rtt = performance.now() - Number(m.k); if (rtt > 0 && rtt < 5000) NET.rtts = NET.rtts.concat(rtt).slice(-8); }
     return;
@@ -1225,7 +1250,8 @@ function onNetData(m) {
   /* guest */
   if (m.t === 'ping') return netSend({ t: 'pong', k: m.k });
   if (m.t === 'full') return netFail('Huone on jo täynnä.');
-  if (m.t === 'lobby') { NET.opp = { name: cleanName(m.host), cos: m.cos && typeof m.cos === 'object' ? m.cos : {} }; NET.status = 'ready'; NET.lobby = { mode: DUEL_MODES[m.mode] ? m.mode : 'speed', label: String(m.label || '').slice(0, 80) }; if (PUB.game && PUB.nick) NET.opp.name = cleanName(PUB.nick); app.refresh(); }
+  if (m.t === 'lobby') { NET.opp = { name: cleanName(m.host), cos: m.cos && typeof m.cos === 'object' ? m.cos : {} }; NET.status = 'ready'; NET.lobby = { mode: DUEL_MODES[m.mode] ? m.mode : 'speed', label: String(m.label || '').slice(0, 80) }; if (PUB.game && PUB.nick) NET.opp.name = cleanName(PUB.nick); if (PUB.game && !NET.rdy) pubReadyBegin(); app.refresh(); }
+  else if (m.t === 'ready' && pubReadyPhase()) { NET.rdy[0] = true; app.refresh(); }
   else if (m.t === 'start' && Array.isArray(m.qs)) {
     const qs = m.qs.slice(0, 20).map(q => ({ q: String(q.q || ''), answers: (Array.isArray(q.answers) ? q.answers : []).slice(0, 5).map(String), correct: -1, e: '', d: Number(q.d) || 1 }));
     const meta = { mode: DUEL_MODES[m.meta && m.meta.mode] ? m.meta.mode : 'speed', label: String((m.meta && m.meta.label) || '').slice(0, 80), sid: OP.subject(m.meta && m.meta.sid) ? m.meta.sid : 'maa', n: qs.length };
@@ -1514,9 +1540,17 @@ function pubSearch(cfg, st) {
     <div class="pub-wait"><span class="spinner"></span><b id="pub-t">${pubClock()}</b></div>
     <p class="muted">${line}</p>
     ${PUB.wide ? `<p class="pill">Haku laajennettu koko aineeseen: ${esc(s.name)}</p>` : '<p class="muted xs">Jos samalta kurssilta ei löydy ketään 30 sekunnissa, haku laajenee koko aineeseen.</p>'}
-    <p class="muted xs">Vastustaja näkee vain nimimerkkisi ja hahmosi. Ottelu alkaa itsestään, kun vastustaja löytyy.</p>
+    <p class="muted xs">Vastustaja näkee vain nimimerkkisi ja hahmosi. Kun vastustaja löytyy, kumpikin painaa Valmis, ja ottelu alkaa.</p>
     <button class="btn" data-act="leaveRoom">${ic('x', 16)}Lopeta haku</button>
   </section>`;
+}
+function pubReadyBox(oppName) {
+  if (!NET.rdy) return '<p class="muted"><span class="spinner sm"></span> Yhdistetään…</p>';
+  const mine = pubMeReady(), theirs = NET.rdy[NET.role === 'host' ? 1 : 0];
+  const chip = (who, ok) => `<span class="pill ${ok ? 'good' : ''}">${ok ? ic('check', 14) : '<span class="spinner sm"></span>'}${who}: ${ok ? 'valmis' : 'ei vielä valmis'}</span>`;
+  return `<div class="row wrap center rdy-chips" role="status">${chip('Sinä', mine)}${chip(esc(oppName), theirs)}</div>
+    ${mine ? `<p class="muted">Odotetaan, että ${esc(oppName)} on valmis…</p>` : `<button class="btn primary lg" data-act="pubReady">${ic('check', 18)}Valmis</button>`}
+    <p class="muted xs">Aikaa <b id="rdy-t">${pubReadyLeft()}</b> s. Jos vastustaja ei ole valmis ajoissa, pääset takaisin jonoon.</p>`;
 }
 function duelRoom() {
   const host = NET.role === 'host', st = NET.status, cfg = duelCfg();
@@ -1535,7 +1569,7 @@ function duelRoom() {
     ${PUB.game ? '' : `<div class="code-boxes" aria-label="Huonekoodi ${NET.code}">${NET.code.split('').map(ch => `<span>${ch}</span>`).join('')}</div>`}
     ${host && !PUB.game ? `<div class="row wrap center"><button class="btn" data-act="copyLink" data-l="${esc(link)}">${ic('layers', 16)}Kopioi kutsulinkki</button><span class="muted sm">tai kaveri kirjoittaa koodin Kaksintaistelu-sivulle</span></div>${FR.invited && !opp ? `<p class="muted sm center-t fr-sent">${ic('sword', 14)} Haaste lähetetty kaverillesi <b>${esc(FR.invited)}</b>. Hän näkee sen Eduviassa.</p>` : ''}` : ''}
     <div class="vs-room">${playerBlock(me.name, me.cos)}<span class="vs-mid">VS</span>${opp ? playerBlock(opp.name, opp.cos) : `<div class="op-player waiting"><span class="spinner"></span><b>${st === 'connecting' ? (host ? 'Avataan huonetta…' : 'Yhdistetään…') : 'Odotetaan vastustajaa…'}</b><span class="muted xs">${host ? 'Huone pysyy auki, kunnes poistut' : ''}</span></div>`}</div>
-    ${opp ? (host ? `<button class="btn primary lg" data-act="hostStart">${ic('sword', 18)}Aloita ottelu</button>` : `<p class="muted"><span class="spinner sm"></span> Odotetaan, että ${esc(opp.name)} aloittaa ottelun…</p>`) : ''}
+    ${opp && PUB.game ? pubReadyBox(opp.name) : opp ? (host ? `<button class="btn primary lg" data-act="hostStart">${ic('sword', 18)}Aloita ottelu</button>` : `<p class="muted"><span class="spinner sm"></span> Odotetaan, että ${esc(opp.name)} aloittaa ottelun…</p>`) : ''}
   </section>
   <p class="muted xs center-t">Yhteys muodostetaan selainten välille PeerJS-palvelun avulla. Jos koulun verkko estää yhteyden, kokeilkaa puhelimen jakamaa verkkoa.</p>`;
 }
@@ -1612,7 +1646,7 @@ function duelResult() {
     <p class="eyebrow">${DUEL_MODES[G.cfg.mode].name} · ${esc(G.label)}</p>
     <h1>${head}</h1>
     <div class="vs">${G.players.map((p, i) => `<div class="vs-p ${w === i ? 'win' : ''}">${G.online ? avatarRaw(remoteCos(G.cos[i], p.name), 56) : `<span class="pl-badge p${i + 1} big">P${i + 1}</span>`}<b>${G.online ? nameFx(p.name, remoteCos(G.cos[i], p.name).effect) : esc(p.name)}</b>${G.online ? titleChip(remoteCos(G.cos[i], p.name).title, 'sm') : ''}<span class="vs-score">${p.score}</span>${w === i ? `<span class="pill good">${ic('crown', 14)}Voittaja</span>` : ''}</div>`).join('<span class="vs-mid">–</span>')}</div>
-    ${w == null || (G.cfg.mode === 'acc' && a.score === b.score) ? `<p class="muted sm">${w == null ? 'Sama määrä oikeita ja yhtä nopeat.' : 'Sama määrä oikein, nopeampi voitti.'}</p>` : ''}
+    ${a.score === b.score ? `<p class="muted sm">${w == null ? 'Tasapisteet ja täsmälleen yhtä nopeat.' : `Tasapisteet, joten ajat ratkaisivat: ${esc(G.players[w].name)} oli nopeampi (oikeat vastaukset ${OP.secs(G.players[w].timeSum)} vs ${OP.secs(G.players[1 - w].timeSum)}).`}</p>` : ''}
     <p class="duel-reward">${rw.capped ? `${esc(a.name)}: päivän ${DUEL_REWARDS_PER_DAY} palkittua kaksintaistelua on pelattu. Palkinnot taas huomenna, pelata voi silti.`
       : `${esc(a.name)}: <b>+${rw.xp} XP</b> · <b>+${rw.coins} kolikkoa</b>${rw.leveled ? ` · <b>uusi taso!</b>` : ''}${rw.left === 0 ? `<span class="muted xs"> · päivän viimeinen palkittu kaksintaistelu</span>` : ''}`}${rw.season === true ? `<br><b>+1 voitto</b> kauteen ${seasonName(seasonId())} (yhteensä ${seasonWins()})` : rw.season === false ? `<br><span class="muted xs">Päivän ${DUEL_SEASON_DAY_CAP} kausivoittoa on jo laskettu. Huomenna taas.</span>` : ''}</p>
   </section>
@@ -2700,6 +2734,7 @@ const actions = {
   },
   hostRoom() { hostRoom(); },
   pubQueue() { pubStart(); },
+  pubReady() { pubReady(); },
   schoolPick(d) { ui.schoolPick = d.id; app.refresh(); },
   schoolBack() { ui.schoolPick = null; app.refresh(); },
   schoolConfirm() { const sc = OP.school(ui.schoolPick); if (!sc) return; S().ext.school = sc.id; S().ext.schoolAt = Date.now(); store.save(); ui.schoolGate = false; ui.schoolPick = null;
@@ -2971,6 +3006,8 @@ const TOUR_STEPS = [
   { id: 'search', target: '.top .search', when: () => wide('(min-width: 561px)'), title: 'Haku',
     body: '<p>Haku löytää minkä tahansa aineen, kurssin tai luvun.</p>',
     try: { hint: 'Kokeile: kirjoita hakuun esimerkiksi "derivaatta".', done: () => (ui.q || '').trim().length >= 2, ok: 'Tulokset näkyvät heti, ja luvun saa auki yhdellä painalluksella.' } },
+  { id: 'pro', target: '.pro-btn', when: () => !CLEAN && !PRO_SALES && !premium(), title: 'Ilmainen Pro',
+    body: '<p>Eduvia Pron saa ilmaiseksi kutsumalla kavereita. Kun kaverisi luo tunnuksen kutsulinkilläsi ja tekee ensimmäisen visansa, hän saa 7 päivää Prota ja sinä myös. Jokaisesta seuraavasta kutsusta saat 3 päivää lisää.</p><p>Pro poistaa mainokset ja tuo Pro-kosmetiikan sekä kuukausilahjan. Kutsulinkkisi löytyy tästä napista.</p>' },
   { id: 'done', title: 'Valmista!',
     body: '<p>Nyt tunnet perusteet. Opastuksen saa auki uudelleen Profiilista kohdasta <b>Näytä opastus</b>. Onnea opiskeluun!</p>' }];
 function tourStart() {
