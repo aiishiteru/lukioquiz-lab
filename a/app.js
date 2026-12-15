@@ -39,37 +39,29 @@ const CAT_OF = { maa: 'lu', mab: 'lu', fy: 'lu', ke: 'lu', bi: 'lu', ge: 'lu', a
 /* ---------- A3 themes (2026-11-26): auto/light/dark plus palettes; saved in localStorage 'eduvia.theme' ----------
    a3/index.html applies the saved theme before the first paint; this keeps it in sync and offers the picker. */
 const THEMES = [
-  { id: 'auto', name: 'Automaattinen', desc: 'Seuraa laitteen asetusta', base: null, sw: ['#f4f5f8', '#0c0c11', '#6457f0'], swH: ['#eef1f4', '#0a1220', '#1d4ed8'] },
-  { id: 'light', name: 'Vaalea', desc: 'Kirkas ja raikas', base: 'light', sw: ['#f4f5f8', '#15151c', '#6457f0'], swH: ['#eef1f4', '#121c2c', '#1d4ed8'] },
-  { id: 'dark', name: 'Tumma', desc: 'Silmäystävällinen illalla', base: 'dark', sw: ['#0c0c11', '#ecebf3', '#9d93ff'], swH: ['#0a1220', '#e3eaf5', '#86a8ff'] },
-  { id: 'sepia', name: 'Seepia', desc: 'Lämmin paperisävy lukemiseen', base: 'light', sw: ['#f4ecdf', '#3b2f22', '#b5651d'], swH: ['#f2ece1', '#3b2f22', '#a95f1f'] },
-  { id: 'forest', name: 'Metsä', desc: 'Tumma vihreä', base: 'dark', sw: ['#0b1410', '#e6f0ea', '#4fd1a1'], swH: ['#0c1612', '#e1ece6', '#5cc99d'] },
-  { id: 'contrast', name: 'Korkea kontrasti', desc: 'Selkein teksti ja reunat', base: 'light', sw: ['#ffffff', '#000000', '#0033cc'], swH: ['#ffffff', '#000000', '#0033cc'] }];
+  { id: 'auto', name: 'Automaattinen', desc: 'Seuraa laitteen asetusta', base: null, sw: ['#eef1f4', '#0a1220', '#1d4ed8'] },
+  { id: 'light', name: 'Vaalea', desc: 'Kirkas ja raikas', base: 'light', sw: ['#eef1f4', '#121c2c', '#1d4ed8'] },
+  { id: 'dark', name: 'Tumma', desc: 'Silmäystävällinen illalla', base: 'dark', sw: ['#0a1220', '#e3eaf5', '#86a8ff'] },
+  { id: 'sepia', name: 'Seepia', desc: 'Lämmin paperisävy lukemiseen', base: 'light', sw: ['#f2ece1', '#3b2f22', '#a95f1f'] },
+  { id: 'forest', name: 'Metsä', desc: 'Tumma vihreä', base: 'dark', sw: ['#0c1612', '#e1ece6', '#5cc99d'] },
+  { id: 'contrast', name: 'Korkea kontrasti', desc: 'Selkein teksti ja reunat', base: 'light', sw: ['#ffffff', '#000000', '#0033cc'] }];
 /* the OLED theme 'oled' (Yö) was removed 2026-12-09: a saved 'oled' becomes the dark theme */
-/* ---------- looks: Eduvia's own look is Kide (2026-12-14; Huurre 2026-12-11 to 2026-12-14): a3/index.html has
-   <html data-ui="kide"> and loads a3/kide.css on top of a3/style.css (the earlier look, Lumo). Kide has its own versions of
-   the palette themes, so they all work there (swH = its picker swatches). A prototype lab page a3/<name>.html (e.g. pohjoinen.html) is the same app
-   with <html data-ui="<name>"> and its own stylesheet a3/<name>.css; a lab look has its own palette, so the palette themes
-   (sepia, forest, contrast) show as their light or dark base there. The lab's archive page a3/lumo.html has no data-ui:
-   Eduvia as it was with Lumo, themes and swatches included. */
-const PRODUCT_UI = 'kide';
-const labUi = () => { const u = document.documentElement.getAttribute('data-ui'); return u && u !== PRODUCT_UI ? u : null; };
-const themeSw = t => document.documentElement.getAttribute('data-ui') === PRODUCT_UI ? t.swH : t.sw;
+/* ---------- look: Eduvia has one look (a3/eduvia.css on top of a3/style.css; called Kide 2026-12-14 to 2026-12-15, the lab
+   looks were removed 2026-12-15). It has its own versions of the palette themes (sw = their picker swatches). */
 const themeId = () => { try { let t = localStorage.getItem('eduvia.theme'); if (t === 'oled') { t = 'dark'; localStorage.setItem('eduvia.theme', t); } return THEMES.some(x => x.id === t) ? t : 'auto'; } catch (e) { return 'auto'; } };
 const darkOS = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
 const applyTheme = id => {
   const t = THEMES.find(x => x.id === id) || THEMES[0], r = document.documentElement, base = t.base || (darkOS() ? 'dark' : 'light');
   r.setAttribute('data-theme', base);
-  if (t.base && t.id !== base && !labUi()) r.setAttribute('data-skin', t.id); else r.removeAttribute('data-skin');
+  if (t.base && t.id !== base) r.setAttribute('data-skin', t.id); else r.removeAttribute('data-skin');
   const m = document.querySelector('meta[name="theme-color"]') || Object.assign(document.head.appendChild(document.createElement('meta')), { name: 'theme-color' });
   m.content = getComputedStyle(r).getPropertyValue('--bg').trim() || (base === 'dark' ? '#0c0c11' : '#f4f5f8');
 };
 const setTheme = id => { try { localStorage.setItem('eduvia.theme', id); } catch (e) {} applyTheme(id); };
 if (LUMO) { applyTheme(themeId()); if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themeId() === 'auto') { applyTheme('auto'); if (typeof app !== 'undefined') app.refresh(); } }); }
 const themeOpt = (t, on, act) => `<button class="theme-opt ${on ? 'on' : ''}" role="radio" aria-checked="${on}" ${act}>
-    <span class="theme-sw" aria-hidden="true" style="--a:${themeSw(t)[0]};--b:${themeSw(t)[1]};--c:${themeSw(t)[2]}"><i></i><i></i><i></i></span><span class="theme-txt"><b>${t.name}</b><span class="muted xs">${t.desc}</span></span>${on ? ic('check', 16) : ''}</button>`;
+    <span class="theme-sw" aria-hidden="true" style="--a:${t.sw[0]};--b:${t.sw[1]};--c:${t.sw[2]}"><i></i><i></i><i></i></span><span class="theme-txt"><b>${t.name}</b><span class="muted xs">${t.desc}</span></span>${on ? ic('check', 16) : ''}</button>`;
 const themeCard = () => `<section class="card theme-card" id="sec-theme"><h2>${ic('palette', 20)} Ulkoasu</h2><p class="muted sm">Valitse teema. Valinta tallentuu tähän selaimeen.</p>
-  ${labUi() ? '<p class="muted xs">Tällä prototyyppisivulla on omat värit: Seepia ja Korkea kontrasti näkyvät vaaleana ja Metsä tummana.</p>' : ''}
   <div class="theme-grid" role="radiogroup" aria-label="Teema">${THEMES.map(t => themeOpt(t, themeId() === t.id, `data-act="setTheme" data-t="${t.id}"`)).join('')}</div>${liteSet()}</section>`;
 /* light mode (2026-12-14): OP.applyLite in shared/ui.js turns it on by itself when the browser draws without hardware
    acceleration; here it can be set on or off by hand, and liteBar() tells how to turn acceleration on (once, until Selvä) */
@@ -564,7 +556,6 @@ function profileMenu() {
     </div>
     <div class="pm-sec">
       ${a && a.admin ? link('../admin/', 'shield', 'Ylläpito') : ''}
-      ${a && a.admin ? link('../labra/', 'layers', 'Prototyyppilabra') : ''}
       ${LUMO ? link(LANDING, 'sparkle', 'Esittelysivu') : ''}
       ${item('data-act="copySupport" title="Kopioi sähköpostiosoite"', 'users', 'Tuki: tuki@eduvia.fi')}
       ${link('../tietosuoja/', 'lock', 'Tietosuojaseloste')}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fi" data-ui="kide">
+<html lang="fi">
 <head>
 <script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><script>(() => { const q = location.search; let s = null; try { s = JSON.parse(localStorage.getItem('eduvia.session.v1')); } catch (e) { /* storage blocked */ }
   const signedIn = !!(s && s.access_token && s.refresh_token && s.id);
@@ -402,77 +402,42 @@ h1 em { color: var(--iris-2); }
 }
 @media (prefers-reduced-motion: reduce) { .card3d span { transition: none; } .pane.swap, .feat.in li, .demo-xp.pop { animation: none; } }
 
-/* ===== Huurre (2026-12-11): Eduvia's look, like the app (a3/huurre.css). Cool blue-grey paper instead of Lumo's mesh,
-   a deep blue panel without glows or stripes, indigo, Geist for every heading, soft shadows and nearly sharp corners
-   (5 px); round only where a circle means something. Scoped to :root[data-ui="huurre"] (landing.html), so removing the
-   attribute gives the Lumo landing page back. */
-:root[data-ui="huurre"] {
-  --ink: #18212e; --muted: #647081; --iris: #4a56c4; --iris-2: #93a6f5; --good: #23865f;
-  --panel: #10202f; --panel-ink: #e6eef7; --panel-muted: #94a8bc; --line: rgba(170,205,245,.12);
-  --bg: #edf0f4; --fs: var(--f);
-}
-@media (prefers-color-scheme: dark) { :root[data-ui="huurre"] { --bg: #0b1521; --panel: #12202f; color-scheme: dark; } }
-:root[data-ui="huurre"] body::before, :root[data-ui="huurre"] .frame::after, :root[data-ui="huurre"] .demo-wrap::before { display: none; }
-:root[data-ui="huurre"] .frame { background: var(--panel); box-shadow: 0 1px 2px rgba(30,45,70,.06), 0 24px 60px -30px rgba(30,45,70,.45); }
-:root[data-ui="huurre"] h1, :root[data-ui="huurre"] .try-head h2, :root[data-ui="huurre"] .subjects h2 { font-weight: 500; letter-spacing: -.035em; }
-:root[data-ui="huurre"] .p-q, :root[data-ui="huurre"] .card3d span, :root[data-ui="huurre"] .tile b, :root[data-ui="huurre"] .week-h b, :root[data-ui="huurre"] .done b { font-weight: 500; letter-spacing: -.02em; }
-:root[data-ui="huurre"] .quote blockquote { font-style: normal; font-size: 17px; font-weight: 500; }
-:root[data-ui="huurre"] .eyebrow { font-family: var(--f); font-size: 13px; letter-spacing: .02em; text-transform: none; color: var(--panel-muted); }
-:root[data-ui="huurre"] .btn { font-weight: 500; }
-:root[data-ui="huurre"] .btn.primary { background: var(--iris-2); color: var(--panel); box-shadow: none; }
-:root[data-ui="huurre"] .btn.primary:hover { background: #a9b8f8; transform: none; }
-:root[data-ui="huurre"] .btn.ghost { border-color: var(--line); background: rgba(170,205,245,.06); }
-:root[data-ui="huurre"] .arc { background: radial-gradient(circle at 50% 30%, rgba(147,166,245,.16), transparent 62%); }
-:root[data-ui="huurre"] .panel, :root[data-ui="huurre"] .week { background: #f9fafc; box-shadow: 0 1px 2px rgba(0,0,0,.2), 0 24px 50px -24px rgba(0,0,0,.6); }
-:root[data-ui="huurre"] .quote { background: #eef1f5; }
-:root[data-ui="huurre"] .tabs .on, :root[data-ui="huurre"] .tile.dark, :root[data-ui="huurre"] .resume { background: var(--panel); }
-:root[data-ui="huurre"] .tile.iris { background: rgba(74,86,196,.12); color: var(--ink); }
-:root[data-ui="huurre"] .av { background: var(--iris); }
-:root[data-ui="huurre"] .badge { background: var(--iris-2); box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
-:root[data-ui="huurre"] .subjects li::before { box-shadow: none; }
-:root[data-ui="huurre"] .demo { background: #0d1a28; border-color: var(--line); box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); }
-:root[data-ui="huurre"] .rail button[aria-selected="true"] { background: rgba(147,166,245,.16); color: #fff; box-shadow: none; }
-:root[data-ui="huurre"] .chart i { background: var(--iris-2); }
-:root[data-ui="huurre"] .card3d .cb { background: var(--iris); }
-:root[data-ui="huurre"] .feat li > .i { background: rgba(147,166,245,.12); }
-:root[data-ui="huurre"] *:not(.av, .badge, .ring, .play, .lights i, .set.tg i, .demo-status .ok, .mark, .mark i, input[type="range"]) { border-radius: 5px !important; }
-:root[data-ui="huurre"] h1 em, :root[data-ui="huurre"] .try-head h2 em { font-style: normal; }
-/* ===== Kide (2026-12-14): Eduvia's look since 2026-12-14, like the app (a3/kide.css). Huurre's landing structure with
-   Kide's palette: ballpoint blue (#1d4ed8) as the one strong colour (the main button, the badge, the highlighted tile),
+/* ===== Eduvia's look (2026-12-14, called Kide until 2026-12-15), like the app (a3/eduvia.css). Huurre's landing structure with
+   Eduvia's palette: ballpoint blue (#1d4ed8) as the one strong colour (the main button, the badge, the highlighted tile),
    a hairline edge instead of the frame's big soft shadow, no glow behind the hero, the quote marked with a blue margin
-   line and the demo's open tab with a blue edge, as in the app's menu. Scoped to :root[data-ui="kide"] (landing.html);
-   the Huurre block above stays for the record (data-ui="huurre" gives it back). */
-:root[data-ui="kide"] {
+   line and the demo's open tab with a blue edge, as in the app's menu. Since 2026-12-15 it is the only look, so these
+   rules are no longer scoped (they were :root); they override the base rules above by coming later. */
+:root {
   --ink: #121c2c; --muted: #5a6577; --iris: #1d4ed8; --iris-2: #86a8ff; --good: #23865f;
   --panel: #0f1a2b; --panel-ink: #e6ecf6; --panel-muted: #93a2b8; --line: rgba(160,190,240,.14);
   --bg: #eef1f4; --fs: var(--f);
 }
-@media (prefers-color-scheme: dark) { :root[data-ui="kide"] { --bg: #0a1220; --panel: #101a2a; color-scheme: dark; } }
-:root[data-ui="kide"] body::before, :root[data-ui="kide"] .frame::after, :root[data-ui="kide"] .demo-wrap::before { display: none; }
-:root[data-ui="kide"] .frame { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
-:root[data-ui="kide"] h1, :root[data-ui="kide"] .try-head h2, :root[data-ui="kide"] .subjects h2 { font-weight: 600; letter-spacing: -.04em; }
-:root[data-ui="kide"] .p-q, :root[data-ui="kide"] .card3d span, :root[data-ui="kide"] .tile b, :root[data-ui="kide"] .week-h b, :root[data-ui="kide"] .done b { font-weight: 500; letter-spacing: -.02em; }
-:root[data-ui="kide"] .quote blockquote { font-style: normal; font-size: 17px; font-weight: 500; }
-:root[data-ui="kide"] .eyebrow { font-family: var(--f); font-size: 13px; letter-spacing: .02em; text-transform: none; color: var(--panel-muted); }
-:root[data-ui="kide"] .btn { font-weight: 500; }
-:root[data-ui="kide"] .btn.primary { background: var(--iris); color: #ffffff; box-shadow: none; }
-:root[data-ui="kide"] .btn.primary:hover { background: #2a5ce6; transform: none; }
-:root[data-ui="kide"] .btn.ghost { border-color: var(--line); background: rgba(170,205,245,.06); }
-:root[data-ui="kide"] .arc { display: none; }
-:root[data-ui="kide"] .panel, :root[data-ui="kide"] .week { background: #fcfdfe; box-shadow: 0 0 0 1px rgba(160,190,240,.2), 0 24px 50px -28px rgba(0,0,0,.6); }
-:root[data-ui="kide"] .quote { background: #eef1f4; box-shadow: inset 4px 0 0 var(--iris); }
-:root[data-ui="kide"] .tabs .on, :root[data-ui="kide"] .tile.dark, :root[data-ui="kide"] .resume { background: var(--panel); }
-:root[data-ui="kide"] .tile.iris { background: var(--iris); color: #ffffff; }
-:root[data-ui="kide"] .av { background: var(--iris); }
-:root[data-ui="kide"] .badge { background: var(--iris); color: #ffffff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
-:root[data-ui="kide"] .subjects li::before { box-shadow: none; }
-:root[data-ui="kide"] .demo { background: #0c1524; border-color: var(--line); box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); }
-:root[data-ui="kide"] .rail button[aria-selected="true"] { background: rgba(134,168,255,.12); color: #fff; box-shadow: inset 3px 0 0 var(--iris-2); }
-:root[data-ui="kide"] .chart i { background: var(--iris-2); }
-:root[data-ui="kide"] .card3d .cb { background: var(--iris); }
-:root[data-ui="kide"] .feat li > .i { background: rgba(134,168,255,.12); }
-:root[data-ui="kide"] *:not(.av, .badge, .ring, .play, .lights i, .set.tg i, .demo-status .ok, .mark, .mark i, input[type="range"]) { border-radius: 5px !important; }
-:root[data-ui="kide"] h1 em, :root[data-ui="kide"] .try-head h2 em { font-style: normal; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --panel: #101a2a; color-scheme: dark; } }
+:root body::before, :root .frame::after, :root .demo-wrap::before { display: none; }
+:root .frame { background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+:root h1, :root .try-head h2, :root .subjects h2 { font-weight: 600; letter-spacing: -.04em; }
+:root .p-q, :root .card3d span, :root .tile b, :root .week-h b, :root .done b { font-weight: 500; letter-spacing: -.02em; }
+:root .quote blockquote { font-style: normal; font-size: 17px; font-weight: 500; }
+:root .eyebrow { font-family: var(--f); font-size: 13px; letter-spacing: .02em; text-transform: none; color: var(--panel-muted); }
+:root .btn { font-weight: 500; }
+:root .btn.primary { background: var(--iris); color: #ffffff; box-shadow: none; }
+:root .btn.primary:hover { background: #2a5ce6; transform: none; }
+:root .btn.ghost { border-color: var(--line); background: rgba(170,205,245,.06); }
+:root .arc { display: none; }
+:root .panel, :root .week { background: #fcfdfe; box-shadow: 0 0 0 1px rgba(160,190,240,.2), 0 24px 50px -28px rgba(0,0,0,.6); }
+:root .quote { background: #eef1f4; box-shadow: inset 4px 0 0 var(--iris); }
+:root .tabs .on, :root .tile.dark, :root .resume { background: var(--panel); }
+:root .tile.iris { background: var(--iris); color: #ffffff; }
+:root .av { background: var(--iris); }
+:root .badge { background: var(--iris); color: #ffffff; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5); }
+:root .subjects li::before { box-shadow: none; }
+:root .demo { background: #0c1524; border-color: var(--line); box-shadow: 0 30px 70px -30px rgba(0,0,0,.7); }
+:root .rail button[aria-selected="true"] { background: rgba(134,168,255,.12); color: #fff; box-shadow: inset 3px 0 0 var(--iris-2); }
+:root .chart i { background: var(--iris-2); }
+:root .card3d .cb { background: var(--iris); }
+:root .feat li > .i { background: rgba(134,168,255,.12); }
+:root *:not(.av, .badge, .ring, .play, .lights i, .set.tg i, .demo-status .ok, .mark, .mark i, input[type="range"]) { border-radius: 5px !important; }
+:root h1 em, :root .try-head h2 em { font-style: normal; }
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
