@@ -2602,22 +2602,64 @@ const finish = () => { ui.result = OP.finishQuiz(store, ui.quiz); OP.noteQuizDon
 const tyFinal = (ok, input, attempt, miss) => { const z = ui.quiz; ui.typed.miss = ok ? null : miss || null;
   const r = OP.quizAnswerTyped(z, { ok, input, attempt }); if (!r.correct) OP.quizRequeue(z); app.refresh(); if (LUMO && r.correct) cheer(z); };
 const answer = i => { const z = ui.quiz; if (!z || z.answered) return; const r = OP.quizAnswer(z, i); if (!r.correct) OP.quizRequeue(z); ui.sel = null; app.refresh(); if (LUMO && r.correct) cheer(z); };
-/* A3 (Lumo): a short encouragement pops up from the answer the student chose when it was right */
-const CHEERS = ['Mahtavaa!', 'Laudaattori tulossa!', 'Huippua!', 'Loistavaa!', 'Nappiin!', 'Upeaa!', 'Juuri noin!', 'Sä osaat tän!', 'Kympin veto!', 'Ässä!', 'Tyylipuhdas!', 'Hienoa työtä!'];
-const STREAK_CHEERS = ['Putki kuumana!', 'Ei pysäytä!', 'Liekeissä!'];
+/* A3 (Lumo): a short encouragement pops up beside the answer the student chose when it was right
+   (outside its outer edge, never over the answers) and then flies up off the screen */
+const CHEERS = ['Mahtavaa!', 'Laudaattori tulossa!', 'Huippua!', 'Loistavaa!', 'Nappiin!', 'Upeaa!', 'Juuri noin!', 'Sä osaat tän!', 'Kympin veto!', 'Olet ässä!', 'Tyylipuhdas!', 'Hienoa työtä!',
+  'Hienoa!', 'Erinomaista!', 'Täydellistä!', 'Just noin!', 'Hyvä sä!', 'Napakymppi!', 'Taitavaa!', 'Ihan huippua!', 'Hyvin menee!', 'Mahtava suoritus!', 'Kova!', 'Siistiä!'];
+const STREAK_CHEERS = ['Putki kuumana!', 'Liekeissä!', 'Vauhti päällä!', 'Kova putki!', 'Putki jatkuu!', 'Vauhdissa!'];
+const RETRY_CHEERS = ['Nyt meni!', 'Korjattu!', 'Opit sen!', 'Nyt osui!', 'Sinnikästä!', 'Nyt se meni nappiin!'];
 let lastCheer = '';
+/* the layout right after app.refresh() is not final yet (the answers sit ~200 px lower for a frame), so measure
+   two frames later; the timer covers a hidden tab where requestAnimationFrame doesn't run */
 function cheer(z) {
-  const btn = document.querySelector('.answers .ans.right') || document.querySelector('.qwrap .feedback.ok .fb-h'); if (!btn) return;
-  const pool = z.last && z.last.retry ? ['Nyt meni!', 'Korjattu!', 'Opit sen!'] : z.streak >= 3 && Math.random() < 0.5 ? STREAK_CHEERS : CHEERS;
+  const pool = z.last && z.last.retry ? RETRY_CHEERS : z.streak >= 3 && Math.random() < 0.5 ? STREAK_CHEERS : CHEERS;
   let text; do { text = pool[Math.floor(Math.random() * pool.length)]; } while (text === lastCheer && pool.length > 1);
   lastCheer = text;
-  const r = btn.getBoundingClientRect(), el = document.createElement('div');
+  let done = false; const go = () => { if (!done) { done = true; cheerAt(text); } };
+  requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 120);
+}
+function cheerAt(text) {
+  const ans = document.querySelector('.answers .ans.right'), btn = ans || document.querySelector('.qwrap .feedback.ok .fb-h'); if (!btn) return;
+  const el = document.createElement('div');
   el.className = 'cheer'; el.setAttribute('aria-hidden', 'true'); el.textContent = text;
-  const Z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; /* large-screen zoom, see a3/style.css */
-  el.style.left = Math.round((r.left + r.width / 2) / Z) + 'px'; el.style.top = Math.round((r.top + r.height / 2) / Z) + 'px';
-  el.style.setProperty('--tilt', (Math.random() * 8 - 4).toFixed(1) + 'deg');
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1600);
+  el.style.visibility = 'hidden'; document.body.appendChild(el);
+  /* all maths in CSS px: rects are in screen px, the page itself is zoomed on large screens (see a3/style.css) */
+  const Z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, px = v => v / Z;
+  const b = btn.getBoundingClientRect(), r = { l: px(b.left), t: px(b.top), w: px(b.width), h: px(b.height) };
+  const W = px(innerWidth), pw = el.offsetWidth, ph = el.offsetHeight, gap = 14, edge = 8;
+  /* which side: the answer's column; in a single column, alternate by position so it still depends on the answer */
+  let side = 1, grid = null;
+  if (ans) {
+    grid = ans.parentElement; const g = grid.getBoundingClientRect(), i = [...grid.children].indexOf(ans);
+    side = b.width < g.width * 0.75 ? (b.left + b.width / 2 < g.left + g.width / 2 ? -1 : 1) : (i % 2 ? 1 : -1);
+  }
+  const room = side < 0 ? r.l - gap - edge : W - (r.l + r.w) - gap - edge;
+  let x, y;
+  if (room >= pw) { /* beside the answer, vertically centred on it */
+    x = side < 0 ? r.l - gap - pw : r.l + r.w + gap; y = r.t + (r.h - ph) / 2;
+  } else { /* no room beside it: on the answer's side of the empty band under the answers, where the quiz tools were
+             (A3 keeps them as an invisible .qt-ghost after checking); without that band, just above the answers */
+    x = side < 0 ? r.l : r.l + r.w - pw;
+    const g = grid ? grid.getBoundingClientRect() : b, ghost = grid && grid.nextElementSibling;
+    if (ghost && ghost.classList.contains('qt-ghost')) {
+      const top = px(g.bottom), next = ghost.nextElementSibling, bottom = px((next || ghost).getBoundingClientRect().top);
+      y = top + Math.max(6, (bottom - top - ph) / 2);
+    } else y = px(g.top) - ph - 8;
+  }
+  x = Math.max(edge, Math.min(W - pw - edge, x));
+  el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; el.style.visibility = '';
+  const tilt = side * (4 + Math.random() * 4), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fly = Math.round(y + ph + 90), drift = side * Math.round(100 + Math.random() * 80); /* far enough to leave the top of the screen */
+  const anim = reduce
+    ? el.animate([{ opacity: 0 }, { opacity: 1, offset: .15 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 1500, fill: 'forwards' })
+    : el.animate([
+        { opacity: 0, transform: 'scale(.5) rotate(0deg)', easing: 'cubic-bezier(.2, 1.4, .4, 1)' },
+        { opacity: 1, transform: `scale(1.08) rotate(${tilt / 2}deg)`, offset: .14 },
+        { opacity: 1, transform: `translate(${side * 6}px, -6px) scale(1) rotate(${tilt / 2}deg)`, offset: .42, easing: 'cubic-bezier(.5, 0, .9, .5)' },
+        { opacity: 1, transform: `translate(${drift * .6}px, ${-fly * .75}px) scale(.95) rotate(${tilt * 1.6}deg)`, offset: .88 },
+        { opacity: 0, transform: `translate(${drift}px, ${-fly}px) scale(.9) rotate(${tilt * 2}deg)` }
+      ], { duration: 1500, fill: 'forwards' });
+  anim.onfinish = () => el.remove(); setTimeout(() => el.remove(), 2000);
 }
 const pick = i => {
   const z = ui.quiz; if (!z || z.answered || z.hidden.includes(i)) return;
