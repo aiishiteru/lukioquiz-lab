@@ -547,6 +547,7 @@ function checkAch(store) {
 
 /* ---------- finishing a quiz ---------- */
 OP.finishQuiz = (store, quiz) => {
+  rollDay(store); /* the app may have been open since yesterday: count this quiz for today and this week */
   const s = store.s, sum = OP.quizSummary(quiz), sid = quiz.subject.id;
   const before = OP.levelInfo(s.xp);
   let xp = Math.round(sum.score / 10) + sum.correct * 5 + 10;

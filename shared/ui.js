@@ -151,7 +151,8 @@ OP.makeApp = cfg => {
   setTimeout(() => {
     const v = OP.params.get('view');
     if (v && cfg.views[v]) app.go(v, {}, { replace: true });
-    if (OP.params.get('demo') && cfg.demo) cfg.demo(OP.params.get('demo'), app);
+    /* not on eduvia.fi: demo modes change the signed-in user's XP and results */
+    if (OP.params.get('demo') && cfg.demo && !/(^|\.)eduvia\.fi$/.test(location.hostname)) cfg.demo(OP.params.get('demo'), app);
   }, 0);
   return app;
 };

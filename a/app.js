@@ -2320,7 +2320,7 @@ const yoMine = () => { const e = S().ext; if (!e.yoSubj) e.yoSubj = ['ai', 'en',
    the real exam is written, and the subject pages already show mastery. */
 function yoStrip() {
   const mine = yoMine(), ny = nextYo();
-  const exams = OP.YO_EXAMS.map(x => Object.assign({}, x, { mine: x.subjects.filter(id => mine.includes(id)) })).filter(x => x.mine.length && OP.daysUntil(x.date) >= 0);
+  const exams = OP.YO_EXAMS.map(x => Object.assign({}, x, { mine: x.subjects.filter(id => mine.includes(id)) })).filter(x => x.mine.length && x.date >= OP.today());
   return `<section class="yo-hero yo-strip">
     <div class="yo-days">${ny ? `<b>${OP.daysUntil(ny.d)}</b><span>päivää ensimmäiseen kokeeseesi</span><span class="muted xs">${esc(ny.s.short)} ${fmtDate(ny.d)}2027 · alustava aikataulu</span>` : '<span>Valitse aineet, jotka kirjoitat</span>'}</div>
     <div class="yo-exams">${exams.map(x => `<span class="yo-ex"><span class="yt-date">${fmtDate(x.date)}</span>${x.mine.map(id => code(OP.subject(id))).join('')}<span class="muted xs">${OP.daysUntil(x.date)} pv</span></span>`).join('')}
@@ -2800,7 +2800,14 @@ const actions = {
   copySupport() { closeMenu(); const done = () => OP.toast(`${ic('check', 16)} Sähköpostiosoite tuki@eduvia.fi kopioitu`, 'good');
     try { navigator.clipboard.writeText('tuki@eduvia.fi').then(done, () => OP.toast('Tuki: tuki@eduvia.fi')); } catch (e) { OP.toast('Tuki: tuki@eduvia.fi'); } },
   menuTour() { if (app.view !== 'home') app.go('home'); setTimeout(() => tourStart(), 300); },
-  logout() { OP.toast('Kirjaudutaan ulos…'); OP.auth.signOut().finally(() => location.reload()); },
+  async logout() {
+    OP.toast('Kirjaudutaan ulos…');
+    try { await OP.auth.signOut(); } catch (e) {
+      if (e.unsaved && !confirm('Edistymistäsi ei saatu tallennettua tilillesi, koska palvelimeen ei ole yhteyttä. Jos kirjaudut ulos nyt, tallentamattomat muutokset häviävät tältä laitteelta.\n\nKirjaudutaanko silti ulos?')) return OP.toast('Uloskirjautuminen peruttu. Yritä uudelleen, kun yhteys palaa.');
+      await OP.auth.signOut(true).catch(() => {});
+    }
+    location.reload();
+  },
   premium() { if (store.account) return OP.toast(premium() ? 'Pro-tilaustasi hallinnoi ylläpito.' : 'Pro-tilausta ei voi vielä ostaa. Pro annetaan toistaiseksi ylläpidon kautta.'); S().ext.premium = !premium(); store.save(); OP.toast(premium() ? `${ic('crown', 16)} Eduvia Pro päällä (demo, ei veloitusta): mainokset piilotettu` : 'Ilmaisversio: mainokset näkyvät taas', premium() ? 'good' : ''); ui.lastView = null; app.refresh(); },
   proPlan(d) { ui.proPlan = d.k; app.refresh(); },
   shareRef(d) { navigator.share({ title: 'Eduvia', text: 'Opiskellaan yhdessä Eduviassa! Kun luot tunnuksen tällä linkillä ja teet ensimmäisen visan, saat 7 päivää Eduvia Prota.', url: d.l }).catch(() => {}); },
@@ -3285,6 +3292,12 @@ const waitForSync = !!(store.account && store.isNew);
 if (!waitForSync) startGates();
 /* the device's progress must be there first, so the opponent sees the right name and cosmetics */
 if (store.account && !waitForSync) joinInvite();
+/* a new day (or week) while the app stays open: reset the daily goal, ads and weekly counts without a reload (2026-12-16).
+   shortcut: checked every minute and when the tab comes back, so answers in the first minute after midnight may still
+   count for yesterday; check before every answer if that ever matters */
+const dayCheck = () => { if (S().daily.date !== OP.today()) { OP.rollDay(store); store.save(); app.refresh(); } };
+setInterval(dayCheck, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dayCheck(); });
 /* a failed save to the server is shown once (not on every retry); the progress is still on this device */
 let syncShown = '';
 OP.onSyncStatus = st => {

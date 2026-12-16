@@ -46,7 +46,7 @@ const token = async () => {
   if (session.expires_at - 60 < Date.now() / 1000) {
     refreshing = refreshing || authPost('token?grant_type=refresh_token', { refresh_token: session.refresh_token })
       .then(j => saveSession(keep(j)))
-      .catch(e => { if (e.status >= 400 && e.status < 500) saveSession(null); throw new Error('Istunto vanheni, kirjaudu uudelleen.'); })
+      .catch(e => { if (e.status >= 400 && e.status < 500 && e.status !== 429) saveSession(null); /* 429 = rate limit, not a bad token */ throw new Error('Istunto vanheni, kirjaudu uudelleen.'); })
       .finally(() => { refreshing = null; });
     await refreshing;
   }
@@ -80,13 +80,15 @@ const signIn = async (login, password) => {
   await loadProfile().catch(() => null);
   return OP.ACCOUNT;
 };
-const signOut = async () => {
+/* force: sign out even if unsaved progress could not reach the server (the caller asked the user first) */
+const signOut = async (force) => {
   if (!session) return;
   const id = session.id;
-  try { await push(); } catch (e) { /* keep going: signing out must always work */ }
+  try { await push(); } catch (e) { if (!force) { const u = new Error('unsaved'); u.unsaved = true; throw u; } }
   try { await authPost('logout', {}, await token()); } catch (e) { /* already gone */ }
   /* the next person on this device must not see this user's progress */
-  ['eduvia.u.' + id, 'eduvia.sync.' + id, profKey(id)].forEach(k => ls.set(k, null));
+  ['eduvia.u.' + id, 'eduvia.sync.' + id, profKey(id), 'eduvia.weekly.v1'].forEach(k => ls.set(k, null));
+  syncStore = null; clearTimeout(pushTimer);
   saveSession(null);
 };
 
@@ -106,7 +108,7 @@ const loadProfile = async () => {
 };
 
 /* ---------- progress sync (a3) ---------- */
-let syncStore = null, pushTimer = null, pushing = null;
+let syncStore = null, pushTimer = null, pushing = null, saveGen = 0; /* saveGen: a save during a PATCH must stay dirty */
 const syncKey = () => 'eduvia.sync.' + session.id;
 const syncInfo = () => ls.get(syncKey()) || { at: null, dirty: false };
 /* a failed save is reported to the app (OP.onSyncStatus, a/app.js) instead of failing silently:
@@ -119,12 +121,12 @@ const push = async () => {
   const info = syncInfo();
   if (!info.dirty) return;
   if (pushing) { await pushing; if (!syncInfo().dirty) return; }
-  const body = JSON.stringify({ state: OP.packState(syncStore.s) });
+  const gen = saveGen, body = JSON.stringify({ state: OP.packState(syncStore.s) });
   pushing = (async () => {
     let rows;
     try { rows = await rest('profiles?id=eq.' + session.id + '&select=state_at', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body, keepalive: body.length < 60000 }); }
     catch (e) { syncStatus({ ok: false, offline: !e.status, rejected: !!e.status && e.status !== 401 && e.status < 500, status: e.status || 0, size: body.length }); throw e; }
-    ls.set(syncKey(), { at: rows && rows[0] ? rows[0].state_at : info.at, dirty: false });
+    ls.set(syncKey(), { at: rows && rows[0] ? rows[0].state_at : info.at, dirty: saveGen !== gen });
     if (syncFailed) syncStatus({ ok: true });
   })().finally(() => { pushing = null; });
   return pushing;
@@ -163,14 +165,17 @@ const applyGrants = async (store) => {
 /* store.save() calls this (shared/engine.js) for the signed-in user's store */
 OP.onAccountSave = () => {
   if (!session || !syncStore) return;
+  saveGen++;
   const info = syncInfo(); if (!info.dirty) ls.set(syncKey(), Object.assign(info, { dirty: true }));
   schedulePush();
 };
 
 const sync = async (store, refresh) => {
   if (!session) return;
-  syncStore = store;
   const fresh = !!store.isNew;
+  /* a brand-new local state (new device) must not be pushed before the server's progress was read: if that read
+     fails, saves stay on this device and the next load adopts the account's real progress */
+  if (!fresh) syncStore = store;
   const p = await loadProfile();
   const info = syncInfo();
   let adopted = false;
@@ -185,6 +190,7 @@ const sync = async (store, refresh) => {
       adopted = true;
     }
   }
+  syncStore = store;
   if (adopted) { /* up to date */ }
   else if (p.state_v == null || info.dirty || fresh) {
     ls.set(syncKey(), Object.assign(syncInfo(), { dirty: true }));
@@ -315,7 +321,7 @@ const oauthStart = async provider => {
   location.href = SB.url + '/auth/v1/authorize?provider=' + provider + '&redirect_to=' + encodeURIComponent(back)
     + '&code_challenge=' + challenge + '&code_challenge_method=s256' + (provider === 'azure' ? '&scopes=email' : '');
 };
-const OAUTH_ERRORS = { 'Signups not allowed for this instance': 'Tällä tilillä ei ole vielä Eduvia-tunnusta. Rekisteröityminen avataan pian; toistaiseksi tunnuksen saa ylläpidolta.',
+const OAUTH_ERRORS = { 'Signups not allowed for this instance': 'Tällä tilillä ei ole vielä Eduvia-tunnusta. Luo tunnus ensin Luo tunnus -välilehdeltä.',
   'Email link is invalid or has expired': 'Linkki on vanhentunut tai jo käytetty. Pyydä uusi linkki kohdasta "Unohditko salasanasi?".' };
 /* null when the URL is not a return from Supabase, otherwise a promise of { ok }, { recovery } or { error }.
    Returns: Google / Microsoft (?code=…, PKCE) and the password reset e-mail link (#access_token=…&type=recovery).

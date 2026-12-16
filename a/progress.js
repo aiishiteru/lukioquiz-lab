@@ -154,7 +154,7 @@ W.upcoming.forEach(u => { if (u.titles.length === 3 && u.titles[0] !== 'Titteli 
 
 /* ---------- YO exams: example schedule for spring 2027 (check the official dates from YTL) ---------- */
 /* Kevät 2027, ylioppilastutkinto.fi "Kevään 2027 koepäivät" (alustavat, tarkistettu 2026-11-24).
-   ÄI has two exams; OP.yoDate() gives the first. ENA = pitkä vieras kieli, ENB = lyhyt. */
+   ÄI has two exams; OP.yoDate() gives the next one still ahead (today counts), null once all have passed. ENA = pitkä vieras kieli, ENB = lyhyt. */
 OP.YO_EXAMS = [
   { date: '2027-03-16', subjects: ['ai'], name: 'Äidinkieli, lukutaidon koe' },
   { date: '2027-03-18', subjects: ['enb'], name: 'Vieras kieli, lyhyt (englanti)' },
@@ -164,7 +164,7 @@ OP.YO_EXAMS = [
   { date: '2027-03-30', subjects: ['ps', 'fi', 'hi', 'fy', 'bi'], name: 'Reaali I' },
   { date: '2027-03-31', subjects: ['sv'], name: 'Ruotsi' },
   { date: '2027-04-02', subjects: ['ue', 'yh', 'ke', 'ge', 'te'], name: 'Reaali II' }];
-OP.yoDate = sid => (OP.YO_EXAMS.find(x => x.subjects.includes(sid)) || {}).date || null;
+OP.yoDate = sid => (OP.YO_EXAMS.find(x => x.subjects.includes(sid) && x.date >= OP.today()) || {}).date || null;
 OP.daysUntil = key => Math.max(0, Math.round((new Date(key + 'T12:00:00') - new Date(OP.today() + 'T12:00:00')) / 86400000));
 OP.yoFirst = () => OP.YO_EXAMS[0].date;
 /* rough grade estimate from accuracy: not an official YO grade */
