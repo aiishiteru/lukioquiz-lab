@@ -1296,6 +1296,10 @@ a.hp:hover { border-color: var(--accent); }
 .es-ck input { width: 20px; height: 20px; flex: none; accent-color: var(--accent); margin-top: 1px; }
 .es-ck:has(input:checked) { border-color: var(--good); background: var(--good-soft); }
 .es-score { display: flex; justify-content: space-between; align-items: center; padding: 14px; border-radius: 12px; background: var(--accent-soft); } .es-score b { font-size: 22px; }
+.es-ai { display: grid; gap: 14px; scroll-margin-top: 84px; } .es-ai p { margin: 0; line-height: 1.55; }
+.es-ai-g { border-left: 4px solid var(--line); padding: 2px 0 2px 14px; } .es-ai-g.good { border-color: var(--good); } .es-ai-g.bad { border-color: var(--bad); } .es-ai-g.tip { border-color: var(--accent); }
+.es-ai-g h3 { display: flex; gap: 8px; align-items: center; margin: 0 0 6px; font-size: 16px; } .es-ai-g ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; line-height: 1.5; }
+.es-ai-g q { display: block; font-style: italic; color: var(--muted); overflow-wrap: anywhere; } .es-err { margin: 0; color: var(--bad); font-weight: 600; }
 .es-own summary { cursor: pointer; font-weight: 700; } .es-text { white-space: pre-wrap; line-height: 1.6; }
 @media (max-width: 720px) { .yt-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .yt-card { padding: 18px; } }
 
@@ -2651,7 +2655,7 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <div id="app"></div>
 <script src="../shared/supabase-config.js?v=04c16d8ae0"></script>
 <script src="../shared/count-view.js?v=53f8b9e3f2"></script>
-<script src="../shared/auth.js?v=83cb4dacd3"></script>
+<script src="../shared/auth.js?v=cf9fdfed9e"></script>
 <script src="../shared/data.js?v=072017c51d"></script>
 <script src="../shared/course-ena-base.js?v=4d5c180abb"></script>
 <script src="../shared/course-ena.js?v=4a70d51f3e"></script>
@@ -2688,6 +2692,6 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../a/mathed.js?v=5d98ac4a54"></script>
 <script src="../a/calc.js?v=1b8fb52c09"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=223b6f51f2"></script>
+<script src="../a/app.js?v=55c0f29ca9"></script>
 </body>
 </html>

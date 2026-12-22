@@ -65,6 +65,14 @@ const rest = async (path, opts = {}, retried) => {
 };
 const rpc = (fn, args) => rest('rpc/' + fn, { method: 'POST', body: JSON.stringify(args || {}) });
 
+/* AI check of a YO writing task (Edge Function `essay-check`); errors carry the server's own Finnish message */
+const essayCheck = async (task, text) => {
+  const r = await fetch(SB.url + '/functions/v1/essay-check', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB.key, Authorization: 'Bearer ' + await token() }, body: JSON.stringify({ task, text }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || typeof j.score !== 'number') throw new Error(j.error || 'Tarkistus ei onnistunut. Yritä hetken päästä uudelleen.');
+  return j;
+};
+
 /* sign in with e-mail (Supabase Auth directly) or nickname (Edge Function `login`, which looks up the e-mail on
    the server so the browser never sees it; supabase/functions/login) */
 const signIn = async (login, password) => {
@@ -594,5 +602,5 @@ const gate = (o = {}) => {
   return false;
 };
 
-OP.auth = { get session() { return session; }, token, rest, rpc, signIn, signOut, loadProfile, sync, gate, loginScreen, push, sendFeedback, sendReport, GRANT_TXT, nickInfo, setNickname, chooseNickname, redeem, redeemPending, myReferrals, storedRef, pendingJoin, takeJoin, NICK_PRICE, completeOAuth };
+OP.auth = { get session() { return session; }, token, rest, rpc, essayCheck, signIn, signOut, loadProfile, sync, gate, loginScreen, push, sendFeedback, sendReport, GRANT_TXT, nickInfo, setNickname, chooseNickname, redeem, redeemPending, myReferrals, storedRef, pendingJoin, takeJoin, NICK_PRICE, completeOAuth };
 })();

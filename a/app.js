@@ -2498,7 +2498,11 @@ const ytCheck = () => {
 };
 const ytGo = () => { ytNext(ui.yt); app.refresh(); };
 const essays = () => { const e = S().ext; e.essays = e.essays || {}; return e.essays; };
-const esScore = (task, d) => Math.round((d.checks || []).length / task.points.length * task.pts);
+/* AI check (2026-12-23, supabase/functions/essay-check): the server decides who gets it (essay_status); without it the
+   student ticks the features of a good answer as before */
+const esAiLoad = () => { if (ui.esStat !== undefined || !(OP.auth && OP.auth.session)) return; ui.esStat = null;
+  OP.auth.rpc('essay_status').then(r => { if (!r || !r.on) return; ui.esStat = r; const f = document.activeElement; if (!f || f.id !== 'es-text') app.refresh(); }).catch(() => {}); };
+const esScore = (task, d) => d.ai ? d.ai.score : Math.round((d.checks || []).length / task.points.length * task.pts);
 const words = t => (t.trim().match(/\S+/g) || []).length;
 function yoPage(p = {}) {
   const mode = p.m === 'write' ? 'write' : 'mc', mine = yoMine();
@@ -2547,6 +2551,7 @@ function yoPage(p = {}) {
   ${nativeAd(sid === 'mix' ? (mine[0] || 'maa') : sid, 'yo')}`;
 }
 function essayList(sid, tasks) {
+  esAiLoad();
   const E = essays();
   if (!tasks.length) return '<p class="muted">Tälle aineelle ei ole vielä kirjoitustehtäviä.</p>';
   return `<div class="es-list">${tasks.map(t => { const d = E[t.id];
@@ -2556,21 +2561,38 @@ function essayList(sid, tasks) {
         <button class="btn sm primary" data-act="esOpen" data-id="${t.id}">${d && d.text ? 'Jatka' : 'Aloita'}</button></div></article>`; }).join('')}</div>
 `;
 }
+/* the AI's review of the answer */
+function essayAiCard(t, d) {
+  const a = d.ai, q = x => x ? `<q data-me>${esc(x)}</q>` : '', list = (cls, icon, h, items) => items.length ? `<div class="es-ai-g ${cls}"><h3>${ic(icon, 16)}${h}</h3><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '';
+  const diff = a.prev == null ? 0 : a.score - a.prev;
+  return `<section class="card es-ai" aria-labelledby="es-ai-h"><h2 id="es-ai-h">Tekoälyn arvio</h2>
+      <div class="es-score"><span class="muted sm">Pistearvio${diff ? ` · ${diff > 0 ? '+' : '−'}${Math.abs(diff)} p edelliseen` : ''}</span><b>${a.score} / ${t.pts} p</b></div>
+      <p>${esc(a.summary)}</p>
+      ${list('good', 'check', 'Mikä onnistui', a.good.map(x => esc(x.text) + q(x.quote)))}
+      ${list('bad', 'x', 'Korjattavaa', a.errors.map(x => q(x.quote) + esc(x.fix)))}
+      ${list('miss', 'target', 'Mitä puuttuu', a.missing.map(esc))}
+      ${list('tip', 'bulb', 'Näin parannat', a.tips.map(esc))}
+      <div class="row wrap"><button class="btn primary" data-act="esEdit">${ic('book', 16)}Muokkaa ja tarkista uudelleen</button><button class="btn" data-act="esAiWrong">${ic('flag', 16)}Arvio on väärin</button></div>
+      <p class="muted xs">Tekoäly voi erehtyä. Tämä on harjoitusarvio, ei virallinen YO-pistemäärä.${ui.esStat ? ` Tarkistuksia jäljellä tänään: ${ui.esStat.left}.` : ''}</p></section>`;
+}
 function essayView(t) {
-  const E = essays(), d = E[t.id] = E[t.id] || { text: '', checks: [] }, review = ui.esReview;
+  const E = essays(), d = E[t.id] = E[t.id] || { text: '', checks: [] }, review = ui.esReview, ai = ui.esStat, busy = ui.esBusy === t.id;
   const chars = d.text.length, w = words(d.text);
   return `<section class="es-task card"><div class="row between"><span class="pill">${esc(t.kind)} · ${t.pts} p</span><button class="btn sm ghost" data-act="esClose">${ic('arrowLeft', 14)}Kaikki tehtävät</button></div>
     <h2>${esc(t.title)}</h2><p>${esc(t.prompt)}</p><p class="muted xs">Suositusaika noin ${t.mins} min · ${esc(t.len)}</p></section>
-  ${review ? `<section class="card es-review"><h2>Vertaa vastaustasi hyvän vastauksen piirteisiin</h2><p class="muted sm">Rastita kohdat, jotka vastauksessasi on. Ole rehellinen: arvio on vain sinua varten.</p>
+  ${review ? `${ai && d.ai ? essayAiCard(t, d) : `<section class="card es-review"><h2>Vertaa vastaustasi hyvän vastauksen piirteisiin</h2><p class="muted sm">Rastita kohdat, jotka vastauksessasi on. Ole rehellinen: arvio on vain sinua varten.</p>
       <div class="es-checks">${t.points.map((pt, i) => `<label class="es-ck"><input type="checkbox" data-esck="1" data-i="${i}" ${d.checks.includes(i) ? 'checked' : ''}><span>${esc(pt)}</span></label>`).join('')}</div>
       <div class="es-score"><span class="muted sm">Pistearvio</span><b id="es-sc">${esScore(t, d)} / ${t.pts} p</b></div>
       <div class="row wrap"><button class="btn primary" data-act="esRate">${ic('check', 16)}Tallenna arvio</button><button class="btn" data-act="esEdit">${ic('book', 16)}Muokkaa vastausta</button></div>
-      <p class="muted xs">Arvion teet itse: Eduvia ei vielä arvioi kirjoitettuja vastauksia automaattisesti.</p></section>
+      <p class="muted xs">Arvion teet itse: Eduvia ei vielä arvioi kirjoitettuja vastauksia automaattisesti.</p></section>`}
     ${t.model ? `<section class="card es-model"><h2>Malliratkaisu</h2><p class="muted sm">Yksi tapa ratkaista tehtävä. Muutkin perustellut ratkaisutavat ovat oikein.</p><ol class="es-steps">${t.model.map(m => `<li>${stepText(m)}</li>`).join('')}</ol></section>` : ''}
     <details class="card es-own"><summary>Oma vastauksesi (${w} sanaa)</summary><p class="es-text" data-me>${esc(d.text) || '<span class="muted">Tyhjä vastaus</span>'}</p></details>`
-  : `<section class="card es-write"><textarea id="es-text" class="es-area" placeholder="Kirjoita vastauksesi tähän. Luonnos tallentuu automaattisesti." spellcheck="true">${esc(d.text)}</textarea>
+  : `<section class="card es-write"><textarea id="es-text" class="es-area" placeholder="Kirjoita vastauksesi tähän. Luonnos tallentuu automaattisesti." spellcheck="true"${busy ? ' disabled' : ''}>${esc(d.text)}</textarea>
+      ${ai && ui.esErr ? `<p class="es-err" role="alert">${esc(ui.esErr)}</p>` : ''}
       <div class="row between wrap"><span class="muted sm" id="es-count">${w} sanaa · ${fmt(chars)} merkkiä</span>
-        <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span><button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button></div></div></section>`}`;
+        <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span>${ai ? `<button class="btn primary" data-act="esAi" ${busy || !ai.left ? 'disabled' : ''}>${ic('check', 16)}${busy ? 'Tarkistetaan…' : 'Tarkista tekoälyllä'}</button>` : `<button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button>`}</div></div>
+      ${ai ? `<p class="muted xs" ${busy ? 'role="status"' : ''}>${busy ? 'Tekoäly lukee vastaustasi. Tämä kestää yleensä alle minuutin.' : `Vastauksesi lähetetään tekoälypalveluun (Anthropic) arvioitavaksi. Älä kirjoita siihen nimiä tai muita henkilötietoja. ${ai.left ? `Tarkistuksia jäljellä tänään: ${ai.left}.` : 'Päivän tarkistukset on käytetty. Luonnoksesi on tallessa huomiseen.'}`}</p>
+      ${d.ai && !busy ? `<button class="btn sm ghost" data-act="esShowAi">Näytä edellinen arvio (${d.ai.score}/${t.pts} p)</button>` : ''}` : ''}</section>`}`;
 }
 
 /* ---------------- actions ---------------- */
@@ -2873,13 +2895,25 @@ const actions = {
   ytCheck() { ytCheck(); },
   ytNext() { ytGo(); },
   ytOrder(d) { ui.ytOrder = d.o === 'weak' ? 'weak' : 'mix'; app.refresh(); },
-  esOpen(d) { ui.essay = d.id; ui.esReview = false; app.refresh(); window.scrollTo({ top: 0 }); },
+  esOpen(d) { ui.essay = d.id; ui.esReview = false; ui.esErr = null; app.refresh(); window.scrollTo({ top: 0 }); },
   esClose() { ui.essay = null; ui.esReview = false; app.refresh(); },
   esReview() { const t = document.getElementById('es-text'); if (t) essays()[ui.essay].text = t.value; store.save(); ui.esReview = true; app.refresh(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   esEdit() { ui.esReview = false; app.refresh(); },
+  esShowAi() { ui.esReview = true; app.refresh(); const c = document.querySelector('.es-ai'); if (c) c.scrollIntoView({ block: 'start' }); },
+  esAiWrong() { const t = OP.yoTask(ui.essay), x = essays()[ui.essay]; ui.fb = { kind: 'bug', text: `Tekoälyn arvio tehtävästä ${t.title} (${t.id}, ${x.ai.score}/${t.pts} p) on väärin: ` }; actions.fbOpen(); },
+  async esAi() { const id = ui.essay, ta = document.getElementById('es-text'), x = essays()[id]; if (ui.esBusy || !ui.esStat) return;
+    if (ta) x.text = ta.value; store.save(); ui.esErr = null;
+    if (x.text.trim().length < 30) { ui.esErr = 'Kirjoita ensin vähän pidempi vastaus.'; return app.refresh(); }
+    ui.esBusy = id; app.refresh();
+    try { const { left, ...r } = await OP.auth.essayCheck(id, x.text), y = essays()[id], t = OP.yoTask(id); /* read again: a sync may have replaced the state */
+      y.ai = { ...r, prev: y.ai ? y.ai.score : null }; if (ui.esStat) ui.esStat.left = left;
+      const first = !y.rated && r.score > 0, gx = OP.evXp(30), gc = OP.evCoins(20); if (r.score > 0) y.rated = Date.now(); if (first) { S().xp += gx; S().coins += gc; } store.save();
+      OP.toast(`${ic('check', 16)} Arvio valmis: ${r.score}/${t.pts} p${first ? ` · +${gx} XP, +${gc} kolikkoa` : ''}`, 'good');
+    } catch (e) { if (ui.essay === id) ui.esErr = e instanceof TypeError ? 'Ei yhteyttä. Luonnoksesi on tallessa.' : e.message; else OP.toast(esc(e.message)); }
+    ui.esBusy = null; if (ui.essay === id && !ui.esErr) actions.esShowAi(); else app.refresh(); },
   esCheck(d, el) { const x = essays()[ui.essay], i = Number(d.i); x.checks = el.checked ? [...new Set(x.checks.concat(i))] : x.checks.filter(c => c !== i); store.save();
     const sc = document.getElementById('es-sc'); if (sc) sc.textContent = `${esScore(OP.yoTask(ui.essay), x)} / ${OP.yoTask(ui.essay).pts} p`; },
-  esRate() { const t = OP.yoTask(ui.essay), x = essays()[ui.essay], first = !x.rated, gx = OP.evXp(30), gc = OP.evCoins(20); x.rated = Date.now(); if (first) { S().xp += gx; S().coins += gc; } store.save();
+  esRate() { const t = OP.yoTask(ui.essay), x = essays()[ui.essay], first = !x.rated, gx = OP.evXp(30), gc = OP.evCoins(20); x.rated = Date.now(); delete x.ai; if (first) { S().xp += gx; S().coins += gc; } store.save();
     OP.toast(`${ic('check', 16)} Arvio tallennettu: ${esScore(t, x)}/${t.pts} p${first ? ` · +${gx} XP, +${gc} kolikkoa` : ''}`, 'good'); ui.essay = null; ui.esReview = false; app.refresh(); },
   setTheme(d) { setTheme(d.t); OP.toast(`${ic('palette', 16)} Teema: ${(THEMES.find(x => x.id === d.t) || THEMES[0]).name}`); app.refresh(); },
   themeToggle() { const dark = document.documentElement.getAttribute('data-theme') === 'dark'; setTheme(dark ? 'light' : 'dark'); app.refresh(); },
