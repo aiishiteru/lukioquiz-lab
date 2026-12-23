@@ -40,17 +40,32 @@ const authPost = (path, body, bearer) => fetch(SB.url + '/auth/v1/' + path, {
 const keep = j => ({ access_token: j.access_token, refresh_token: j.refresh_token,
   expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: j.user && j.user.email, id: j.user && j.user.id });
 
+/* tabs share the stored session, but each keeps its own copy (2026-12-23): another tab may have refreshed it (each refresh
+   replaces the refresh token), or signed in as someone else, whose session this tab must not touch */
+const newerSession = () => { const s = ls.get(KEY); return s && s.id === session.id && s.refresh_token !== session.refresh_token ? s : null; };
+const otherUser = (id = session.id) => { const s = ls.get(KEY); return !!s && s.id !== id; };
+const dropSession = id => { if (otherUser(id)) { session = null; OP.ACCOUNT = null; } else saveSession(null); };
 /* the server no longer accepts the sign-in: the progress stays on this device, dirty, until the same user signs in again.
    The weekly cache holds this user's own result, so it goes (another user may sign in next) */
-const expire = () => { saveSession(null); ls.set('eduvia.weekly.v1', null); syncStatus({ ok: false, expired: true }); };
+const expire = () => { dropSession(session.id); ls.set('eduvia.weekly.v1', null); syncStatus({ ok: false, expired: true }); };
 let refreshing = null;
 const token = async () => {
   if (!session) throw new Error('Et ole kirjautunut.');
   if (session.expires_at - 60 < Date.now() / 1000) {
-    refreshing = refreshing || authPost('token?grant_type=refresh_token', { refresh_token: session.refresh_token })
-      .then(j => saveSession(keep(j)))
-      .catch(e => { if (e.status >= 400 && e.status < 500 && e.status !== 429) expire(); /* 429 = rate limit, not a bad token */ throw new Error('Istunto vanheni, kirjaudu uudelleen.'); })
-      .finally(() => { refreshing = null; });
+    refreshing = refreshing || (async () => {
+      session = newerSession() || session;
+      if (session.expires_at - 60 >= Date.now() / 1000) return;
+      try {
+        if (otherUser()) throw Object.assign(new Error('other user'), { status: 401 });
+        const j = await authPost('token?grant_type=refresh_token', { refresh_token: session.refresh_token });
+        if (otherUser()) throw Object.assign(new Error('other user'), { status: 401 });
+        saveSession(keep(j));
+      } catch (e) {
+        const s = newerSession(); if (s) { session = s; return; } /* another tab was faster */
+        if (e.status >= 400 && e.status < 500 && e.status !== 429) expire(); /* 429 = rate limit, not a bad token */
+        throw new Error('Istunto vanheni, kirjaudu uudelleen.');
+      }
+    })().finally(() => { refreshing = null; });
     await refreshing;
   }
   return session.access_token;
@@ -96,11 +111,12 @@ const signOut = async (force) => {
   if (!session && !(force && syncStore)) return; /* force after the sign-in expired: the user chose to discard the progress */
   const id = (session || syncStore.account).id;
   try { await push(); } catch (e) { if (!force) { const u = new Error('unsaved'); u.unsaved = true; throw u; } }
-  try { await authPost('logout', {}, await token()); } catch (e) { /* already gone */ }
+  /* scope=local: only this browser; Supabase's default signs the user out on every device */
+  try { await authPost('logout?scope=local', {}, await token()); } catch (e) { /* already gone */ }
   /* the next person on this device must not see this user's progress */
   ['eduvia.u.' + id, 'eduvia.sync.' + id, backupKey(id), profKey(id), 'eduvia.weekly.v1'].forEach(k => ls.set(k, null));
   syncStore = null; seenAt = undefined; clearTimeout(pushTimer);
-  saveSession(null);
+  dropSession(id);
 };
 
 /* profile: name, Pro, admin flag, and when the saved progress last changed (state_at) and its format version
