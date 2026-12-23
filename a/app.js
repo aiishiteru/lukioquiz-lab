@@ -623,7 +623,7 @@ function layout(body, app) {
   ${stickyBanner(app)}
   ${friendsFab(app)}
   <nav class="tabbar">${NAV.filter(([v]) => v !== 'weekly').map(([v, i, l]) => `<a href="#" data-go="${v}" class="${active === v || (v === 'board' && active === 'weekly') ? 'on' : ''}">${ic(i, 20)}<span>${({ yo: 'YO', duel: 'Ottelu', board: 'Tulokset' })[v] || l}</span>${v === 'profile' ? inboxBadge() : ''}</a>`).join('')}</nav>
-</div>${sheet()}${energySheet()}${coursePicker()}${qotdSheet()}${levelUpSheet()}${schoolGate()}${feedbackSheet()}${userReportSheet()}`;
+</div>${sheet()}${essayAskSheet()}${energySheet()}${coursePicker()}${qotdSheet()}${levelUpSheet()}${schoolGate()}${feedbackSheet()}${userReportSheet()}`;
 }
 /* sticky 160x600 "skyscraper" in the left gutter; CSS shows it only on wide screens (>= 1600px) */
 function skyAd(app) {
@@ -653,6 +653,14 @@ function quitSheet() {
     <h2 id="qa-t">Lopetetaanko visa?</h2>
     <p id="qa-d" class="muted">Olet vastannut ${answered}/${total} kysymykseen ja kerännyt ${fmt(z.score)} pistettä. Jos lopetat nyt, pisteitä ja edistymistä ei tallenneta.</p>
     <div class="row between wrap"><button class="btn bad-soft" data-act="quit">Lopeta visa</button><button class="btn primary" data-act="quitCancel">Jatka visaa</button></div></div>`;
+}
+/* "are you sure" before an AI check, because the checks of a day are limited */
+function essayAskSheet() {
+  const s = ui.esStat; if (!ui.esAsk || ui.esAsk !== ui.essay || !s || !['yo', 'yotrain'].includes(app.view)) return '';
+  return `<div class="scrim" data-act="esAskCancel"></div><div class="sheet qa-sheet" role="alertdialog" aria-modal="true" aria-labelledby="ea-t" aria-describedby="ea-d">
+    <h2 id="ea-t">Oletko varmasti valmis?</h2>
+    <p id="ea-d" class="muted">Voit tarkistaa vastauksia tekoälyllä ${s.limit} ${s.limit === 1 ? 'kerran' : 'kertaa'} päivässä. Sinulla on tänään jäljellä <b>${s.left} ${s.left === 1 ? 'tarkistus' : 'tarkistusta'}</b>, ja tämä käyttää niistä yhden.</p>
+    <div class="row between wrap"><button class="btn" data-act="esAskCancel">Jatka kirjoittamista</button><button class="btn primary" data-act="esAi">${ic('check', 16)}Kyllä, tarkista</button></div></div>`;
 }
 /* question error report (placeholder until a backend exists: OP.reportQuestion queues it, see engine.js) */
 function reportSheet() {
@@ -2601,7 +2609,7 @@ const openSetup = d => { ui.sheet = { subjectId: d.s || (d.ch ? d.ch.split('.')[
 const startQuiz = opts => {
   const free = opts.mock || premium();
   if (AGG && !free && energy().left <= 0) { ui.sheet = null; ui.energy = { opts, ch: opts.chapterId }; app.refresh(); return; }
-  ui.sheet = null; ui.energy = null; ui.quitAsk = false; ui.report = null;
+  ui.sheet = null; ui.energy = null; ui.quitAsk = false; ui.esAsk = null; ui.report = null;
   /* typed and written tasks only in untimed practice quizzes (not in timed ones, course exams or YO mock exams) */
   opts.rich = opts.tasks !== 'mc' && !opts.timer && !opts.exam && !opts.mock;
   const go = () => { if (AGG && !free) { energy().left--; store.save(); } ui.quiz = OP.createQuiz(opts); ui.typed = null; ui.result = null; app.go('quiz'); };
@@ -2901,10 +2909,12 @@ const actions = {
   esEdit() { ui.esReview = false; app.refresh(); },
   esShowAi() { ui.esReview = true; app.refresh(); const c = document.querySelector('.es-ai'); if (c) c.scrollIntoView({ block: 'start' }); },
   esAiWrong() { const t = OP.yoTask(ui.essay), x = essays()[ui.essay]; ui.fb = { kind: 'bug', text: `Tekoälyn arvio tehtävästä ${t.title} (${t.id}, ${x.ai.score}/${t.pts} p) on väärin: ` }; actions.fbOpen(); },
+  esAskCancel() { ui.esAsk = null; app.refresh(); const t = document.getElementById('es-text'); if (t) t.focus({ preventScroll: true }); },
   async esAi() { const id = ui.essay, ta = document.getElementById('es-text'), x = essays()[id]; if (ui.esBusy || !ui.esStat) return;
     if (ta) x.text = ta.value; store.save(); ui.esErr = null;
     if (x.text.trim().length < 30) { ui.esErr = 'Kirjoita ensin vähän pidempi vastaus.'; return app.refresh(); }
-    ui.esBusy = id; app.refresh();
+    if (ui.esAsk !== id) { ui.esAsk = id; app.refresh(); setTimeout(() => { const b = document.querySelector('.qa-sheet [data-act=esAskCancel]'); if (b) b.focus(); }, 0); return; }
+    ui.esAsk = null; ui.esBusy = id; app.refresh();
     try { const { left, ...r } = await OP.auth.essayCheck(id, x.text), y = essays()[id], t = OP.yoTask(id); /* read again: a sync may have replaced the state */
       y.ai = { ...r, prev: y.ai ? y.ai.score : null }; if (ui.esStat) ui.esStat.left = left;
       const first = !y.rated && r.score > 0, gx = OP.evXp(30), gc = OP.evCoins(20); if (r.score > 0) y.rated = Date.now(); if (first) { S().xp += gx; S().coins += gc; } store.save();
@@ -3294,6 +3304,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
     if (e.key === 'Escape' && FR.open) return actions.frClose();
     if (e.key === 'Escape' && ui.menu) { closeMenu(); const b = document.querySelector('.me'); if (b) b.focus(); return; }
     if (ui.quitAsk) { if (e.key === 'Escape') actions.quitCancel(); return; }
+    if (ui.esAsk) { if (e.key === 'Escape') actions.esAskCancel(); return; }
     if (ui.report) { if (e.key === 'Escape') actions.reportClose(); return; } /* typing in the report form must not drive the quiz */
     if (ui.fb) { if (e.key === 'Escape') actions.fbClose(); return; } /* nor typing feedback */
     if (ui.ur) { if (e.key === 'Escape') actions.urClose(); return; } /* nor a player report */
