@@ -102,7 +102,7 @@ OP.parseMath = (str, units = []) => {
   units.concat(['€', 'eur', 'euroa', '%', '°', 'astetta', 'kpl']).sort((a, b) => b.length - a.length).forEach(u => { const i = s.lastIndexOf(u.toLowerCase()); if (u && i > 0 && i === s.length - u.length) s = s.slice(0, i).trim(); });
   s = s.replace(/(\d)\s+(?=\d{3}\b)/g, '$1');
   /* mixed number: "2 1/2" is 2 + 1/2 (2026-12-23) */
-  s = s.replace(/(^|[^\d.,^√/\s])\s*(\d+)\s+(\d+\/\d+)(?![\d.,])/g, '$1($2+$3)').replace(/,/g, '.').replace(/\s+/g, '');
+  s = s.replace(/(^|[^\d.,^√/\s])\s*(\d+)\s+(\d+\/\d+)(?![\d.,])/g, '$1($2+$3)').replace(/,/g, '.').replace(/\s+/g, '').replace(/pi/g, 'π');
   if (!/^[0-9.+\-*/^()√πe]+$/.test(s)) return NaN;
   let i = 0;
   const peek = () => s[i], eat = c => (s[i] === c ? (i++, true) : false);
