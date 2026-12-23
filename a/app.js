@@ -2581,7 +2581,7 @@ function essayAiCard(t, d) {
       ${list('miss', 'target', 'Mitä puuttuu', a.missing.map(esc))}
       ${list('tip', 'bulb', 'Näin parannat', a.tips.map(esc))}
       <div class="row wrap"><button class="btn primary" data-act="esEdit">${ic('book', 16)}Muokkaa ja tarkista uudelleen</button><button class="btn" data-act="esAiWrong">${ic('flag', 16)}Arvio on väärin</button></div>
-      <p class="muted xs">Tekoäly voi erehtyä. Tämä on harjoitusarvio, ei virallinen YO-pistemäärä.${ui.esStat ? ` Tarkistuksia jäljellä tänään: ${ui.esStat.left}.` : ''}</p></section>`;
+      <p class="muted xs">Tekoäly voi erehtyä, joten tarkista tärkeät asiat oppikirjasta. Tämä on harjoitusarvio, ei virallinen YO-pistemäärä.${ui.esStat ? ` Tarkistuksia jäljellä tänään: ${ui.esStat.left}.` : ''}</p></section>`;
 }
 function essayView(t) {
   const E = essays(), d = E[t.id] = E[t.id] || { text: '', checks: [] }, review = ui.esReview, ai = ui.esStat, busy = ui.esBusy === t.id;
@@ -2599,7 +2599,7 @@ function essayView(t) {
       ${ai && ui.esErr ? `<p class="es-err" role="alert">${esc(ui.esErr)}</p>` : ''}
       <div class="row between wrap"><span class="muted sm" id="es-count">${w} sanaa · ${fmt(chars)} merkkiä</span>
         <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span>${ai ? `<button class="btn primary" data-act="esAi" ${busy || !ai.left ? 'disabled' : ''}>${ic('check', 16)}${busy ? 'Tarkistetaan…' : 'Tarkista tekoälyllä'}</button>` : `<button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button>`}</div></div>
-      ${ai ? `<p class="muted xs" ${busy ? 'role="status"' : ''}>${busy ? 'Tekoäly lukee vastaustasi. Tämä kestää yleensä alle minuutin.' : `Vastauksesi lähetetään tekoälypalveluun (Anthropic) arvioitavaksi. Älä kirjoita siihen nimiä tai muita henkilötietoja. ${ai.left ? `Tarkistuksia jäljellä tänään: ${ai.left}.` : 'Päivän tarkistukset on käytetty. Luonnoksesi on tallessa huomiseen.'}`}</p>
+      ${ai ? `<p class="muted xs" ${busy ? 'role="status"' : ''}>${busy ? 'Tekoäly lukee vastaustasi. Tämä kestää yleensä alle minuutin.' : `Arvion tekee tekoäly, ei ihminen. Vastauksesi lähetetään Anthropicille, joka käsittelee sen myös EU:n ulkopuolella. Älä kirjoita siihen nimiä tai muita henkilötietoja. <a href="../tietosuoja/#tekoaly" target="_blank" rel="noopener">Lue lisää</a>. ${ai.left ? `Tarkistuksia jäljellä tänään: ${ai.left}.` : 'Päivän tarkistukset on käytetty. Luonnoksesi on tallessa huomiseen.'}`}</p>
       ${d.ai && !busy ? `<button class="btn sm ghost" data-act="esShowAi">Näytä edellinen arvio (${d.ai.score}/${t.pts} p)</button>` : ''}` : ''}</section>`}`;
 }
 
@@ -2908,7 +2908,8 @@ const actions = {
   esReview() { const t = document.getElementById('es-text'); if (t) essays()[ui.essay].text = t.value; store.save(); ui.esReview = true; app.refresh(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   esEdit() { ui.esReview = false; app.refresh(); },
   esShowAi() { ui.esReview = true; app.refresh(); const c = document.querySelector('.es-ai'); if (c) c.scrollIntoView({ block: 'start' }); },
-  esAiWrong() { const t = OP.yoTask(ui.essay), x = essays()[ui.essay]; ui.fb = { kind: 'bug', text: `Tekoälyn arvio tehtävästä ${t.title} (${t.id}, ${x.ai.score}/${t.pts} p) on väärin: ` }; actions.fbOpen(); },
+  esAiWrong() { const t = OP.yoTask(ui.essay), x = essays()[ui.essay]; actions.urOpen({ ctx: 'Tekoälytarkistus' }); if (!ui.ur) return; /* not fbOpen: only beta testers may send that */
+    ui.ur.reason = 'other'; ui.ur.text = `Tekoälyn arvio tehtävästä ${t.title} (${t.id}, ${x.ai.score}/${t.pts} p) on väärin: `; app.refresh(); },
   esAskCancel() { ui.esAsk = null; app.refresh(); const t = document.getElementById('es-text'); if (t) t.focus({ preventScroll: true }); },
   async esAi() { const id = ui.essay, ta = document.getElementById('es-text'), x = essays()[id]; if (ui.esBusy || !ui.esStat) return;
     if (ta) x.text = ta.value; store.save(); ui.esErr = null;

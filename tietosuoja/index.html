@@ -36,7 +36,7 @@
 <div class="brand"><svg viewBox="0 0 100 92" aria-hidden="true"><path fill="#7a4cf4" d="M2 82C1 52 9 28 33 17C50 9 74 7 100 0C98 22 88 39 66 44C48 48 22 46 2 82Z"/><path fill="#9b74f6" d="M2 92C12 72 30 59 52 58C64 57 74 56 85 54C81 72 70 85 52 85C34 85 16 84 2 92Z"/></svg>Eduvia</div>
 <div class="card">
 <h1>Tietosuojaseloste</h1>
-<p class="mut">Päivitetty 15.12.2026 · <a href="../kayttoehdot/">Käyttöehdot</a></p>
+<p class="mut">Päivitetty 23.12.2026 · <a href="../kayttoehdot/">Käyttöehdot</a></p>
 
 <p>Eduvia on lukiolaisille tehty harjoittelusovellus (<a href="https://eduvia.fi/">eduvia.fi</a>). Tässä selosteessa kerrotaan EU:n yleisen tietosuoja-asetuksen (GDPR) mukaisesti, mitä henkilötietoja käsittelemme, miksi ja kuinka kauan.</p>
 
@@ -63,14 +63,15 @@
 <tr><td>Kutsut: kutsukoodisi, kenet kutsuit tai kuka kutsui sinut ja palkkion tila</td><td>"Kutsu kaveri" -palkkioiden antaminen ja väärinkäytön estäminen. Kutsuja näkee kutsumiensa nimimerkit ja palkkion tilan.</td></tr>
 <tr><td>Epäonnistuneet kirjautumisyritykset (kirjautumistunnus ja IP-osoite)</td><td>Tilien suojaaminen salasanan arvailulta. Poistetaan vuorokauden kuluessa.</td></tr>
 <tr><td>Nimetön käyttötilasto: sivu (esittelysivu tai sovellus), päivä ja liikenteen lähde (sivuston nimi, josta tulit, tai linkin utm_source-merkintä)</td><td>Sen seuraaminen, kuinka moni käy Eduviassa ja mistä kävijät tulevat. Tilastoon ei tallenneta tiliä, IP-osoitetta, evästettä, laitetunnistetta eikä koko osoitetta, joten sitä ei voi yhdistää sinuun.</td></tr>
+<tr><td>Kirjoitustehtävien tekoälytarkistus, jos käytät sitä: vastauksesi teksti, tekoälyn arvio, tehtävä, aika, tarkistuksen tila ja hinta sekä verkkosi tunniste</td><td>Vastauksesi arviointi, päivärajojen laskeminen ja väärinkäytön estäminen. Verkon tunniste on IP-osoitteesta laskettu tiiviste, joka vaihtuu joka päivä; itse IP-osoitetta emme tallenna tähän. Tarkemmin <a href="#tekoaly">kohdassa 11</a>.</td></tr>
 <tr><td>Google- tai Microsoft-tilin perustiedot (sähköposti, nimi ja tunniste), jos kirjaudut niillä</td><td>Kirjautuminen. Emme saa pääsyä sähköposteihisi, tiedostoihisi tai muihin palvelun tietoihin.</td></tr>
 </table>
 <p>Emme itse kerää sijaintia, yhteystietoja tai mainontaan liittyviä profiileja. Mainoksista ja niiden evästeistä kerrotaan <a href="#mainokset">kohdassa 5</a>. Sovellus tallentaa istunnon ja edistymisen laitteesi selaimen paikalliseen tallennustilaan (localStorage); ne poistuvat uloskirjautuessa.</p>
 
 <h2>3. Käsittelyn peruste</h2>
 <ul>
-<li><strong>Sopimus</strong> (GDPR 6.1 b): tilin ja edistymisen tallentaminen on palvelun käyttämisen edellytys.</li>
-<li><strong>Oikeutettu etu</strong> (6.1 f): tietoturva, kuten kirjautumisyritysten rajoittaminen.</li>
+<li><strong>Sopimus</strong> (GDPR 6.1 b): tilin ja edistymisen tallentaminen on palvelun käyttämisen edellytys. Tekoälytarkistus tehdään vain, kun itse pyydät sitä.</li>
+<li><strong>Oikeutettu etu</strong> (6.1 f): tietoturva, kuten kirjautumisyritysten rajoittaminen, sekä tekoälytarkistuksen väärinkäytön estäminen.</li>
 <li><strong>Suostumus</strong> (6.1 a): mainosten evästeet ja personoidut mainokset (ks. <a href="#mainokset">kohta 5</a>).</li>
 </ul>
 <p>Alle 15-vuotiaan käyttäjän tunnuksen luomiseen tarvitaan huoltajan lupa.</p>
@@ -85,6 +86,7 @@
 <li><strong>GitHub Pages</strong>: sivuston jakelu, myös kirjasintiedostot (emme käytä Google Fontsia).</li>
 <li><strong>Google ja Microsoft</strong>: vain jos valitset kirjautumisen niiden tilillä.</li>
 <li><strong>Google AdSense</strong>: mainosten näyttäminen (ks. <a href="#mainokset">kohta 5</a>). Google on mainostiedoista itsenäinen rekisterinpitäjä.</li>
+<li><strong>Anthropic</strong> (Anthropic Ireland, Limited): kirjoitustehtävien tekoälytarkistus, vain jos pyydät sitä. Tiedot käsitellään ja säilytetään myös EU:n ulkopuolella, muun muassa Yhdysvalloissa (ks. <a href="#tekoaly">kohta 11</a>).</li>
 <li><strong>PeerJS</strong>: vain verkkokaksintaistelussa yhteyden muodostamiseen kahden selaimen välille. Pelin tiedot kulkevat suoraan selainten välillä. Yhteyskirjasto ladataan omalta sivustoltamme. Yhteyden muodostamisessa avustava PeerJS-palvelin näkee IP-osoitteesi kaksintaistelun ajan.</li>
 </ul>
 <p>Osa palveluntarjoajista voi käsitellä tietoja EU:n ulkopuolella, jolloin siirto perustuu Euroopan komission vakiosopimuslausekkeisiin tai muuhun GDPR:n mukaiseen siirtoperusteeseen.</p>
@@ -101,7 +103,7 @@
 <p>Lisätietoja: <a href="https://policies.google.com/technologies/partner-sites?hl=fi">miten Google käyttää sitä käyttävien sivustojen tietoja</a>, <a href="https://policies.google.com/technologies/ads?hl=fi">Googlen mainonta ja evästeet</a> ja <a href="https://policies.google.com/privacy?hl=fi">Googlen tietosuojakäytäntö</a>. Personoidut mainokset voit kytkeä pois myös Googlen <a href="https://myadcenter.google.com/">Oma mainoskeskus</a> -sivulla.</p>
 
 <h2>6. Säilytysaika</h2>
-<p>Tilin tiedot säilytetään niin kauan kuin tili on olemassa. Voit pyytää tilisi poistamista milloin tahansa osoitteesta tuki@eduvia.fi. Kun tili poistetaan, sen tiedot poistetaan tietokannasta 30 päivän kuluessa. Epäonnistuneet kirjautumisyritykset poistetaan vuorokauden kuluessa.</p>
+<p>Tilin tiedot säilytetään niin kauan kuin tili on olemassa. Voit pyytää tilisi poistamista milloin tahansa osoitteesta tuki@eduvia.fi. Kun tili poistetaan, sen tiedot poistetaan tietokannasta 30 päivän kuluessa. Epäonnistuneet kirjautumisyritykset poistetaan vuorokauden kuluessa. Tekoälytarkistusten tiedot (tehtävä, aika, tila ja hinta) poistetaan 90 päivän kuluttua ja verkon tunniste noin vuorokauden kuluttua. Vastauksesi ja viimeisin arvio säilyvät edistymisessäsi niin kauan kuin tili on olemassa.</p>
 
 <h2>7. Oikeutesi</h2>
 <p>Sinulla on oikeus:</p>
@@ -123,6 +125,16 @@
 <h2 id="rekisterinpitajat">10. Rekisterinpitäjät</h2>
 <p>Eduviaa ylläpitävät yksityishenkilöinä <strong>Kimi Rautiainen</strong> ja <strong>Jere Tawast</strong>. He ovat <strong>yhteisrekisterinpitäjiä</strong> (GDPR 26 artikla). Eduvian takana ei ole yritystä.</p>
 <p>Yhteystiedot: <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a>. Osoite tavoittaa molemmat ylläpitäjät. Kumpi tahansa meistä voi vastaanottaa ja hoitaa pyyntösi, ja vastaamme tietosuojasta yhdessä. Voit käyttää oikeuksiasi kumpaa tahansa meistä kohtaan.</p>
+
+<h2 id="tekoaly">11. Kirjoitustehtävien tekoälytarkistus</h2>
+<p>YO-harjoittelun kirjoitustehtävissä voit pyytää arvion tekoälyltä, jos toiminto on käytössä tililläsi. Arvion tekee tekoälymalli, ei ihminen. Tarkistus on vapaaehtoinen, ja tehtäviä voi harjoitella myös ilman sitä.</p>
+<ul>
+<li><strong>Mitä lähetetään:</strong> tehtävä ja kirjoittamasi vastaus. Emme lähetä nimeäsi, nimimerkkiäsi, sähköpostiasi, tilisi tunnusta emmekä IP-osoitettasi. Älä kirjoita vastaukseen omia tai muiden henkilötietoja.</li>
+<li><strong>Kuka käsittelee:</strong> Anthropic, joka toimii henkilötietojen käsittelijänämme. Tekoälypalvelussa ei ole valittavissa pelkästään EU:ssa tapahtuvaa käsittelyä: tekstit säilytetään Yhdysvalloissa, ja ne voidaan käsitellä myös muissa maissa. Siirto perustuu Euroopan komission vakiosopimuslausekkeisiin, jotka ovat osa <a href="https://www.anthropic.com/legal/data-processing-addendum">Anthropicin tietojenkäsittelyehtoja</a>.</li>
+<li><strong>Kuinka kauan:</strong> Anthropic poistaa tekstit 30 päivän kuluessa. Jos sen järjestelmä epäilee käyttösääntöjen rikkomista, se voi säilyttää tekstin enintään kaksi vuotta ja siihen liittyvät turvallisuusluokitukset enintään seitsemän vuotta. Lain vaatimat tiedot voidaan säilyttää pidempään.</li>
+<li><strong>Tekoälyn kouluttaminen:</strong> vastauksiasi ei käytetä Anthropicin tekoälymallien kouluttamiseen.</li>
+<li><strong>Mitä arvio merkitsee:</strong> se on harjoittelua varten eikä vaikuta kouluarvosanoihin tai ylioppilastutkintoon. Tekoäly voi erehtyä. Jos arvio on mielestäsi väärä, kerro siitä arvion alla olevalla napilla, niin ihminen katsoo asian.</li>
+</ul>
 </div>
 </main>
 </body>
