@@ -440,6 +440,16 @@ input[type=text] { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 12px;
 .adm .utable tr.on > td { background: var(--accent-soft); border-bottom: 0; border-radius: 0 !important; }
 .detail .utable tr:not(:last-child) td { border-bottom: 1px solid var(--line); }
 .detail { display: grid; gap: 12px; justify-items: start; padding: 4px 0 6px; }
+.tlist, .who { list-style: none; margin: 0; padding: 0; }
+.tlist > li { display: grid; gap: 6px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.who li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; } .who .done { color: var(--good); font-weight: 600; }
+.tlist summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.msg { white-space: pre-line; }
+.tform { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 12px; align-items: end; } .tform h3 { grid-column: 1 / -1; }
+.tform label { display: grid; gap: 4px; font-size: 13px; min-width: 0; }
+.tform select, .tform input, #msg { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); color: inherit; font: inherit; }
+#msgForm { display: grid; gap: 8px; } #msg { resize: vertical; }
+textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 820px) { .snav.g { display: none; } .aside-foot > span { flex: 1 0 100%; } }
 @media (max-width: 560px) {
   .wrap { padding: 16px 12px 40px; }
@@ -456,7 +466,7 @@ input[type=text] { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 12px;
      (supabase/migrations/20261223200000_teacher_classes.sql), which check the teacher right themselves. -->
 <div id="app"><p class="empty">Ladataan…</p></div>
 <script src="../shared/supabase-config.js?v=04c16d8ae0"></script>
-<script src="../shared/auth.js?v=b485f369b5"></script>
+<script src="../shared/auth.js?v=7d73eae951"></script>
 <!-- the question banks that define courses and chapters, for their names; course-gen, -hard and -more only add questions -->
 <script src="../shared/data.js?v=072017c51d"></script>
 <script src="../shared/course-ena-base.js?v=4d5c180abb"></script>
@@ -495,7 +505,7 @@ const toast = msg => { const t = document.createElement('div'); t.className = 't
 const LOGO = document.querySelector('link[rel=icon]').href;
 
 /* me: undefined = not loaded, null = not a teacher. cls: the open group's data, always of the group ui.sel */
-const START = { me: undefined, classes: [], sel: null, cls: null, who: null, subj: '', all: false, sort: { k: 'name', dir: 1 }, newName: '', rename: null, busy: false, saving: false, off: false, error: '' };
+const START = { me: undefined, classes: [], sel: null, cls: null, who: null, subj: '', all: false, sort: { k: 'name', dir: 1 }, newName: '', rename: null, task: null, msg: '', busy: false, saving: false, off: false, error: '' };
 const ui = { ...START };
 let seq = 0, focusId = '';
 
@@ -532,7 +542,7 @@ const load = async () => {
   ui.busy = false; render();
 };
 const open = id => {
-  Object.assign(ui, { sel: id, cls: null, who: null, subj: '', all: false, rename: null });
+  Object.assign(ui, { sel: id, cls: null, who: null, subj: '', all: false, rename: null, task: null, msg: '' });
   if (document.activeElement) document.activeElement.blur();
   focusId = 'title'; scrollTo(0, 0);
 };
@@ -567,6 +577,30 @@ const weakView = members => {
       : `<p class="muted">Luvut näkyvät tässä, kun yhdessä luvussa on vähintään ${MIN} vastattua kysymystä.</p>`}</section>`;
 };
 
+/* ---------- assignments and messages (2026-12-24, 20261224100000_class_tasks_messages.sql) ---------- */
+const inviteLink = code => 'https://eduvia.fi/main/?ryhma=' + code;
+const taskForm = () => ui.task = ui.task || { s: '', ch: '', n: '10', due: today(new Date(Date.now() + 7 * 864e5)) };
+const opts = (list, on) => list.map(([v, t]) => `<option value="${esc(v)}" ${v === on ? 'selected' : ''}>${esc(t)}</option>`).join('');
+const tasksView = c => {
+  const T = taskForm(), S = OP.DATA.subjects.find(s => s.id === T.s), M = c.members;
+  return `<section class="group" id="tasks"><h2>Tehtävät</h2>
+    ${c.tasks.length ? `<ul class="tlist">${c.tasks.map(t => { const ch = chapter(t.chapter), n = m => Math.min(t.target, t.done[m.mid] || 0), ready = M.filter(m => n(m) >= t.target);
+      return `<li><div class="head"><b>${ch ? esc(ch.code + ' ' + ch.name) : 'Poistunut luku'}</b><button class="btn bad" id="t-${esc(t.id)}" data-act="taskDelete" data-id="${esc(t.id)}" aria-label="Poista tehtävä ${ch ? esc(ch.name) : ''}" ${dis()}>Poista</button></div>
+        <p class="muted sm">${num(t.target)} kysymystä · viimeistään ${esc(day(t.due))}${t.due < today() ? ' (määräpäivä on mennyt)' : ''} · valmiina <b>${ready.length}/${M.length}</b></p>
+        ${M.length ? `<details><summary>Näytä opiskelijat</summary><ul class="who">${M.slice().sort((a, b) => n(a) - n(b) || who(a).localeCompare(who(b), 'fi')).map(m => `<li><span>${esc(who(m))}</span><span class="${n(m) >= t.target ? 'done' : 'muted'}">${n(m) >= t.target ? 'valmis' : `${n(m)}/${t.target}`}</span></li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Ei vielä tehtäviä.</p>'}
+    <form id="taskForm" class="tform"><h3>Anna tehtävä</h3>
+      <label>Aine<select id="taskS" required><option value="">Valitse aine</option>${opts(OP.DATA.subjects.map(s => [s.id, s.name]), T.s)}</select></label>
+      <label>Luku<select id="taskCh" required ${S ? '' : 'disabled'}><option value="">Valitse luku</option>${S ? S.courses.map((k, i) => `<optgroup label="${esc(k.code + ' ' + k.name)}">${opts(k.chapters.map((h, j) => [`${S.id}.${i}.${j}`, h.name]), T.ch)}</optgroup>`).join('') : ''}</select></label>
+      <label>Kysymyksiä<select id="taskN">${opts(['5', '10', '20', '30'].map(v => [v, v]), T.n)}</select></label>
+      <label>Viimeistään<input type="date" id="taskDue" required min="${today()}" value="${esc(T.due)}"></label>
+      <button class="btn primary" id="taskAdd" ${dis()}>Anna tehtävä</button></form>
+    <p class="muted sm">Mukaan lasketaan luvun eri kysymykset, joihin opiskelija vastaa tehtävän antamisen jälkeen, myös määräpäivän jälkeen annetut vastaukset.</p></section>`;
+};
+const messagesView = c => `<section class="group" id="messages"><h2>Viestit ryhmälle</h2>
+  <form id="msgForm"><label class="f" for="msg">Uusi viesti</label><textarea id="msg" maxlength="600" rows="3" required>${esc(ui.msg)}</textarea>
+    <div class="row fw"><button class="btn primary" id="msgSend" ${dis()}>Lähetä kaikille</button><span class="muted sm">Näkyy koko ryhmälle, myös myöhemmin liittyville. Opiskelijat eivät voi vastata.</span></div></form>
+  ${c.messages.length ? `<ul class="tlist">${c.messages.map(m => `<li><div class="head"><span class="muted sm">${esc(new Date(m.at).toLocaleString('fi-FI', { dateStyle: 'short', timeStyle: 'short' }))}</span><button class="btn bad" id="g-${esc(m.id)}" data-act="msgDelete" data-id="${esc(m.id)}" aria-label="Poista viesti" ${dis()}>Poista</button></div><p class="msg">${esc(m.body)}</p></li>`).join('')}</ul>` : ''}</section>`;
+
 const COLS = [['name', 'Opiskelija'], ['last', 'Viimeksi'], ['week', 'Tällä viikolla'], ['month', '30 pv'], ['share', 'Oikein']];
 const SORT = { last: m => m.last || '', week: m => m.week, month: m => m.month, share: m => m.answered ? m.correct / m.answered : -1 };
 const sorted = members => {
@@ -594,8 +628,8 @@ const classView = () => {
   const M = c.members, answered = sum(M, 'answered');
   return `${head}
   <section class="group"><h2>Liittymiskoodi</h2>
-    <div class="row fw"><span class="bigcode">${esc(c.code)}</span><button class="btn primary" id="copy" data-act="copy">Kopioi koodi</button></div>
-    <p>Opiskelija kirjoittaa koodin Eduviassa kohtaan Profiili → Ryhmät.</p></section>
+    <div class="row fw"><span class="bigcode">${esc(c.code)}</span><button class="btn primary" id="copy" data-act="copy">Kopioi koodi</button><button class="btn" id="copyLink" data-act="copyLink">Kopioi liittymislinkki</button></div>
+    <p>Opiskelija avaa linkin tai kirjoittaa koodin Eduviassa kohtaan Profiili → Ryhmät. Hän näkee ennen liittymistä, mitä tietoja näet.</p></section>
   ${M.length ? `<div class="bw-stats" id="stats">
       <div><b>${num(M.length)}</b><span>${M.length === 1 ? 'opiskelija' : 'opiskelijaa'}</span></div>
       <div><b>${num(M.filter(m => m.week > 0).length)}</b><span>aktiivisia tällä viikolla</span></div>
@@ -604,6 +638,7 @@ const classView = () => {
     <p class="muted sm">Luvut kuvaavat harjoittelua Eduviassa. Ne eivät ole arvosana, ja opiskelija voi vaikuttaa niihin.</p>
     ${weakView(M)}${studentsView(M)}`
     : '<div class="empty">Ryhmässä ei ole vielä opiskelijoita. Jaa liittymiskoodi heille, niin he ilmestyvät tähän.</div>'}
+  ${c.tasks ? tasksView(c) + messagesView(c) : ''}
   <section class="group"><h2>Ryhmän asetukset</h2>
     <form id="renameForm"><label class="f" for="rename">Ryhmän nimi</label><div class="row fw"><input type="text" id="rename" maxlength="40" required autocomplete="off" value="${esc(ui.rename == null ? c.name : ui.rename)}"><button class="btn" id="renameBtn" ${dis()}>Tallenna nimi</button></div></form>
     <div class="row fw"><button class="btn" id="newCode" data-act="newCode" ${dis()}>Vaihda koodi</button><button class="btn bad" id="delete" data-act="delete" ${dis()}>Poista ryhmä</button></div></section>`;
@@ -659,7 +694,13 @@ const ACTS = {
     try { await navigator.clipboard.writeText(ui.cls.code); toast('Koodi kopioitu'); }
     catch (e) { toast('Kopiointi ei onnistunut. Valitse koodi ja kopioi se itse.'); }
   },
-  newCode: () => { if (confirm('Vaihdetaanko koodi? Vanha koodi lakkaa toimimasta. Ryhmässä jo olevat opiskelijat pysyvät ryhmässä.'))
+  copyLink: async () => {
+    try { await navigator.clipboard.writeText(inviteLink(ui.cls.code)); toast('Linkki kopioitu'); }
+    catch (e) { prompt('Kopioi linkki tästä:', inviteLink(ui.cls.code)); }
+  },
+  taskDelete: id => { if (confirm('Poistetaanko tehtävä? Se katoaa myös opiskelijoilta. Heidän edistymisensä säilyy.')) change('teacher_task_delete', { id_: id }, () => toast('Tehtävä poistettu')); },
+  msgDelete: id => { if (confirm('Poistetaanko viesti? Se katoaa myös opiskelijoilta.')) change('teacher_message_delete', { id_: id }, () => toast('Viesti poistettu')); },
+  newCode: () => { if (confirm('Vaihdetaanko koodi? Vanha koodi ja liittymislinkki lakkaavat toimimasta. Ryhmässä jo olevat opiskelijat pysyvät ryhmässä.'))
     change('teacher_class_new_code', { class_id_: ui.sel }, r => { ui.cls.code = r.code; toast('Koodi vaihdettu'); }); },
   delete: () => { if (confirm(`Poistetaanko ryhmä ${ui.cls.name}? Opiskelijat poistuvat ryhmästä, mutta heidän edistymisensä säilyy. Ryhmää ei voi palauttaa.`))
     change('teacher_class_delete', { class_id_: ui.sel }, () => { open(null); toast('Ryhmä poistettu'); }); },
@@ -676,16 +717,23 @@ const ACTS = {
 app.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   const d = t.dataset;
-  if (d.act) ACTS[d.act]();
+  if (d.act) ACTS[d.act](Number(d.id));
   else if (d.cls) { open(d.cls); load(); }
   else if (d.mid) { ui.who = ui.who === +d.mid ? null : +d.mid; render(); }
   else if (d.sort) { ui.sort = { k: d.sort, dir: ui.sort.k === d.sort ? -ui.sort.dir : d.sort === 'name' ? 1 : -1 }; render(); }
 });
 app.addEventListener('submit', e => {
   if (e.target.id === 'createForm') { e.preventDefault(); change('teacher_class_create', { name_: ui.newName.trim() }, r => { ui.newName = ''; open(r.id); }); }
+  if (e.target.id === 'taskForm') { e.preventDefault(); const T = ui.task;
+    change('teacher_task_create', { class_id_: ui.sel, chapter_: T.ch, target_: Number(T.n), due_: T.due }, () => { ui.task = { ...T, ch: '' }; toast('Tehtävä annettu'); }); }
+  if (e.target.id === 'msgForm') { e.preventDefault(); change('teacher_message_send', { class_id_: ui.sel, body_: ui.msg }, () => { ui.msg = ''; toast('Viesti lähetetty'); }); }
   if (e.target.id === 'renameForm') { e.preventDefault(); change('teacher_class_rename', { class_id_: ui.sel, name_: document.getElementById('rename').value.trim() }, () => { ui.rename = null; toast('Nimi tallennettu'); }); }
 });
-app.addEventListener('input', e => { if (e.target.id === 'newName' || e.target.id === 'rename') ui[e.target.id] = e.target.value; });
+app.addEventListener('input', e => { if (['newName', 'rename', 'msg'].includes(e.target.id)) ui[e.target.id] = e.target.value; });
+app.addEventListener('change', e => {
+  const k = { taskS: 's', taskCh: 'ch', taskN: 'n', taskDue: 'due' }[e.target.id];
+  if (k) { ui.task[k] = e.target.value; if (k === 's') { ui.task.ch = ''; render(); } }
+});
 app.addEventListener('change', e => { if (e.target.id === 'subj') { ui.subj = e.target.value; render(); } });
 
 /* back from Google / Microsoft sign-in or a password reset link (shared/auth.js) */

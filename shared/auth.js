@@ -25,9 +25,11 @@ const profKey = id => 'eduvia.profile.' + id;
 const account = () => {
   if (!session) return null;
   const p = ls.get(profKey(session.id)) || {};
-  const proUntil = p.pro_until || null;
+  /* Pro = own days (profiles.pro_until) or a school licence, whichever ends later. The licence ends at midnight: 1 ms earlier shows the right day */
+  const lic = p.license && p.license.until ? new Date(Date.parse(p.license.until) - 1).toISOString() : null;
+  const proUntil = lic && !(Date.parse(p.pro_until) > Date.parse(lic)) ? lic : p.pro_until || null;
   return { id: session.id, email: session.email || '', name: p.display_name || '', admin: !!p.admin, beta: !!p.beta,
-    proUntil, pro: !!proUntil && Date.parse(proUntil) > Date.now(),
+    proUntil, pro: !!proUntil && Date.parse(proUntil) > Date.now(), license: p.license, /* { school, last_day, until }, null = none, false = migration not run */
     nickname: p.nickname || '', nickChanges: p.nick_changes || 0, nickAt: p.nick_changed_at || null, nickChosen: p.nick_chosen !== false };
 };
 OP.ACCOUNT = account();
@@ -123,12 +125,13 @@ const signOut = async (force) => {
    (state_v). The progress itself (up to a few hundred kB) is loaded by sync() only when it changed. */
 const loadProfile = async () => {
   const id = session.id;
-  const [rows, adm, beta] = await Promise.all([
+  const [rows, adm, beta, license] = await Promise.all([
     rest('profiles?select=display_name,pro_until,nickname,nick_changes,nick_changed_at,nick_chosen,state_at,state_v:state->v&id=eq.' + id),
     rest('admins?select=user_id&user_id=eq.' + id),
-    rest('beta_testers?select=user_id&user_id=eq.' + id).catch(() => [])]);
+    rest('beta_testers?select=user_id&user_id=eq.' + id).catch(() => []),
+    rpc('my_license').catch(e => e.status === 404 ? false : (ls.get(profKey(id)) || {}).license || false)]); /* no answer: keep the last known one */
   const p = (rows && rows[0]) || {};
-  ls.set(profKey(id), { display_name: p.display_name || '', pro_until: p.pro_until || null, admin: Array.isArray(adm) && adm.length > 0, beta: Array.isArray(beta) && beta.length > 0,
+  ls.set(profKey(id), { display_name: p.display_name || '', pro_until: p.pro_until || null, license, admin: Array.isArray(adm) && adm.length > 0, beta: Array.isArray(beta) && beta.length > 0,
     nickname: p.nickname || '', nick_changes: p.nick_changes || 0, nick_changed_at: p.nick_changed_at || null, nick_chosen: p.nick_chosen !== false });
   OP.ACCOUNT = account();
   return p;
@@ -317,6 +320,19 @@ const JOIN_KEY = 'eduvia.join';
   if (code.length === 5) ls.set(JOIN_KEY, { code, at: Date.now() });
   u.searchParams.delete('join'); history.replaceState(null, '', u.href);
 })();
+/* a teacher's group link eduvia.fi/main/?ryhma=CODE (2026-12-24): kept for a day, so it survives creating an account and
+   confirming the e-mail. It only opens the join sheet; nobody joins without seeing what the teacher sees. A guest gets the
+   sign-in screen for 30 minutes after opening the link */
+const CLASS_KEY = 'eduvia.class';
+(() => {
+  const u = new URL(location.href), c = u.searchParams.get('ryhma');
+  if (c == null) return;
+  const code = c.toUpperCase().replace(/[\s-]/g, '');
+  if (/^[A-HJKMNP-Z2-9]{8}$/.test(code)) ls.set(CLASS_KEY, { code, at: Date.now() });
+  u.searchParams.delete('ryhma'); history.replaceState(null, '', u.href);
+})();
+const pendingClass = (ms = 864e5) => { const r = ls.get(CLASS_KEY); return r && Date.now() - r.at < ms ? r.code : ''; };
+const takeClass = () => { const c = pendingClass(); ls.set(CLASS_KEY, null); return c; };
 const pendingJoin = () => { const r = ls.get(JOIN_KEY); return r && Date.now() - r.at < 30 * 60e3 ? r.code : ''; };
 const takeJoin = () => { const c = pendingJoin(); ls.set(JOIN_KEY, null); return c; };
 const storedRef = () => { const r = ls.get(REF_KEY); return r && Date.now() - r.at < 7 * 864e5 ? r.code : ''; };
@@ -430,7 +446,7 @@ const loginScreen = (root, opts = {}) => {
   const privacyFoot = '<p class="auth-foot auth-legal"><a href="../tietosuoja/" target="_blank" rel="noopener">Tietosuojaseloste</a> · <a href="../kayttoehdot/" target="_blank" rel="noopener">Käyttöehdot</a></p>';
   const loginView = () => `<form class="auth-card" id="authForm" novalidate>${brand}
       <h1>Kirjaudu sisään</h1>
-      <p class="auth-lead">${esc(opts.lead || (pendingJoin() ? `Kirjaudu sisään, niin pääset suoraan kaverisi kaksintaisteluun (koodi ${pendingJoin()}).` : 'Kirjaudu Eduvia-tunnuksellasi. Edistymisesi tallentuu tilillesi.'))}</p>
+      <p class="auth-lead">${esc(opts.lead || (pendingJoin() ? `Kirjaudu sisään, niin pääset suoraan kaverisi kaksintaisteluun (koodi ${pendingJoin()}).` : pendingClass() ? 'Kirjaudu sisään tai luo tunnus, niin voit liittyä opettajasi ryhmään.' : 'Kirjaudu Eduvia-tunnuksellasi. Edistymisesi tallentuu tilillesi.'))}</p>
       ${err ? `<div class="auth-err" role="alert">${esc(err)}</div>` : ''}
       ${providerButtons()}
       <label class="auth-f">Sähköposti tai nimimerkki<input type="text" name="login" autocomplete="username" autocapitalize="off" spellcheck="false" required value="${esc(v.login)}"></label>
@@ -641,10 +657,10 @@ const gate = (o = {}) => {
     if (pr && pr.nick_chosen === false) { loginScreen(root, { pick: true }); return false; }
     return true;
   }
-  if (o.guest && !pendingJoin() && !/[?&](ref|join|login)=/.test(location.search)) { OP.GUEST = true; return true; }
+  if (o.guest && !pendingJoin() && !pendingClass(30 * 60e3) && !/[?&](ref|join|login)=/.test(location.search)) { OP.GUEST = true; return true; }
   loginScreen(root);
   return false;
 };
 
-OP.auth = { get session() { return session; }, token, rest, rpc, essayCheck, signIn, signOut, loadProfile, sync, gate, loginScreen, push, sendFeedback, sendReport, GRANT_TXT, nickInfo, setNickname, chooseNickname, redeem, redeemPending, myReferrals, storedRef, pendingJoin, takeJoin, NICK_PRICE, completeOAuth };
+OP.auth = { get session() { return session; }, token, rest, rpc, essayCheck, signIn, signOut, loadProfile, sync, gate, loginScreen, push, sendFeedback, sendReport, GRANT_TXT, nickInfo, setNickname, chooseNickname, redeem, redeemPending, myReferrals, storedRef, pendingJoin, takeJoin, takeClass, NICK_PRICE, completeOAuth };
 })();

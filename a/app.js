@@ -184,6 +184,10 @@ const wkNoteBtns = n => `<button class="btn sm" data-go="weekly">${ic('target', 
 /* the home page tells only that a new challenge started; the ended week (result, prize) is in Ilmoitukset (2026-12-11) */
 const wkHomeNotes = () => wkNotes().filter(n => n.start).map(n => { const t = wkNoteText(n);
   return `<section class="wk-note ${n.start ? 'start' : 'end'}" role="status"><span class="wk-note-ic">${ic(n.start ? 'target' : 'trophy', 20)}</span><div class="grow"><b>${t.title}</b><p class="muted sm">${t.body}</p></div><div class="row wk-note-b">${wkNoteBtns(n)}</div></section>`; }).join('');
+/* teacher's messages (2026-12-24): one item per group, OK marks them seen on the server; they stay readable in Profiili → Ryhmät */
+const clsList = () => (ui.cls && ui.cls.classes) || [];
+const clsUnseen = c => (c.messages || []).filter(m => m.id > c.seen);
+const clsNews = () => clsList().filter(c => clsUnseen(c).length);
 /* the inbox: messages from the admin page (closed with OK) and prizes waiting to be claimed */
 const inboxItems = () => {
   const day = d => new Date(d).toLocaleDateString('fi-FI');
@@ -191,16 +195,18 @@ const inboxItems = () => {
     btn: `<button class="btn sm primary" data-act="newsSeen" data-id="${n.id}">${ic('check', 14)}OK</button>` }));
   const notes = (OP.NOTICES || []).map(n => ({ ic: n.kind === 'rename' ? 'user' : 'bell', title: n.kind === 'rename' ? 'Nimimerkkisi vaihdettiin' : 'Ilmoitus ylläpidolta', body: `<p class="ib-txt">${esc(n.body)}</p>`, when: day(n.created_at),
     btn: `<button class="btn sm primary" data-act="noticeSeen" data-id="${n.id}">${ic('check', 14)}OK</button>` }));
+  const cls = clsNews().map(c => { const m = clsUnseen(c); return { ic: 'users', title: `Viesti opettajalta: ${esc(c.name)}`, body: m.map(x => `<p class="ib-txt">${esc(x.body)}</p>`).join(''), when: day(m[0].at),
+    btn: `<button class="btn sm primary" data-act="clsSeen" data-id="${esc(c.id)}">${ic('check', 14)}OK</button>` }; });
   const weeks = weekPending().map(w => ({ ic: 'trophy', cls: 'prize', title: `${w.emoji || ''} ${esc(w.name)}: palkinto odottaa`,
     body: `<p class="muted sm">${esc(w.result || '')}${w.coins ? ` · ${coinIc(12)} ${fmt(w.coins)} kolikkoa` : ''}</p>${w.title ? titleChip({ text: w.title, kind: 'weekly', color: OP.WEEKLY_TIER[w.tier] }, 'sm') : ''}`,
     btn: `<button class="btn sm primary" data-act="claimWeek" data-id="${w.id}" ${ui.claimingWeek ? 'disabled' : ''}>${ic('gift', 14)}Lunasta</button>` }));
   const streak = streakClaimable().map(r => ({ ic: 'flame', cls: 'prize', title: `${r.d} päivän putkipalkinto odottaa`, body: `<p class="muted sm">${coinIc(12)} ${fmt(r.coins)} kolikkoa${r.item ? ' ja ' + esc(r.item.name) : ''}</p>`,
     btn: `<button class="btn sm primary" data-act="claimStreak" data-d="${r.d}">${ic('gift', 14)}Lunasta</button>` }));
   const wk = wkNotes().map(n => { const t = wkNoteText(n); return { ic: n.start ? 'target' : 'trophy', title: t.title, body: `<p class="ib-txt">${t.body}</p>`, btn: `<div class="row ib-btns">${wkNoteBtns(n)}</div>` }; });
-  return notes.concat(wk, news, weeks, streak);
+  return notes.concat(cls, wk, news, weeks, streak);
 };
 /* counted in the badges: messages and weekly prizes (streak rewards have their own reminder in the side card) */
-const inboxNew = () => (OP.NOTICES || []).length + OP.unseenNews().length + weekPending().length + wkNotes().length;
+const inboxNew = () => (OP.NOTICES || []).length + OP.unseenNews().length + weekPending().length + wkNotes().length + clsNews().length;
 const inboxBadge = () => { const n = inboxNew(); return n ? `<i class="ib-badge" aria-label="${n} uutta ilmoitusta">${n > 9 ? '9+' : n}</i>` : ''; };
 function inboxPage() {
   const items = inboxItems();
@@ -1349,10 +1355,10 @@ const restToday = () => OP.restReason(OP.today(), S());
 
 /* ---------------- views ---------------- */
 function home() {
-  if (HOME_V) return wkHomeNotes() + homeVariant(HOME_V);
+  if (HOME_V) return wkHomeNotes() + tasksCard() + homeVariant(HOME_V);
   const s = S(), L = lv(), last = s.history.find(h => OP.chapter(h.key)), lastCh = last && OP.chapter(last.key);
   const recent = [...new Map(s.history.map(h => [h.key, h])).values()].filter(h => OP.chapter(h.key)).slice(0, 3);
-  return `${wkHomeNotes()}
+  return `${wkHomeNotes()}${tasksCard()}
   <section class="hello ${lastCh ? '' : 'no-resume'}">
     <div class="hi-txt"><p class="eyebrow">${new Date().toLocaleDateString('fi-FI', { weekday: 'long', day: 'numeric', month: 'numeric' })} · ${OP.greeting()}</p>
       <h1>${esc(helloText()[0])}</h1>
@@ -2004,13 +2010,30 @@ function nickCard() {
 }
 /* teacher groups (2026-12-23, 20261223200000_teacher_classes.sql): ui.cls = my_classes(), { off } = migration not run,
    { error } = could not load; ui.clsAsk = { code, name, teacher, school, member, label, sending } = the open join sheet */
-const loadClasses = () => OP.auth.rpc('my_classes').catch(e => e.status === 404 ? { off: true } : { error: true }).then(r => { ui.cls = r; if (app.view === 'profile') app.refresh(); });
+const loadClasses = () => OP.auth.rpc('my_classes').catch(e => e.status === 404 ? { off: true } : { error: true, view: app.view }).then(r => {
+  if (r.error && ui.cls && ui.cls.classes) return; /* a failed update keeps what was already loaded */
+  const same = JSON.stringify(r) === JSON.stringify(ui.cls); ui.cls = r; if (!same && !inPlay()) app.refresh(); });
+/* a task from the teacher: different questions of the chapter whose latest answer is newer than the task. The server counts
+   the same way for the teacher (class_task_done), in whole minutes, so change both together */
+const minutes = (t, f) => f((t - Date.UTC(2025, 0, 1)) / 60000);
+const classDone = t => { const from = minutes(Date.parse(t.at), Math.floor), qs = qSeen(); return Math.min(t.target, Object.keys(qs).filter(id => id.startsWith(t.chapter + '.') && minutes(+qs[id].t || 0, Math.round) >= from).length); };
+/* unfinished ones stay for two weeks after the due date, finished ones until it */
+const classTasks = () => { const old = OP.dayKey(new Date(Date.now() - 14 * 864e5));
+  return clsList().flatMap(c => (c.tasks || []).map(t => ({ ...t, group: c.name, ch: OP.chapter(t.chapter), done: classDone(t) }))).filter(t => t.ch && t.due >= (t.done >= t.target ? OP.today() : old)).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id - b.id)); };
+function tasksCard() {
+  const T = store.account ? classTasks() : []; if (!T.length) return '';
+  return `<section class="card cls-tasks" id="sec-tasks"><h2>${ic('cap', 20)} Tehtävät opettajalta</h2>${T.map(t => { const ok = t.done >= t.target, late = !ok && t.due < OP.today();
+    return `<div class="ch-row">${code(t.ch.subject)}<div class="grow"><b>${esc(t.ch.name)}</b><span class="muted sm">${esc(t.ch.course.code)} · ${esc(t.group)} · ${late ? 'määräpäivä oli' : 'viimeistään'} ${new Date(t.due + 'T12:00').toLocaleDateString('fi-FI')} · ${t.done}/${t.target} kysymystä</span></div>
+      ${ok ? `<span class="pill good">Valmis</span>` : `<button class="btn sm primary" data-act="taskStart" data-ch="${esc(t.chapter)}" data-n="${t.target - t.done}">${ic('play', 14)}Harjoittele</button>`}</div>`; }).join('')}</section>`;
+}
 /* the answer, or null after telling the user what went wrong */
 const clsCall = async (fn, args) => {
   const r = await OP.auth.rpc(fn, args).catch(() => null);
   if (r && r.ok) return r;
   OP.toast(esc((r && r.error) || 'Palvelimeen ei saatu yhteyttä. Yritä hetken päästä uudelleen.'), 'bad'); return null;
 };
+/* Pro may have changed: also the daily limit of the AI check is asked again */
+const licReload = () => OP.auth.loadProfile().catch(() => {}).then(() => { ui.esStat = undefined; app.refresh(); });
 const clsWho = c => [c.teacher, (OP.school(c.school) || {}).name].filter(Boolean).map(esc).join(' · ');
 function classCard() {
   const r = ui.cls; if (!r || r.off) return '';
@@ -2018,6 +2041,7 @@ function classCard() {
   return `<section class="card ref-card" id="sec-cls"><h2>${ic('users', 20)} Ryhmät</h2>
     ${r.classes.length ? `<div>${r.classes.map(c => `<div class="wt-row"><b>${esc(c.name)}</b><span class="muted sm">${clsWho(c)}</span>
       <span class="muted xs">${c.label ? `Nimesi opettajalle: ${esc(c.label)}` : 'Opettaja näkee sinut nimimerkilläsi.'}</span>
+      ${(c.messages || []).length ? `<details><summary class="sm">Opettajan viestit (${c.messages.length})</summary>${c.messages.map(m => `<p class="ib-txt sm"><span class="muted xs">${new Date(m.at).toLocaleDateString('fi-FI')}</span> ${esc(m.body)}</p>`).join('')}</details>` : ''}
       <div><button class="btn sm" data-act="clsLeave" data-id="${esc(c.id)}" aria-label="Poistu ryhmästä ${esc(c.name)}">Poistu ryhmästä</button></div></div>`).join('')}</div>` : ''}
     <div class="ref-redeem"><label class="muted sm" for="cls-code">Saitko opettajaltasi ryhmäkoodin? Näet ennen liittymistä, mitä opettaja näkee.</label>
       <div class="ref-link"><input class="input" id="cls-code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOODI" value="${esc(ui.clsCode || '')}"><button class="btn" data-act="clsPreview" ${ui.clsBusy ? 'disabled' : ''}>Jatka</button></div></div></section>`;
@@ -2031,7 +2055,7 @@ function classSheet() {
     <p class="muted xs" id="cls-lh">Auttaa opettajaa tunnistamaan sinut. Näkyy opettajalle, ei muille käyttäjille.</p>
     <h3 class="ch-sub">Opettaja näkee</h3>
     <ul class="en-free">${['Nimimerkkisi, yllä antamasi nimen ja liittymispäiväsi', 'Päivän, jona viimeksi harjoittelit', 'Vastaustesi määrän tällä viikolla, 30 viime päivältä ja yhteensä', 'Oikeiden vastausten osuuden',
-      'Luvuittain, moneenko kysymykseen olet vastannut ja moniko niistä meni viimeksi oikein'].map(t => `<li>${ic('check', 15)}${t}</li>`).join('')}</ul>
+      'Luvuittain, moneenko kysymykseen olet vastannut ja moniko niistä meni viimeksi oikein', 'Montako kysymystä olet tehnyt hänen antamistaan tehtävistä'].map(t => `<li>${ic('check', 15)}${t}</li>`).join('')}</ul>
     <p class="sm"><b>Tiedot sisältävät myös harjoittelun ennen ryhmään liittymistä.</b></p>
     <p class="sm">Opettaja ei näe sähköpostiasi, kirjoittamiasi vastauksia, kavereitasi eikä kolikoitasi.</p>
     <p class="muted sm">Liittyminen on vapaaehtoista. Voit poistua ryhmästä milloin tahansa profiilistasi, eikä opettaja sen jälkeen näe tietojasi.</p>
@@ -2424,6 +2448,17 @@ function refCard() {
       <li>Ylläpito voi perua palkkion, jos kutsuja on tehty esimerkiksi keksityillä tunnuksilla.</li></ul></details>
   </section>`;
 }
+/* school licence (2026-12-23, 20261223220000_school_licenses.sql): the school's code gives Pro until the licence's last day */
+function licenseCard() {
+  const L = ACC() && ACC().license; if (!ACC() || L === false || L === undefined) return '';
+  const on = L && L.until, name = L ? esc((OP.school(L.school) || {}).name || L.school) : '', day = L ? new Date(L.last_day + 'T12:00').toLocaleDateString('fi-FI') : '';
+  return `<section class="card ref-card" id="sec-lic"><h2>${ic('cap', 20)} Koululisenssi</h2>
+    ${on ? `<p class="ref-until">${ic('crown', 16)}<span><b>${name}</b> tarjoaa sinulle Eduvia Pron <b>${day}</b> asti.</span></p>
+    <div><button class="btn sm" data-act="licLeave">Poistu koululisenssistä</button></div>`
+    : `${L ? `<p class="muted sm">Koululisenssisi (${name}) päättyi ${day}. Pyydä koulultasi uusi koodi.</p>` : ''}
+    <div class="ref-redeem"><label class="muted sm" for="lic-code">Tarjoaako koulusi Eduvia Pron? Kirjoita koulultasi saamasi koodi, niin saat Pron ilmaiseksi. Koulu ei näe, käytätkö lisenssiä.</label>
+      <div class="ref-link"><input class="input" id="lic-code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOODI"><button class="btn" data-act="licJoin">Ota käyttöön</button></div></div>`}</section>`;
+}
 /* beta testers' info page (2026-12-09): how to report, linked under the feedback button */
 function betaPage() {
   const step = (n, title, body) => `<li class="bi-step"><span class="bi-n">${n}</span><span class="grow"><b>${title}</b><span class="muted">${body}</span></span></li>`;
@@ -2463,11 +2498,13 @@ function proPage() {
   ${on ? `<section class="pro-on">${ic('crown', 28)}<div class="grow"><b>Eduvia Pro on käytössä${store.account ? '' : ' (demo)'}</b><span class="muted sm">Kiitos tuesta! Mainokset on piilotettu.</span></div>${store.account ? '' : '<button class="btn" data-act="premium">Peru tilaus (demo)</button>'}</section>` : ''}
   <div class="grid-2">
     <div class="stack">
+      ${on ? licenseCard() : ''}
       ${store.account && !PRO_SALES ? refCard() : on ? '' : `<div class="pro-plans">
         ${[['month', 'Kuukausi', '3,99 €', '/ kk', 'Peru milloin vain'], ['year', 'Lukuvuosi', '29,90 €', '/ 12 kk', 'Säästä 38 % · 2,49 € / kk']].map(([k, n, p, per, sub]) => `<button class="pro-plan ${plan === k ? 'on' : ''}" data-act="proPlan" data-k="${k}" aria-pressed="${plan === k}">${k === 'year' ? '<span class="pill good sm">Suosituin</span>' : ''}<b>${n}</b><span class="pp-price">${p}<span class="muted sm"> ${per}</span></span><span class="muted sm">${sub}</span></button>`).join('')}
       </div>
       ${store.account ? `<button class="btn primary block lg pro-cta" disabled>${ic('crown', 18)}Pro-tilaus avautuu pian</button><p class="muted xs">Toistaiseksi Pro annetaan ylläpidon kautta. Mitään ei veloiteta.</p>` : `<button class="btn primary block lg pro-cta" data-act="premium">${ic('crown', 18)}Tilaa Pro · ${plan === 'year' ? '29,90 € / vuosi' : '3,99 € / kk'} (demo, ei veloitusta)</button>`}
       <p class="muted xs">Alle 18-vuotiaan tilaukseen tarvitaan huoltajan hyväksyntä. Tilauksen voi perua milloin tahansa.</p>`}
+      ${on ? '' : licenseCard()}
       ${perks}
       <section class="card flush"><table class="table pro-table"><thead><tr><th></th><th>Ilmainen</th><th class="pro-col">${ic('crown', 14)} Pro</th></tr></thead>
         <tbody>${rows.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td class="muted">${b}</td><td class="pro-col"><b>${c}</b></td></tr>`).join('')}</tbody></table></section>
@@ -2939,6 +2976,18 @@ const actions = {
     OP.auth.redeem(code).then(r => { OP.toast(`${ic('gift', 16)} Kutsukoodi käytetty${r.inviter ? `: kutsujana ${esc(r.inviter)}` : ''}. ${r.status === 'pending' ? 'Tee ensimmäinen visa, niin saat 7 pv Prota.' : 'Sait 7 pv Prota!'}`, 'good'); loadRefs(true); if (r.status !== 'pending') OP.auth.loadProfile().then(() => app.refresh()); })
       .catch(x => OP.toast(esc(x.message), 'bad'));
   },
+  async licJoin(d, el) {
+    const code = document.getElementById('lic-code').value.toUpperCase().replace(/[\s-]/g, '');
+    if (!/^[A-HJKMNP-Z2-9]{8}$/.test(code)) return OP.toast('Tarkista koodi. Siinä on 8 merkkiä.', 'bad');
+    if (el) el.disabled = true;
+    const r = await clsCall('license_join', { code_: code });
+    if (el) el.disabled = false;
+    if (r) { OP.toast(`${ic('crown', 16)} Koululisenssi käytössä: sinulla on nyt Eduvia Pro!`, 'good'); licReload(); }
+  },
+  async licLeave() {
+    if (!confirm('Poistutaanko koululisenssistä? Sen antama Pro päättyy heti. Voit ottaa lisenssin uudelleen käyttöön koulun koodilla, jos paikkoja on vapaana.')) return;
+    if (await clsCall('license_leave')) { OP.toast('Poistuit koululisenssistä', 'good'); licReload(); }
+  },
   async clsPreview() {
     const code = (ui.clsCode || '').toUpperCase().replace(/[\s-]/g, '');
     if (ui.clsBusy) return;
@@ -2956,6 +3005,8 @@ const actions = {
     C.sending = false; if (!r) return app.refresh();
     ui.clsAsk = null; ui.clsCode = ''; OP.toast(`${ic('check', 16)} Liityit ryhmään ${esc(C.name)}`, 'good'); app.refresh(); loadClasses();
   },
+  clsSeen(d) { const c = clsList().find(x => x.id === d.id); if (!c) return; c.seen = c.messages[0].id; app.refresh(); OP.auth.rpc('class_messages_seen', { class_id_: c.id, upto_: c.seen }).catch(e => console.warn('Eduvia group', e)); },
+  taskStart(d) { ui.challenge = null; openSetup(d); ui.sheet.length = Number(d.n) > 5 ? 10 : 5; app.refresh(); },
   async clsLeave(d) {
     const c = ui.cls.classes.find(x => x.id === d.id); if (!c || ui.clsBusy) return;
     if (!confirm(`Poistutaanko ryhmästä ${c.name}? ${c.teacher} ei enää näe tietojasi. Voit liittyä myöhemmin uudelleen ryhmän koodilla.`)) return;
@@ -3144,7 +3195,9 @@ pruneDemoTitles();
 /* duel invite link (?join=CODE): shared/auth.js keeps the code across the sign-in; a signed-in user joins at once
    (joinInvite below), the local demo without accounts only gets the code filled in on the duel page */
 const JOIN_PARAM = (OP.params.get('join') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
-const joinInvite = () => { const code = OP.auth && OP.auth.takeJoin ? OP.auth.takeJoin() : ''; if (code) { ui.joinCode = code; PUB.game = false; joinRoom(code); } };
+/* a teacher's group link (?ryhma=): opens the join sheet on the profile */
+const classInvite = () => { const code = OP.auth && OP.auth.takeClass ? OP.auth.takeClass() : ''; if (!code) return; ui.clsCode = code; app.go('profile'); actions.clsPreview(); };
+const joinInvite = () => { classInvite(); const code = OP.auth && OP.auth.takeJoin ? OP.auth.takeJoin() : ''; if (code) { ui.joinCode = code; PUB.game = false; joinRoom(code); } };
 if (!store.account) ui.joinCode = (OP.auth && OP.auth.pendingJoin && OP.auth.pendingJoin()) || JOIN_PARAM;
 /* ---------------- Onboarding tour (A3, 2026-11-24): engine in shared/tour.js, steps here ----------------
    Shown once automatically on the home screen after the school choice and the ad notice; "Näytä opastus" in the profile
@@ -3310,8 +3363,8 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
     if (store.account && ['home', 'board', 'weekly', 'profile'].includes(app.view)) loadWeekAndBoards();
     if (store.account) OP.loadEvents().then(ch => { if (ch) app.refresh(); });
     if (store.account && app.view === 'pro' && !ui.refLoading) { ui.refLoading = true; loadRefs().finally(() => { ui.refLoading = false; }); }
-    if (app.view !== 'profile') { ui.clsAsk = null; if (ui.cls && ui.cls.error) ui.cls = null; } /* a failed load is retried on the next visit */
-    else if (store.account && !ui.cls && !ui.clsLoading) { ui.clsLoading = true; loadClasses().finally(() => { ui.clsLoading = false; }); }
+    if (app.view !== 'profile') ui.clsAsk = null;
+    if (store.account && ['home', 'profile'].includes(app.view) && (!ui.cls || (ui.cls.error && ui.cls.view !== app.view)) && !ui.clsLoading) { /* a failed load is retried in the other view, never in a loop */ ui.clsLoading = true; loadClasses().finally(() => { ui.clsLoading = false; }); }
     [['cls-code', v => { ui.clsCode = v; }, 'clsPreview'], ['cls-label', v => { ui.clsAsk.label = v; }, 'clsJoin']].forEach(([id, set, act]) => { const el = document.getElementById(id); if (!el) return;
       el.oninput = () => set(el.value); el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); actions[act](); } else if (e.key === 'Escape' && ui.clsAsk) actions.clsClose(); }; });
     const gbq = document.getElementById('gb-q'); /* guest board school search (2026-12-14) */
@@ -3472,7 +3525,7 @@ let syncedAt = Date.now();
 const inPlay = () => ['quiz', 'cards', 'duelplay', 'duelonline'].includes(app.view);
 const syncBack = () => {
   if (!store.account || inPlay() || Date.now() - syncedAt < 60000) return;
-  syncedAt = Date.now(); const was = store.s;
+  syncedAt = Date.now(); const was = store.s; loadClasses();
   OP.auth.sync(store, got => { if (store.s !== was || got.length) OP.onStateReplaced(got); }).catch(e => console.warn('Eduvia sync', e));
 };
 /* shared/auth.js calls this too, when a save found newer progress on the server */
