@@ -623,7 +623,7 @@ function layout(body, app) {
   ${stickyBanner(app)}
   ${friendsFab(app)}
   <nav class="tabbar">${NAV.filter(([v]) => v !== 'weekly').map(([v, i, l]) => `<a href="#" data-go="${v}" class="${active === v || (v === 'board' && active === 'weekly') ? 'on' : ''}">${ic(i, 20)}<span>${({ yo: 'YO', duel: 'Ottelu', board: 'Tulokset' })[v] || l}</span>${v === 'profile' ? inboxBadge() : ''}</a>`).join('')}</nav>
-</div>${sheet()}${essayAskSheet()}${energySheet()}${coursePicker()}${qotdSheet()}${levelUpSheet()}${schoolGate()}${feedbackSheet()}${userReportSheet()}${expiredSheet()}`;
+</div>${sheet()}${essayAskSheet()}${energySheet()}${coursePicker()}${qotdSheet()}${levelUpSheet()}${schoolGate()}${feedbackSheet()}${userReportSheet()}${classSheet()}${expiredSheet()}`;
 }
 /* sticky 160x600 "skyscraper" in the left gutter; CSS shows it only on wide screens (>= 1600px) */
 function skyAd(app) {
@@ -2002,6 +2002,41 @@ function nickCard() {
       <button class="btn ${locked || poor ? '' : 'primary'}" data-act="nickSave" ${locked || poor || ui.nickBusy ? 'disabled' : ''}>${n.free ? 'Vaihda (ilmainen)' : `${coinIc(14)}${fmt(n.price)}`}</button></div>
     <p class="muted xs">${locked ? `Seuraava vaihto onnistuu ${new Date(n.nextAt).toLocaleDateString('fi-FI')}.` : n.beta ? 'Beta-testaajana voit vaihtaa nimimerkkiä ilmaiseksi niin usein kuin haluat.' : n.free ? 'Ensimmäinen vaihto on ilmainen. Sen jälkeen vaihto maksaa 1 000 kolikkoa, ja nimimerkin voi vaihtaa kerran 30 päivässä.' : poor ? `Vaihto maksaa ${fmt(n.price)} kolikkoa, sinulla on ${fmt(S().coins)}.` : 'Vaihto maksaa 1 000 kolikkoa, ja nimimerkin voi vaihtaa kerran 30 päivässä.'} 3–20 merkkiä: kirjaimia, numeroita ja _ . -</p></section>`;
 }
+/* teacher groups (2026-12-23, 20261223200000_teacher_classes.sql): ui.cls = my_classes(), { off } = migration not run,
+   { error } = could not load; ui.clsAsk = { code, name, teacher, school, member, label, sending } = the open join sheet */
+const loadClasses = () => OP.auth.rpc('my_classes').catch(e => e.status === 404 ? { off: true } : { error: true }).then(r => { ui.cls = r; if (app.view === 'profile') app.refresh(); });
+/* the answer, or null after telling the user what went wrong */
+const clsCall = async (fn, args) => {
+  const r = await OP.auth.rpc(fn, args).catch(() => null);
+  if (r && r.ok) return r;
+  OP.toast(esc((r && r.error) || 'Palvelimeen ei saatu yhteyttä. Yritä hetken päästä uudelleen.'), 'bad'); return null;
+};
+const clsWho = c => [c.teacher, (OP.school(c.school) || {}).name].filter(Boolean).map(esc).join(' · ');
+function classCard() {
+  const r = ui.cls; if (!r || r.off) return '';
+  if (r.error) return `<section class="card"><h2>Ryhmät</h2><p class="muted sm">Ryhmiä ei saatu ladattua. Yritä hetken päästä uudelleen.</p></section>`;
+  return `<section class="card ref-card" id="sec-cls"><h2>${ic('users', 20)} Ryhmät</h2>
+    ${r.classes.length ? `<div>${r.classes.map(c => `<div class="wt-row"><b>${esc(c.name)}</b><span class="muted sm">${clsWho(c)}</span>
+      <span class="muted xs">${c.label ? `Nimesi opettajalle: ${esc(c.label)}` : 'Opettaja näkee sinut nimimerkilläsi.'}</span>
+      <div><button class="btn sm" data-act="clsLeave" data-id="${esc(c.id)}" aria-label="Poistu ryhmästä ${esc(c.name)}">Poistu ryhmästä</button></div></div>`).join('')}</div>` : ''}
+    <div class="ref-redeem"><label class="muted sm" for="cls-code">Saitko opettajaltasi ryhmäkoodin? Näet ennen liittymistä, mitä opettaja näkee.</label>
+      <div class="ref-link"><input class="input" id="cls-code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KOODI" value="${esc(ui.clsCode || '')}"><button class="btn" data-act="clsPreview" ${ui.clsBusy ? 'disabled' : ''}>Jatka</button></div></div></section>`;
+}
+function classSheet() {
+  const C = ui.clsAsk; if (!C || app.view !== 'profile') return '';
+  return `<div class="scrim" data-act="clsClose"></div><div class="sheet cls-sheet" role="dialog" aria-modal="true" aria-labelledby="cls-t">
+    <div class="sheet-h"><div><h2 id="cls-t">${esc(C.name)}</h2><p class="muted sm">${clsWho(C)}</p></div><button class="icon-btn" data-act="clsClose" aria-label="Sulje">${ic('x', 20)}</button></div>
+    ${C.member ? `<p>Olet jo tässä ryhmässä.</p><button class="btn primary block" data-act="clsClose">Selvä</button></div>` : `<label class="lbl" for="cls-label">Nimi opettajalle <span class="muted xs">(vapaaehtoinen)</span></label>
+    <input id="cls-label" class="input" maxlength="40" autocomplete="off" value="${esc(C.label)}" aria-describedby="cls-lh">
+    <p class="muted xs" id="cls-lh">Auttaa opettajaa tunnistamaan sinut. Näkyy opettajalle, ei muille käyttäjille.</p>
+    <h3 class="ch-sub">Opettaja näkee</h3>
+    <ul class="en-free">${['Nimimerkkisi, yllä antamasi nimen ja liittymispäiväsi', 'Päivän, jona viimeksi harjoittelit', 'Vastaustesi määrän tällä viikolla, 30 viime päivältä ja yhteensä', 'Oikeiden vastausten osuuden',
+      'Luvuittain, moneenko kysymykseen olet vastannut ja moniko niistä meni viimeksi oikein'].map(t => `<li>${ic('check', 15)}${t}</li>`).join('')}</ul>
+    <p class="sm"><b>Tiedot sisältävät myös harjoittelun ennen ryhmään liittymistä.</b></p>
+    <p class="sm">Opettaja ei näe sähköpostiasi, kirjoittamiasi vastauksia, kavereitasi eikä kolikoitasi.</p>
+    <p class="muted sm">Liittyminen on vapaaehtoista. Voit poistua ryhmästä milloin tahansa profiilistasi, eikä opettaja sen jälkeen näe tietojasi.</p>
+    <div class="row between wrap"><button class="btn ghost" data-act="clsClose" ${C.sending ? 'disabled' : ''}>Peruuta</button><button class="btn primary" data-act="clsJoin" ${C.sending ? 'disabled' : ''}>${ic('check', 16)}${C.sending ? 'Liitytään…' : 'Liity ryhmään'}</button></div></div>`}`;
+}
 /* the profile page has three tabs (2026-12-10): the profile itself, Ilmoitukset (inbox) and Tilastot */
 const PTABS = [['main', 'user', 'Profiili'], ['inbox', 'bell', 'Ilmoitukset'], ['stats', 'chart', 'Tilastot']];
 function profile(p = {}) {
@@ -2058,8 +2093,8 @@ function profileMain() {
       <section class="card st-link"><h2>${ic('chart', 20)} Tilastot</h2><p class="muted sm">Oikeiden vastausten osuus ${pctOf(S().stats.correct, S().stats.answered)} %, ${fmt(S().stats.quizzes)} visaa. Katso aktiivisuus, aineet ja kerrattavat luvut.</p><button class="btn block primary" data-go="profile" data-tab="stats">${ic('chart', 16)}Avaa tilastot</button></section>
       ${LUMO ? themeCard() : ''}
       ${tourOn() ? `<section class="card tour-card"><h2>Opastus</h2><p class="muted sm">Käy Eduvian tärkeimmät osat läpi uudelleen, vaihe vaiheelta.</p><button class="btn block" data-act="tourStart">${ic('sparkle', 16)}Näytä opastus</button></section>` : ''}
-      ${ACC() ? `${nickCard()}<section class="card acct"><h2>Tili</h2><p class="muted sm">Kirjautuneena: <b>${esc(ACC().email)}</b>${ACC().pro ? `<br>Eduvia Pro voimassa ${esc(new Date(ACC().proUntil).getFullYear() > 2090 ? 'toistaiseksi' : new Date(ACC().proUntil).toLocaleDateString('fi-FI') + ' asti')}` : ''}</p>
-        ${ACC().admin ? `<a class="btn block" href="../admin/">${ic('shield', 16)}Ylläpito</a>` : ''}<button class="btn block" data-act="logout">${ic('arrowRight', 16)}Kirjaudu ulos</button><p class="muted xs"><a href="../tietosuoja/" target="_blank" rel="noopener">Tietosuojaseloste</a> · <a href="../kayttoehdot/" target="_blank" rel="noopener">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p></section>` : `<section class="card"><h2>Demo</h2><p class="muted sm">Palauta prototyypin esimerkkidata alkutilaan.</p><button class="btn block ${ui.resetArm ? 'danger' : ''}" data-act="reset">${ui.resetArm ? 'Vahvista: nollaa edistyminen' : 'Nollaa demo'}</button></section>`}
+      ${ACC() ? `${nickCard()}${classCard()}<section class="card acct"><h2>Tili</h2><p class="muted sm">Kirjautuneena: <b>${esc(ACC().email)}</b>${ACC().pro ? `<br>Eduvia Pro voimassa ${esc(new Date(ACC().proUntil).getFullYear() > 2090 ? 'toistaiseksi' : new Date(ACC().proUntil).toLocaleDateString('fi-FI') + ' asti')}` : ''}</p>
+        ${ACC().admin ? `<a class="btn block" href="../admin/">${ic('shield', 16)}Ylläpito</a>` : ''}${ui.cls && ui.cls.teacher ? `<a class="btn block" href="../opettaja/">${ic('users', 16)}Opettajan näkymä</a>` : ''}<button class="btn block" data-act="logout">${ic('arrowRight', 16)}Kirjaudu ulos</button><p class="muted xs"><a href="../tietosuoja/" target="_blank" rel="noopener">Tietosuojaseloste</a> · <a href="../kayttoehdot/" target="_blank" rel="noopener">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p></section>` : `<section class="card"><h2>Demo</h2><p class="muted sm">Palauta prototyypin esimerkkidata alkutilaan.</p><button class="btn block ${ui.resetArm ? 'danger' : ''}" data-act="reset">${ui.resetArm ? 'Vahvista: nollaa edistyminen' : 'Nollaa demo'}</button></section>`}
     </aside>
   </div>`;
 }
@@ -2904,6 +2939,30 @@ const actions = {
     OP.auth.redeem(code).then(r => { OP.toast(`${ic('gift', 16)} Kutsukoodi käytetty${r.inviter ? `: kutsujana ${esc(r.inviter)}` : ''}. ${r.status === 'pending' ? 'Tee ensimmäinen visa, niin saat 7 pv Prota.' : 'Sait 7 pv Prota!'}`, 'good'); loadRefs(true); if (r.status !== 'pending') OP.auth.loadProfile().then(() => app.refresh()); })
       .catch(x => OP.toast(esc(x.message), 'bad'));
   },
+  async clsPreview() {
+    const code = (ui.clsCode || '').toUpperCase().replace(/[\s-]/g, '');
+    if (ui.clsBusy) return;
+    if (!/^[A-HJKMNP-Z2-9]{8}$/.test(code)) return OP.toast('Tarkista koodi. Siinä on 8 merkkiä.', 'bad');
+    ui.clsBusy = true; app.refresh();
+    const r = await clsCall('class_preview', { code_: code });
+    ui.clsBusy = false; if (r && app.view === 'profile') ui.clsAsk = Object.assign({ label: '' }, r, { code }); app.refresh();
+    const b = document.querySelector('.cls-sheet .icon-btn') || document.getElementById('cls-code'); if (b) b.focus({ preventScroll: true });
+  },
+  clsClose() { if (ui.clsAsk && ui.clsAsk.sending) return; ui.clsAsk = null; app.refresh(); const el = document.getElementById('cls-code'); if (el) el.focus({ preventScroll: true }); },
+  async clsJoin() {
+    const C = ui.clsAsk; if (!C || C.sending) return;
+    C.sending = true; app.refresh();
+    const r = await clsCall('class_join', { code_: C.code, label_: C.label.trim() });
+    C.sending = false; if (!r) return app.refresh();
+    ui.clsAsk = null; ui.clsCode = ''; OP.toast(`${ic('check', 16)} Liityit ryhmään ${esc(C.name)}`, 'good'); app.refresh(); loadClasses();
+  },
+  async clsLeave(d) {
+    const c = ui.cls.classes.find(x => x.id === d.id); if (!c || ui.clsBusy) return;
+    if (!confirm(`Poistutaanko ryhmästä ${c.name}? ${c.teacher} ei enää näe tietojasi. Voit liittyä myöhemmin uudelleen ryhmän koodilla.`)) return;
+    ui.clsBusy = true;
+    const r = await clsCall('class_leave', { class_id_: c.id });
+    ui.clsBusy = false; if (r) { OP.toast(`Poistuit ryhmästä ${esc(c.name)}`, 'good'); loadClasses(); }
+  },
   opsToggle(d) { ui.opsOpen = ui.opsOpen === d.c ? null : d.c; app.refresh(); },
   courseExam(d) { const c = OP.course(d.c); startQuiz({ subjectId: c.subject.id, courseId: c.id, length: Math.min(20, c.qCount), timer: 30, difficulty: 'all', exam: true }); },
   lvToggle() { ui.lvOpen = !ui.lvOpen; app.refresh(); },
@@ -3251,6 +3310,10 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
     if (store.account && ['home', 'board', 'weekly', 'profile'].includes(app.view)) loadWeekAndBoards();
     if (store.account) OP.loadEvents().then(ch => { if (ch) app.refresh(); });
     if (store.account && app.view === 'pro' && !ui.refLoading) { ui.refLoading = true; loadRefs().finally(() => { ui.refLoading = false; }); }
+    if (app.view !== 'profile') { ui.clsAsk = null; if (ui.cls && ui.cls.error) ui.cls = null; } /* a failed load is retried on the next visit */
+    else if (store.account && !ui.cls && !ui.clsLoading) { ui.clsLoading = true; loadClasses().finally(() => { ui.clsLoading = false; }); }
+    [['cls-code', v => { ui.clsCode = v; }, 'clsPreview'], ['cls-label', v => { ui.clsAsk.label = v; }, 'clsJoin']].forEach(([id, set, act]) => { const el = document.getElementById(id); if (!el) return;
+      el.oninput = () => set(el.value); el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); actions[act](); } else if (e.key === 'Escape' && ui.clsAsk) actions.clsClose(); }; });
     const gbq = document.getElementById('gb-q'); /* guest board school search (2026-12-14) */
     if (gbq) gbq.oninput = () => { ui.gbQ = gbq.value; document.getElementById('gb-list').innerHTML = gbSchoolList(gbq.value); };
     const srq = document.getElementById('sr-q');
@@ -3325,6 +3388,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
     if (ui.report) { if (e.key === 'Escape') actions.reportClose(); return; } /* typing in the report form must not drive the quiz */
     if (ui.fb) { if (e.key === 'Escape') actions.fbClose(); return; } /* nor typing feedback */
     if (ui.ur) { if (e.key === 'Escape') actions.urClose(); return; } /* nor a player report */
+    if (ui.clsAsk) { if (e.key === 'Escape') actions.clsClose(); return; }
     if (e.key === 'Escape' && ui.sheet) return actions.closeSheet();
     if (e.key === 'Escape' && ui.energy) return actions.closeEnergy();
     if (e.key === 'Escape' && ui.qotd) return actions.qotdClose();

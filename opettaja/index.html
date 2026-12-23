@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eduvia · Opettaja</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%2092%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22edv1%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231d4ed8%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%235b8cf8%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2386a8ff%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22edv2%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231e40af%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%233b6cf0%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%236f95fa%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20fill%3D%22url(%23edv1)%22%20d%3D%22M2%2082C1%2052%209%2028%2033%2017C50%209%2074%207%20100%200C98%2022%2088%2039%2066%2044C48%2048%2022%2046%202%2082Z%22%2F%3E%3Cpath%20fill%3D%22url(%23edv2)%22%20d%3D%22M2%2092C12%2072%2030%2059%2052%2058C64%2057%2074%2056%2085%2054C81%2072%2070%2085%2052%2085C34%2085%2016%2084%202%2092Z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* Eduvia fonts, served from eduvia.fi itself instead of Google Fonts (no visitor IPs go to Google).
+   Instrument Serif, Geist and Geist Mono (SIL Open Font License 1.1), latin + latin-ext subsets, downloaded from
+   Google Fonts 2026-12-08. Absolute /shared/fonts/ paths: this CSS is inlined into the pages by build-private.mjs,
+   which also copies the .woff2 files to dist/shared/fonts/. */
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/shared/fonts/geist-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/geist-mono-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/geist-mono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/shared/fonts/geist-mono-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/shared/fonts/geist-mono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/instrument-serif-italic-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/instrument-serif-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/shared/fonts/instrument-serif-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+</style>
+<style>
+/* Eduvia admin – own small stylesheet, follows the device's light/dark setting.
+   Look: Eduvia's look like the app (2026-12-14, called Kide until 2026-12-15; a3/eduvia.css; Huurre before it): cool frost paper, ballpoint blue, Geist, hairline
+   edges instead of soft shadows and nearly sharp corners (5 px). The open menu item and tab are marked with a blue line,
+   as in the app. Round stay only the counters in the side menu. The palette below is Eduvia's light and dark one. */
+:root {
+  --bg: #eef1f4; --surface: #fcfdfe; --surface-2: #eef1f4; --ink: #121c2c; --muted: #5a6577; --line: rgba(18,28,44,.12);
+  --accent: #1d4ed8; --accent-ink: #fff; --accent-soft: rgba(29,78,216,.08);
+  --good: #23865f; --good-soft: rgba(35,134,95,.1); --bad: #c0414d; --bad-soft: rgba(192,65,77,.09); --warn: #96680f; --warn-soft: rgba(150,104,15,.1);
+  --shadow: 0 0 0 1px var(--line);
+  --f: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --fm: "Geist Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a1220; --surface: #101a2a; --surface-2: #162236; --ink: #e3eaf5; --muted: #8594aa; --line: rgba(160,190,240,.13);
+    --accent: #86a8ff; --accent-ink: #0a1220; --accent-soft: rgba(134,168,255,.12);
+    --good: #5fbf95; --good-soft: rgba(95,191,149,.11); --bad: #ec8790; --bad-soft: rgba(236,135,144,.1); --warn: #d9ae5e; --warn-soft: rgba(217,174,94,.1);
+    --shadow: 0 0 0 1px var(--line); color-scheme: dark; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 20px 20px 60px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.brand svg { width: 28px; height: 26px; }
+.brand small { font-weight: 500; color: var(--muted); font-size: 14px; }
+.muted { color: var(--muted); } .sm { font-size: 13px; } .mono { font-family: var(--fm); }
+
+/* login */
+.login { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.login form { width: min(380px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 14px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.4); }
+.login h1 { margin: 0; font-size: 20px; }
+label.f { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+input[type=email], input[type=password], input[type=search], select, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); outline: none; }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.err { color: var(--bad); background: var(--bad-soft); padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.btn.good { color: var(--good); } .btn.bad { color: var(--bad); } .btn.warn { color: var(--warn); }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.block { width: 100%; height: 42px; }
+
+/* header */
+.top { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.top .sp { flex: 1; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.tab { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.tab b { font-family: var(--fm); margin-left: 6px; }
+.tab.on { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+@media (max-width: 700px) { .filters { grid-template-columns: 1fr; } }
+
+/* report groups */
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); background: var(--surface); border: 1px dashed var(--line); border-radius: 16px; }
+.group { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--sc, var(--accent)); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; display: grid; gap: 12px; }
+.g-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.code { font: 700 12px var(--fm); padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--sc, var(--accent)) 16%, transparent); color: var(--sc, var(--accent)); }
+.qid { font-family: var(--fm); color: var(--ink); background: var(--surface-2); padding: 2px 8px; border-radius: 6px; border: 0; cursor: pointer; }
+.qid:hover { outline: 1px solid var(--accent); }
+.count { margin-left: auto; font-weight: 700; color: var(--ink); }
+.q { white-space: pre-wrap; font-size: 16px; font-weight: 600; margin: 0; }
+.answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.answers li { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: 14px; }
+.answers li.ok { background: var(--good-soft); color: var(--good); font-weight: 600; }
+.answers .given { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--warn); background: var(--warn-soft); padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.reports { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; }
+.rep { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: start; font-size: 14px; }
+.reason { font-weight: 700; white-space: nowrap; }
+.reason.wrong, .reason.two { color: var(--bad); } .reason.explain { color: var(--warn); } .reason.typo { color: var(--accent); }
+.rep .cm { white-space: pre-wrap; }
+.rep .meta { grid-column: 2 / 4; font-size: 12px; color: var(--muted); }
+.pill { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+.pill.new { background: var(--accent-soft); color: var(--accent); } .pill.fixed { background: var(--good-soft); color: var(--good); }
+.pill.rejected { background: var(--bad-soft); color: var(--bad); } .pill.duplicate { background: var(--warn-soft); color: var(--warn); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.actions textarea { flex: 1 1 260px; min-height: 36px; height: 36px; resize: vertical; padding: 7px 10px; font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); background: var(--surface-2); border-radius: 10px; padding: 8px 12px; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; z-index: 10; }
+
+/* shared sign-in screen (shared/auth.js) */
+.auth-wrap { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
+.auth-card { width: min(380px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 14px; box-shadow: 0 20px 50px -30px rgba(0,0,0,.4); }
+.auth-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.auth-brand svg { width: 28px; height: 26px; } .auth-brand small { font-weight: 500; color: var(--muted); font-size: 14px; }
+.auth-card h1 { margin: 0; font-size: 20px; } .auth-lead, .auth-foot { margin: 0; color: var(--muted); font-size: 13px; }
+.auth-f { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+.auth-f input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); outline: none; font-weight: 400; }
+.auth-btn { height: 42px; border-radius: 10px; border: 0; background: var(--accent); color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+.auth-btn:disabled { opacity: .6; }
+.auth-err { color: var(--bad); background: var(--bad-soft); padding: 10px 12px; border-radius: 10px; font-size: 14px; }
+
+/* users (2026-12-08) */
+a.brand { color: inherit; text-decoration: none; } a.btn { text-decoration: none; color: inherit; }
+.main-tabs { margin: 0; }
+.xs { font-size: 12px; }
+.pill.wait { background: var(--warn-soft); color: var(--warn); } .pend { color: var(--warn); font-weight: 600; }
+.pill.adm { background: var(--accent-soft); color: var(--accent); } .pill.pro { background: var(--warn-soft); color: var(--warn); font-weight: 700; }
+.group.flush { padding: 0; overflow: hidden; }
+.analytics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:20px; align-items:start; }
+.analytics-table { background:var(--surface); border:1px solid var(--line); margin-bottom:16px; }
+.analytics-grid .analytics-table, .analytics-table .utable { border-radius:0 !important; }
+.analytics-table .utable :is(th,td) { padding:8px 10px; overflow-wrap:anywhere; }
+.analytics-table .utable .r { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.analytics-table p { border-top:1px solid var(--line); margin:0; padding:10px; line-height:1.5; }
+.utable { width: 100%; border-collapse: collapse; font-size: 14px; }
+.utable th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.utable td { padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.utable tr:last-child td { border-bottom: 0; } .utable .r { text-align: right; }
+.utable.users tbody tr { cursor: pointer; } .utable.users tbody tr:hover, .utable.users tr.on { background: var(--accent-soft); }
+.utable td.pos { color: var(--good); font-weight: 600; } .utable td.neg { color: var(--bad); font-weight: 600; }
+.udetail .uname { font-size: 18px; }
+.ugrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.ubox { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: grid; gap: 8px; align-content: start; background: var(--surface-2); }
+.ubox h3, .hist-h { margin: 0; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.ubox p { margin: 0; }
+.ubox input, .ubox select { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); outline: none; }
+.row { display: flex; gap: 8px; align-items: center; } .row.fw { flex-wrap: wrap; } .row > input, .row > select { flex: 1; min-width: 0; }
+.hist-h { margin: 6px 0 8px; }
+.auth-foot a { color: var(--accent); font-weight: 600; }
+.auth-providers { display: grid; gap: 8px; }
+.auth-prov { display: flex; align-items: center; gap: 10px; width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); font-weight: 600; font-size: 14px; cursor: pointer; text-align: left; }
+.auth-prov svg { width: 18px; height: 18px; flex: none; } .auth-prov span { flex: 1; }
+.auth-prov small { font-weight: 500; font-size: 11px; color: var(--muted); }
+.auth-prov:disabled { cursor: default; opacity: .55; }
+.auth-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.auth-or::before, .auth-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.auth-forgot { margin: -6px 0 0; text-align: right; font-size: 12px; } .auth-forgot a { color: var(--accent); font-weight: 600; text-decoration: none; } .auth-forgot a:hover { text-decoration: underline; }
+
+/* sortable user list (2026-12-09) */
+/* the users tab gets a wider page and a plain, square table so no column is cut off */
+.wrap.wide { max-width: 1480px; }
+.group.uscroll { overflow-x: auto; border-radius: 0; border-left: 1px solid var(--line); }
+.utable.users th, .utable.users td { white-space: nowrap; padding: 10px 12px; }
+.utable.users td:first-child { white-space: normal; min-width: 200px; }
+.utable.users th { position: sticky; top: 0; background: var(--surface); }
+.utable.users tr.on td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.utable th button.sort { all: unset; cursor: pointer; font: inherit; color: inherit; white-space: nowrap; }
+.utable th button.sort:hover, .utable th button.sort.on { color: var(--ink, inherit); text-decoration: underline; text-underline-offset: 3px; }
+.utable th button.sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.ubox input[data-f=prodays] { width: 110px; }
+.filters.ufilters { grid-template-columns: minmax(0, 460px); }
+
+/* "Kaikille ja eventit" tab (2026-12-09) */
+.tab b.live { font-family: inherit; font-size: 11px; padding: 1px 7px; border-radius: 99px; background: var(--good-soft); color: var(--good); }
+.evform label { flex: 1; display: grid; gap: 4px; font-size: 12px; color: var(--muted); min-width: 0; }
+.evform .row { align-items: end; }
+.uscroll { overflow-x: auto; }
+.uscroll .utable { min-width: 640px; }
+.utable td .btn { white-space: nowrap; }
+.evform { max-width: 640px; }
+.delbox:not([hidden]) { display: grid; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.cd-back { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(10, 9, 16, .55); }
+.cd-card { width: min(440px, 100%); display: grid; gap: 14px; padding: 20px 22px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, .35); }
+.cd-card h2 { margin: 0; font-size: 18px; color: var(--bad); }
+.cd-card p { margin: 0; font-size: 14px; line-height: 1.5; }
+.cd-card .row { justify-content: flex-end; }
+.cd-bar { height: 4px; border-radius: 4px; background: var(--bad-soft); overflow: hidden; }
+.cd-bar i { display: block; height: 100%; background: var(--bad); }
+.cd-yes { min-width: 190px; }
+.cd-yes:disabled { opacity: .55; cursor: not-allowed; }
+.newsform { max-width: 640px; }
+.newsform textarea { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; resize: vertical; outline: none; }
+.newsform .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.newsform label { flex: 1; display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
+.newsform .row { align-items: end; }
+.utable td.newsbody { white-space: pre-wrap; max-width: 520px; min-width: 240px; }
+
+/* beta feedback (Palaute tab) */
+.fb-body { margin: 8px 0; white-space: normal; line-height: 1.5; }
+.group.fb input[data-fnote] { flex: 1; min-width: 200px; }
+/* banned words tab */
+.bw-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.bw-word { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.bw-word .btn { padding: 3px 8px; font-size: 12px; }
+.bw-add input[type=text] { flex: 1; min-width: 200px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: inherit; font: inherit; outline: none; }
+.bw-add label { gap: 6px; font-size: 14px; }
+/* user-written text (grant notes, feedback, reports, announcements) may be one long unbroken word: break it
+   anywhere so it cannot stretch the user card or a table past the page (2026-12-09) */
+.udetail, .udetail td, .ubox p, .rep, .fb-body, .utable td.newsbody, .reports { overflow-wrap: anywhere; min-width: 0; }
+.utable.hist td:nth-child(3) { width: 100%; }
+.utable.hist td:not(:nth-child(3)) { white-space: nowrap; overflow-wrap: normal; }
+/* phones (2026-12-14): the history row wraps instead of making the page wider than the screen */
+@media (max-width: 560px) { .utable.hist td:not(:nth-child(3)) { white-space: normal; overflow-wrap: anywhere; } .utable.hist td { padding: 8px 8px; } }
+/* nickname history (beta testers) */
+.nhist { margin-top: 8px; } .nhist summary { cursor: pointer; }
+.nhist-list { list-style: none; margin: 6px 0 0; padding: 0; max-height: 260px; overflow: auto; font-size: 13px; }
+.nhist-list li { padding: 3px 0; border-bottom: 1px solid var(--line, rgba(127,127,127,.2)); overflow-wrap: anywhere; }
+.nhist-list li.no b { text-decoration: line-through; opacity: .8; } .nhist-list .bad { color: var(--bad); }
+.bw-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 12px; }
+.bw-stats > div { display: flex; flex-direction: column; min-width: 120px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.bw-stats b { font-size: 24px; line-height: 1.1; } .bw-stats span { font-size: 12px; color: var(--muted, inherit); opacity: .8; }
+
+/* left sidebar like the app's (2026-12-10) */
+.adm.with-side { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.aside { position: sticky; top: 0; height: 100vh; padding: 22px 14px; border-right: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; gap: 22px; overflow-y: auto; }
+.adm:not(.with-side) .aside { position: static; height: auto; flex-direction: row; align-items: center; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--line); }
+.adm:not(.with-side) .aside-foot { margin-top: 0; margin-left: auto; flex-direction: row; align-items: center; }
+.snavs { display: grid; gap: 4px; }
+.snav { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font-weight: 600; font-size: 14px; text-align: left; cursor: pointer; }
+.snav span { flex: 1; min-width: 0; }
+.snav:hover { background: var(--surface-2); color: var(--ink); }
+.snav.on { background: var(--accent-soft); color: var(--accent); }
+.snav b { font-family: var(--fm); font-size: 12px; padding: 1px 7px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); }
+.snav b.dim { background: var(--surface-2); color: var(--muted); }
+.snav b.live { font-family: inherit; font-size: 11px; background: var(--good-soft); color: var(--good); }
+.aside-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+.aside-foot .row .btn { flex: 1; padding: 0 8px; }
+.ell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm .wrap { width: 100%; }
+.clog td { vertical-align: top; } .clog tr.now td { background: var(--accent-soft); } .nowrap { white-space: nowrap; }
+.pill.who { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 820px) {
+  .adm.with-side { display: block; }
+  .aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); gap: 12px; padding: 14px; }
+  .snavs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .snav { width: auto; flex: none; padding: 8px 12px; }
+  .aside-foot { flex-direction: row; flex-wrap: wrap; align-items: center; margin-top: 0; }
+}
+.clog-head p { margin: 0; }
+/* user card: a message to one user (2026-12-11) */
+.ubox textarea[data-f=unote] { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; resize: vertical; outline: none; box-sizing: border-box; }
+.unotes { display: grid; gap: 6px; margin-top: 8px; max-height: 220px; overflow-y: auto; }
+.unote { padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); } .unote p { margin: 0; white-space: pre-wrap; }
+.newsform input[type=datetime-local] { padding: 6px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit; }
+
+/* ===== Eduvia's look (2026-12-14; Huurre 2026-12-11): surfaces as in the app, then nearly sharp corners everywhere ===== */
+.group, .empty, .login form, .auth-card, .cd-card { border-color: transparent; box-shadow: var(--shadow); }
+.group { border-left-color: var(--sc, var(--accent)); }
+.group.uscroll { border-left: 0; }
+.aside { background: var(--bg); border-right-color: var(--line); }
+.snav { font-weight: 500; }
+.snav.on { background: var(--surface); color: var(--ink); box-shadow: inset 3px 0 0 var(--accent); }
+.snav.on svg { color: var(--accent); }
+.btn { font-weight: 500; background: var(--surface-2); border-color: transparent; }
+.btn:hover { border-color: transparent; background: color-mix(in srgb, var(--accent) 10%, var(--surface-2)); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+.btn.good { background: var(--good-soft); } .btn.bad { background: var(--bad-soft); } .btn.warn { background: var(--warn-soft); }
+.tab { font-weight: 500; border-color: transparent; background: var(--surface); box-shadow: var(--shadow); }
+.tab.on { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.ubox { background: var(--surface); border-color: var(--line); }
+.ubox input, .ubox select, .ubox textarea[data-f=unote] { background: var(--surface-2); border-color: transparent; }
+.ubox h3, .hist-h { font-weight: 600; letter-spacing: .03em; }
+.toast { background: var(--ink); color: var(--bg); }
+*:not(.snav b, .tab b.live, input[type="radio"], input[type="checkbox"]) { border-radius: 5px !important; }
+/* Ilmoitukset: reports about players and other matters (2026-12-12) */
+.ur-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 10px 0 4px; font-size: 13px; align-items: center; }
+.ur-meta dt { color: var(--muted); }
+.ur-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.group.ur input[data-rnote] { flex: 1; min-width: 200px; }
+.ur-about { margin: 4px 0 8px; }
+
+</style>
+<style>
+/* Teacher page: only what admin/admin.css (loaded first) does not have. */
+h1, h2, h3 { margin: 0; line-height: 1.25; overflow-wrap: anywhere; }
+h1 { font-size: 24px; } h2 { font-size: 16px; } h3 { font-size: 14px; }
+h1:focus { outline: none; }
+.wrap { max-width: 900px; }
+.wrap > * { margin: 0 0 16px; }
+.wrap a, .linkish { color: var(--accent); }
+.group { border-left-width: 0; }
+.group p { margin: 0; }
+:is(a, button, select, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type=text] { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 12px; border: 1px solid var(--line); background: var(--surface-2); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; flex-wrap: wrap; }
+.head select { width: auto; max-width: 100%; padding: 6px 10px; }
+.aside .btn, .head > .btn { background: var(--surface); box-shadow: var(--shadow); } /* on the page itself, where .btn's own colour is the background */
+.bigcode { font: 600 32px/1.2 var(--fm); letter-spacing: .08em; user-select: all; }
+.linkish { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+.linkish:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.linkish:disabled { opacity: .5; cursor: default; }
+.snav span { overflow-wrap: anywhere; }
+.utable td:first-child { overflow-wrap: anywhere; }
+.utable .r { font-variant-numeric: tabular-nums; }
+.utable small { display: block; color: var(--muted); font-size: 12px; }
+.utable th button.sort { white-space: normal; }
+.utable th { overflow-wrap: normal; }
+.adm .utable tr.on > td { background: var(--accent-soft); border-bottom: 0; border-radius: 0 !important; }
+.detail .utable tr:not(:last-child) td { border-bottom: 1px solid var(--line); }
+.detail { display: grid; gap: 12px; justify-items: start; padding: 4px 0 6px; }
+@media (max-width: 820px) { .snav.g { display: none; } .aside-foot > span { flex: 1 0 100%; } }
+@media (max-width: 560px) {
+  .wrap { padding: 16px 12px 40px; }
+  .group { padding: 14px 12px; }
+  .utable { font-size: 13px; } .utable th, .utable td { padding: 9px 5px; }
+  .bw-stats > div { flex: 1 1 40%; min-width: 0; }
+  .bigcode { font-size: 28px; }
+}
+
+</style>
+</head>
+<body>
+<!-- Teacher page: own groups, their activity and weakest chapters. All data comes from the teacher_* functions
+     (supabase/migrations/20261223200000_teacher_classes.sql), which check the teacher right themselves. -->
+<div id="app"><p class="empty">Ladataan…</p></div>
+<script src="../shared/supabase-config.js?v=04c16d8ae0"></script>
+<script src="../shared/auth.js?v=b485f369b5"></script>
+<!-- the question banks that define courses and chapters, for their names; course-gen, -hard and -more only add questions -->
+<script src="../shared/data.js?v=072017c51d"></script>
+<script src="../shared/course-ena-base.js?v=4d5c180abb"></script>
+<script src="../shared/course-ena.js?v=4a70d51f3e"></script>
+<script src="../shared/course-enb.js?v=199ca88b3e"></script>
+<script src="../shared/course-ena-deep.js?v=8709a08699"></script>
+<script src="../shared/course-rub.js?v=e972e9541b"></script>
+<script src="../shared/course-hi.js?v=010b6f4bb3"></script>
+<script src="../shared/course-yh.js?v=a90a27dd01"></script>
+<script src="../shared/course-bi.js?v=4d7ac34ff3"></script>
+<script src="../shared/course-ps.js?v=25e37400c6"></script>
+<script src="../shared/course-te.js?v=120ad22b1e"></script>
+<script src="../shared/course-ge.js?v=ede42c175b"></script>
+<script src="../shared/course-fi.js?v=fa8ac7b6e9"></script>
+<script src="../shared/course-fy.js?v=026e55cfd7"></script>
+<script src="../shared/course-ke.js?v=3bd71db95c"></script>
+<script src="../shared/course-ue.js?v=70a5ae5a13"></script>
+<script src="../shared/course-et.js?v=e2e1107857"></script>
+<script src="../shared/course-ai.js?v=3061f4d278"></script>
+<script src="../shared/course-review.js?v=d88568f828"></script>
+<script src="../shared/course-math.js?v=a147f12810"></script>
+<script src="../a/schools-data.js?v=a61951ebdf"></script>
+<script src="../a/schools.js?v=6dfa479223"></script>
+<script>
+/* Eduvia teacher page: own groups, join codes, activity and weakest chapters. Signs in through shared/auth.js like the
+   app. Every right is checked by the database (teacher_* functions); this page only shows what they return. */
+(() => {
+'use strict';
+const A = OP.auth, app = document.getElementById('app');
+const session = () => A.session;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Number(n || 0).toLocaleString('fi-FI');
+const pct = (ok, all) => Math.min(100, Math.round(100 * ok / all)) + ' %';
+const sum = (list, k) => list.reduce((n, m) => n + m[k], 0);
+const toast = msg => { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'alert'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 4000); };
+const LOGO = document.querySelector('link[rel=icon]').href;
+
+/* me: undefined = not loaded, null = not a teacher. cls: the open group's data, always of the group ui.sel */
+const START = { me: undefined, classes: [], sel: null, cls: null, who: null, subj: '', all: false, sort: { k: 'name', dir: 1 }, newName: '', rename: null, busy: false, saving: false, off: false, error: '' };
+const ui = { ...START };
+let seq = 0, focusId = '';
+
+/* "maa.4.0" = subject, course index, chapter index, as in shared/engine.js; undefined when the app no longer has it */
+const chapter = id => {
+  const [s, c, h] = id.split('.'), subject = OP.DATA.subjects.find(x => x.id === s), course = subject && subject.courses[c], ch = course && course.chapters[h];
+  return ch && { subject, code: course.code, name: ch.name };
+};
+const MIN = 10; /* answered questions a chapter needs before it is listed, so one wrong guess does not top the list */
+const weakest = members => {
+  const by = {};
+  for (const m of members) for (const [id, [seen, ok]] of Object.entries(m.ch || {})) {
+    const ch = chapter(id); if (!ch || !(seen > 0)) continue;
+    const r = by[id] = by[id] || { ...ch, seen: 0, ok: 0, n: 0 };
+    r.seen += seen; r.ok += Math.min(ok, seen); r.n++;
+  }
+  return Object.values(by).filter(r => r.seen >= MIN).sort((a, b) => a.ok / a.seen - b.ok / b.seen || b.seen - a.seen);
+};
+
+/* ---------- data ---------- */
+const load = async () => {
+  if (!session()) return render();
+  const n = ++seq, sel = ui.sel; /* a newer load makes this one's answers stale */
+  ui.busy = true; ui.error = ''; render();
+  try {
+    const me = await A.rpc('teacher_me');
+    const [classes, cls] = me ? await Promise.all([A.rpc('teacher_classes'), sel && A.rpc('teacher_class', { class_id_: sel })]) : [[], null];
+    if (n !== seq) return;
+    Object.assign(ui, { me, classes, cls, off: false });
+  } catch (e) {
+    if (n !== seq) return;
+    if (e.status === 404) ui.off = true; else ui.error = 'Tietoja ei saatu haettua. Tarkista verkkoyhteys ja yritä uudelleen.';
+  }
+  ui.busy = false; render();
+};
+const open = id => {
+  Object.assign(ui, { sel: id, cls: null, who: null, subj: '', all: false, rename: null });
+  if (document.activeElement) document.activeElement.blur();
+  focusId = 'title'; scrollTo(0, 0);
+};
+/* one change at a time: every button is disabled while ui.saving */
+const change = async (fn, args, done) => {
+  if (ui.saving) return;
+  ui.saving = true; render();
+  try {
+    const r = await A.rpc(fn, args);
+    if (r && r.ok === false) toast(r.error); else done(r);
+  } catch (e) { toast('Muutos ei onnistunut. Yritä uudelleen.'); }
+  ui.saving = false; await load();
+};
+
+/* ---------- views ---------- */
+const dis = () => ui.saving ? 'disabled' : '';
+const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const day = s => { if (!s) return '–'; if (s === today()) return 'tänään'; const [y, m, d] = s.split('-'); return `${+d}.${+m}.${+y === new Date().getFullYear() ? '' : y}`; };
+const who = m => m.label || m.nickname;
+
+const weakTable = (rows, group) => `<table class="utable"><thead><tr><th scope="col">Luku</th><th scope="col" class="r">Oikein</th><th scope="col" class="r">Kysymyksiä</th>${group ? '<th scope="col" class="r">Opiskelijoita</th>' : ''}</tr></thead>
+  <tbody>${rows.map(r => `<tr><td>${esc(r.code)} ${esc(r.name)}</td><td class="r">${pct(r.ok, r.seen)}</td><td class="r">${num(r.seen)}</td>${group ? `<td class="r">${r.n}</td>` : ''}</tr>`).join('')}</tbody></table>`;
+
+const weakView = members => {
+  const all = weakest(members), subjects = [...new Set(all.map(r => r.subject))];
+  if (!subjects.some(s => s.id === ui.subj)) ui.subj = '';
+  const rows = all.filter(r => !ui.subj || r.subject.id === ui.subj);
+  return `<section class="group" id="weak"><div class="head"><h2>Heikoimmat luvut</h2>
+    ${subjects.length > 1 ? `<select id="subj" aria-label="Aine"><option value="">Kaikki aineet</option>${subjects.map(s => `<option value="${esc(s.id)}" ${s.id === ui.subj ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select>` : ''}</div>
+    ${rows.length ? weakTable(ui.all ? rows : rows.slice(0, 10), true) + (rows.length > 10 ? `<div><button class="btn" id="all" data-act="all" aria-expanded="${ui.all}">${ui.all ? 'Näytä vain 10 heikointa' : `Näytä kaikki (${rows.length})`}</button></div>` : '')
+      + `<p class="muted sm">Oikein = kysymykset, joihin opiskelijan viimeisin vastaus oli oikea. Mukana ovat luvut, joissa on vähintään ${MIN} vastattua kysymystä.</p>`
+      : `<p class="muted">Luvut näkyvät tässä, kun yhdessä luvussa on vähintään ${MIN} vastattua kysymystä.</p>`}</section>`;
+};
+
+const COLS = [['name', 'Opiskelija'], ['last', 'Viimeksi'], ['week', 'Tällä viikolla'], ['month', '30 pv'], ['share', 'Oikein']];
+const SORT = { last: m => m.last || '', week: m => m.week, month: m => m.month, share: m => m.answered ? m.correct / m.answered : -1 };
+const sorted = members => {
+  const { k, dir } = ui.sort, v = SORT[k];
+  return members.slice().sort((a, b) => (v ? dir * (v(a) < v(b) ? -1 : v(a) > v(b) ? 1 : 0) : dir * who(a).localeCompare(who(b), 'fi')) || who(a).localeCompare(who(b), 'fi'));
+};
+const detail = m => {
+  const rows = weakest([m]);
+  return `<tr class="open"><td colspan="5"><div class="detail"><h3>Heikoimmat luvut: ${esc(who(m))}</h3>
+    ${rows.length ? weakTable(rows.slice(0, 10)) : `<p class="muted">Luvut näkyvät tässä, kun opiskelija on vastannut yhdessä luvussa vähintään ${MIN} kysymykseen.</p>`}
+    <button class="btn bad" id="remove" data-act="remove" ${dis()}>Poista ryhmästä</button></div></td></tr>`;
+};
+const studentsView = members => `<section class="group" id="students"><h2>Opiskelijat</h2>
+  <table class="utable"><thead><tr>${COLS.map(([k, name], i) => { const on = ui.sort.k === k;
+    return `<th scope="col" ${i ? 'class="r"' : ''} aria-sort="${on ? ui.sort.dir > 0 ? 'ascending' : 'descending' : 'none'}"><button class="sort ${on ? 'on' : ''}" id="sort-${k}" data-sort="${k}">${name}${on ? `<span aria-hidden="true"> ${ui.sort.dir > 0 ? '↑' : '↓'}</span>` : ''}</button></th>`; }).join('')}</tr></thead>
+  <tbody>${sorted(members).map(m => { const on = ui.who === m.mid;
+    return `<tr class="${on ? 'on' : ''}"><td><button class="linkish" id="m-${esc(m.mid)}" data-mid="${esc(m.mid)}" aria-expanded="${on}">${esc(who(m))}</button>${m.label ? `<small>${esc(m.nickname)}</small>` : ''}</td>
+      ${m.answered ? `<td class="r">${esc(day(m.last))}</td><td class="r">${num(m.week)}</td><td class="r">${num(m.month)}</td><td class="r">${pct(m.correct, m.answered)}</td>` : '<td class="r muted" colspan="4">ei vielä vastauksia</td>'}</tr>${on ? detail(m) : ''}`; }).join('')}</tbody></table>
+  <p class="muted sm">Viikko ja 30 pv ovat vastausten määriä. Valitse opiskelija, niin näet hänen heikoimmat lukunsa.</p></section>`;
+
+const classView = () => {
+  const c = ui.cls, listed = ui.classes.find(x => x.id === ui.sel);
+  const head = `<div class="head"><h1 id="title" tabindex="-1">${esc(c ? c.name : listed ? listed.name : 'Ryhmä')}</h1><button class="btn" id="back" data-act="home" ${dis()}>← Omat ryhmät</button></div>`;
+  if (!c) return head + (ui.busy ? '<div class="empty">Ladataan…</div>' : ui.error ? '' : '<div class="empty">Ryhmää ei löytynyt. Se on ehkä poistettu.</div>');
+  const M = c.members, answered = sum(M, 'answered');
+  return `${head}
+  <section class="group"><h2>Liittymiskoodi</h2>
+    <div class="row fw"><span class="bigcode">${esc(c.code)}</span><button class="btn primary" id="copy" data-act="copy">Kopioi koodi</button></div>
+    <p>Opiskelija kirjoittaa koodin Eduviassa kohtaan Profiili → Ryhmät.</p></section>
+  ${M.length ? `<div class="bw-stats" id="stats">
+      <div><b>${num(M.length)}</b><span>${M.length === 1 ? 'opiskelija' : 'opiskelijaa'}</span></div>
+      <div><b>${num(M.filter(m => m.week > 0).length)}</b><span>aktiivisia tällä viikolla</span></div>
+      <div><b>${num(sum(M, 'week'))}</b><span>vastausta tällä viikolla</span></div>
+      <div><b>${answered ? pct(sum(M, 'correct'), answered) : '–'}</b><span>vastauksista oikein</span></div></div>
+    <p class="muted sm">Luvut kuvaavat harjoittelua Eduviassa. Ne eivät ole arvosana, ja opiskelija voi vaikuttaa niihin.</p>
+    ${weakView(M)}${studentsView(M)}`
+    : '<div class="empty">Ryhmässä ei ole vielä opiskelijoita. Jaa liittymiskoodi heille, niin he ilmestyvät tähän.</div>'}
+  <section class="group"><h2>Ryhmän asetukset</h2>
+    <form id="renameForm"><label class="f" for="rename">Ryhmän nimi</label><div class="row fw"><input type="text" id="rename" maxlength="40" required autocomplete="off" value="${esc(ui.rename == null ? c.name : ui.rename)}"><button class="btn" id="renameBtn" ${dis()}>Tallenna nimi</button></div></form>
+    <div class="row fw"><button class="btn" id="newCode" data-act="newCode" ${dis()}>Vaihda koodi</button><button class="btn bad" id="delete" data-act="delete" ${dis()}>Poista ryhmä</button></div></section>`;
+};
+const homeView = () => `<h1 id="title" tabindex="-1">Omat ryhmät</h1>
+  ${ui.classes.length ? `<section class="group"><table class="utable" id="classes"><thead><tr><th scope="col">Ryhmä</th><th scope="col">Koodi</th><th scope="col" class="r">Opiskelijoita</th></tr></thead>
+    <tbody>${ui.classes.map(c => `<tr><td><button class="linkish" id="c-${esc(c.id)}" data-cls="${esc(c.id)}" ${dis()}>${esc(c.name)}</button></td><td class="mono">${esc(c.code)}</td><td class="r">${num(c.members)}</td></tr>`).join('')}</tbody></table></section>`
+    : '<div class="empty">Sinulla ei ole vielä ryhmiä. Luo ensimmäinen alla ja jaa sen koodi opiskelijoille.</div>'}
+  <form class="group" id="createForm"><h2>Uusi ryhmä</h2><label class="f" for="newName">Ryhmän nimi</label>
+    <div class="row fw"><input type="text" id="newName" maxlength="40" required autocomplete="off" placeholder="Esim. MAA5 ryhmä 2" value="${esc(ui.newName)}"><button class="btn primary" id="create" ${dis()}>Luo ryhmä</button></div></form>`;
+
+const body = () => {
+  if (ui.off) return '<div class="empty">Opettajan näkymä ei ole vielä käytössä.</div>';
+  const err = ui.error ? `<div class="err row fw" role="alert"><span>${esc(ui.error)}</span><button class="btn" id="retry" data-act="reload">Yritä uudelleen</button></div>` : '';
+  if (ui.me === undefined) return err || '<div class="empty">Ladataan…</div>';
+  if (!ui.me) return err + `<div class="empty" id="noTeacher">Tunnuksella ${esc(session().email)} ei ole opettajan oikeuksia.<br>Pyydä ne osoitteesta <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a>. Kerro viestissä nimesi ja koulusi.</div>`;
+  return err + (ui.sel ? classView() : homeView());
+};
+const mainView = () => {
+  const school = ui.me && ui.me.school && OP.school(ui.me.school);
+  return `<div class="adm with-side"><aside class="aside">
+    <a class="brand" href="../main/"><img src="${LOGO}" alt="" width="28" height="26">Eduvia <small>Opettaja</small></a>
+    ${ui.me ? `<nav class="snavs" aria-label="Ryhmät"><button class="snav ${ui.sel ? '' : 'on'}" id="n-home" data-act="home" ${ui.sel ? '' : 'aria-current="page"'} ${dis()}><span>Omat ryhmät</span></button>
+      ${ui.classes.map(c => `<button class="snav g ${c.id === ui.sel ? 'on' : ''}" id="n-${esc(c.id)}" data-cls="${esc(c.id)}" ${c.id === ui.sel ? 'aria-current="page"' : ''} ${dis()}><span>${esc(c.name)}</span><b class="dim">${num(c.members)}</b></button>`).join('')}</nav>` : ''}
+    <div class="aside-foot">
+      <span class="muted sm">${ui.me ? esc(ui.me.name) + (school ? '<br>' + esc(school.name) : '') : esc(session().email)}</span>
+      <div class="row"><a class="btn" href="../main/">← Eduvia</a><button class="btn" id="reload" data-act="reload" ${ui.busy || ui.saving ? 'disabled' : ''}>Päivitä</button></div>
+      <button class="btn" id="logout" data-act="logout" ${dis()}>Kirjaudu ulos</button></div></aside>
+  <main class="wrap" aria-busy="${ui.busy || ui.saving}">${body()}</main></div>`;
+};
+const login = (opts = {}) => {
+  seq++; Object.assign(ui, START); /* the next user must not see this one's groups */
+  app.innerHTML = '<div id="authRoot"></div>';
+  A.loginScreen(document.getElementById('authRoot'), { sub: 'opettaja', lead: 'Kirjaudu Eduvia-tunnuksellasi. Näkymä on opettajille, joille on annettu oikeus.', register: false,
+    foot: 'Ei vielä tunnusta? <a href="../main/">Luo se Eduviassa</a>.', onDone: load, ...opts });
+};
+const render = () => {
+  if (!session()) return login();
+  /* the whole view is redrawn: put the focus and the cursor back; a button disabled meanwhile gets it once enabled */
+  const a = document.activeElement, pos = a && a.selectionStart;
+  if (a && a.id && app.contains(a)) focusId = a.id;
+  app.innerHTML = mainView();
+  const el = focusId && document.getElementById(focusId);
+  if (el && !el.disabled) { focusId = ''; el.focus({ preventScroll: true }); if (pos != null && el.setSelectionRange) el.setSelectionRange(pos, pos); }
+};
+
+/* ---------- events ---------- */
+const ACTS = {
+  reload: load,
+  home: () => { open(null); load(); },
+  all: () => { ui.all = !ui.all; render(); },
+  copy: async () => {
+    try { await navigator.clipboard.writeText(ui.cls.code); toast('Koodi kopioitu'); }
+    catch (e) { toast('Kopiointi ei onnistunut. Valitse koodi ja kopioi se itse.'); }
+  },
+  newCode: () => { if (confirm('Vaihdetaanko koodi? Vanha koodi lakkaa toimimasta. Ryhmässä jo olevat opiskelijat pysyvät ryhmässä.'))
+    change('teacher_class_new_code', { class_id_: ui.sel }, r => { ui.cls.code = r.code; toast('Koodi vaihdettu'); }); },
+  delete: () => { if (confirm(`Poistetaanko ryhmä ${ui.cls.name}? Opiskelijat poistuvat ryhmästä, mutta heidän edistymisensä säilyy. Ryhmää ei voi palauttaa.`))
+    change('teacher_class_delete', { class_id_: ui.sel }, () => { open(null); toast('Ryhmä poistettu'); }); },
+  remove: () => { const m = ui.cls.members.find(x => x.mid === ui.who);
+    if (confirm(`Poistetaanko ${who(m)} ryhmästä? Et enää näe opiskelijan tietoja. Hänen edistymisensä säilyy, ja hän voi liittyä uudelleen ryhmän koodilla.`))
+      change('teacher_member_remove', { mid_: m.mid }, () => { ui.who = null; toast('Opiskelija poistettu ryhmästä'); }); },
+  logout: async () => {
+    /* signOut clears this browser's copy of the progress, and only the app can send unsaved progress to the account */
+    let dirty = false; try { dirty = JSON.parse(localStorage.getItem('eduvia.sync.' + session().id)).dirty; } catch (e) { /* never used the app here */ }
+    if (dirty && !confirm('Tässä selaimessa on edistymistä, jota ei ole vielä tallennettu tilillesi. Se katoaa, jos kirjaudut ulos nyt. Avaa Eduvia, niin se tallentuu. Kirjaudutaanko silti ulos?')) return;
+    ui.saving = true; render(); await A.signOut(); login();
+  }
+};
+app.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.act) ACTS[d.act]();
+  else if (d.cls) { open(d.cls); load(); }
+  else if (d.mid) { ui.who = ui.who === +d.mid ? null : +d.mid; render(); }
+  else if (d.sort) { ui.sort = { k: d.sort, dir: ui.sort.k === d.sort ? -ui.sort.dir : d.sort === 'name' ? 1 : -1 }; render(); }
+});
+app.addEventListener('submit', e => {
+  if (e.target.id === 'createForm') { e.preventDefault(); change('teacher_class_create', { name_: ui.newName.trim() }, r => { ui.newName = ''; open(r.id); }); }
+  if (e.target.id === 'renameForm') { e.preventDefault(); change('teacher_class_rename', { class_id_: ui.sel, name_: document.getElementById('rename').value.trim() }, () => { ui.rename = null; toast('Nimi tallennettu'); }); }
+});
+app.addEventListener('input', e => { if (e.target.id === 'newName' || e.target.id === 'rename') ui[e.target.id] = e.target.value; });
+app.addEventListener('change', e => { if (e.target.id === 'subj') { ui.subj = e.target.value; render(); } });
+
+/* back from Google / Microsoft sign-in or a password reset link (shared/auth.js) */
+const cb = A.completeOAuth();
+if (cb) cb.then(r => { if (r.recovery || !session()) login({ error: r.error, recovery: r.recovery }); else load(); });
+else load();
+})();
+
+</script>
+</body>
+</html>
