@@ -1685,7 +1685,7 @@ function subjects() {
   const q = ui.q.trim().toLowerCase();
   const list = OP.subjects.filter(s => (ui.cat === 'all' || CAT_OF[s.id] === ui.cat) &&
     (!q || (s.name + ' ' + s.code + ' ' + s.courses.map(c => c.code + ' ' + c.name + ' ' + c.chapters.map(h => h.name).join(' ')).join(' ')).toLowerCase().includes(q)));
-  return `<div class="page-h"><div><p class="eyebrow">Lukion aineet</p><h1>Aineet ja kurssit</h1><p class="lead">${OP.subjects.length} ainetta, ${ALL_COURSES.length} kurssia, ${OP.totalQuestions} kysymystä. Lisää käymäsi kurssit omiin kursseihisi.</p></div></div>
+  return `<div class="page-h"><div><p class="eyebrow">Lukion aineet</p><h1>Aineet ja kurssit</h1><p class="lead">${OP.subjects.length} ainetta, ${ALL_COURSES.length} kurssia, ${OP.totalQuestions} kysymystä. Lisää käymäsi kurssit omiin kursseihisi.</p></div><button class="btn" data-act="openCourses">${ic('settings', 16)}Valitse kurssisi</button></div>
   <div class="filters" role="tablist">${Object.entries(CATS).map(([k, l]) => `<button class="fchip ${ui.cat === k ? 'on' : ''}" data-act="cat" data-k="${k}">${l}</button>`).join('')}</div>
   ${q ? `<p class="muted">Haku: “${esc(ui.q)}” · ${list.length} osumaa <button class="link-btn" data-act="clearq">Tyhjennä</button></p>` : ''}
   ${list.length > 9 ? nativeAd(ui.cat === 'all' ? null : list[0].id, 'feed') : ''}
@@ -2606,8 +2606,8 @@ function essayView(t) {
   : `<section class="card es-write"><textarea id="es-text" class="es-area" placeholder="Kirjoita vastauksesi tähän. Luonnos tallentuu automaattisesti." spellcheck="true"${busy ? ' disabled' : ''}>${esc(d.text)}</textarea>
       ${ai && ui.esErr ? `<p class="es-err" role="alert">${esc(ui.esErr)}</p>` : ''}
       <div class="row between wrap"><span class="muted sm" id="es-count">${w} sanaa · ${fmt(chars)} merkkiä</span>
-        <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span>${ai ? `<button class="btn primary" data-act="esAi" ${busy || !ai.left ? 'disabled' : ''}>${ic('check', 16)}${busy ? 'Tarkistetaan…' : 'Tarkista tekoälyllä'}</button>` : `<button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button>`}</div></div>
-      ${ai ? `<p class="muted xs" ${busy ? 'role="status"' : ''}>${busy ? 'Tekoäly lukee vastaustasi. Tämä kestää yleensä alle minuutin.' : `Arvion tekee tekoäly, ei ihminen. Vastauksesi lähetetään Anthropicille, joka käsittelee sen myös EU:n ulkopuolella. Älä kirjoita siihen nimiä tai muita henkilötietoja. <a href="../tietosuoja/#tekoaly" target="_blank" rel="noopener">Lue lisää</a>. ${ai.left ? `Tarkistuksia jäljellä tänään: ${ai.left}.` : 'Päivän tarkistukset on käytetty. Luonnoksesi on tallessa huomiseen.'}`}</p>
+        <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span>${ai ? `<button class="btn primary" data-act="esAi" ${busy || !ai.left ? 'disabled' : ''}>${ic('check', 16)}${busy ? 'Tarkistetaan…' : 'Tarkista vastaus'}</button>` : `<button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button>`}</div></div>
+      ${ai ? `<p class="muted xs" ${busy ? 'role="status"' : ''}>${busy ? 'Vastaustasi tarkistetaan. Tämä kestää yleensä alle minuutin.' : `Arvion tekee tekoäly, ei ihminen. Vastauksesi lähetetään Anthropicille, joka käsittelee sen myös EU:n ulkopuolella. Älä kirjoita siihen nimiä tai muita henkilötietoja. <a href="../tietosuoja/#tekoaly" target="_blank" rel="noopener">Lue lisää</a>. ${ai.left ? `Tarkistuksia jäljellä tänään: ${ai.left}.` : 'Päivän tarkistukset on käytetty. Luonnoksesi on tallessa huomiseen.'}`}</p>
       ${d.ai && !busy ? `<button class="btn sm ghost" data-act="esShowAi">Näytä edellinen arvio (${d.ai.score}/${t.pts} p)</button>` : ''}` : ''}</section>`}`;
 }
 
