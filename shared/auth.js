@@ -40,13 +40,16 @@ const authPost = (path, body, bearer) => fetch(SB.url + '/auth/v1/' + path, {
 const keep = j => ({ access_token: j.access_token, refresh_token: j.refresh_token,
   expires_at: j.expires_at || Math.floor(Date.now() / 1000) + (j.expires_in || 3600), email: j.user && j.user.email, id: j.user && j.user.id });
 
+/* the server no longer accepts the sign-in: the progress stays on this device, dirty, until the same user signs in again.
+   The weekly cache holds this user's own result, so it goes (another user may sign in next) */
+const expire = () => { saveSession(null); ls.set('eduvia.weekly.v1', null); syncStatus({ ok: false, expired: true }); };
 let refreshing = null;
 const token = async () => {
   if (!session) throw new Error('Et ole kirjautunut.');
   if (session.expires_at - 60 < Date.now() / 1000) {
     refreshing = refreshing || authPost('token?grant_type=refresh_token', { refresh_token: session.refresh_token })
       .then(j => saveSession(keep(j)))
-      .catch(e => { if (e.status >= 400 && e.status < 500 && e.status !== 429) saveSession(null); /* 429 = rate limit, not a bad token */ throw new Error('Istunto vanheni, kirjaudu uudelleen.'); })
+      .catch(e => { if (e.status >= 400 && e.status < 500 && e.status !== 429) expire(); /* 429 = rate limit, not a bad token */ throw new Error('Istunto vanheni, kirjaudu uudelleen.'); })
       .finally(() => { refreshing = null; });
     await refreshing;
   }
@@ -90,13 +93,13 @@ const signIn = async (login, password) => {
 };
 /* force: sign out even if unsaved progress could not reach the server (the caller asked the user first) */
 const signOut = async (force) => {
-  if (!session) return;
-  const id = session.id;
+  if (!session && !(force && syncStore)) return; /* force after the sign-in expired: the user chose to discard the progress */
+  const id = (session || syncStore.account).id;
   try { await push(); } catch (e) { if (!force) { const u = new Error('unsaved'); u.unsaved = true; throw u; } }
   try { await authPost('logout', {}, await token()); } catch (e) { /* already gone */ }
   /* the next person on this device must not see this user's progress */
-  ['eduvia.u.' + id, 'eduvia.sync.' + id, profKey(id), 'eduvia.weekly.v1'].forEach(k => ls.set(k, null));
-  syncStore = null; clearTimeout(pushTimer);
+  ['eduvia.u.' + id, 'eduvia.sync.' + id, backupKey(id), profKey(id), 'eduvia.weekly.v1'].forEach(k => ls.set(k, null));
+  syncStore = null; seenAt = undefined; clearTimeout(pushTimer);
   saveSession(null);
 };
 
@@ -117,24 +120,54 @@ const loadProfile = async () => {
 
 /* ---------- progress sync (a3) ---------- */
 let syncStore = null, pushTimer = null, pushing = null, saveGen = 0; /* saveGen: a save during a PATCH must stay dirty */
-const syncKey = () => 'eduvia.sync.' + session.id;
-const syncInfo = () => ls.get(syncKey()) || { at: null, dirty: false };
+const syncKey = () => 'eduvia.sync.' + (session || syncStore.account).id; /* no session = expired: still the open store's user */
+/* seenAt: the state_at that belongs to this tab's own state; another tab of the same browser moves the stored one */
+let seenAt;
+const syncInfo = () => { const i = ls.get(syncKey()) || { at: null, dirty: false }; return seenAt === undefined ? i : Object.assign(i, { at: seenAt }); };
+const setSync = (at, dirty) => { seenAt = at || null; ls.set(syncKey(), { at: seenAt, dirty }); };
+const backupKey = id => 'eduvia.backup.' + id;
 /* a failed save is reported to the app (OP.onSyncStatus, a/app.js) instead of failing silently:
    { ok: false, offline } when the server could not be reached, { ok: false, rejected } when it refused the
-   progress (e.g. over the size limit on profiles.state), and { ok: true } once a save works again */
+   progress (e.g. over the size limit on profiles.state), { ok: false, expired } when the user must sign in again,
+   and { ok: true } once a save works again */
 let syncFailed = false;
 const syncStatus = st => { syncFailed = !st.ok; if (OP.onSyncStatus) try { OP.onSyncStatus(st); } catch (e) { /* UI only */ } };
+/* another device saved since this tab last read the account: the state with more XP wins (a tie: the server's), and a losing
+   local copy is kept under backupKey. Returns true when the server's state replaced the local one */
+const settle = async (store, fresh) => {
+  const q = (await rest('profiles?select=state,state_at&id=eq.' + session.id) || [])[0] || {}; /* a failure aborts: never push over progress that was not read */
+  /* progress from before an admin's full reset loses whatever its XP */
+  const wiped = !fresh && syncInfo().dirty && (await rest('grants?select=id&kind=eq.reset_full&limit=1&id=gt.' + ((store.s.ext && store.s.ext.grantSeen) || 0)) || []).length > 0;
+  const info = syncInfo(), at = q.state_at || null; /* read after the awaits: the user may have saved meanwhile */
+  if (at === (info.at || null)) return false;
+  const usable = at && q.state && typeof q.state === 'object' && q.state.v === store.s.v;
+  if (!usable || !(fresh || !info.dirty || wiped || (q.state.xp || 0) >= (store.s.xp || 0))) { setSync(at, info.dirty); return false; }
+  if (info.dirty && !fresh) ls.set(backupKey(session.id), OP.packState(store.s));
+  store.s = OP.unpackState(q.state);
+  setSync(at, false);
+  store.saveLocal();
+  return true;
+};
 const push = async () => {
   if (!session || !syncStore) return;
-  const info = syncInfo();
-  if (!info.dirty) return;
-  if (pushing) { await pushing; if (!syncInfo().dirty) return; }
-  const gen = saveGen, body = JSON.stringify({ state: OP.packState(syncStore.s) });
+  if (!syncInfo().dirty) return;
+  while (pushing) await pushing;
+  if (!session || !syncStore || !syncInfo().dirty) return;
   pushing = (async () => {
-    let rows;
-    try { rows = await rest('profiles?id=eq.' + session.id + '&select=state_at', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body, keepalive: body.length < 60000 }); }
-    catch (e) { syncStatus({ ok: false, offline: !e.status, rejected: !!e.status && e.status !== 401 && e.status < 500, status: e.status || 0, size: body.length }); throw e; }
-    ls.set(syncKey(), { at: rows && rows[0] ? rows[0].state_at : info.at, dirty: saveGen !== gen });
+    let body = '';
+    try {
+      for (let tries = 0; ; tries++) {
+        if (tries === 3) throw Object.assign(new Error('Edistymistä ei saatu tallennettua.'), { status: 409 });
+        const gen = saveGen, at = syncInfo().at;
+        body = JSON.stringify({ state: OP.packState(syncStore.s) });
+        /* only over the state this tab last saw; no row back = another device saved in between */
+        const rows = await rest('profiles?id=eq.' + session.id + '&state_at=' + (at ? 'eq.' + encodeURIComponent(at) : 'is.null') + '&select=state_at', { method: 'PATCH', headers: { Prefer: 'return=representation' }, body, keepalive: body.length < 60000 });
+        if (rows && rows[0]) { setSync(rows[0].state_at, saveGen !== gen); break; }
+        const adopted = await settle(syncStore), got = adopted ? [] : await applyGrants(syncStore); /* a reset must reach this state before it is sent */
+        if ((adopted || got.length) && OP.onStateReplaced) try { OP.onStateReplaced(got); } catch (e) { /* UI only */ }
+        if (adopted) break;
+      }
+    } catch (e) { if (session) syncStatus({ ok: false, offline: !e.status, rejected: !!e.status && e.status !== 401 && e.status < 500, status: e.status || 0, size: body.length }); throw e; }
     if (syncFailed) syncStatus({ ok: true });
   })().finally(() => { pushing = null; });
   return pushing;
@@ -172,7 +205,7 @@ const applyGrants = async (store) => {
 
 /* store.save() calls this (shared/engine.js) for the signed-in user's store */
 OP.onAccountSave = () => {
-  if (!session || !syncStore) return;
+  if (!syncStore) return;
   saveGen++;
   const info = syncInfo(); if (!info.dirty) ls.set(syncKey(), Object.assign(info, { dirty: true }));
   schedulePush();
@@ -180,29 +213,20 @@ OP.onAccountSave = () => {
 
 const sync = async (store, refresh) => {
   if (!session) return;
-  const fresh = !!store.isNew;
+  const fresh = !!store.isNew && syncStore !== store; /* only until its first sync: the app syncs again later */
+  seenAt = fresh ? null : syncInfo().at || null;
   /* a brand-new local state (new device) must not be pushed before the server's progress was read: if that read
      fails, saves stay on this device and the next load adopts the account's real progress */
   if (!fresh) syncStore = store;
   const p = await loadProfile();
-  const info = syncInfo();
+  while (pushing) await pushing.catch(() => {});
   let adopted = false;
-  if (p.state_at && p.state_at !== info.at && (fresh || !info.dirty) && p.state_v === store.s.v) {
-    /* newer progress from another device: only now download it (state and state_at together, in case it changed meanwhile) */
-    const rows = await rest('profiles?select=state,state_at&id=eq.' + session.id); /* a failure aborts sync: never push a fresh state over it */
-    const q = (rows && rows[0]) || {};
-    if (q.state && typeof q.state === 'object' && q.state.v === store.s.v && q.state_at) {
-      store.s = OP.unpackState(q.state);
-      ls.set(syncKey(), { at: q.state_at, dirty: false });
-      store.saveLocal();
-      adopted = true;
-    }
+  if ((p.state_at || null) !== syncInfo().at) {
+    pushing = settle(store, fresh).finally(() => { pushing = null; }); /* saves wait for it */
+    adopted = await pushing;
   }
   syncStore = store;
-  if (adopted) { /* up to date */ }
-  else if (p.state_v == null || info.dirty || fresh) {
-    ls.set(syncKey(), Object.assign(syncInfo(), { dirty: true }));
-  }
+  if (!adopted && (p.state_v == null || fresh)) setSync(syncInfo().at, true);
   const acc = OP.ACCOUNT;
   if (acc.nickname && store.s.name !== acc.nickname) { store.s.name = acc.nickname; store.s.handle = acc.nickname.toLowerCase(); store.save(); }
   const got = await applyGrants(store).catch(() => []);
@@ -229,6 +253,7 @@ const nickInfo = () => {
   return { nickname: a.nickname, free, beta: a.beta, price: free ? 0 : NICK_PRICE, nextAt: next > Date.now() ? next : 0 };
 };
 const setNickname = async (nick, store) => {
+  if (store) await sync(store);                   /* below this state is marked as the newest, so it must be that first */
   await push();                                   /* the server takes the coins from the latest saved progress */
   const r = await rpc('set_nickname', { new_nick: nick });
   if (r && r.error) throw new Error(r.error);      /* beta testers: refused attempts are logged and returned, not raised */
@@ -239,7 +264,7 @@ const setNickname = async (nick, store) => {
     store.s.name = r.nickname; store.s.handle = r.nickname.toLowerCase();
     if (typeof r.coins === 'number') store.s.coins = r.coins;
     store.saveLocal();
-    if (r.state_at) ls.set(syncKey(), { at: r.state_at, dirty: false });
+    if (r.state_at) setSync(r.state_at, false);
   }
   return r;
 };
@@ -581,7 +606,7 @@ const loginScreen = (root, opts = {}) => {
 };
 /* guest: with { guest: true } (a/app.js) a visitor who is not signed in sees the home page as a guest (OP.GUEST) instead
    of the sign-in screen, so the AdSense crawler and new visitors see what Eduvia is (2026-12-12); every other action asks
-   them to sign in. An invite or duel link (?ref= / ?join=, or a duel code waiting) still opens the sign-in screen. */
+   them to sign in. An invite or duel link (?ref= / ?join=, or a duel code waiting) and ?login= (the sign-in expired) still open the sign-in screen. */
 const gate = (o = {}) => {
   if (!SB) return true;            /* no backend configured: run as the local demo */
   const root = document.getElementById('app');
@@ -597,7 +622,7 @@ const gate = (o = {}) => {
     if (pr && pr.nick_chosen === false) { loginScreen(root, { pick: true }); return false; }
     return true;
   }
-  if (o.guest && !pendingJoin() && !/[?&](ref|join)=/.test(location.search)) { OP.GUEST = true; return true; }
+  if (o.guest && !pendingJoin() && !/[?&](ref|join|login)=/.test(location.search)) { OP.GUEST = true; return true; }
   loginScreen(root);
   return false;
 };

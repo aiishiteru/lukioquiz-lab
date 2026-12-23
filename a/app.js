@@ -561,7 +561,7 @@ function profileMenu() {
       ${link('../tietosuoja/', 'lock', 'Tietosuojaseloste')}
       ${link('../kayttoehdot/', 'book', 'Käyttöehdot')}
     </div>
-    ${a ? `<div class="pm-sec">${item('data-act="logout"', 'arrowRight', 'Kirjaudu ulos', 'danger')}</div>` : ''}
+    ${a ? `<div class="pm-sec">${item('data-act="logout"', 'arrowRight', 'Kirjaudu ulos', 'danger')}</div>` : store.account ? `<div class="pm-sec">${item('data-act="relogin"', 'arrowRight', 'Kirjaudu')}</div>` : ''}
   </div>`;
 }
 /* the menu closes on any click outside it, on a menu item and on Escape */
@@ -623,7 +623,7 @@ function layout(body, app) {
   ${stickyBanner(app)}
   ${friendsFab(app)}
   <nav class="tabbar">${NAV.filter(([v]) => v !== 'weekly').map(([v, i, l]) => `<a href="#" data-go="${v}" class="${active === v || (v === 'board' && active === 'weekly') ? 'on' : ''}">${ic(i, 20)}<span>${({ yo: 'YO', duel: 'Ottelu', board: 'Tulokset' })[v] || l}</span>${v === 'profile' ? inboxBadge() : ''}</a>`).join('')}</nav>
-</div>${sheet()}${essayAskSheet()}${energySheet()}${coursePicker()}${qotdSheet()}${levelUpSheet()}${schoolGate()}${feedbackSheet()}${userReportSheet()}`;
+</div>${sheet()}${essayAskSheet()}${energySheet()}${coursePicker()}${qotdSheet()}${levelUpSheet()}${schoolGate()}${feedbackSheet()}${userReportSheet()}${expiredSheet()}`;
 }
 /* sticky 160x600 "skyscraper" in the left gutter; CSS shows it only on wide screens (>= 1600px) */
 function skyAd(app) {
@@ -661,6 +661,14 @@ function essayAskSheet() {
     <h2 id="ea-t">Oletko varmasti valmis?</h2>
     <p id="ea-d" class="muted">Voit tarkistaa vastauksia tekoälyllä ${s.limit} ${s.limit === 1 ? 'kerran' : 'kertaa'} päivässä. Sinulla on tänään jäljellä <b>${s.left} ${s.left === 1 ? 'tarkistus' : 'tarkistusta'}</b>, ja tämä käyttää niistä yhden.</p>
     <div class="row between wrap"><button class="btn" data-act="esAskCancel">Jatka kirjoittamista</button><button class="btn primary" data-act="esAi">${ic('check', 16)}Kyllä, tarkista</button></div></div>`;
+}
+/* the sign-in expired (OP.onSyncStatus): shown once; layout() leaves it out of a running quiz, so it waits until the quiz is over */
+function expiredSheet() {
+  if (!ui.expired) return '';
+  return `<div class="scrim" data-act="expiredClose"></div><div class="sheet qa-sheet" role="alertdialog" aria-modal="true" aria-labelledby="ex-t" aria-describedby="ex-d">
+    <h2 id="ex-t">Kirjautumisesi vanheni</h2>
+    <p id="ex-d" class="muted">Edistymisesi on tallessa tällä laitteella. Kirjaudu uudelleen samalla tunnuksella, niin se tallentuu tilillesi.</p>
+    <div class="row between wrap"><button class="btn" data-act="expiredClose">Myöhemmin</button><button class="btn primary" data-act="relogin">Kirjaudu</button></div></div>`;
 }
 /* question error report (placeholder until a backend exists: OP.reportQuestion queues it, see engine.js) */
 function reportSheet() {
@@ -2872,6 +2880,8 @@ const actions = {
   copySupport() { closeMenu(); const done = () => OP.toast(`${ic('check', 16)} Sähköpostiosoite tuki@eduvia.fi kopioitu`, 'good');
     try { navigator.clipboard.writeText('tuki@eduvia.fi').then(done, () => OP.toast('Tuki: tuki@eduvia.fi')); } catch (e) { OP.toast('Tuki: tuki@eduvia.fi'); } },
   menuTour() { if (app.view !== 'home') app.go('home'); setTimeout(() => tourStart(), 300); },
+  expiredClose() { ui.expired = false; app.refresh(); },
+  relogin() { location.search = '?login=1'; }, /* past the guest view, straight to the sign-in screen (OP.auth.gate) */
   async logout() {
     OP.toast('Kirjaudutaan ulos…');
     try { await OP.auth.signOut(); } catch (e) {
@@ -3304,6 +3314,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
       if (t && t.me) { e.preventDefault(); const d = t.closest('details'); if (d) d.open = true; t.me.insert(); return; } }
     if (e.key === 'Escape' && FR.open) return actions.frClose();
     if (e.key === 'Escape' && ui.menu) { closeMenu(); const b = document.querySelector('.me'); if (b) b.focus(); return; }
+    if (document.getElementById('ex-t')) { if (e.key === 'Escape') actions.expiredClose(); return; }
     if (ui.quitAsk) { if (e.key === 'Escape') actions.quitCancel(); return; }
     if (ui.esAsk) { if (e.key === 'Escape') actions.esAskCancel(); return; }
     if (ui.report) { if (e.key === 'Escape') actions.reportClose(); return; } /* typing in the report form must not drive the quiz */
@@ -3383,12 +3394,27 @@ if (store.account && !waitForSync) joinInvite();
 /* a new day (or week) while the app stays open: reset the daily goal, ads and weekly counts without a reload (2026-12-16).
    shortcut: checked every minute and when the tab comes back, so answers in the first minute after midnight may still
    count for yesterday; check before every answer if that ever matters */
-const dayCheck = () => { if (S().daily.date !== OP.today()) { OP.rollDay(store); store.save(); app.refresh(); } };
+/* not saved: a tab forgotten open must not write its old state over another tab's or device's; the next load or real save rolls the day too */
+const dayCheck = () => { if (!document.hidden && S().daily.date !== OP.today()) { OP.rollDay(store); app.refresh(); } };
 setInterval(dayCheck, 60000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') dayCheck(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { dayCheck(); syncBack(); } });
+/* back in the tab: fetch what another device saved, at most once a minute and never during a quiz, cards or a duel */
+let syncedAt = Date.now();
+const inPlay = () => ['quiz', 'cards', 'duelplay', 'duelonline'].includes(app.view);
+const syncBack = () => {
+  if (!store.account || inPlay() || Date.now() - syncedAt < 60000) return;
+  syncedAt = Date.now(); const was = store.s;
+  OP.auth.sync(store, got => { if (store.s !== was || got.length) OP.onStateReplaced(got); }).catch(e => console.warn('Eduvia sync', e));
+};
+/* shared/auth.js calls this too, when a save found newer progress on the server */
+OP.onStateReplaced = got => { OP.rollDay(store); store.saveLocal(); grantToasts(got); if (!inPlay()) app.refresh(); };
+const grantToasts = got => got.forEach(g => OP.toast(g.kind === 'streak' ? `${ic('flame', 16)} Ylläpito: ${g.amount > 0 ? `putkesi on nyt ${fmt(g.amount)} päivää` : 'putkesi nollattiin'}${g.note ? ' · ' + esc(g.note) : ''}`
+    : g.kind.startsWith('reset_') ? `${ic('shield', 16)} Ylläpito: ${OP.auth.GRANT_TXT[g.kind]}${g.note ? ' · ' + esc(g.note) : ''}`
+    : `${ic('gift', 16)} Ylläpito: ${g.amount > 0 ? '+' : ''}${fmt(g.amount)} ${OP.auth.GRANT_TXT[g.kind] || g.kind}${g.note ? ' · ' + esc(g.note) : ''}`, g.amount > 0 && !g.kind.startsWith('reset_') ? 'good' : ''));
 /* a failed save to the server is shown once (not on every retry); the progress is still on this device */
 let syncShown = '';
 OP.onSyncStatus = st => {
+  if (st.expired) { ui.expired = true; if (!document.querySelector('#app > .focus')) app.refresh(); return; }
   const kind = st.ok ? '' : st.offline ? 'offline' : 'rejected';
   if (kind === syncShown) return;
   if (kind === 'offline') OP.toast(`${ic('refresh', 16)} Ei yhteyttä palvelimeen. Edistymisesi on tallessa tällä laitteella ja tallennetaan tiliisi, kun yhteys palaa.`, 'bad');
@@ -3405,9 +3431,7 @@ if (store.account) OP.auth.sync(store, got => {
   { const e = S().ext; if (!e.wkSeedFix) { e.wkSeedFix = 1; const w = e.weekly || {};
     if (S().weekId === '2026-12-07' && w['w-matikka'] >= 34) w['w-matikka'] -= 34; store.save(); } }
   OP.loadBoards(true).then(ch => { if (ch) app.refresh(); });
-  (got || []).forEach(g => OP.toast(g.kind === 'streak' ? `${ic('flame', 16)} Ylläpito: ${g.amount > 0 ? `putkesi on nyt ${fmt(g.amount)} päivää` : 'putkesi nollattiin'}${g.note ? ' · ' + esc(g.note) : ''}`
-    : g.kind.startsWith('reset_') ? `${ic('shield', 16)} Ylläpito: ${OP.auth.GRANT_TXT[g.kind]}${g.note ? ' · ' + esc(g.note) : ''}`
-    : `${ic('gift', 16)} Ylläpito: ${g.amount > 0 ? '+' : ''}${fmt(g.amount)} ${OP.auth.GRANT_TXT[g.kind] || g.kind}${g.note ? ' · ' + esc(g.note) : ''}`, g.amount > 0 && !g.kind.startsWith('reset_') ? 'good' : ''));
+  grantToasts(got || []);
   app.refresh();
   if (waitForSync) { startGates(); joinInvite(); }
   frStart();
@@ -3417,5 +3441,5 @@ if (store.account) OP.auth.sync(store, got => {
     else if (r) OP.toast(`${ic('gift', 16)} Kutsukoodi käytetty${r.inviter ? `: kutsujana ${esc(r.inviter)}` : ''}. ${r.status === 'pending' ? 'Tee ensimmäinen visa (10 kysymystä), niin saat 7 pv Prota.' : 'Sait 7 pv Prota!'}`, 'good');
     return loadRefs();
   }).catch(() => {});
-}).catch(e => { if (!OP.auth.session) location.reload(); else { console.warn('Eduvia sync', e); if (waitForSync) { startGates(); joinInvite(); } } });
+}).catch(e => { if (!OP.auth.session && waitForSync) location.reload(); /* nothing on this device yet */ else { console.warn('Eduvia sync', e); if (waitForSync) { startGates(); joinInvite(); } } });
 })();
