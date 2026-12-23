@@ -2410,10 +2410,11 @@ function betaPage() {
   </div>`;
 }
 function proPage() {
-  const on = premium(), plan = ui.proPlan || 'year';
-  const rows = [['Mainokset', 'Natiivimainokset ja palkintomainokset', 'Ei mainoksia'], AGG ? ['Välimainokset', 'Ennen visaa', 'Ei koskaan'] : null,
+  const on = premium(), plan = ui.proPlan || 'year'; esAiLoad();
+  const rows = [['Mainokset', 'Natiivi&shy;mainokset ja palkinto&shy;mainokset', 'Ei mainoksia'], AGG ? ['Välimainokset', 'Ennen visaa', 'Ei koskaan'] : null,
     AGG ? ['Energia', `${ENERGY_FREE}, täyttyy +1 / 20 min`, 'Rajaton'] : null, ['Kaikki oppisisältö', 'Kyllä', 'Kyllä'],
-    ['Kolikot, tasot ja palkinnot', 'Ansaitaan opiskelemalla', 'Ansaitaan opiskelemalla'], ['Pro-kosmetiikka', '–', 'Kehys, titteli ja nimitehoste'],
+    [`Kirjoitus&shy;vastausten tekoäly&shy;tarkistus${ui.esStat ? '' : ' (tulossa)'}`, '1 päivässä', '5 päivässä'], /* essay_settings.daily and daily_pro; "tulossa" until the server gives the check to this user */
+    ['Kolikot, tasot ja palkinnot', 'Ansaitaan opiskele&shy;malla', 'Ansaitaan opiskele&shy;malla'], ['Pro-kosmetiikka', '–', 'Kehys, titteli ja nimitehoste'],
     ['Kuukausilahja', '–', `${OP.PRO_GIFT.coins} kolikkoa + putkisuoja`], ['Pro-merkki profiilissa', '–', 'PRO']].filter(Boolean);
   const perks = `<section class="card pro-perks"><div class="sec-h"><h2>Pro-edut</h2>${on ? '<span class="pill good">Käytössä</span>' : ''}</div>
     <div class="pp-items">${OP.PRO_ITEMS.map(it => { const eqd = S().equipped[it.type] === it.id;
@@ -2520,6 +2521,9 @@ const esAiLoad = () => { if (ui.esStat !== undefined || !(OP.auth && OP.auth.ses
   OP.auth.rpc('essay_status').then(r => { if (!r || !r.on) return; ui.esStat = r; const f = document.activeElement; if (!f || f.id !== 'es-text') app.refresh(); }).catch(() => {}); };
 const esScore = (task, d) => d.ai ? d.ai.score : Math.round((d.checks || []).length / task.points.length * task.pts);
 const words = t => (t.trim().match(/\S+/g) || []).length;
+const ES_MAX = 12000; /* the server's MAX_CHARS (essay-check/grade.ts); only the AI check has a limit */
+const esOver = t => !!ui.esStat && t.trim().length > ES_MAX;
+const esCount = t => `${words(t)} sanaa · ${fmt(t.trim().length)}${ui.esStat ? ` / ${fmt(ES_MAX)}` : ''} merkkiä${esOver(t) ? '. Vastaus on liian pitkä tarkistettavaksi.' : ''}`;
 function yoPage(p = {}) {
   const mode = p.m === 'write' ? 'write' : 'mc', mine = yoMine();
   const sid = p.s && (p.s === 'mix' || OP.subject(p.s)) ? p.s : 'mix', order = ui.ytOrder === 'weak' ? 'weak' : 'mix';
@@ -2593,7 +2597,7 @@ function essayAiCard(t, d) {
 }
 function essayView(t) {
   const E = essays(), d = E[t.id] = E[t.id] || { text: '', checks: [] }, review = ui.esReview, ai = ui.esStat, busy = ui.esBusy === t.id;
-  const chars = d.text.length, w = words(d.text);
+  const w = words(d.text);
   return `<section class="es-task card"><div class="row between"><span class="pill">${esc(t.kind)} · ${t.pts} p</span><button class="btn sm ghost" data-act="esClose">${ic('arrowLeft', 14)}Kaikki tehtävät</button></div>
     <h2>${esc(t.title)}</h2><p>${esc(t.prompt)}</p><p class="muted xs">Suositusaika noin ${t.mins} min · ${esc(t.len)}</p></section>
   ${review ? `${ai && d.ai ? essayAiCard(t, d) : `<section class="card es-review"><h2>Vertaa vastaustasi hyvän vastauksen piirteisiin</h2><p class="muted sm">Rastita kohdat, jotka vastauksessasi on. Ole rehellinen: arvio on vain sinua varten.</p>
@@ -2605,8 +2609,8 @@ function essayView(t) {
     <details class="card es-own"><summary>Oma vastauksesi (${w} sanaa)</summary><p class="es-text" data-me>${esc(d.text) || '<span class="muted">Tyhjä vastaus</span>'}</p></details>`
   : `<section class="card es-write"><textarea id="es-text" class="es-area" placeholder="Kirjoita vastauksesi tähän. Luonnos tallentuu automaattisesti." spellcheck="true"${busy ? ' disabled' : ''}>${esc(d.text)}</textarea>
       ${ai && ui.esErr ? `<p class="es-err" role="alert">${esc(ui.esErr)}</p>` : ''}
-      <div class="row between wrap"><span class="muted sm" id="es-count">${w} sanaa · ${fmt(chars)} merkkiä</span>
-        <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span>${ai ? `<button class="btn primary" data-act="esAi" ${busy || !ai.left ? 'disabled' : ''}>${ic('check', 16)}${busy ? 'Tarkistetaan…' : 'Tarkista vastaus'}</button>` : `<button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button>`}</div></div>
+      <div class="row between wrap"><span class="muted sm${esOver(d.text) ? ' over' : ''}" id="es-count">${esCount(d.text)}</span>
+        <div class="row"><span class="muted xs" id="es-saved">${d.text ? 'Luonnos tallennettu' : ''}</span>${ai ? `<button class="btn primary" data-act="esAi" ${busy || !ai.left || esOver(d.text) ? 'disabled' : ''}>${ic('check', 16)}${busy ? 'Tarkistetaan…' : 'Tarkista vastaus'}</button>` : `<button class="btn primary" data-act="esReview">${ic('check', 16)}Valmis: arvioi vastaus</button>`}</div></div>
       ${ai ? `<p class="muted xs" ${busy ? 'role="status"' : ''}>${busy ? 'Vastaustasi tarkistetaan. Tämä kestää yleensä alle minuutin.' : `Arvion tekee tekoäly, ei ihminen. Vastauksesi lähetetään Anthropicille, joka käsittelee sen myös EU:n ulkopuolella. Älä kirjoita siihen nimiä tai muita henkilötietoja. <a href="../tietosuoja/#tekoaly" target="_blank" rel="noopener">Lue lisää</a>. ${ai.left ? `Tarkistuksia jäljellä tänään: ${ai.left}.` : 'Päivän tarkistukset on käytetty. Luonnoksesi on tallessa huomiseen.'}`}</p>
       ${d.ai && !busy ? `<button class="btn sm ghost" data-act="esShowAi">Näytä edellinen arvio (${d.ai.score}/${t.pts} p)</button>` : ''}` : ''}</section>`}`;
 }
@@ -3256,7 +3260,8 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
 
       const ta = document.getElementById('es-text');
       if (ta && window.ME && ui.essay && ME.on(ui.essay.split('-')[0])) ME.text(ta);
-      if (ta) { let tm = null; ta.oninput = () => { const x = essays()[ui.essay]; x.text = ta.value; document.getElementById('es-count').textContent = `${words(ta.value)} sanaa · ${fmt(ta.value.length)} merkkiä`;
+      if (ta) { let tm = null; ta.oninput = () => { const x = essays()[ui.essay]; x.text = ta.value; const c = document.getElementById('es-count'), over = esOver(x.text), b = document.querySelector('.es-write [data-act="esAi"]');
+        c.textContent = esCount(x.text); c.classList.toggle('over', over); if (b) b.disabled = over || !ui.esStat.left;
         clearTimeout(tm); tm = setTimeout(() => { store.save(); const sv = document.getElementById('es-saved'); if (sv) sv.textContent = 'Luonnos tallennettu'; }, 600); }; }
       document.querySelectorAll('[data-esck]').forEach(cb => { cb.onchange = () => actions.esCheck({ i: cb.dataset.i }, cb); });
       const nb = document.getElementById('ytNextBtn'); if (nb) nb.focus({ preventScroll: true });
