@@ -100,7 +100,9 @@ OP.parseMath = (str, units = []) => {
   s = s.replace(/[−–]/g, '-').replace(/[·×∙]/g, '*').replace(/÷|:/g, '/');
   s = s.replace(/^[a-zα-ω][0-9₀-₉_]*\s*(\(.*?\))?\s*(=|≈)\s*/, '').replace(/^(≈|=)\s*/, '');
   units.concat(['€', 'eur', 'euroa', '%', '°', 'astetta', 'kpl']).sort((a, b) => b.length - a.length).forEach(u => { const i = s.lastIndexOf(u.toLowerCase()); if (u && i > 0 && i === s.length - u.length) s = s.slice(0, i).trim(); });
-  s = s.replace(/(\d)\s+(?=\d{3}\b)/g, '$1').replace(/,/g, '.').replace(/\s+/g, '');
+  s = s.replace(/(\d)\s+(?=\d{3}\b)/g, '$1');
+  /* mixed number: "2 1/2" is 2 + 1/2 (2026-12-23) */
+  s = s.replace(/(^|[^\d.,^√/\s])\s*(\d+)\s+(\d+\/\d+)(?![\d.,])/g, '$1($2+$3)').replace(/,/g, '.').replace(/\s+/g, '');
   if (!/^[0-9.+\-*/^()√πe]+$/.test(s)) return NaN;
   let i = 0;
   const peek = () => s[i], eat = c => (s[i] === c ? (i++, true) : false);
@@ -120,7 +122,7 @@ OP.parseMath = (str, units = []) => {
 };
 /* LaTeX from the formula editor (a/mathed.js, MathLive) → the plain form OP.parseMath reads (2026-12-10):
    \frac{7}{2} → 7/2, \sqrt{3} → √3, \sqrt[3]{8} → 8^(1/3), 2{,}5 → 2,5, 1{,}2\cdot10^{-3} → 1,2*10^(-3), \pi → π,
-   x_{1}=3 → x=3 (subscripts dropped), \text{ tai } → tai. An unknown command stays as \name, so parseMath gives NaN. */
+   2\frac{1}{2} → 2 1/2, x_{1}=3 → x=3 (subscripts dropped), \text{ tai } → tai. An unknown command stays as \name, so parseMath gives NaN. */
 OP.latexToMath = latex => {
   const s = String(latex == null ? '' : latex);
   let i = 0;
@@ -130,7 +132,16 @@ OP.latexToMath = latex => {
     ',': ' ', ';': ' ', ':': ' ', '!': '', ' ': ' ', quad: ' ', qquad: ' ', '%': '%', '{': '(', '}': ')', lt: '<', gt: '>', le: '≤', ge: '≥', infty: '∞', ne: '≠' };
   const name = () => { if (/[a-zA-Z]/.test(s[i] || '')) { const m = s.slice(i).match(/^[a-zA-Z]+/)[0]; i += m.length; return m; } return s[i++] || ''; };
   const arg = () => { while (s[i] === ' ') i++; if (s[i] === '{') { i++; const g = seq('}'); i++; return g; } if (s[i] === '\\') { i++; return cmd(name()); } return s[i++] || ''; };
-  const seq = end => { let out = ''; while (i < s.length && s[i] !== end) out += item(); return out; };
+  /* digits of two separate parts must not run together (2026-12-23): 2\frac{1}{2} → 2 1/2 (mixed number), 2^{3}\frac{1}{2} → 2^3*1/2 */
+  const seq = end => {
+    let out = '', group = false; /* group: the previous part was a command or an exponent, not a typed digit */
+    while (i < s.length && s[i] !== end) {
+      const g = s[i] === '\\' || s[i] === '^', frac = /^\\[dtc]?frac/.test(s.slice(i, i + 6)), t = item();
+      if ((g || group) && /\d\s*$/.test(out) && /^\d/.test(t)) out += frac && !group && /(^|[^\d.,])\d+\s*$/.test(out) && /^\d+\/\d+$/.test(t) ? ' ' : '*';
+      out += t; if (t.trim()) group = g;
+    }
+    return out;
+  };
   function cmd(n) {
     if (/^[dtc]?frac$/.test(n)) { const a = arg(), b = arg(); return wrap(a) + '/' + wrap(b); }
     if (n === 'sqrt') { let k = ''; if (s[i] === '[') { i++; k = seq(']'); i++; } const a = arg(); return k ? wrap(a) + '^(1/' + wrap(k) + ')' : '√' + wrap(a); }

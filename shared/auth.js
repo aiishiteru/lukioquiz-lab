@@ -362,21 +362,24 @@ const OAUTH_ERRORS = { 'Signups not allowed for this instance': 'Tällä tilill�
 const completeOAuth = () => {
   const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ''));
   const code = q.get('code'), errText = q.get('error_description') || h.get('error_description');
-  const linkType = h.get('type'), linkSession = (linkType === 'signup' || linkType === 'magiclink' || linkType === 'invite' || linkType === 'email_change') && h.get('access_token');
-  const recovery = linkType === 'recovery' && h.get('access_token') ? { access_token: h.get('access_token'), refresh_token: h.get('refresh_token'),
+  const link = ['signup', 'magiclink', 'invite', 'email_change', 'recovery'].includes(h.get('type')) && h.get('access_token') ? { access_token: h.get('access_token'), refresh_token: h.get('refresh_token'),
     expires_at: +h.get('expires_at') || Math.floor(Date.now() / 1000) + (+h.get('expires_in') || 3600) } : null;
-  const confirmed = linkSession ? { access_token: h.get('access_token'), refresh_token: h.get('refresh_token'),
-    expires_at: +h.get('expires_at') || Math.floor(Date.now() / 1000) + (+h.get('expires_in') || 3600) } : null;
-  if (!code && !errText && !recovery && !confirmed) return null;
+  if (!code && !errText && !link) return null;
   const clean = () => { const u = new URL(location.href); ['code', 'error', 'error_code', 'error_description', 'state'].forEach(k => u.searchParams.delete(k)); if (/error|access_token/.test(u.hash)) u.hash = ''; history.replaceState(null, '', u.href); };
   clean();
   if (errText) { ls.set(PKCE_KEY, null); return Promise.resolve({ error: OAUTH_ERRORS[errText.replace(/\+/g, ' ')] || 'Kirjautuminen ei onnistunut: ' + errText.replace(/\+/g, ' ') }); }
-  if (recovery) return Promise.resolve({ recovery });
-  /* e-mail confirmation link after sign-up: the link carries a session, keep it (signed in) */
-  if (confirmed) return fetch(SB.url + '/auth/v1/user', { headers: { apikey: SB.key, Authorization: 'Bearer ' + confirmed.access_token } })
+  /* an e-mail link (sign-up confirmation, password reset) carries a session. Anyone can send a link to their own account, so
+     the user is asked before this browser moves to an account it is not signed in to (2026-12-23) */
+  const recovery = h.get('type') === 'recovery';
+  if (link) return fetch(SB.url + '/auth/v1/user', { headers: { apikey: SB.key, Authorization: 'Bearer ' + link.access_token } })
     .then(async r => { const j = await r.json(); if (!r.ok) throw new Error(j.msg || j.message || ('HTTP ' + r.status));
-      saveSession(Object.assign(confirmed, { email: j.email, id: j.id })); await loadProfile().catch(() => null); return { ok: true }; })
-    .catch(() => ({ error: 'Vahvistuslinkki on vanhentunut tai jo käytetty. Kirjaudu sisään sähköpostilla ja salasanalla.' }));
+      if (!session || session.id !== j.id) {
+        if (!confirm(`Tämä linkki kirjaa sinut tilille ${j.email}. Jatka vain, jos tili on sinun ja pyysit linkin itse.`)) return { ok: true }; /* nothing changes */
+        ls.set('eduvia.weekly.v1', null); /* the previous user's own result */
+      }
+      if (recovery) return { recovery: link };
+      saveSession(Object.assign(link, { email: j.email, id: j.id })); await loadProfile().catch(() => null); return { ok: true }; })
+    .catch(() => ({ error: recovery ? OAUTH_ERRORS['Email link is invalid or has expired'] : 'Vahvistuslinkki on vanhentunut tai jo käytetty. Kirjaudu sisään sähköpostilla ja salasanalla.' }));
   const pk = ls.get(PKCE_KEY); ls.set(PKCE_KEY, null);
   if (!pk || Date.now() - pk.at > 15 * 60e3) return Promise.resolve({ error: 'Kirjautuminen vanheni. Yritä uudelleen.' });
   return authPost('token?grant_type=pkce', { auth_code: code, code_verifier: pk.v })
