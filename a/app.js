@@ -1717,16 +1717,16 @@ function subject(p) {
 }
 function sheet() {
   if (!ui.sheet) return '';
-  const o = ui.sheet, ch = o.chapterId && OP.chapter(o.chapterId), c = o.courseId && OP.course(o.courseId), s = OP.subject(o.subjectId);
+  const o = ui.sheet, ch = o.chapterId && OP.chapter(o.chapterId), c = o.courseId && OP.course(o.courseId), s = OP.subject(o.subjectId), only = o.only && o.only.map(OP.chapter);
   const seg = (k, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${String(o[k]) === String(v) ? 'on' : ''}" data-act="opt" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
   return `<div class="scrim" data-act="closeSheet"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
-    <div class="sheet-h"><div>${code(s)}<h2 id="sh-t">${esc(ch ? ch.name : c ? c.code + ' ' + c.name : s.name)}</h2>${ui.challenge ? `<p class="pill warn">Haaste: ylitä ${fmt(ui.challenge.target)} p</p>` : ''}</div><button class="icon-btn" data-act="closeSheet" aria-label="Sulje">${ic('x', 20)}</button></div>
+    <div class="sheet-h"><div>${code(s)}<h2 id="sh-t">${esc(ch ? ch.name : c ? c.code + ' ' + c.name : s.name)}</h2>${only ? `<p class="muted sm">${esc(only.map(x => x.name).join(' · '))}</p>` : ''}${ui.challenge ? `<p class="pill warn">Haaste: ylitä ${fmt(ui.challenge.target)} p</p>` : ''}</div><button class="icon-btn" data-act="closeSheet" aria-label="Sulje">${ic('x', 20)}</button></div>
     <label class="lbl">Pituus</label>${seg('length', [[5, '5 kysymystä'], [10, '10'], [12, '12']])}
     ${(() => { const own = ch ? ch.questions.length : c ? c.qCount : s.qCount, extra = o.length - own;
       return extra > 0 ? `<p class="len-note">${ic('layers', 15)}<span>${ch ? 'Luvussa' : c ? 'Kurssilla' : 'Aineessa'} on ${own} kysymystä. Loput ${extra} tulevat ${ch ? 'saman kurssin muista luvuista' : 'saman aineen muilta kursseilta'}.</span></p>` : ''; })()}
     <label class="lbl">Vaikeus</label>${seg('difficulty', [['all', 'Nouseva'], ['easy', 'Helpot'], ['hard', 'Vaikeat']])}
     <label class="lbl">Aikaraja</label>${seg('timer', [[0, 'Ei aikarajaa'], [30, '30 s'], [15, '15 s']])}
-    ${(() => { const pool = ch ? ch.questions : c ? c.chapters.flatMap(x => x.questions) : s.courses.flatMap(x => x.chapters.flatMap(y => y.questions)), rich = pool.filter(q => !OP.isMC(q)).length;
+    ${(() => { const pool = ch ? ch.questions : c ? (only || c.chapters).flatMap(x => x.questions) : s.courses.flatMap(x => x.chapters.flatMap(y => y.questions)), rich = pool.filter(q => !OP.isMC(q)).length;
       if (!rich) return '';
       return `<label class="lbl">Tehtävätyypit</label>${seg('tasks', [['all', 'Kaikki tyypit'], ['mc', 'Vain monivalinnat']])}
       <p class="len-note">${ic('book', 15)}<span>${o.timer ? 'Aikarajallisessa visassa on vain monivalintoja.' : `Mukana myös ${rich} avointa laskua, perustelua, ohjelmointi- ja aineistotehtävää: kirjoitat vastauksen itse ja näet malliratkaisun.`}</span></p>`; })()}
@@ -2013,18 +2013,19 @@ function nickCard() {
 const loadClasses = () => OP.auth.rpc('my_classes').catch(e => e.status === 404 ? { off: true } : { error: true, view: app.view }).then(r => {
   if (r.error && ui.cls && ui.cls.classes) return; /* a failed update keeps what was already loaded */
   const same = JSON.stringify(r) === JSON.stringify(ui.cls); ui.cls = r; if (!same && !inPlay()) app.refresh(); });
-/* a task from the teacher: different questions of the chapter whose latest answer is newer than the task. The server counts
+/* a task from the teacher (chapter = one id or several of one course, comma-separated): different questions of the chapters whose latest answer is newer than the task. The server counts
    the same way for the teacher (class_task_done), in whole minutes, so change both together */
 const minutes = (t, f) => f((t - Date.UTC(2025, 0, 1)) / 60000);
-const classDone = t => { const from = minutes(Date.parse(t.at), Math.floor), qs = qSeen(); return Math.min(t.target, Object.keys(qs).filter(id => id.startsWith(t.chapter + '.') && minutes(+qs[id].t || 0, Math.round) >= from).length); };
+const classDone = t => { const from = minutes(Date.parse(t.at), Math.floor), qs = qSeen(); return Math.min(t.target, Object.keys(qs).filter(id => t.chapter.split(',').includes(id.slice(0, id.lastIndexOf('.'))) && minutes(+qs[id].t || 0, Math.round) >= from).length); };
+const chsName = chs => chs.length === 1 ? chs[0].name : chs.length === chs[0].course.chapters.length ? 'Koko kurssi' : `${chs.length} lukua`;
 /* unfinished ones stay for two weeks after the due date, finished ones until it */
 const classTasks = () => { const old = OP.dayKey(new Date(Date.now() - 14 * 864e5));
-  return clsList().flatMap(c => (c.tasks || []).map(t => ({ ...t, group: c.name, ch: OP.chapter(t.chapter), done: classDone(t) }))).filter(t => t.ch && t.due >= (t.done >= t.target ? OP.today() : old)).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id - b.id)); };
+  return clsList().flatMap(c => (c.tasks || []).map(t => ({ ...t, group: c.name, chs: t.chapter.split(',').map(OP.chapter).filter(Boolean), done: classDone(t) }))).filter(t => t.chs.length && t.due >= (t.done >= t.target ? OP.today() : old)).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id - b.id)); };
 function tasksCard() {
   const T = store.account ? classTasks() : []; if (!T.length) return '';
   return `<section class="card cls-tasks" id="sec-tasks"><h2>${ic('cap', 20)} Tehtävät opettajalta</h2>${T.map(t => { const ok = t.done >= t.target, late = !ok && t.due < OP.today();
-    return `<div class="ch-row">${code(t.ch.subject)}<div class="grow"><b>${esc(t.ch.name)}</b><span class="muted sm">${esc(t.ch.course.code)} · ${esc(t.group)} · ${late ? 'määräpäivä oli' : 'viimeistään'} ${new Date(t.due + 'T12:00').toLocaleDateString('fi-FI')} · ${t.done}/${t.target} kysymystä</span></div>
-      ${ok ? `<span class="pill good">Valmis</span>` : `<button class="btn sm primary" data-act="taskStart" data-ch="${esc(t.chapter)}" data-n="${t.target - t.done}">${ic('play', 14)}Harjoittele</button>`}</div>`; }).join('')}</section>`;
+    return `<div class="ch-row">${code(t.chs[0].subject)}<div class="grow"><b>${esc(chsName(t.chs))}</b><span class="muted sm">${esc(t.chs[0].course.code)} · ${esc(t.group)} · ${late ? 'määräpäivä oli' : 'viimeistään'} ${new Date(t.due + 'T12:00').toLocaleDateString('fi-FI')} · ${t.done}/${t.target} kysymystä</span></div>
+      ${ok ? `<span class="pill good">Valmis</span>` : `<button class="btn sm primary" data-act="taskStart" data-ch="${esc(t.chs.map(c => c.id).join(','))}" data-n="${t.target - t.done}">${ic('play', 14)}Harjoittele</button>`}</div>`; }).join('')}</section>`;
 }
 /* the answer, or null after telling the user what went wrong */
 const clsCall = async (fn, args) => {
@@ -3006,7 +3007,7 @@ const actions = {
     ui.clsAsk = null; ui.clsCode = ''; OP.toast(`${ic('check', 16)} Liityit ryhmään ${esc(C.name)}`, 'good'); app.refresh(); loadClasses();
   },
   clsSeen(d) { const c = clsList().find(x => x.id === d.id); if (!c) return; c.seen = c.messages[0].id; app.refresh(); OP.auth.rpc('class_messages_seen', { class_id_: c.id, upto_: c.seen }).catch(e => console.warn('Eduvia group', e)); },
-  taskStart(d) { ui.challenge = null; openSetup(d); ui.sheet.length = Number(d.n) > 5 ? 10 : 5; app.refresh(); },
+  taskStart(d) { const chs = d.ch.split(','); ui.challenge = null; openSetup(chs.length > 1 ? { c: OP.chapter(chs[0]).course.id } : d); if (chs.length > 1) ui.sheet.only = chs; ui.sheet.length = Number(d.n) > 5 ? 10 : 5; app.refresh(); },
   async clsLeave(d) {
     const c = ui.cls.classes.find(x => x.id === d.id); if (!c || ui.clsBusy) return;
     if (!confirm(`Poistutaanko ryhmästä ${c.name}? ${c.teacher} ei enää näe tietojasi. Voit liittyä myöhemmin uudelleen ryhmän koodilla.`)) return;

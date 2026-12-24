@@ -200,6 +200,7 @@ OP.createQuiz = (opts = {}) => {
   /* only multiple choice unless the caller can show the other task types (opts.rich: untimed quizzes in A, A+, A3) */
   const fits = opts.rich ? () => true : OP.isMC;
   if (ch) tiers.push(ch.questions.filter(fits));
+  if (opts.only) tiers.push(opts.only.flatMap(id => OP.chapter(id).questions).filter(fits)); /* some chapters of opts.courseId (a teacher's task) */
   if (course || ch) tiers.push(courseQuestions(course || ch.course).filter(fits));
   tiers.push(subjectQuestions(s).filter(fits));
   let picked = [];

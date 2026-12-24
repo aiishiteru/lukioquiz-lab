@@ -447,6 +447,8 @@ input[type=text] { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 12px;
 .msg { white-space: pre-line; }
 .tform { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px 12px; align-items: end; } .tform h3 { grid-column: 1 / -1; }
 .tform label { display: grid; gap: 4px; font-size: 13px; min-width: 0; }
+.tform .chs { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 2px 12px; } .chs legend { font-size: 13px; padding: 0 4px; }
+.tform .chs label { display: flex; align-items: center; gap: 8px; min-height: 36px; overflow-wrap: anywhere; } .chs label:first-of-type { grid-column: 1 / -1; } .tform .chs input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--accent); }
 .tform select, .tform input, #msg { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); color: inherit; font: inherit; }
 #msgForm { display: grid; gap: 8px; } #msg { resize: vertical; }
 textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -512,7 +514,13 @@ let seq = 0, focusId = '';
 /* "maa.4.0" = subject, course index, chapter index, as in shared/engine.js; undefined when the app no longer has it */
 const chapter = id => {
   const [s, c, h] = id.split('.'), subject = OP.DATA.subjects.find(x => x.id === s), course = subject && subject.courses[c], ch = course && course.chapters[h];
-  return ch && { subject, code: course.code, name: ch.name };
+  return ch && { subject, course, code: course.code, name: ch.name };
+};
+/* a task's chapters ("maa.4.0" or "maa.4.0,maa.4.1", always one course): { title, names }, undefined when none is left */
+const scope = ids => {
+  const chs = ids.split(',').map(chapter).filter(Boolean); if (!chs.length) return;
+  const { code, course } = chs[0], all = chs.length === course.chapters.length;
+  return chs.length === 1 ? { title: `${code} ${chs[0].name}`, names: '' } : { title: `${code} ${all ? 'koko kurssi' : chs.length + ' lukua'}`, names: chs.map(c => c.name).join(' · ') };
 };
 const MIN = 10; /* answered questions a chapter needs before it is listed, so one wrong guess does not top the list */
 const weakest = members => {
@@ -579,22 +587,24 @@ const weakView = members => {
 
 /* ---------- assignments and messages (2026-12-24, 20261224100000_class_tasks_messages.sql) ---------- */
 const inviteLink = code => 'https://eduvia.fi/main/?ryhma=' + code;
-const taskForm = () => ui.task = ui.task || { s: '', ch: '', n: '10', due: today(new Date(Date.now() + 7 * 864e5)) };
+const taskForm = () => ui.task = ui.task || { s: '', c: '', chs: [], n: '10', due: today(new Date(Date.now() + 7 * 864e5)) };
 const opts = (list, on) => list.map(([v, t]) => `<option value="${esc(v)}" ${v === on ? 'selected' : ''}>${esc(t)}</option>`).join('');
 const tasksView = c => {
-  const T = taskForm(), S = OP.DATA.subjects.find(s => s.id === T.s), M = c.members;
+  const T = taskForm(), S = OP.DATA.subjects.find(s => s.id === T.s), K = S && S.courses[T.c], M = c.members;
   return `<section class="group" id="tasks"><h2>Tehtävät</h2>
-    ${c.tasks.length ? `<ul class="tlist">${c.tasks.map(t => { const ch = chapter(t.chapter), n = m => Math.min(t.target, t.done[m.mid] || 0), ready = M.filter(m => n(m) >= t.target);
-      return `<li><div class="head"><b>${ch ? esc(ch.code + ' ' + ch.name) : 'Poistunut luku'}</b><button class="btn bad" id="t-${esc(t.id)}" data-act="taskDelete" data-id="${esc(t.id)}" aria-label="Poista tehtävä ${ch ? esc(ch.name) : ''}" ${dis()}>Poista</button></div>
+    ${c.tasks.length ? `<ul class="tlist">${c.tasks.map(t => { const sc = scope(t.chapter), n = m => Math.min(t.target, t.done[m.mid] || 0), ready = M.filter(m => n(m) >= t.target);
+      return `<li><div class="head"><b>${sc ? esc(sc.title) : 'Poistunut luku'}</b><button class="btn bad" id="t-${esc(t.id)}" data-act="taskDelete" data-id="${esc(t.id)}" aria-label="Poista tehtävä ${sc ? esc(sc.title) : ''}" ${dis()}>Poista</button></div>${sc && sc.names ? `<p class="muted sm">${esc(sc.names)}</p>` : ''}
         <p class="muted sm">${num(t.target)} kysymystä · viimeistään ${esc(day(t.due))}${t.due < today() ? ' (määräpäivä on mennyt)' : ''} · valmiina <b>${ready.length}/${M.length}</b></p>
         ${M.length ? `<details><summary>Näytä opiskelijat</summary><ul class="who">${M.slice().sort((a, b) => n(a) - n(b) || who(a).localeCompare(who(b), 'fi')).map(m => `<li><span>${esc(who(m))}</span><span class="${n(m) >= t.target ? 'done' : 'muted'}">${n(m) >= t.target ? 'valmis' : `${n(m)}/${t.target}`}</span></li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Ei vielä tehtäviä.</p>'}
     <form id="taskForm" class="tform"><h3>Anna tehtävä</h3>
       <label>Aine<select id="taskS" required><option value="">Valitse aine</option>${opts(OP.DATA.subjects.map(s => [s.id, s.name]), T.s)}</select></label>
-      <label>Luku<select id="taskCh" required ${S ? '' : 'disabled'}><option value="">Valitse luku</option>${S ? S.courses.map((k, i) => `<optgroup label="${esc(k.code + ' ' + k.name)}">${opts(k.chapters.map((h, j) => [`${S.id}.${i}.${j}`, h.name]), T.ch)}</optgroup>`).join('') : ''}</select></label>
-      <label>Kysymyksiä<select id="taskN">${opts(['5', '10', '20', '30'].map(v => [v, v]), T.n)}</select></label>
+      <label>Kurssi<select id="taskC" required ${S ? '' : 'disabled'}><option value="">Valitse kurssi</option>${S ? opts(S.courses.map((k, i) => [String(i), k.code + ' ' + k.name]), T.c) : ''}</select></label>
+      ${K ? `<fieldset class="chs"><legend>Luvut</legend><label><input type="checkbox" id="chAll" ${T.chs.length === K.chapters.length ? 'checked' : ''}><b>Koko kurssi</b></label>
+        ${K.chapters.map((h, j) => `<label><input type="checkbox" id="ch-${j}" data-ch="${j}" ${T.chs.includes(j) ? 'checked' : ''}>${esc(h.name)}</label>`).join('')}</fieldset>` : ''}
+      <label>Kysymyksiä yhteensä<select id="taskN">${opts(['5', '10', '20', '30'].map(v => [v, v]), T.n)}</select></label>
       <label>Viimeistään<input type="date" id="taskDue" required min="${today()}" value="${esc(T.due)}"></label>
       <button class="btn primary" id="taskAdd" ${dis()}>Anna tehtävä</button></form>
-    <p class="muted sm">Mukaan lasketaan luvun eri kysymykset, joihin opiskelija vastaa tehtävän antamisen jälkeen, myös määräpäivän jälkeen annetut vastaukset.</p></section>`;
+    <p class="muted sm">Mukaan lasketaan valittujen lukujen eri kysymykset, joihin opiskelija vastaa tehtävän antamisen jälkeen, myös määräpäivän jälkeen annetut vastaukset.</p></section>`;
 };
 const messagesView = c => `<section class="group" id="messages"><h2>Viestit ryhmälle</h2>
   <form id="msgForm"><label class="f" for="msg">Uusi viesti</label><textarea id="msg" maxlength="600" rows="3" required>${esc(ui.msg)}</textarea>
@@ -725,14 +735,16 @@ app.addEventListener('click', e => {
 app.addEventListener('submit', e => {
   if (e.target.id === 'createForm') { e.preventDefault(); change('teacher_class_create', { name_: ui.newName.trim() }, r => { ui.newName = ''; open(r.id); }); }
   if (e.target.id === 'taskForm') { e.preventDefault(); const T = ui.task;
-    change('teacher_task_create', { class_id_: ui.sel, chapter_: T.ch, target_: Number(T.n), due_: T.due }, () => { ui.task = { ...T, ch: '' }; toast('Tehtävä annettu'); }); }
+    change('teacher_task_create', { class_id_: ui.sel, chapter_: T.chs.map(j => `${T.s}.${T.c}.${j}`).join(','), target_: Number(T.n), due_: T.due }, () => { ui.task = { ...T, chs: [] }; toast('Tehtävä annettu'); }); }
   if (e.target.id === 'msgForm') { e.preventDefault(); change('teacher_message_send', { class_id_: ui.sel, body_: ui.msg }, () => { ui.msg = ''; toast('Viesti lähetetty'); }); }
   if (e.target.id === 'renameForm') { e.preventDefault(); change('teacher_class_rename', { class_id_: ui.sel, name_: document.getElementById('rename').value.trim() }, () => { ui.rename = null; toast('Nimi tallennettu'); }); }
 });
 app.addEventListener('input', e => { if (['newName', 'rename', 'msg'].includes(e.target.id)) ui[e.target.id] = e.target.value; });
 app.addEventListener('change', e => {
-  const k = { taskS: 's', taskCh: 'ch', taskN: 'n', taskDue: 'due' }[e.target.id];
-  if (k) { ui.task[k] = e.target.value; if (k === 's') { ui.task.ch = ''; render(); } }
+  const T = ui.task, k = { taskS: 's', taskC: 'c', taskN: 'n', taskDue: 'due' }[e.target.id], { id, checked } = e.target;
+  if (k) { T[k] = e.target.value; if (k === 's') T.c = ''; if (k === 's' || k === 'c') { T.chs = []; render(); } }
+  if (id === 'chAll') { T.chs = checked ? OP.DATA.subjects.find(s => s.id === T.s).courses[T.c].chapters.map((_, j) => j) : []; render(); }
+  if (e.target.dataset.ch) { const j = +e.target.dataset.ch; T.chs = (checked ? [...T.chs, j] : T.chs.filter(x => x !== j)).sort((a, b) => a - b); render(); }
 });
 app.addEventListener('change', e => { if (e.target.id === 'subj') { ui.subj = e.target.value; render(); } });
 
