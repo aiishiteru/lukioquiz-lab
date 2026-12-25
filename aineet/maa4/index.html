@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA4 Analyyttinen geometria ja vektorit: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA4 Analyyttinen geometria ja vektorit</h1>
+<p class="mut">LOPS 2021 · 3 op · 4 lukua</p>
+<p>Käyrän yhtälö: suora, ympyrä ja paraabeli koordinaatistossa, yhtälöryhmät, itseisarvoyhtälöt, pisteen etäisyys suorasta sekä tason vektorit ja niiden pistetulo.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Muodostaa ja tulkitsee suoran yhtälön sekä tutkii suorien yhdensuuntaisuutta ja kohtisuoruutta.</li><li>Tunnistaa ympyrän ja paraabelin yhtälöt ja määrittää niiden ominaisuuksia.</li><li>Ratkaisee yhtälöryhmiä ja itseisarvoyhtälöitä sekä laskee pisteen etäisyyden suorasta.</li><li>Laskee tason vektoreilla, käyttää pistetuloa ja määrittää vektoreiden välisen kulman.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Suora</a></li><li><a href="#luku-2">Ympyrä ja paraabeli</a></li><li><a href="#luku-3">Yhtälöryhmät, itseisarvo ja etäisyys suorasta</a></li><li><a href="#luku-4">Tason vektorit</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Suora</h2>
+<div class="q"><h3>Millainen on suora ax + by + c = 0, kun b = 0 ja a ≠ 0?</h3>
+<ol><li>y-akselin suuntainen</li><li>x-akselin suuntainen</li><li>aina origon kautta kulkeva</li><li>aina laskeva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y-akselin suuntainen</strong></p><p>Yhtälöstä jää x = −c/a, joten kaikilla suoran pisteillä on sama x-koordinaatti. Tällaista suoraa ei voi kirjoittaa muotoon y = kx + b.</p></details></div>
+<div class="q"><h3>Mikä on pystysuoran suoran kulmakerroin?</h3>
+<ol><li>sitä ei ole määritelty</li><li>0</li><li>1</li><li>∞ = 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sitä ei ole määritelty</strong></p><p>Pystysuoralla suoralla x pysyy vakiona, joten Δx = 0 eikä kulmakertoimen kaava Δy/Δx ole määritelty. Yhtälö on muotoa x = a.</p></details></div>
+<div class="q"><h3>Suoran kulmakerroin on −5/2. Mikä on sitä vastaan kohtisuoran suoran kulmakerroin?</h3>
+<ol><li>2/5</li><li>−2/5</li><li>5/2</li><li>−5/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2/5</strong></p><p>Kohtisuorilla suorilla k₁k₂ = −1, joten k₂ = −1/(−5/2) = 2/5.</p></details></div>
+<div class="q"><h3>Suoran kulmakerroin on 4/3. Mikä on sitä vastaan kohtisuoran suoran kulmakerroin?</h3>
+<ol><li>−3/4</li><li>3/4</li><li>−4/3</li><li>4/3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−3/4</strong></p><p>Kohtisuorilla suorilla k₁k₂ = −1, joten k₂ = −1/(4/3) = −3/4.</p></details></div>
+<div class="q"><h3>Suoran kulmakerroin on 1/5. Mikä on sitä vastaan kohtisuoran suoran kulmakerroin?</h3>
+<ol><li>−5</li><li>5</li><li>−1/5</li><li>1/5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−5</strong></p><p>Kohtisuorilla suorilla k₁k₂ = −1, joten k₂ = −1/(1/5) = −5.</p></details></div>
+<div class="q"><h3>Suora kulkee pisteen (2, −5) kautta, ja sen kulmakerroin on 5. Mikä on suoran yhtälö?</h3>
+<ol><li>y = 5x − 15</li><li>y = 5x + 5</li><li>y = 5x − 5</li><li>y = −5x − 15</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = 5x − 15</strong></p><p>y − y₀ = k(x − x₀): y − (−5) = 5(x − 2), josta y = 5x − 15.</p></details></div>
+<div class="q"><h3>Suora kulkee pisteen (−5, 6) kautta, ja sen kulmakerroin on −1. Mikä on suoran yhtälö?</h3>
+<ol><li>y = −x + 1</li><li>y = −x + 11</li><li>y = −x + 6</li><li>y = x + 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = −x + 1</strong></p><p>y − y₀ = k(x − x₀): y − 6 = −1(x − (−5)), josta y = −x + 1.</p></details></div>
+<div class="q"><h3>Suora kulkee pisteen (1, −4) kautta, ja sen kulmakerroin on 3. Mikä on suoran yhtälö?</h3>
+<ol><li>y = 3x − 7</li><li>y = 3x − 1</li><li>y = 3x − 4</li><li>y = −3x − 7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = 3x − 7</strong></p><p>y − y₀ = k(x − x₀): y − (−4) = 3(x − 1), josta y = 3x − 7.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Ympyrä ja paraabeli</h2>
+<div class="q"><h3>Mikä on ympyrän (x + 1)² + (y + 5)² = 64 keskipiste ja säde?</h3>
+<ol><li>(−1, −5), r = 8</li><li>(1, 5), r = 8</li><li>(−1, −5), r = 64</li><li>(1, 5), r = 64</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−1, −5), r = 8</strong></p><p>Yhtälö on muotoa (x − x₀)² + (y − y₀)² = r², joten keskipiste on (−1, −5) ja r = √64 = 8.</p></details></div>
+<div class="q"><h3>Mikä on ympyrän (x − 2)² + (y + 3)² = 25 keskipiste ja säde?</h3>
+<ol><li>(2, −3), r = 5</li><li>(−2, 3), r = 5</li><li>(2, −3), r = 25</li><li>(−2, 3), r = 25</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(2, −3), r = 5</strong></p><p>Yhtälö on muotoa (x − x₀)² + (y − y₀)² = r², joten keskipiste on (2, −3) ja r = √25 = 5.</p></details></div>
+<div class="q"><h3>Mikä on ympyrän (x + 2)² + (y − 5)² = 25 keskipiste ja säde?</h3>
+<ol><li>(−2, 5), r = 5</li><li>(2, −5), r = 5</li><li>(−2, 5), r = 25</li><li>(2, −5), r = 25</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−2, 5), r = 5</strong></p><p>Yhtälö on muotoa (x − x₀)² + (y − y₀)² = r², joten keskipiste on (−2, 5) ja r = √25 = 5.</p></details></div>
+<div class="q"><h3>Mikä on ympyrän (x + 2)² + (y − 4)² = 64 keskipiste ja säde?</h3>
+<ol><li>(−2, 4), r = 8</li><li>(2, −4), r = 8</li><li>(−2, 4), r = 64</li><li>(2, −4), r = 64</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−2, 4), r = 8</strong></p><p>Yhtälö on muotoa (x − x₀)² + (y − y₀)² = r², joten keskipiste on (−2, 4) ja r = √64 = 8.</p></details></div>
+<div class="q"><h3>Mikä on ympyrän (x + 4)² + (y − 3)² = 81 keskipiste ja säde?</h3>
+<ol><li>(−4, 3), r = 9</li><li>(4, −3), r = 9</li><li>(−4, 3), r = 81</li><li>(4, −3), r = 81</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−4, 3), r = 9</strong></p><p>Yhtälö on muotoa (x − x₀)² + (y − y₀)² = r², joten keskipiste on (−4, 3) ja r = √81 = 9.</p></details></div>
+<div class="q"><h3>Paraabelin pisteet ovat yhtä kaukana johtosuorasta ja eräästä kiinteästä pisteestä. Mikä tämä piste on?</h3>
+<ol><li>polttopiste</li><li>huippu</li><li>origo</li><li>keskipiste</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>polttopiste</strong></p><p>Tämä on paraabelin määritelmä. Huippu on polttopisteen ja johtosuoran puolivälissä.</p></details></div>
+<div class="q"><h3>Mitä pisteitä yhtälö x² + y² − 4x + 10 = 0 esittää tasossa?</h3>
+<ol><li>ei yhtään pistettä</li><li>vain pistettä (2, 0)</li><li>ympyrää, jonka säde on √6</li><li>ympyrää, jonka säde on √10</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei yhtään pistettä</strong></p><p>Neliöksi täydentämällä saadaan (x − 2)² + y² = −6. Neliöiden summa ei voi olla negatiivinen, joten yhtälöllä ei ole ratkaisuja.</p></details></div>
+<div class="q"><h3>Mikä on ympyrän x² + y² − 10x − 10y + 34 = 0 keskipiste?</h3>
+<ol><li>(5, 5)</li><li>(−5, −5)</li><li>(−10, −10)</li><li>(6, 5)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(5, 5)</strong></p><p>Täydennetään neliöiksi: (x − 5)² + (y − 5)² = 16. Keskipiste on (5, 5) ja säde 4.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Yhtälöryhmät, itseisarvo ja etäisyys suorasta</h2>
+<div class="q"><h3>Kahden suoran yhtälöistä muodostettu yhtälöpari sievenee muotoon 0 = 0. Mitä suorista voidaan päätellä?</h3>
+<ol><li>ne ovat sama suora</li><li>ne leikkaavat origossa</li><li>ne ovat erilliset ja yhdensuuntaiset</li><li>ne ovat kohtisuorassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat sama suora</strong></p><p>Yhtälöt ovat toistensa monikertoja, joten yhteisiä pisteitä on äärettömän monta. Epätosi yhtälö, kuten 0 = 3, kertoisi erillisistä yhdensuuntaisista suorista.</p></details></div>
+<div class="q"><h3>Pakkauksen massa m saa poiketa 500 grammasta enintään 10 g. Mikä epäyhtälö kuvaa ehtoa, kun m on grammoina?</h3>
+<ol><li>|m − 500| ≤ 10</li><li>|m − 10| ≤ 500</li><li>|m − 510| ≤ 20</li><li>|m| ≤ 510</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>|m − 500| ≤ 10</strong></p><p>Itseisarvo |m − 500| on massan etäisyys arvosta 500. Ehto tarkoittaa samaa kuin 490 ≤ m ≤ 510.</p></details></div>
+<div class="q"><h3>Ratkaise yhtälöryhmä x + y + z = −4, x − y = −1, y + 2z = 3.</h3>
+<ol><li>x = −4, y = −3, z = 3</li><li>x = −3, y = −4, z = 3</li><li>x = −4, y = 3, z = −3</li><li>x = 4, y = −3, z = 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −4, y = −3, z = 3</strong></p><p>Toisesta yhtälöstä x = y − 1. Sijoittamalla saadaan y = −3, z = 3 ja x = −4. Tarkistus: −4 + (−3) + 3 = −4.</p></details></div>
+<div class="q"><h3>Ratkaise yhtälöryhmä x + y + z = −3, x − y = 3, y + 2z = −3.</h3>
+<ol><li>x = 0, y = −3, z = 0</li><li>x = −3, y = 0, z = 0</li><li>x = 0, y = 0, z = −3</li><li>x = 0, y = −3, z = 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 0, y = −3, z = 0</strong></p><p>Toisesta yhtälöstä x = y + 3. Sijoittamalla saadaan y = −3, z = 0 ja x = 0. Tarkistus: 0 + (−3) + 0 = −3.</p></details></div>
+<div class="q"><h3>Ratkaise yhtälöryhmä x + y + z = −3, x − y = −5, y + 2z = 1.</h3>
+<ol><li>x = −4, y = 1, z = 0</li><li>x = 1, y = −4, z = 0</li><li>x = −4, y = 0, z = 1</li><li>x = 4, y = 1, z = 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −4, y = 1, z = 0</strong></p><p>Toisesta yhtälöstä x = y − 5. Sijoittamalla saadaan y = 1, z = 0 ja x = −4. Tarkistus: −4 + 1 + 0 = −3.</p></details></div>
+<div class="q"><h3>Ratkaise |x + 6| = |x + 2|.</h3>
+<ol><li>x = −4</li><li>x = −6 tai x = −2</li><li>x = 4</li><li>ei ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −4</strong></p><p>x on yhtä kaukana luvuista −6 ja −2, joten se on niiden keskikohta (−6 + (−2))/2 = −4.</p></details></div>
+<div class="q"><h3>Ratkaise |x + 3| = |x − 3|.</h3>
+<ol><li>x = 0</li><li>x = −3 tai x = 3</li><li>x = 6</li><li>ei ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 0</strong></p><p>x on yhtä kaukana luvuista −3 ja 3, joten se on niiden keskikohta (−3 + 3)/2 = 0.</p></details></div>
+<div class="q"><h3>Ratkaise |x − 1| = |x − 9|.</h3>
+<ol><li>x = 5</li><li>x = 1 tai x = 9</li><li>x = 8</li><li>ei ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 5</strong></p><p>x on yhtä kaukana luvuista 1 ja 9, joten se on niiden keskikohta (1 + 9)/2 = 5.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Tason vektorit</h2>
+<div class="q"><h3>Kahden vektorin pistetulo on negatiivinen, eivätkä vektorit ole yhdensuuntaiset. Millainen on niiden välinen kulma?</h3>
+<ol><li>tylppä</li><li>terävä</li><li>suora</li><li>nollakulma</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tylppä</strong></p><p>Pistetulossa |a||b| cos α pituudet ovat positiivisia, joten merkki tulee kosinista. Kosini on negatiivinen, kun kulma on yli 90°.</p></details></div>
+<div class="q"><h3>Mikä on yksikkövektori?</h3>
+<ol><li>vektori, jonka pituus on 1</li><li>vektori, jonka koordinaatit ovat 1</li><li>vektori x-akselin suuntaan</li><li>nollavektori</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vektori, jonka pituus on 1</strong></p><p>Yksikkövektorin pituus on 1. Mikä tahansa nollasta eroava vektori saadaan yksikkövektoriksi jakamalla se pituudellaan.</p></details></div>
+<div class="q"><h3>Kuinka suuri on vektoreiden −3i + j ja 2i − 5j välinen kulma?</h3>
+<ol><li>130,2°</li><li>49,8°</li><li>40,2°</li><li>65,1°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>130,2°</strong></p><p>cos θ = (a · b) / (|a||b|) = −11 / (3,16 · 5,39) ≈ −0,65, joten θ ≈ 130,2°.</p></details></div>
+<div class="q"><h3>Suunnikkaassa ABCD vektori AB on a ja vektori AD on b. Mikä on lävistäjävektori BD?</h3>
+<ol><li>b − a</li><li>a + b</li><li>2a − b</li><li>½a + b</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>b − a</strong></p><p>Kuljetaan B:stä A:han ja siitä D:hen: −a + b. Toinen lävistäjä AC on a + b.</p></details></div>
+<div class="q"><h3>Kuinka suuri on vektoreiden 4i − 5j ja −3i − 4j välinen kulma?</h3>
+<ol><li>75,5°</li><li>104,5°</li><li>14,5°</li><li>37,8°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>75,5°</strong></p><p>cos θ = (a · b) / (|a||b|) = 8 / (6,40 · 5,00) ≈ 0,25, joten θ ≈ 75,5°.</p></details></div>
+<div class="q"><h3>Kuinka suuri on vektoreiden −3i + j ja −3i − 4j välinen kulma?</h3>
+<ol><li>71,6°</li><li>108,4°</li><li>18,4°</li><li>35,8°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>71,6°</strong></p><p>cos θ = (a · b) / (|a||b|) = 5 / (3,16 · 5,00) ≈ 0,32, joten θ ≈ 71,6°.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit 4i − 2j ja −i + tj ovat kohtisuorassa?</h3>
+<ol><li>t = −2</li><li>t = 2</li><li>t = 1/2</li><li>t = −1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = −2</strong></p><p>Pistetulon on oltava nolla: 4 · (−1) + (−2) · t = 0, josta t = −2.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit −5i + j ja 2i + tj ovat kohtisuorassa?</h3>
+<ol><li>t = 10</li><li>t = −10</li><li>t = −2/5</li><li>t = 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = 10</strong></p><p>Pistetulon on oltava nolla: (−5) · 2 + 1 · t = 0, josta t = 10.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 200 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa3/">← MAA3 Geometria</a><a href="/aineet/maa5/">MAA5 Funktiot ja yhtälöt 2 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

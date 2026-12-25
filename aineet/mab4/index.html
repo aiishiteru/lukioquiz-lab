@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB4 Matemaattisia malleja: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB4 Matemaattisia malleja</h1>
+<p class="mut">LOPS 2021 · 2 op · 3 lukua</p>
+<p>Lineaaristen ja eksponentiaalisten mallien soveltaminen, eksponenttiyhtälön ratkaiseminen sekä ennusteiden tekeminen ja mallin hyvyyden arvioiminen.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Muodostaa ja käyttää lineaarisia malleja.</li><li>Muodostaa ja käyttää eksponentiaalisia malleja.</li><li>Ratkaisee eksponenttiyhtälöitä ja arvioi ennusteiden luotettavuutta.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Lineaarinen malli</a></li><li><a href="#luku-2">Eksponentiaalinen malli</a></li><li><a href="#luku-3">Eksponenttiyhtälö ja ennusteet</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Lineaarinen malli</h2>
+<div class="q"><h3>Autoa ajetaan tankkaamatta. Tankissa on bensiiniä y = 55 − 0,07x litraa, kun on ajettu x kilometriä. Mitä luku 0,07 kertoo?</h3>
+<ol><li>auto kuluttaa 7 litraa sadalla kilometrillä</li><li>auto kulkee litralla 0,07 kilometriä</li><li>tankissa on lopuksi 0,07 litraa bensiiniä</li><li>bensiini vähenee 7 % jokaista kilometriä kohti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>auto kuluttaa 7 litraa sadalla kilometrillä</strong></p><p>Kulmakertoimen yksikkö on litraa kilometrillä. Bensiiniä kuluu 0,07 l kilometrillä eli 7 l sadalla kilometrillä.</p></details></div>
+<div class="q"><h3>Lumen syvyys on mallin mukaan s(t) = 48 − 6t senttimetriä, kun suojasää on kestänyt t vuorokautta. Millä t:n arvoilla malli on järkevä?</h3>
+<ol><li>0 ≤ t ≤ 8</li><li>0 ≤ t ≤ 48</li><li>t ≥ 8</li><li>0 ≤ t ≤ 6</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0 ≤ t ≤ 8</strong></p><p>Syvyys ei voi olla negatiivinen. Lumi on sulanut, kun 48 − 6t = 0 eli t = 8.</p></details></div>
+<div class="q"><h3>Mitä vakiotermi b kertoo mallissa y = kx + b?</h3>
+<ol><li>y:n arvon, kun x = 0</li><li>muutosnopeuden</li><li>nollakohdan</li><li>mallin virheen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y:n arvon, kun x = 0</strong></p><p>Kun x = 0, y = b. Esimerkiksi kiinteä perusmaksu.</p></details></div>
+<div class="q"><h3>Lineaarinen malli antaa arvon 11, kun x = 2, ja arvon 1, kun x = 7. Mikä on mallin lauseke?</h3>
+<ol><li>y = −2x + 15</li><li>y = −2x + 11</li><li>y = 2x + 15</li><li>y = −10x + 15</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = −2x + 15</strong></p><p>k = (1 − 11)/(7 − 2) = −2, ja b = 11 − (−2) · 2 = 15.</p></details></div>
+<div class="q"><h3>Lineaarinen malli antaa arvon 14, kun x = 3, ja arvon 38, kun x = 7. Mikä on mallin lauseke?</h3>
+<ol><li>y = 6x − 4</li><li>y = 6x + 14</li><li>y = −6x − 4</li><li>y = 24x − 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = 6x − 4</strong></p><p>k = (38 − 14)/(7 − 3) = 6, ja b = 14 − 6 · 3 = −4.</p></details></div>
+<div class="q"><h3>Lineaarinen malli antaa arvon 23, kun x = 5, ja arvon 26, kun x = 8. Mikä on mallin lauseke?</h3>
+<ol><li>y = x + 18</li><li>y = x + 23</li><li>y = −x + 18</li><li>y = 3x + 18</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = x + 18</strong></p><p>k = (26 − 23)/(8 − 5) = 1, ja b = 23 − 1 · 5 = 18.</p></details></div>
+<div class="q"><h3>Lineaarinen malli antaa arvon 17, kun x = 3, ja arvon 22, kun x = 8. Mikä on mallin lauseke?</h3>
+<ol><li>y = x + 14</li><li>y = x + 17</li><li>y = −x + 14</li><li>y = 5x + 14</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = x + 14</strong></p><p>k = (22 − 17)/(8 − 3) = 1, ja b = 17 − 1 · 3 = 14.</p></details></div>
+<div class="q"><h3>Hinnoittelu A: 5 € + 2 €/kerta. Hinnoittelu B: 15 € + 1 €/kerta. Millä käyntikerroilla molemmat maksavat saman verran?</h3>
+<ol><li>10</li><li>15</li><li>6,7</li><li>8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>10</strong></p><p>5 + 2x = 15 + 1x, josta x = 10.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Eksponentiaalinen malli</h2>
+<div class="q"><h3>Lääkkeen puoliintumisaika elimistössä on 6 tuntia. Opiskelija päättelee, että 12 tunnin kuluttua lääkettä ei ole enää jäljellä. Mikä on oikein?</h3>
+<ol><li>jäljellä on neljäsosa</li><li>jäljellä on puolet</li><li>jäljellä on kahdeksasosa</li><li>päätelmä pitää paikkansa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jäljellä on neljäsosa</strong></p><p>Jokaisessa puoliintumisajassa jäljellä olevasta määrästä häviää puolet: ½ · ½ = ¼. Väheneminen on eksponentiaalista eikä lineaarista.</p></details></div>
+<div class="q"><h3>Mikä ero on lineaarisella ja eksponentiaalisella kasvulla?</h3>
+<ol><li>lineaarinen kasvaa saman määrän, eksponentiaalinen saman prosentin aikayksikössä</li><li>ei mitään</li><li>lineaarinen on aina nopeampaa</li><li>eksponentiaalinen kasvaa aina saman määrän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lineaarinen kasvaa saman määrän, eksponentiaalinen saman prosentin aikayksikössä</strong></p><p>Eksponentiaalisessa mallissa muutos on suhteellinen, joten itse muutokset kasvavat ajan myötä.</p></details></div>
+<div class="q"><h3>Mikä on 4 %:n vuosittaista kasvua vastaava kasvukerroin?</h3>
+<ol><li>1,04</li><li>0,04</li><li>1,4</li><li>4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,04</strong></p><p>Uusi arvo on 104 % vanhasta: kerroin 1,04.</p></details></div>
+<div class="q"><h3>Mikä on 15 %:n vuosittaista vähenemistä vastaava kerroin?</h3>
+<ol><li>0,85</li><li>0,15</li><li>1,15</li><li>−0,15</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,85</strong></p><p>Jäljelle jää 85 %: kerroin 0,85.</p></details></div>
+<div class="q"><h3>Luonnonsuojelualueen hirvikannan malli on N(t) = 800 · 1,5^(t/10), kun t on aika vuosina. Miten kanta kasvaa mallin mukaan?</h3>
+<ol><li>50 % kymmenessä vuodessa</li><li>50 % vuodessa</li><li>15 % vuodessa</li><li>5 % kymmenessä vuodessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>50 % kymmenessä vuodessa</strong></p><p>Kun t kasvaa kymmenellä, eksponentti kasvaa yhdellä ja määrä kertautuu luvulla 1,5. Vuodessa kasvu on 1,5^(1/10) ≈ 1,041 eli noin 4,1 %.</p></details></div>
+<div class="q"><h3>Aineen puoliintumisaika on 5 vuorokautta. Alussa ainetta on 400 mg. Paljonko sitä on 20 vuorokauden kuluttua?</h3>
+<ol><li>25 mg</li><li>50 mg</li><li>380 mg</li><li>12,5 mg</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>25 mg</strong></p><p>20 vrk on 4 puoliintumisaikaa: 400 · (1/2)⁴ = 25 mg.</p></details></div>
+<div class="q"><h3>Aineen puoliintumisaika on 10 vuorokautta. Alussa ainetta on 400 mg. Paljonko sitä on 40 vuorokauden kuluttua?</h3>
+<ol><li>25 mg</li><li>50 mg</li><li>360 mg</li><li>12,5 mg</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>25 mg</strong></p><p>40 vrk on 4 puoliintumisaikaa: 400 · (1/2)⁴ = 25 mg.</p></details></div>
+<div class="q"><h3>Aineen puoliintumisaika on 30 vuorokautta. Alussa ainetta on 80 mg. Paljonko sitä on 120 vuorokauden kuluttua?</h3>
+<ol><li>5 mg</li><li>10 mg</li><li>−40 mg</li><li>2,5 mg</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>5 mg</strong></p><p>120 vrk on 4 puoliintumisaikaa: 80 · (1/2)⁴ = 5 mg.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Eksponenttiyhtälö ja ennusteet</h2>
+<div class="q"><h3>Opiskelija alkaa ratkaista yhtälöä 500 · 1,03ˣ = 800 ja kirjoittaa 515ˣ = 800. Mikä meni vikaan?</h3>
+<ol><li>potenssi lasketaan ennen kertolaskua</li><li>luku 800 pitäisi jakaa luvulla 1,03</li><li>tulo 500 · 1,03 on laskettu väärin</li><li>luvun 500 pitäisi olla eksponentissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>potenssi lasketaan ennen kertolaskua</strong></p><p>Eksponentti x koskee vain lukua 1,03. Ensin jaetaan luvulla 500, jolloin 1,03ˣ = 1,6, ja sitten käytetään logaritmia.</p></details></div>
+<div class="q"><h3>Miksi pitkälle tulevaisuuteen ulottuvat ennusteet ovat epävarmoja?</h3>
+<ol><li>olosuhteet voivat muuttua, eikä malli välttämättä päde havaintoalueen ulkopuolella</li><li>laskimet ovat epätarkkoja</li><li>ennusteet ovat aina väärin</li><li>matematiikka ei sovellu ennustamiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>olosuhteet voivat muuttua, eikä malli välttämättä päde havaintoalueen ulkopuolella</strong></p><p>Malli on tehty havaintojen perusteella; kauas ekstrapoloitaessa virhe voi kasvaa paljon.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa, että malli sopii aineistoon hyvin?</h3>
+<ol><li>mallin arvot ovat lähellä havaittuja arvoja</li><li>mallissa on paljon parametreja</li><li>malli on lineaarinen</li><li>malli kasvaa nopeasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mallin arvot ovat lähellä havaittuja arvoja</strong></p><p>Hyvä malli kuvaa havaintoja pienin poikkeamin ja on järkevä myös tilanteen kannalta.</p></details></div>
+<div class="q"><h3>Millainen malli sopii parhaiten tilanteeseen: väkiluku kasvaa joka vuosi noin 2 %?</h3>
+<ol><li>eksponentiaalinen</li><li>lineaarinen</li><li>toisen asteen polynomi</li><li>vakiomalli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eksponentiaalinen</strong></p><p>Muutos on sama prosentti tai kerroin aikayksikössä: eksponentiaalinen malli.</p></details></div>
+<div class="q"><h3>Millainen malli sopii parhaiten tilanteeseen: bakteerit kahdentuvat tunnissa?</h3>
+<ol><li>eksponentiaalinen</li><li>lineaarinen</li><li>toisen asteen polynomi</li><li>vakiomalli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eksponentiaalinen</strong></p><p>Muutos on sama prosentti tai kerroin aikayksikössä: eksponentiaalinen malli.</p></details></div>
+<div class="q"><h3>Säästöt 5000 € kasvavat 3 % vuodessa. Minkä vuoden aikana säästöt ylittävät 10 000 €? (monesko vuosi)</h3>
+<ol><li>24. vuoden aikana</li><li>25. vuoden aikana</li><li>23. vuoden aikana</li><li>34. vuoden aikana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>24. vuoden aikana</strong></p><p>Ratkaistaan 1,03ⁿ = 2: n ≈ 23,45, joten raja ylittyy 24. vuoden aikana.</p></details></div>
+<div class="q"><h3>Säästöt 2000 € kasvavat 4 % vuodessa. Minkä vuoden aikana säästöt ylittävät 6000 €? (monesko vuosi)</h3>
+<ol><li>29. vuoden aikana</li><li>30. vuoden aikana</li><li>28. vuoden aikana</li><li>50. vuoden aikana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>29. vuoden aikana</strong></p><p>Ratkaistaan 1,04ⁿ = 3: n ≈ 28,01, joten raja ylittyy 29. vuoden aikana.</p></details></div>
+<div class="q"><h3>Säästöt 5000 € kasvavat 4 % vuodessa. Minkä vuoden aikana säästöt ylittävät 15 000 €? (monesko vuosi)</h3>
+<ol><li>29. vuoden aikana</li><li>30. vuoden aikana</li><li>28. vuoden aikana</li><li>50. vuoden aikana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>29. vuoden aikana</strong></p><p>Ratkaistaan 1,04ⁿ = 3: n ≈ 28,01, joten raja ylittyy 29. vuoden aikana.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 147 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab3/">← MAB3 Geometria</a><a href="/aineet/mab5/">MAB5 Tilastot ja todennäköisyys →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

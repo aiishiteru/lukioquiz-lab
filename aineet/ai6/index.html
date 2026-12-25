@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI6 Kirjoittaminen 1: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI6 Kirjoittaminen 1</h1>
+<p class="mut">LOPS 2021 · 1 op · 3 lukua</p>
+<p>Harjoittelet kirjoittamista prosessina: ideointia, aiheen rajausta ja näkökulman valintaa, jäsentelyä, muokkaamista ja viimeistelyä sekä palautteen antamista ja vastaanottamista. Kirjoitat tekstien pohjalta, huollat kieltäsi ja tekstiäsi ja kehität tekstisi omaäänisyyttä sanataideharjoituksin.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Kehität kirjoittamisen prosessitaitoja ideoinnista viimeistelyyn</li><li>Kirjoitat tekstien pohjalta ja käytät aineistoja tarkoituksenmukaisesti</li><li>Annat ja vastaanotat palautetta ja hyödynnät sitä</li><li>Huollat kieltäsi ja tekstiäsi sekä kehität omaa ilmaisuasi</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Ideointi, rajaus ja jäsentely</a></li><li><a href="#luku-2">Tekstien pohjalta kirjoittaminen ja palaute</a></li><li><a href="#luku-3">Kielenhuolto ja omaääninen ilmaisu</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Ideointi, rajaus ja jäsentely</h2>
+<div class="q"><h3>Kirjoittaja keksii kiinnostavan sivujuonteen, joka ei kuitenkaan sovi rajaukseen. Mitä sille kannattaa tehdä?</h3>
+<ol><li>Lisätä se loppuun uudeksi aiheeksi</li><li>Siirtää se talteen toista tekstiä varten</li><li>Sijoittaa se johdannon ensimmäiseksi asiaksi</li><li>Laajentaa rajausta jokaisen idean mukaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Siirtää se talteen toista tekstiä varten</strong></p><p>Rajaus toimii seulana: hyväkin ajatus heikentää tekstiä, jos se vie sivuun pääajatuksesta. Erilliseen tiedostoon siirretty idea ei silti katoa.</p></details></div>
+<div class="q"><h3>Mikä kysymys sopii parhaiten pohtivan esseen lähtökohdaksi?</h3>
+<ol><li>Milloin valehteleminen voi olla oikein?</li><li>Milloin Seitsemän veljestä ilmestyi?</li><li>Kuinka monta asukasta Oulussa on?</li><li>Kuka toimi Suomen presidenttinä 1956?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Milloin valehteleminen voi olla oikein?</strong></p><p>Pohdinta tarvitsee avoimen kysymyksen, johon voi vastata perustellusti eri tavoin. Tietokysymykseen riittää yksi tarkistettava vastaus.</p></details></div>
+<div class="q"><h3>Miten vapaa kirjoittaminen auttaa ideointivaiheessa?</h3>
+<ol><li>kirjoittaja kopioi valmiin tekstin lähteestä ja muokkaa siitä vähitellen oman versionsa ja lainausmerkein</li><li>kirjoittaja kirjoittaa vain otsikon</li><li>kirjoittaja kirjoittaa tauotta tietyn ajan arvioimatta tekstiä, jolloin esiin nousee uusia ajatuksia</li><li>kirjoittaja odottaa inspiraatiota</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kirjoittaja kirjoittaa tauotta tietyn ajan arvioimatta tekstiä, jolloin esiin nousee uusia ajatuksia</strong></p><p>Vapaa kirjoittaminen hiljentää sisäisen arvostelijan. Tuotoksesta poimitaan myöhemmin kiinnostavimmat ajatukset rajattavaksi aiheeksi.</p></details></div>
+<div class="q"><h3>Mitä tehtävänannon verbi &quot;vertaile&quot; edellyttää vastaukselta?</h3>
+<ol><li>Yhtäläisyyksien ja erojen käsittelyä</li><li>Oman mielipiteen puolustamista</li><li>Tapahtumien kertomista järjestyksessä</li><li>Aineiston tiivistämistä omin sanoin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhtäläisyyksien ja erojen käsittelyä</strong></p><p>Vertailussa kohteita tarkastellaan samoista näkökulmista rinnakkain. Pelkkä kohteiden esittely peräkkäin ei vielä ole vertailua.</p></details></div>
+<div class="q"><h3>Essee esittää väitteen, sitten sen vastakohdan ja lopuksi näkemyksen, joka yhdistää molemmat. Mikä rakenne on kyseessä?</h3>
+<ol><li>Dialektinen rakenne</li><li>Kronologinen rakenne</li><li>Luetteleva rakenne</li><li>Kehärakenne</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Dialektinen rakenne</strong></p><p>Dialektinen käsittely etenee teesistä antiteesiin ja synteesiin. Rakenne sopii pohdintaan, jossa kahdessa vastakkaisessa näkemyksessä on kummassakin perää.</p></details></div>
+<div class="q"><h3>Kirjoittaja sijoittaa perusteluistaan vahvimman viimeiseksi. Mihin ratkaisulla pyritään?</h3>
+<ol><li>Vaikutelman voimistumiseen loppua kohti</li><li>Vastaväitteiden piilottamiseen lukijalta</li><li>Tekstin lukemiseen vain alusta</li><li>Tapahtumien aikajärjestyksen säilymiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vaikutelman voimistumiseen loppua kohti</strong></p><p>Nouseva järjestys jättää painavimman perustelun lukijan mieleen. Uutisessa järjestys on päinvastainen, koska lukija voi lopettaa kesken.</p></details></div>
+<div class="q"><h3>Mikä vaihtoehdoista toimii esseen teesinä eli pääväitteenä?</h3>
+<ol><li>Kiitollisuus voi tuntua velalta</li><li>Kiitollisuuden monet muodot</li><li>Mitä kiitollisuus oikeastaan on?</li><li>Käsittelen esseessä kiitollisuutta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kiitollisuus voi tuntua velalta</strong></p><p>Teesi väittää aiheesta jotakin, mitä voi perustella ja vastustaa. Aiheen nimeäminen tai kysymys ei vielä kerro kirjoittajan ajatusta.</p></details></div>
+<div class="q"><h3>Miksi esseen aloitusta &quot;Nykyään kaikki käyttävät somea&quot; kannattaa välttää?</h3>
+<ol><li>se on kieliopillisesti virheellinen, koska sana &quot;nykyään&quot; ei kuulu yleiskieleen</li><li>se on liian lyhyt ensimmäiseksi virkkeeksi</li><li>esseen alussa ei saa mainita sosiaalista mediaa</li><li>se on ylimalkainen yleistys, joka ei kerro lukijalle mitään uutta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on ylimalkainen yleistys, joka ei kerro lukijalle mitään uutta</strong></p><p>Tehokkaampi aloitus voi olla esimerkiksi konkreettinen esimerkki, kiinnostava kysymys tai täsmällinen havainto aineistosta.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Tekstien pohjalta kirjoittaminen ja palaute</h2>
+<div class="q"><h3>Miten aineiston kirjoittajaan yleensä viitataan asiatekstissä sen jälkeen, kun hänen koko nimensä on mainittu?</h3>
+<ol><li>Pelkällä etunimellä</li><li>Pelkällä sukunimellä</li><li>Nimikirjaimilla</li><li>Lempinimellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pelkällä sukunimellä</strong></p><p>Ensimmäisellä kerralla mainitaan koko nimi, sen jälkeen riittää sukunimi. Pelkkä etunimi antaisi tuttavallisen vaikutelman.</p></details></div>
+<div class="q"><h3>Aineistona on runo, tilasto ja uutinen. Mistä kannattaa aloittaa, kun tekstejä käytetään oman tekstin pohjana?</h3>
+<ol><li>Kopioimalla kustakin pisin kappale</li><li>Etsimällä aineistoille yhteinen kysymys</li><li>Valitsemalla teksteistä aina lyhin</li><li>Korjaamalla aineistojen kielivirheet</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Etsimällä aineistoille yhteinen kysymys</strong></p><p>Yhteinen kysymys auttaa näkemään, mitä kukin aineisto tuo aiheeseen. Näin teksti ei jää erillisten referaattien jonoksi.</p></details></div>
+<div class="q"><h3>Kirjoittaja saa kahdelta lukijalta vastakkaiset neuvot: &quot;kerro lisää&quot; ja &quot;tiivistä&quot;. Miten ristiriita kannattaa ratkaista?</h3>
+<ol><li>Verrata neuvoja tekstin tavoitteeseen</li><li>Noudattaa aina viimeksi saatua neuvoa</li><li>Jättää molemmat neuvot huomiotta</li><li>Tehdä kaikki muutokset sellaisinaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Verrata neuvoja tekstin tavoitteeseen</strong></p><p>Palaute kertoo lukijan kokemuksesta, mutta kirjoittaja tekee päätökset. Tekstin tavoite ja kohderyhmä auttavat ratkaisemaan, kumpi neuvo sopii kohtaan.</p></details></div>
+<div class="q"><h3>Mitä feedforward tarkoittaa palautteessa?</h3>
+<ol><li>palautetta, joka kertoo vain virheet ilman perusteluja ja jonka tarkoitus on antaa arvosana lopuksi</li><li>palautteen lähettämistä eteenpäin</li><li>palautteen antamatta jättämistä</li><li>eteenpäin suuntaavaa palautetta: konkreettisia neuvoja siihen, mitä seuraavaksi voi tehdä toisin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eteenpäin suuntaavaa palautetta: konkreettisia neuvoja siihen, mitä seuraavaksi voi tehdä toisin</strong></p><p>Esimerkiksi &quot;Seuraavassa kappaleessa voisit aloittaa väitteellä&quot; on feedforwardia. Se auttaa kehittymään, koska se on tulevaisuuteen suuntautuvaa.</p></details></div>
+<div class="q"><h3>Mikä vertaispalaute kuvaa lukijan omaa kokemusta tekstistä?</h3>
+<ol><li>Kadotin langan toisessa kappaleessa.</li><li>Toinen kappale on huonosti kirjoitettu.</li><li>Kirjoitat aina liian sekavasti.</li><li>Poista toinen kappale kokonaan.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kadotin langan toisessa kappaleessa.</strong></p><p>Lukukokemuksen kuvaus näyttää, mitä tekstissä tapahtui lukijalle. Ratkaisu jää kirjoittajalle, eikä palaute kuulosta tuomiolta.</p></details></div>
+<div class="q"><h3>Miksi aineistosta ei kannata kopioida pitkiä suoria lainauksia omaan tekstiin?</h3>
+<ol><li>suorat lainaukset ovat aina kiellettyjä kaikissa kirjoitustehtävissä</li><li>lukija ei ymmärrä lainausmerkkejä</li><li>tilaa jää vähemmän omalle pohdinnalle, ja teksti alkaa toistaa aineistoa</li><li>lainaukset tekevät tekstistä liian lyhyen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tilaa jää vähemmän omalle pohdinnalle, ja teksti alkaa toistaa aineistoa</strong></p><p>Lyhyt, osuva lainaus voi tehostaa tekstiä, mutta aineistoa kannattaa yleensä käyttää referoiden ja kommentoiden.</p></details></div>
+<div class="q"><h3>Aineiston kuvion mukaan kirjalainat vähenivät sadasta 75:een. Mikä virke tulkitsee kuviota oikein?</h3>
+<ol><li>Lainat vähenivät neljänneksen.</li><li>Lainat vähenivät 75 prosenttia.</li><li>Lainat vähenivät kolmanneksen.</li><li>Lainat putosivat neljännekseen.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lainat vähenivät neljänneksen.</strong></p><p>Vähennys on 25 sadasta eli neljännes. &quot;Putosi neljännekseen&quot; tarkoittaisi, että lainoja olisi jäljellä vain 25.</p></details></div>
+<div class="q"><h3>Miten blogitekstin käyttö kirjoitelman aineistona eroaa tutkimusartikkelin käytöstä?</h3>
+<ol><li>Blogiin viitattaessa kirjoittajan nimeä ei tarvitse mainita</li><li>Blogi kelpaa usein kokemuksen, harvemmin yleistyksen tueksi</li><li>Blogia saa lainata sanatarkasti ilman lainausmerkkejä</li><li>Blogin väitteitä ei saa kommentoida omassa tekstissä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Blogi kelpaa usein kokemuksen, harvemmin yleistyksen tueksi</strong></p><p>Aineiston laji ratkaisee, mitä sillä voi perustella. Viittaamisen säännöt ovat samat: tekijä mainitaan ja sanatarkka lainaus merkitään.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kielenhuolto ja omaääninen ilmaisu</h2>
+<div class="q"><h3>Miksi ilmausta &quot;ajan hammas&quot; voi pitää omaäänisessä tekstissä heikkona valintana?</h3>
+<ol><li>Se on kieliopin vastainen</li><li>Se on alan erikoistermi</li><li>Se on murteellinen muoto</li><li>Se on kulunut sanonta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on kulunut sanonta</strong></p><p>Kliseeksi kulunut kielikuva ei enää yllätä eikä kerro kirjoittajan omasta havainnosta. Tuore ja tarkka yksityiskohta toimii usein paremmin.</p></details></div>
+<div class="q"><h3>Mikä muoto täydentää virkkeen &quot;Nautin suuresti ___&quot;?</h3>
+<ol><li>musiikista</li><li>musiikkia</li><li>musiikkiin</li><li>musiikille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>musiikista</strong></p><p>Verbi määrää täydennyksensä sijamuodon: iloa kokeva nauttii jostakin. Tällaista verbin vaatimaa muotoa kutsutaan rektioksi.</p></details></div>
+<div class="q"><h3>Mikä kysymysvirke on yleiskielen mukainen?</h3>
+<ol><li>Haluatko kahvia elikkä teetä?</li><li>Haluutko kahvia vai teetä?</li><li>Haluatko kahvia vai teetä?</li><li>Haluatko kahvia vaiko teetäkö?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Haluatko kahvia vai teetä?</strong></p><p>Sana &quot;vai&quot; kuuluu kysymykseen, jossa pyydetään valitsemaan vaihtoehdoista. Muoto &quot;haluutko&quot; on puhekielinen.</p></details></div>
+<div class="q"><h3>Miksi pilkku tarvitaan: &quot;Kesäkuussa Aada opiskeli Espanjassa kielikurssilla, ja heinäkuussa Eeli matkusti sukulaistensa luo Rovaniemelle&quot;?</h3>
+<ol><li>Ja-sanaa edeltää aina pilkku</li><li>Päälauseilla ei ole yhteistä jäsentä</li><li>Jälkimmäinen lause on sivulause</li><li>Lauseilla on yhteinen subjekti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Päälauseilla ei ole yhteistä jäsentä</strong></p><p>Rinnasteiset kokonaiset päälauseet erotetaan pilkulla. Jos niillä on yhteinen jäsen, pilkku jää pois: &quot;Aada opiskeli Espanjassa ja matkusti kotiin.&quot;</p></details></div>
+<div class="q"><h3>Etelä-Savosta johdetaan asukkaannimitys savolainen-loppuisena. Miten se kirjoitetaan keskellä virkettä?</h3>
+<ol><li>Pienellä ja yhdysmerkillä</li><li>Pienellä ja yhteen</li><li>Isolla ja yhteen</li><li>Isolla ja yhdysmerkillä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pienellä ja yhteen</strong></p><p>Paikannimistä johdetut asukkaannimitykset kirjoitetaan pienellä alkukirjaimella, ja yhdysmerkki jää pois: Etelä-Savo, mutta eteläsavolainen.</p></details></div>
+<div class="q"><h3>Mikä virke päättyy oikeaan välimerkkiin?</h3>
+<ol><li>Missä avaimet ovat.</li><li>Tiedätkö vastauksen.</li><li>Kerroin, missä avaimet ovat?</li><li>Missä avaimet ovat?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Missä avaimet ovat?</strong></p><p>Suora kysymys päättyy kysymysmerkkiin. Kertovan päälauseen sisältävä ”Kerroin, missä avaimet ovat” päättyisi pisteeseen.</p></details></div>
+<div class="q"><h3>Miksi rakennetta &quot;Johtuen sateesta ottelu siirrettiin&quot; pidetään kömpelönä?</h3>
+<ol><li>koska suomen kielessä ei saa koskaan aloittaa virkettä verbillä tai sen johdannaisella missään tilanteessa</li><li>se on vierasperäinen rakenne, ja luontevampi ilmaisu on &quot;Ottelu siirrettiin sateen vuoksi&quot;</li><li>koska sana sade on puhekieltä</li><li>koska passiivi on kielletty</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on vierasperäinen rakenne, ja luontevampi ilmaisu on &quot;Ottelu siirrettiin sateen vuoksi&quot;</strong></p><p>Johtua-verbiä käytetään luontevasti esimerkiksi rakenteessa &quot;Siirto johtui sateesta&quot;. Selkeä kieli suosii yksinkertaisia rakenteita.</p></details></div>
+<div class="q"><h3>Ranskalaisen Bordeaux-nimen lopussa ei äänny konsonanttia. Miten nimi taipuu suomessa?</h3>
+<ol><li>Bordeauxssa</li><li>Bordeauxissa</li><li>Bordeaux’issa</li><li>Bordeaux’ssa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Bordeaux’ssa</strong></p><p>Heittomerkkiä käytetään, kun nimi päättyy kirjoitettuna konsonanttiin mutta ääntyy vokaaliloppuisena. Muoto luetaan &quot;bordoossa&quot;.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 153 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai5/">← ÄI5 Tekstien tulkinta 1</a><a href="/aineet/ai7/">ÄI7 Vuorovaikutus 2 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

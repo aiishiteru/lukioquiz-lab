@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS2 Kehittyvä ihminen: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ps">Psykologia</a></p>
+<h1>PS2 Kehittyvä ihminen</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli ihmisen kehityksestä sikiökaudesta aikuisuuteen: perimä ja ympäristö, hermoston kypsyminen ja herkkyyskaudet, kiintymyssuhteet ja temperamentti, tunne-elämän, kielen ja ajattelun kehitys, identiteetti sekä kehityksen yksilöllisyys ja sen tutkiminen.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Erittelet yksilölliseen kehitykseen vaikuttavia tekijöitä ja niiden vuorovaikutusta</li><li>Selität hermoston kypsymisen ja muovautumisen yhteyttä psyykkiseen kehitykseen</li><li>Kuvailet lapsuuden ja nuoruuden sosioemotionaalista ja kognitiivista kehitystä</li><li>Annat esimerkkejä sosialisaation ja kulttuurin vaikutuksesta kehitykseen</li><li>Ymmärrät kehityksen yksilöllisyyttä ja jatkuvuutta</li><li>Perehdyt nuoruusiän psykologiaan ja aikuisuuteen siirtymiseen</li><li>Sovellat kehityspsykologista tietoa itsesi ja muiden ymmärtämiseen</li><li>Kuvailet, miten kehitystä tutkitaan</li></ul>
+<p>Arvioinnissa painottuvat psykologisten käsitteiden ja teorioiden täsmällinen käyttö, ilmiöiden tarkastelu psyykkisestä, biologisesta, sosiaalisesta ja kulttuurisesta näkökulmasta, tutkimustiedon kriittinen arviointi sekä tiedon soveltaminen omaan elämään ja arjen tilanteisiin.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Perimä, ympäristö ja hermoston kehitys</a></li><li><a href="#luku-2">Varhainen vuorovaikutus ja temperamentti</a></li><li><a href="#luku-3">Tunteet, minäkäsitys ja vertaissuhteet</a></li><li><a href="#luku-4">Kieli, ajattelu ja toiminnanohjaus</a></li><li><a href="#luku-5">Identiteetti ja nuoruus</a></li><li><a href="#luku-6">Kehityspolut ja kehityksen tutkiminen</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Perimä, ympäristö ja hermoston kehitys</h2>
+<div class="q"><h3>Mitä perimä tarkoittaa kehityspsykologiassa?</h3>
+<ol><li>kasvuympäristön kulttuurisia tapoja, kieltä ja arvoja, jotka siirtyvät sukupolvelta toiselle</li><li>lapsen koulussa oppimien tietojen ja taitojen kokonaismäärää</li><li>vanhempien kasvatussääntöjä, joita lapsi noudattaa aikuisuuteen asti</li><li>vanhemmilta periytyvää geneettistä ainesta, joka ohjaa kehityksen taipumuksia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vanhemmilta periytyvää geneettistä ainesta, joka ohjaa kehityksen taipumuksia</strong></p><p>Perimä antaa taipumuksia, mutta niiden toteutumiseen vaikuttavat myös ympäristö ja kokemukset. Kulttuurin ja kasvatuksen siirtyminen sukupolvelta toiselle on ympäristön vaikutusta, ei perimää.</p></details></div>
+<div class="q"><h3>Miksi raskaudenaikainen tupakointi voi hidastaa sikiön kasvua?</h3>
+<ol><li>Sikiön geenien järjestys muuttuu</li><li>Sikiö liikkuu tavallista enemmän</li><li>Sikiön oma verenkierto lakkaa</li><li>Sikiö saa vähemmän happea</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sikiö saa vähemmän happea</strong></p><p>Nikotiini supistaa verisuonia ja häkä vie tilaa hapelta veressä, joten istukan kautta kulkee vähemmän happea. Siksi tupakointi lisää pienen syntymäpainon ja ennenaikaisen syntymän riskiä.</p></details></div>
+<div class="q"><h3>Mikä erottaa kasvun ja kehityksen toisistaan?</h3>
+<ol><li>kasvu on mitattavaa koon lisääntymistä, kehitys myös laadullisia muutoksia taidoissa ja ajattelussa</li><li>kehitys tarkoittaa pelkästään fyysistä kasvua, kuten pituutta ja painoa, ja se päättyy murrosikään</li><li>kasvu ja kehitys ovat sama asia, eikä niitä erotella toisistaan kehityspsykologisessa tutkimuksessa</li><li>kasvu alkaa vasta murrosiässä ja kehitys vasta aikuisuudessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kasvu on mitattavaa koon lisääntymistä, kehitys myös laadullisia muutoksia taidoissa ja ajattelussa</strong></p><p>Kasvu näkyy mitattavina muutoksina, kuten pituutena, kun taas kehitys kattaa myös taidot, ajattelun ja tunne-elämän. Houkuttelevin virhe on samaistaa kehitys pelkkään kokoon.</p></details></div>
+<div class="q"><h3>Hymyilevä ja seurallinen vauva saa aikuisilta enemmän juttelua ja leikkiä kuin vetäytyvä vauva. Mitä perimän ja ympäristön suhdetta tämä kuvaa?</h3>
+<ol><li>aikuisten juttelu muuttaa vauvan DNA:n emäsjärjestystä vähitellen</li><li>vauvan piirteet määräytyvät kokonaan siitä, kuinka paljon hänelle jutellaan</li><li>lapsen synnynnäiset piirteet vaikuttavat siihen, miten ympäristö häneen reagoi</li><li>ympäristö kohtelee kaikkia vauvoja samalla tavalla heidän piirteistään riippumatta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lapsen synnynnäiset piirteet vaikuttavat siihen, miten ympäristö häneen reagoi</strong></p><p>Kyse on geenien ja ympäristön korrelaatiosta: lapsen perimään perustuvat piirteet herättävät muissa tietynlaisia reaktioita. Ympäristö puolestaan vahvistaa piirrettä, joten perimä ja ympäristö kietoutuvat yhteen.</p></details></div>
+<div class="q"><h3>Kahdella lapsella on erilaiset perinnölliset edellytykset kasvaa pitkäksi. Niukassa ravinnossa molemmat jäävät lyhyiksi, hyvässä ravinnossa pituusero on suuri. Mitä esimerkki kuvaa?</h3>
+<ol><li>Perintötekijöiden vaikutus riippuu oloista</li><li>Hyvä ravinto poistaa perinnölliset erot</li><li>Ravinto muuttaa perintötekijät toisiksi</li><li>Pituus riippuu pelkästään ravinnosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Perintötekijöiden vaikutus riippuu oloista</strong></p><p>Perimä antaa mahdollisuuksien rajat, ja ympäristö vaikuttaa siihen, mikä niistä toteutuu. Siksi samojen geenien vaikutus voi näkyä yhdessä ympäristössä ja jäädä toisessa piiloon.</p></details></div>
+<div class="q"><h3>Miksi monet vastasyntyneen heijasteet häviävät ensimmäisen elinvuoden aikana?</h3>
+<ol><li>Selkäytimen hermosolut surkastuvat</li><li>Lapsi oppii pelkäämään heijasteita</li><li>Lihasten voima heikkenee kasvaessa</li><li>Aivokuori ottaa liikkeiden ohjauksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aivokuori ottaa liikkeiden ohjauksen</strong></p><p>Varhaisheijasteet ohjautuvat aivojen alemmista osista ja selkäytimestä. Kun aivokuori kypsyy, tahdonalaiset liikkeet syrjäyttävät ne, ja siksi heijasteita seurataan neuvolassa.</p></details></div>
+<div class="q"><h3>Miksi hyvin ennenaikainen syntymä on riski aivojen kehitykselle?</h3>
+<ol><li>Aivot kasvavat nopeasti raskauden loppukuukausina</li><li>Aivojen hermosolut muodostuvat vasta syntymässä</li><li>Aivot lakkaavat muovautumasta syntymän jälkeen</li><li>Aivojen perimä muuttuu ennenaikaisessa syntymässä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aivot kasvavat nopeasti raskauden loppukuukausina</strong></p><p>Keskosella voimakkaan kasvun vaihe jatkuu kohdun ulkopuolella, jossa olot ovat aivoille vaativammat. Moni keskonen kehittyy silti hyvin, ja varhainen tuki parantaa ennustetta.</p></details></div>
+<div class="q"><h3>Aivot tarvitsevat näköärsykkeitä varhain kehittyäkseen normaalisti, mutta viulunsoitto muovaa vain soittajan aivoja. Mikä erottaa nämä kokemukset?</h3>
+<ol><li>Ensimmäinen on lajityypillinen, toinen yksilöllinen</li><li>Ensimmäinen on opittu, toinen synnynnäinen</li><li>Ensimmäinen vaikuttaa geeneihin, toinen hermosoluihin</li><li>Ensimmäinen vaikuttaa aikuisena, toinen vain lapsena</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ensimmäinen on lajityypillinen, toinen yksilöllinen</strong></p><p>Kehittyvät aivot ikään kuin odottavat kokemuksia, joita lähes kaikki lapset saavat, kuten valoa ja puhetta. Yksilölliset kokemukset taas muovaavat aivoja koko elämän ajan.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Varhainen vuorovaikutus ja temperamentti</h2>
+<div class="q"><h3>Hoivaaja vastaa vauvan itkuun välillä lämpimästi ja välillä ei lainkaan, eikä vauva voi ennakoida reaktiota. Mihin kiintymyssuhteeseen tämä on tutkimuksissa liitetty?</h3>
+<ol><li>Turvalliseen</li><li>Välttelevään</li><li>Leimautuneeseen</li><li>Ristiriitaiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ristiriitaiseen</strong></p><p>Kun hoivan saaminen on epävarmaa, lapsi voi oppia korostamaan hätäänsä ja takertumaan. Yhteys on keskimääräinen, joten yksittäisen lapsen kiintymyssuhdetta ei voi päätellä pelkästä hoivaajan toiminnasta.</p></details></div>
+<div class="q"><h3>Vauvan nälkä ja väsymys tulevat joka päivä lähes samoihin aikoihin. Mikä temperamenttipiirre hänellä on vahva?</h3>
+<ol><li>Sinnikkyys</li><li>Häirittävyys</li><li>Rytmisyys</li><li>Sopeutuvuus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Rytmisyys</strong></p><p>Thomasin ja Chessin luokittelussa rytmisyys kuvaa biologisten toimintojen, kuten unen ja nälän, säännöllisyyttä. Epärytminen vauva ei ole vääränlainen, mutta arjen ennakointi on vaikeampaa.</p></details></div>
+<div class="q"><h3>Vauva on enimmäkseen hyväntuulinen, nukkuu säännöllisesti ja tottuu uuteen nopeasti. Mihin Thomasin ja Chessin ryhmään hän sopii?</h3>
+<ol><li>Vaikeaan</li><li>Helppoon</li><li>Hitaasti lämpenevään</li><li>Turvallisesti kiintyneeseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Helppoon</strong></p><p>Thomas ja Chess erottivat helpon, vaikean ja hitaasti lämpenevän temperamentin. Kaikki lapset eivät sopineet mihinkään ryhmään, ja turvallinen kiintymys kuvaa suhdetta eikä temperamenttia.</p></details></div>
+<div class="q"><h3>Miksi pienen lapsen kiintyminen hoivaajaan on Bowlbyn mukaan hyödyllistä evoluution kannalta?</h3>
+<ol><li>Lapsi oppii itsenäiseksi heti</li><li>Lapsi saa enemmän sisaruksia</li><li>Lapsi lakkaa pelkäämästä vieraita</li><li>Lapsi pysyy suojelijansa lähellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lapsi pysyy suojelijansa lähellä</strong></p><p>Hoivaajan läheisyydessä pysyminen on parantanut avuttoman lapsen mahdollisuuksia säilyä hengissä. Bowlby yhdisti kiintymysteoriassaan psykologiaa ja eläinten käyttäytymisen tutkimusta.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa sosiaalinen referointi (social referencing)?</h3>
+<ol><li>lapsi jäljittelee vanhemman liikkeitä vain silloin, kun jäljittely palkitaan heti</li><li>lapsi kertoo tunteistaan sanoin jo ennen ensimmäisiä sanojaan, jos aikuinen pyytää häntä tekemään niin</li><li>lapsi kiintyy eniten tuntemattomiin ihmisiin, jotka hymyilevät hänelle</li><li>lapsi katsoo epävarmassa tilanteessa aikuisen ilmeistä, miten tilanteeseen kannattaa suhtautua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lapsi katsoo epävarmassa tilanteessa aikuisen ilmeistä, miten tilanteeseen kannattaa suhtautua</strong></p><p>Noin vuoden ikäinen lapsi käyttää aikuisen ilmeitä ja äänensävyä tulkintansa tukena, esimerkiksi kohdatessaan oudon lelun. Taito kertoo, että lapsi ymmärtää aikuisen tunneilmaisun liittyvän ympäristön asioihin.</p></details></div>
+<div class="q"><h3>Miksi kiintymyssuhteen laatu ei ole pelkästään lapsen ominaisuus?</h3>
+<ol><li>se rakentuu lapsen ja hoivaajan vuorovaikutuksessa, joten hoivaajan toiminta vaikuttaa siihen</li><li>se määräytyy kokonaan perimän perusteella, eikä hoivaajan toiminta vaikuta siihen lainkaan</li><li>se on kaikilla lapsilla samanlainen riippumatta siitä, miten hoivaaja vastaa lapsen viesteihin</li><li>se syntyy vasta kouluiässä, kun lapsi tutustuu vertaisiinsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se rakentuu lapsen ja hoivaajan vuorovaikutuksessa, joten hoivaajan toiminta vaikuttaa siihen</strong></p><p>Kiintymys rakentuu toistuvista vuorovaikutustilanteista, joten sama lapsi voi kiintyä eri tavoin eri hoivaajiin. Lapsen temperamentti vaikuttaa vuorovaikutukseen, mutta ei yksin ratkaise suhteen laatua.</p></details></div>
+<div class="q"><h3>Mary Rothbart erotti temperamentissa reaktiivisuuden ja itsesäätelyn. Mikä on esimerkki itsesäätelystä?</h3>
+<ol><li>Lapsi säikähtää helposti kovia ääniä</li><li>Lapsi ilahtuu nopeasti uudesta lelusta</li><li>Lapsi malttaa odottaa lahjan avaamista</li><li>Lapsi suuttuu herkästi pettyessään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lapsi malttaa odottaa lahjan avaamista</strong></p><p>Reaktiivisuus tarkoittaa sitä, kuinka herkästi ja voimakkaasti lapsi reagoi. Itsesäätely, kuten tahdonalainen hallinta, vahvistuu selvästi leikki-iässä ja auttaa ohjaamaan näitä reaktioita.</p></details></div>
+<div class="q"><h3>Aikuinen kokee läheisyyden kiusalliseksi ja korostaa ihmissuhteissa pärjäävänsä yksin. Mihin kiintymystyyliin kuvaus sopii?</h3>
+<ol><li>Välttelevään</li><li>Turvalliseen</li><li>Ristiriitaiseen</li><li>Takertuvaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Välttelevään</strong></p><p>Välttelevästi kiintynyt pitää tunteissaan etäisyyttä ja nojaa itseensä. Kiintymystyylit ovat tutkimuksessa asteittaisia taipumuksia, jotka voivat muuttua uusissa ihmissuhteissa.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Tunteet, minäkäsitys ja vertaissuhteet</h2>
+<div class="q"><h3>KiVa Koulu -ohjelma pyrkii vähentämään kiusaamista vaikuttamalla kiusaajan ja kiusatun lisäksi koko luokkaan. Miksi?</h3>
+<ol><li>Sivustaseuraajien reaktiot vaikuttavat kiusaamiseen</li><li>Kiusaaja ei voi itse muuttaa toimintaansa</li><li>Kiusattu pystyy lopettamaan kiusaamisen yksin</li><li>Luokkatoverit eivät yleensä huomaa kiusaamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sivustaseuraajien reaktiot vaikuttavat kiusaamiseen</strong></p><p>Turun yliopistossa kehitetty ohjelma perustuu tietoon, että kiusaaja hakee usein asemaa ryhmässä. Kun muut eivät naura mukana vaan puolustavat kiusattua, kiusaaja saa vähemmän vahvistusta.</p></details></div>
+<div class="q"><h3>Mitä vertaispaine tarkoittaa?</h3>
+<ol><li>vanhempien vaatimusta pysyä iltaisin kotona ilman ystäviä</li><li>ikätovereiden odotusten vaikutusta, joka saa mukautumaan ryhmän normeihin</li><li>opettajan antamaa arviointia, joka vaikuttaa koulutodistukseen ja jatko-opintoihin</li><li>murrosiän kehonmuutosten aiheuttamaa häpeää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ikätovereiden odotusten vaikutusta, joka saa mukautumaan ryhmän normeihin</strong></p><p>Vertaispaine voi ohjata nuorta sekä myönteisesti, esimerkiksi opiskeluun, että kielteisesti, esimerkiksi riskinottoon. Muut vaihtoehdot kuvaavat aikuisten vaikutusta tai eri ilmiötä.</p></details></div>
+<div class="q"><h3>Miksi häpeä ja ylpeys ilmaantuvat lapselle vasta myöhemmin kuin ilo ja pelko?</h3>
+<ol><li>Ne edellyttävät lukutaidon oppimista</li><li>Ne periytyvät vain toiselta vanhemmalta</li><li>Ne syntyvät vasta murrosiän hormoneista</li><li>Ne edellyttävät tietoisuutta itsestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne edellyttävät tietoisuutta itsestä</strong></p><p>Häpeässä ja ylpeydessä lapsi arvioi itseään, joten hänellä täytyy olla käsitys itsestä erillisenä henkilönä. Minätietoisuus kehittyy tyypillisesti toisen ikävuoden aikana.</p></details></div>
+<div class="q"><h3>Nuori sanoo: &quot;Ei saa varastaa, koska laki kieltää sen ja yhteiskunta tarvitsee sääntöjä.&quot; Mitä moraaliajattelun tasoa tämä edustaa Kohlbergin mukaan?</h3>
+<ol><li>Esikonventionaalista eli esisovinnaista</li><li>Konventionaalista eli sovinnaista</li><li>Postkonventionaalista eli periaatteellista</li><li>Sensomotorista eli toiminnallista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Konventionaalista eli sovinnaista</strong></p><p>Konventionaalisella tasolla oikea määräytyy yhteisön odotusten, sääntöjen ja lakien mukaan. Esikonventionaalisella tasolla ratkaisevat omat seuraukset ja postkonventionaalisella yleiset periaatteet.</p></details></div>
+<div class="q"><h3>Lapsi saa välitunnilla pallon päähänsä vahingossa ja olettaa heti, että se heitettiin tahallaan. Mihin tällainen toistuva tulkintatapa liittyy tutkimusten mukaan?</h3>
+<ol><li>Vahvaan mielen teoriaan</li><li>Turvalliseen kiintymykseen</li><li>Aggressiiviseen käyttäytymiseen</li><li>Hyviin ongelmanratkaisutaitoihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aggressiiviseen käyttäytymiseen</strong></p><p>Vihamielisessä tulkintavinoumassa epäselvä teko tulkitaan tahalliseksi, jolloin vastaaminen aggressiolla tuntuu oikeutetulta. Tulkintojen harjoittelu on osa monia aggression vähentämisen ohjelmia.</p></details></div>
+<div class="q"><h3>Lapsi sanoo, ettei pidä varastaa, koska siitä joutuu pulaan. Millaista moraaliajattelua tämä on Kohlbergin mukaan?</h3>
+<ol><li>Lakiin ja järjestykseen perustuvaa</li><li>Yleisiin periaatteisiin perustuvaa</li><li>Muiden hyväksyntään perustuvaa</li><li>Seurauksiin perustuvaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Seurauksiin perustuvaa</strong></p><p>Kohlbergin ensimmäisellä tasolla oikea ja väärä arvioidaan rangaistusten ja palkkioiden perusteella. Myöhemmillä tasoilla korostuvat yhteisön odotukset ja lopulta omat eettiset periaatteet.</p></details></div>
+<div class="q"><h3>Nuori kuulee toistuvasti olevansa tyhmä ja alkaa välttää koulutehtäviä. Mikä selittää tätä parhaiten?</h3>
+<ol><li>kehittynyt empatia saa nuoren välttämään muiden loukkaamista</li><li>liian vahva toiminnanohjaus estää häntä aloittamasta tehtäviä ilman ulkopuolista käskyä</li><li>mielen teorian puute estää ymmärtämästä tehtävänantoja</li><li>heikentynyt minäkäsitys ja epäonnistumisen pelko ohjaavat välttämään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>heikentynyt minäkäsitys ja epäonnistumisen pelko ohjaavat välttämään</strong></p><p>Kielteinen palaute muokkaa minäkäsitystä, ja kun yrittäminen tuntuu uhkaavalta, nuori alkaa välttää sitä. Onnistumisen kokemukset ja kannustava palaute voivat katkaista kierteen.</p></details></div>
+<div class="q"><h3>Oppilaat nimeävät luottamuksellisesti ne, joiden kanssa he mieluiten tekisivät ryhmätöitä. Mitä tällaisella sosiometrisellä kyselyllä selvitetään?</h3>
+<ol><li>Oppilaiden asemaa vertaisryhmässä</li><li>Oppilaiden kiintymystä vanhempiin</li><li>Oppilaiden kykyä ryhmätöihin</li><li>Oppilaiden todellista itsetuntoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Oppilaiden asemaa vertaisryhmässä</strong></p><p>Sosiometria kuvaa, ketkä ovat ryhmässä suosittuja, torjuttuja tai huomiotta jääneitä. Tieto auttaa huomaamaan yksin jäävät oppilaat, mutta se on käsiteltävä luottamuksellisesti.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Kieli, ajattelu ja toiminnanohjaus</h2>
+<div class="q"><h3>Esikoululainen huomaa, että sanat &quot;sukka&quot; ja &quot;sammakko&quot; alkavat samalla äänteellä. Mitä oppimista tämä taito erityisesti ennakoi?</h3>
+<ol><li>Piirtämään oppimista</li><li>Lukemaan oppimista</li><li>Uusien ystävien saamista</li><li>Tunteiden tunnistamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lukemaan oppimista</strong></p><p>Kyky tarkkailla sanojen äännerakennetta on osa kielellistä tietoisuutta. Se auttaa yhdistämään äänteet kirjaimiin, joten sitä harjoitellaan esiopetuksessa riimien ja äänneleikkien avulla.</p></details></div>
+<div class="q"><h3>Lapsi lajittelee kortteja ensin värin mukaan. Kun sääntö vaihtuu muodoksi, hän jatkaa lajittelua värin mukaan. Missä toiminnanohjauksen taidossa on vaikeuksia?</h3>
+<ol><li>Vireystilan ylläpitämisessä</li><li>Hienomotoriikan tarkassa säätelyssä</li><li>Värien erottelussa</li><li>Kognitiivisessa joustavuudessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kognitiivisessa joustavuudessa</strong></p><p>Joustavuus tarkoittaa kykyä vaihtaa sääntöä tai näkökulmaa tilanteen muuttuessa. Tehtävä on helppo useimmille kouluikäisille mutta tyypillisesti vaikea kolmevuotiaille.</p></details></div>
+<div class="q"><h3>Taapero näkee serkkunsa heittäytyvän lattialle ja tekee seuraavana päivänä samoin. Mitä viivästynyt jäljittely kertoo hänen ajattelustaan?</h3>
+<ol><li>Hän hallitsee loogiset operaatiot</li><li>Hän ymmärtää serkkunsa motiivit</li><li>Hän pystyy muodostamaan mielikuvia</li><li>Hän toimii pelkkien refleksien varassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän pystyy muodostamaan mielikuvia</strong></p><p>Kun malli ei ole enää näkyvissä, lapsen on täytynyt säilyttää siitä jonkinlainen edustus mielessään. Piaget liitti taidon sensomotorisen vaiheen loppuun, mutta myöhemmin sitä on havaittu nuoremmillakin.</p></details></div>
+<div class="q"><h3>Nuori tutkii, mikä vaikuttaa heilurin heilahdusaikaan. Mikä toimintatapa osoittaa Piaget'n mukaan formaalisten operaatioiden ajattelua?</h3>
+<ol><li>Hän muuttaa yhtä tekijää kerrallaan</li><li>Hän vaihtaa langan ja painon yhtä aikaa</li><li>Hän toistaa samaa koetta muuttamatta mitään</li><li>Hän valitsee painavimman punnuksen ensin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän muuttaa yhtä tekijää kerrallaan</strong></p><p>Formaalisten operaatioiden vaiheessa nuori osaa testata oletuksia järjestelmällisesti ja pitää muut tekijät samoina. Kaikki eivät kuitenkaan käytä tällaista päättelyä joka tilanteessa edes aikuisina.</p></details></div>
+<div class="q"><h3>Vauva on löytänyt lelun monta kertaa peiton A alta. Nyt lelu piilotetaan hänen nähtensä peiton B alle, mutta hän etsii yhä paikasta A. Mitä virhe Piaget'n mukaan kertoo?</h3>
+<ol><li>Vauva ei erota peittoja toisistaan</li><li>Vauva ymmärtää jo toisen näkökulman</li><li>Säilyvyyden käsite on juuri opittu</li><li>Käsitys esineen pysyvyydestä on kesken</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käsitys esineen pysyvyydestä on kesken</strong></p><p>Piaget'n mukaan esine liittyy vielä vauvan omaan aiempaan toimintaan. Myöhemmin virhettä on selitetty myös sillä, että vauvan on vaikea estää totuttua liikettä ja pitää uusi paikka muistissa.</p></details></div>
+<div class="q"><h3>Kuvassa on viisi ruusua ja kaksi tulppaania. Lapsi väittää, että ruusuja on enemmän kuin kukkia. Mitä hän ei Piaget'n mukaan vielä hallitse?</h3>
+<ol><li>Esineen pysyvyyttä</li><li>Luokkaan sisältymistä</li><li>Symbolista leikkiä</li><li>Hypoteettista päättelyä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Luokkaan sisältymistä</strong></p><p>Lapsi vertaa ruusuja tulppaaneihin eikä koko kukkien luokkaan. Piaget'n mukaan osan ja kokonaisuuden samanaikainen huomioiminen onnistuu konkreettisten operaatioiden vaiheessa.</p></details></div>
+<div class="q"><h3>Mitä kielitieteilijä Noam Chomsky esitti kielen oppimisesta?</h3>
+<ol><li>Kieli opitaan ainoastaan matkimalla ja palkkioista</li><li>Kieltä ei voi oppia ensimmäisten vuosien jälkeen</li><li>Ihmisellä on synnynnäinen valmius oppia kieltä</li><li>Kieli kehittyy vasta loogisen ajattelun jälkeen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ihmisellä on synnynnäinen valmius oppia kieltä</strong></p><p>Chomskyn mukaan matkiminen ei riitä selittämään, miksi lapsi tuottaa nopeasti myös lauseita, joita hän ei ole kuullut. Oppimiseen tarvitaan silti kieltä käyttävä ympäristö.</p></details></div>
+<div class="q"><h3>Lapsi puhuu itsekseen ääneen kootessaan palapeliä. Miten Vygotskin tulkinta tästä eroaa Piaget'n varhaisesta tulkinnasta?</h3>
+<ol><li>Vygotski piti puhetta viivästymän merkkinä, Piaget lahjakkuuden osoituksena</li><li>Vygotski piti puhetta opittuna virheenä, Piaget synnynnäisenä refleksinä</li><li>Vygotski piti puhetta pyyntönä aikuiselle, Piaget muiden matkimisena</li><li>Vygotski piti puhetta ajattelun välineenä, Piaget egosentrisyyden merkkinä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vygotski piti puhetta ajattelun välineenä, Piaget egosentrisyyden merkkinä</strong></p><p>Vygotskin mukaan yksinpuhelu ohjaa toimintaa ja muuttuu vähitellen sisäiseksi puheeksi. Piaget'n varhaisessa tulkinnassa se kertoi siitä, ettei lapsi ota kuulijaa huomioon.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Identiteetti ja nuoruus</h2>
+<div class="q"><h3>Miten murrosikä ja nuoruus eroavat käsitteinä?</h3>
+<ol><li>Murrosikä on kehon kypsymistä, nuoruus laajempi elämänvaihe</li><li>Murrosikä on kulttuurin luoma, nuoruus geenien ohjaama</li><li>Murrosikä koskee vain poikia, nuoruus kaikkia sukupuolia</li><li>Murrosikä alkaa nuoruuden päätyttyä ja jatkuu aikuisuuteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Murrosikä on kehon kypsymistä, nuoruus laajempi elämänvaihe</strong></p><p>Murrosikä tarkoittaa hormonien käynnistämää sukukypsymistä. Nuoruuteen kuuluvat myös ajattelun, ihmissuhteiden ja yhteiskunnallisen aseman muutokset, ja sen pituus vaihtelee kulttuureittain.</p></details></div>
+<div class="q"><h3>Miten abstraktin ajattelun kehittyminen auttaa nuorta identiteetin rakentamisessa?</h3>
+<ol><li>Hän lakkaa välittämästä muiden mielipiteistä</li><li>Hän voi vertailla mahdollisia tulevaisuuksia</li><li>Hän säilyttää lapsuuden minäkuvan ennallaan</li><li>Hän tekee valintansa ilman tunteiden vaikutusta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän voi vertailla mahdollisia tulevaisuuksia</strong></p><p>Nuori pystyy pohtimaan, millainen hän voisi olla ja mitä arvot hänelle merkitsevät. Kyky ajatella vaihtoehtoja luo edellytyksiä etsinnälle, mutta ei yksin riitä valmiiseen identiteettiin.</p></details></div>
+<div class="q"><h3>Mikä on Eriksonin mukaan alakouluikäisen keskeinen kehitystehtävä?</h3>
+<ol><li>Aloitteellisuus vastaan syyllisyys</li><li>Itsenäisyys vastaan häpeä</li><li>Läheisyys vastaan eristäytyminen</li><li>Ahkeruus vastaan alemmuudentunne</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ahkeruus vastaan alemmuudentunne</strong></p><p>Alakoululainen opettelee uusia taitoja ja vertaa osaamistaan muihin. Onnistumiset vahvistavat kyvykkyyden tunnetta, ja toistuvat epäonnistumiset voivat synnyttää alemmuutta.</p></details></div>
+<div class="q"><h3>Miksi kahteen kulttuuriin kuuluminen voi olla nuorelle sekä voimavara että haaste?</h3>
+<ol><li>se antaa monipuolisia voimavaroja, mutta vaatii eri kulttuurien odotusten yhteensovittamista</li><li>se aiheuttaa aina identiteettikriisin, jota nuori ei pysty ratkaisemaan edes aikuisuuteen mennessä</li><li>kulttuuri-identiteetti määräytyy syntymämaan mukaan eikä muutu elämän aikana</li><li>kulttuurinen identiteetti on pysyvä, eivätkä uudet kokemukset muuta sitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se antaa monipuolisia voimavaroja, mutta vaatii eri kulttuurien odotusten yhteensovittamista</strong></p><p>Identiteetti on monitahoinen ja muuttuva: useamman kulttuurin jäsenyys voi rikastaa, mutta siihen liittyy myös jännitteitä ja valintoja. Muut vaihtoehdot yleistävät liikaa tai pitävät identiteettiä muuttumattomana.</p></details></div>
+<div class="q"><h3>Vanhempi ohjaa nuorta syyllistämällä ja olemalla kylmä, kun nuori on eri mieltä. Mistä on kyse?</h3>
+<ol><li>Käyttäytymisen valvonnasta</li><li>Auktoritatiivisesta ohjauksesta</li><li>Psykologisesta kontrollista</li><li>Sallivasta kasvatuksesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Psykologisesta kontrollista</strong></p><p>Psykologinen kontrolli kohdistuu nuoren tunteisiin ja ajatuksiin, ja se on yhteydessä huonompaan hyvinvointiin. Kotiintuloaikojen kaltaiset selkeät säännöt ovat sen sijaan käyttäytymisen valvontaa.</p></details></div>
+<div class="q"><h3>Miksi aikuisen kuunteleva ja arvostava suhtautuminen tukee nuoren identiteetin rakentumista?</h3>
+<ol><li>aikuinen valitsee nuoren arvot valmiiksi, jolloin pohdintaa ei tarvita</li><li>nuori voi pohtia ja kokeilla vaihtoehtoja pelkäämättä torjuntaa</li><li>nuori lopettaa vaihtoehtojen tutkimisen heti, kun aikuinen on samaa mieltä hänen kanssaan</li><li>identiteetti kehittyy parhaiten tiukkoja sääntöjä noudattamalla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>nuori voi pohtia ja kokeilla vaihtoehtoja pelkäämättä torjuntaa</strong></p><p>Identiteetin rakentuminen vaatii kokeilua ja pohdintaa, ja turvallinen ilmapiiri tekee sen mahdolliseksi. Arvostava kuunteleminen ei tarkoita, että aikuinen olisi kaikesta samaa mieltä.</p></details></div>
+<div class="q"><h3>G. Stanley Hall kuvasi nuoruutta vuonna 1904 &quot;myrskyn ja ahdingon&quot; ajaksi. Miten nykytutkimus suhtautuu kuvaukseen?</h3>
+<ol><li>Suuri osa nuorista ei koe vakavaa kuohuntaa</li><li>Vakava kuohunta kuuluu jokaisen nuoruuteen</li><li>Kuohunta puuttuu nuoruudesta kokonaan</li><li>Kuohunta johtuu yksinomaan hormoneista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suuri osa nuorista ei koe vakavaa kuohuntaa</strong></p><p>Ristiriidat, mielialan vaihtelut ja riskinotto ovat nuoruudessa keskimäärin yleisempiä, mutta yksilöiden erot ovat suuria. Vakavaa pahoinvointia ei siksi pidä ohittaa ikään kuuluvana.</p></details></div>
+<div class="q"><h3>Robert Havighurstin mukaan kehitystehtävät syntyvät kehon kypsymisestä, yhteiskunnan odotuksista ja kolmannesta lähteestä. Mikä se on?</h3>
+<ol><li>Sisarusten määrä ja ikäjärjestys</li><li>Tiedostamattomat puolustuskeinot</li><li>Yksilön omat arvot ja tavoitteet</li><li>Vanhempien perintötekijät</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksilön omat arvot ja tavoitteet</strong></p><p>Esimerkiksi kävely riippuu paljon kypsymisestä ja koulunkäynti yhteiskunnan odotuksista, mutta ammatin valinta myös omista tavoitteista. Usein lähteet vaikuttavat yhdessä.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Kehityspolut ja kehityksen tutkiminen</h2>
+<div class="q"><h3>Mitä luonnollinen koe tarkoittaa?</h3>
+<ol><li>tutkija hyödyntää tilannetta, jossa ulkoinen tapahtuma on muuttanut ihmisten olosuhteita</li><li>tutkija määrää kaikki olosuhteet tarkasti laboratoriossa</li><li>tutkimus tehdään luonnossa eläinten parissa ilman ihmisiä</li><li>tutkittavat valitsevat itse ryhmänsä, ja tutkija vain kirjaa tulokset ylös ilman omia toimenpiteitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tutkija hyödyntää tilannetta, jossa ulkoinen tapahtuma on muuttanut ihmisten olosuhteita</strong></p><p>Esimerkiksi koulu-uudistus tai luonnonkatastrofi voi luoda tilanteen, jota tutkija ei voisi itse eettisesti järjestää. Koska tutkija ei kontrolloi tilannetta, syy-seuraussuhteista on oltava varovainen.</p></details></div>
+<div class="q"><h3>Mihin standardoitua kehitystestiä käytetään?</h3>
+<ol><li>lapsen tunteiden vaihtelun seuraamiseen päivän aikana</li><li>lapsen suoriutumisen vertaamiseen samanikäisten lasten normeihin</li><li>vanhempien tyytyväisyyden arviointiin</li><li>lapsen tulevan koulumenestyksen ja ammatinvalinnan tarkkaan ennustamiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lapsen suoriutumisen vertaamiseen samanikäisten lasten normeihin</strong></p><p>Normien avulla lapsen tulos voidaan suhteuttaa ikäryhmään, mikä auttaa havaitsemaan tuen tarpeen. Testi kertoo kuitenkin vain hetkellisestä suorituksesta eikä ennusta tulevaa tarkasti.</p></details></div>
+<div class="q"><h3>Vanhempi ei aseta rajoja, ei juuri osoita lämpöä eikä seuraa lapsensa arkea. Mikä vanhemmuustyyli on kyseessä?</h3>
+<ol><li>Autoritaarinen</li><li>Auktoritatiivinen</li><li>Laiminlyövä</li><li>Salliva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laiminlyövä</strong></p><p>Laiminlyövässä tyylissä sekä lämpö että ohjaus puuttuvat. Se on tutkimuksissa yhteydessä keskimäärin heikoimpaan kehitykseen, mutta muut turvalliset aikuiset voivat suojata lasta.</p></details></div>
+<div class="q"><h3>Keitä syntymäkohorttitutkimuksessa seurataan?</h3>
+<ol><li>Tiettynä aikana syntyneitä</li><li>Saman perheen sisaruksia</li><li>Samaa ammattia harjoittavia</li><li>Eri vuosikymmeninä syntyneitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tiettynä aikana syntyneitä</strong></p><p>Syntymäkohortti kootaan esimerkiksi tietyn alueen saman vuoden lapsista, joita seurataan vuosikymmeniä. Pohjois-Suomen syntymäkohortit ovat tunnettuja suomalaisia esimerkkejä.</p></details></div>
+<div class="q"><h3>Vaikeisiin laitosoloihin joutuneita lapsia seurattiin adoption jälkeen. Ketkä toipuivat keskimäärin parhaiten?</h3>
+<ol><li>Varhaisimmin adoptoidut</li><li>Myöhäisimmin adoptoidut</li><li>Laitoksessa pisimpään olleet</li><li>Kouluiässä adoptoidut</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Varhaisimmin adoptoidut</strong></p><p>Romanian lastenkodeista adoptoitujen lasten seurannassa alle puolivuotiaina adoptoidut kehittyivät keskimäärin hyvin. Pitkä puute jätti useammin pysyviä vaikeuksia, vaikka erot lasten välillä olivat suuria.</p></details></div>
+<div class="q"><h3>Mitä pitkittäistutkimus kertoo, mitä poikittaistutkimus ei kerro?</h3>
+<ol><li>eri ikäryhmien väliset erot yhdellä mittauskerralla nopeasti ja halvalla</li><li>koehenkilöiden aivojen rakenteen tarkasti yhdellä ainoalla kuvauksella</li><li>syy-seuraussuhteet varmasti ilman mitään sekoittavia tekijöitä</li><li>samojen ihmisten kehityksen muutoksen ja pysyvyyden ajan kuluessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>samojen ihmisten kehityksen muutoksen ja pysyvyyden ajan kuluessa</strong></p><p>Poikittaistutkimus vertaa eri-ikäisiä kerralla, jolloin sukupolvien erot voivat sekoittua ikäeroihin. Esimerkki pitkittäistutkimuksesta on Jyväskylän lastenpsykiatrinen seurantatutkimus.</p></details></div>
+<div class="q"><h3>Vauva katsoo pidempään tilannetta, jossa pallo näyttää kulkevan kiinteän seinän läpi, kuin tilannetta, jossa pallo pysähtyy seinään. Miten tutkijat tulkitsevat pidemmän katseluajan?</h3>
+<ol><li>Vauva piti tapahtumaa pelottavana</li><li>Tapahtuma rikkoi vauvan odotuksen</li><li>Vauva oli jo tottunut tapahtumaan</li><li>Tapahtuma näkyi vauvalle epätarkasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tapahtuma rikkoi vauvan odotuksen</strong></p><p>Odotusten rikkomisen menetelmässä pitkä katselu kertoo yllättymisestä. Sen avulla on saatu näyttöä siitä, että vauvoilla on odotuksia esineiden käyttäytymisestä jo ennen puhetta.</p></details></div>
+<div class="q"><h3>Vanhempien ja opettajan sujuva yhteistyö tukee lapsen koulunkäyntiä. Mihin Bronfenbrennerin mallin tasoon tällainen lähiympäristöjen välinen yhteys kuuluu?</h3>
+<ol><li>Mesosysteemiin</li><li>Mikrosysteemiin</li><li>Eksosysteemiin</li><li>Makrosysteemiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mesosysteemiin</strong></p><p>Mesosysteemi muodostuu lapsen lähiympäristöjen, kuten kodin ja koulun, välisistä suhteista. Yksittäinen lähiympäristö on mikrosysteemi, ja kulttuurin arvot kuuluvat makrosysteemiin.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 306 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ps1/">← PS1 Toimiva ja oppiva ihminen</a><a href="/aineet/ps3/">PS3 Tietoa käsittelevä ihminen →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

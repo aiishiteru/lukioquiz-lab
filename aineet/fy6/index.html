@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY6 Sähkö: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY6 Sähkö</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli tasavirtapiireistä: jännite, sähkövirta, resistanssi ja Ohmin laki, sähköteho ja Joulen laki, vastusten kytkennät ja Kirchhoffin lait, akut ja sisäinen resistanssi, Coulombin laki ja homogeeninen sähkökenttä, potentiaali ja kondensaattori, puolijohteet, diodi ja LED sekä sähköturvallisuus.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Selität jännitteen, sähkövirran ja resistanssin käsitteet ja käytät Ohmin lakia</li><li>Lasket sähkötehoon ja -energiaan liittyviä tehtäviä</li><li>Analysoit vastusten kytkentöjä Kirchhoffin lakien avulla</li><li>Käytät Coulombin lakia ja kuvaat homogeenista sähkökenttää ja potentiaalia</li><li>Selität kondensaattorin ja puolijohdekomponenttien toimintaa</li><li>Toimit sähköturvallisesti ja perustelet suojausten merkityksen</li><li>Teet mittauksia virtapiireissä, kuten pariston sisäisen resistanssin määrittämisen</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ja ilmiöiden ymmärtäminen, suureyhtälöiden käyttö ja yksiköiden hallinta, ratkaisun perusteleminen sekä mittaustulosten, kuvaajien ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Jännite, sähkövirta ja Ohmin laki</a></li><li><a href="#luku-2">Sähköteho ja Joulen laki</a></li><li><a href="#luku-3">Kytkennät, Kirchhoffin lait ja akut</a></li><li><a href="#luku-4">Coulombin laki ja sähkökenttä</a></li><li><a href="#luku-5">Potentiaali ja kondensaattori</a></li><li><a href="#luku-6">Puolijohteet ja sähköturvallisuus</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Jännite, sähkövirta ja Ohmin laki</h2>
+<div class="q"><h3>Mitä suprajohteen resistanssille tapahtuu, kun aine jäähtyy kriittisen lämpötilansa alapuolelle?</h3>
+<ol><li>Se häviää kokonaan</li><li>Se kasvaa äärettömäksi</li><li>Se puolittuu</li><li>Se jää vakioarvoon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se häviää kokonaan</strong></p><p>Suprajohtavassa tilassa tasavirta kulkee aineessa ilman resistanssia, joten Joulen lämpöä ei synny. Siksi suprajohteilla voidaan tehdä hyvin voimakkaita sähkömagneetteja.</p></details></div>
+<div class="q"><h3>Miksi virtamittarin sisäisen resistanssin pitää olla hyvin pieni?</h3>
+<ol><li>Jotta mittari ei muuttaisi mitattavaa virtaa</li><li>Jotta virta kulkisi kokonaan mittarin ohi</li><li>Jotta mittarin yli olisi suuri jännite</li><li>Jotta mittarin voisi kytkeä suoraan paristoon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jotta mittari ei muuttaisi mitattavaa virtaa</strong></p><p>Mittari on sarjassa mitattavan komponentin kanssa, joten sen resistanssi lisätään piirin resistanssiin. Suoraan paristoon kytkettynä mittari aiheuttaisi oikosulun.</p></details></div>
+<div class="q"><h3>Mitkä hiukkaset kuljettavat sähkövirtaa suolaliuoksessa?</h3>
+<ol><li>Positiiviset ja negatiiviset ionit</li><li>Vapaat elektronit ja aukot</li><li>Vapaat protonit ja neutronit</li><li>Varauksettomat vesimolekyylit</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Positiiviset ja negatiiviset ionit</strong></p><p>Liuennut suola on ioneina, jotka liikkuvat sähkökentässä vastakkaisiin suuntiin. Metallissa virtaa kuljettavat sen sijaan vapaat elektronit.</p></details></div>
+<div class="q"><h3>Virta vaihtelee ajan mukana. Miten johtimen läpi kulkenut varaus saadaan virta–aika-kuvaajasta?</h3>
+<ol><li>Kuvaajan alle jäävästä pinta-alasta</li><li>Kuvaajan kulmakertoimesta</li><li>Kuvaajan suurimmasta arvosta</li><li>Kuvaajan ja virta-akselin leikkauspisteestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuvaajan alle jäävästä pinta-alasta</strong></p><p>Varaus on virran ja ajan tulo, Q = It, ja vaihtelevalla virralla se vastaa pinta-alaa. Virran ollessa vakio alue on suorakulmio.</p></details></div>
+<div class="q"><h3>Mikä suure riippuu vain johtimen aineesta ja lämpötilasta eikä johtimen mitoista?</h3>
+<ol><li>Resistiivisyys</li><li>Resistanssi</li><li>Sähkövirta</li><li>Tehohäviö</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Resistiivisyys</strong></p><p>Resistiivisyys ρ on aineen ominaisuus. Resistanssi R = ρl/A riippuu lisäksi johtimen pituudesta ja poikkipinta-alasta.</p></details></div>
+<div class="q"><h3>Miksi metallilangan resistanssi kasvaa, kun lanka lämpenee?</h3>
+<ol><li>Ionien värähtely haittaa elektronien kulkua</li><li>Vapaita elektroneja poistuu langan pinnalta</li><li>Elektronien varaus pienenee lämmetessä</li><li>Langan poikkipinta-ala pienenee selvästi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ionien värähtely haittaa elektronien kulkua</strong></p><p>Lämpötilan noustessa metallihilan ionit värähtelevät voimakkaammin, ja elektronit törmäilevät useammin. Vapaiden elektronien määrä pysyy metallissa lähes samana.</p></details></div>
+<div class="q"><h3>Kaksi kuparilankaa on yhtä pitkiä ja samassa lämpötilassa. Langan A halkaisija on kaksinkertainen lankaan B verrattuna. Mikä on A:n resistanssi?</h3>
+<ol><li>Neljäsosa B:n resistanssista</li><li>Puolet B:n resistanssista</li><li>Kaksinkertainen B:hen nähden</li><li>Nelinkertainen B:hen nähden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Neljäsosa B:n resistanssista</strong></p><p>Poikkipinta-ala on verrannollinen halkaisijan neliöön, joten A:n pinta-ala on nelinkertainen. Resistanssi R = ρl/A on kääntäen verrannollinen pinta-alaan.</p></details></div>
+<div class="q"><h3>Kahden vastuksen virrat on piirretty samaan koordinaatistoon jännitteen funktiona. Vastuksen A suora on jyrkempi kuin B:n. Mitä siitä seuraa?</h3>
+<ol><li>A:n resistanssi on pienempi</li><li>A:n resistanssi on suurempi</li><li>A ei noudata Ohmin lakia</li><li>Resistanssit ovat yhtä suuret</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>A:n resistanssi on pienempi</strong></p><p>Kun virta on pystyakselilla, suoran kulmakerroin on 1/R. Jos akselit vaihdetaan keskenään, kulmakerroin on R ja päätelmä kääntyy päinvastaiseksi.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Sähköteho ja Joulen laki</h2>
+<div class="q"><h3>Miksi suuritehoiselle laitteelle valitaan paksujohtiminen jatkojohto?</h3>
+<ol><li>Paksu johdin lämpenee vähemmän</li><li>Paksu johdin nostaa jännitettä</li><li>Paksu johdin rajoittaa virtaa</li><li>Paksu johdin varastoi energiaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paksu johdin lämpenee vähemmän</strong></p><p>Suurempi poikkipinta-ala pienentää johtimen resistanssia, jolloin lämpöteho RI² on samalla virralla pienempi. Myös jännitehäviö johdossa jää pienemmäksi.</p></details></div>
+<div class="q"><h3>Kodin 40 W:n ja 60 W:n hehkulamput toimivat 230 V:n jännitteellä. Kummalla on käytössä pienempi resistanssi?</h3>
+<ol><li>60 W:n lampulla</li><li>40 W:n lampulla</li><li>Resistanssit ovat samat</li><li>Riippuu kytkentäjärjestyksestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>60 W:n lampulla</strong></p><p>Samalla jännitteellä teho on P = U²/R. Suurempi teho vaatii siis pienemmän resistanssin ja suuremman virran.</p></details></div>
+<div class="q"><h3>Miksi hehkulamppu palaa rikki useimmiten juuri sytytettäessä?</h3>
+<ol><li>Kylmän langan läpi kulkee suuri virta</li><li>Kylmän langan läpi ei kulje virtaa</li><li>Verkkojännite on hetken kaksinkertainen</li><li>Kuuman langan resistanssi häviää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kylmän langan läpi kulkee suuri virta</strong></p><p>Kylmän hehkulangan resistanssi on vain noin kymmenesosa kuuman langan resistanssista. Virtapiikki kuumentaa langan ohutta kohtaa nopeasti, ja lanka voi sulaa siitä poikki.</p></details></div>
+<div class="q"><h3>Miksi sulakkeen lanka sulaa ennen kuin saman piirin johdot kuumenevat vaarallisesti?</h3>
+<ol><li>Ohuessa langassa syntyy enemmän lämpöä pituutta kohti</li><li>Sulakkeen läpi kulkee johtoja suurempi virta</li><li>Sulakkeen yli on aina koko verkkojännite</li><li>Sulake reagoi jännitteeseen eikä virtaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ohuessa langassa syntyy enemmän lämpöä pituutta kohti</strong></p><p>Virta on sarjakytkennässä sama, mutta ohuen langan resistanssi pituutta kohti on suurempi, joten teho RI² on siinä suurempi. Lanka tehdään lisäksi helposti sulavaksi.</p></details></div>
+<div class="q"><h3>Akkujen A ja B kapasiteetti on sama, 5 Ah. A:n jännite on 3,7 V ja B:n 11,1 V. Miten akkujen energiat vertautuvat?</h3>
+<ol><li>B:ssä on kolminkertainen energia</li><li>Energiat ovat yhtä suuret</li><li>A:ssa on kolminkertainen energia</li><li>B:ssä on yhdeksänkertainen energia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>B:ssä on kolminkertainen energia</strong></p><p>Energia on E = QU, joten samalla varauksella energia on suoraan verrannollinen jännitteeseen. Siksi eri akkuja verrataan luotettavimmin wattitunteina.</p></details></div>
+<div class="q"><h3>Vastuksen resistanssi on vakio, ja sen teho esitetään virran funktiona. Millainen kuvaaja on?</h3>
+<ol><li>Ylöspäin aukeava paraabeli</li><li>Alaspäin aukeava paraabeli</li><li>Origon kautta nouseva suora</li><li>Laskeva hyperbeli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ylöspäin aukeava paraabeli</strong></p><p>Teho on P = RI², joten se riippuu virran neliöstä. Jos vaaka-akselilla olisi I², kuvaaja olisi suora, jonka kulmakerroin on R.</p></details></div>
+<div class="q"><h3>Lämmitysvastuksen lanka lyhennetään puoleen, ja se kytketään samaan jännitteeseen. Miten teho muuttuu, jos resistiivisyys pysyy samana?</h3>
+<ol><li>Se kaksinkertaistuu</li><li>Se puolittuu</li><li>Se nelinkertaistuu</li><li>Se pysyy ennallaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kaksinkertaistuu</strong></p><p>Langan resistanssi puolittuu, joten virta kaksinkertaistuu. Tehon lausekkeessa P = U²/R jännite on ennallaan.</p></details></div>
+<div class="q"><h3>Mitä saadaan, kun laitteen teho–aika-kuvaajasta määritetään kuvaajan ja aika-akselin väliin jäävä pinta-ala?</h3>
+<ol><li>Laitteen kuluttama energia</li><li>Laitteen läpi kulkeva virta</li><li>Laitteen keskimääräinen teho</li><li>Laitteen hyötysuhde</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laitteen kuluttama energia</strong></p><p>Pinta-ala vastaa tehon ja ajan tuloa eli energiaa. Menetelmä toimii myös silloin, kun teho vaihtelee.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kytkennät, Kirchhoffin lait ja akut</h2>
+<div class="q"><h3>Mihin säilymislakiin Kirchhoffin ensimmäinen laki perustuu?</h3>
+<ol><li>Sähkövarauksen säilymiseen</li><li>Mekaanisen energian säilymiseen</li><li>Liikemäärän säilymiseen</li><li>Massan säilymiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sähkövarauksen säilymiseen</strong></p><p>Haarautumispisteeseen ei kerry varausta, joten sinne tulee yhtä paljon virtaa kuin sieltä lähtee. Kirchhoffin toinen laki perustuu energian säilymiseen.</p></details></div>
+<div class="q"><h3>Kolme samanlaista lamppua on kytketty rinnan ihanteelliseen jännitelähteeseen. Yksi lamppu irrotetaan. Miten kahden muun kirkkaus muuttuu?</h3>
+<ol><li>Se ei muutu</li><li>Se kasvaa</li><li>Se pienenee</li><li>Ne sammuvat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se ei muutu</strong></p><p>Jokaisen haaran jännite pysyy lähteen jännitteenä, joten lamppujen virta ja teho eivät muutu. Ainoastaan lähteen kokonaisvirta pienenee.</p></details></div>
+<div class="q"><h3>Vanhan pariston jännite on yleismittarilla mitattuna lähes 1,5 V, mutta lamppu ei syty sillä. Mikä on todennäköisin syy?</h3>
+<ol><li>Pariston sisäinen resistanssi on kasvanut</li><li>Pariston lähdejännite on kaksinkertaistunut</li><li>Lampun resistanssi on hävinnyt</li><li>Yleismittari syöttää paristoon virtaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pariston sisäinen resistanssi on kasvanut</strong></p><p>Yleismittarin läpi kulkee hyvin pieni virta, joten sisäinen jännitehäviö ei näy. Lamppu tarvitsee suuremman virran, ja silloin lähes koko jännite jää pariston sisälle.</p></details></div>
+<div class="q"><h3>Pariston napajännite piirretään virran funktiona. Mitä suoran ja jänniteakselin leikkauspiste kertoo?</h3>
+<ol><li>Lähdejännitteen</li><li>Oikosulkuvirran</li><li>Sisäisen resistanssin</li><li>Suurimman tehon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lähdejännitteen</strong></p><p>Leikkauspisteessä virta on nolla, joten U = E − RᵢI antaa U = E. Sisäinen resistanssi saadaan suoran jyrkkyydestä ja oikosulkuvirta virta-akselin leikkauspisteestä.</p></details></div>
+<div class="q"><h3>Miksi vastus irrotetaan piiristä ennen kuin sen resistanssi mitataan yleismittarilla?</h3>
+<ol><li>Muut komponentit vaikuttaisivat lukemaan</li><li>Vastus voisi vaurioittaa piirin paristoa</li><li>Mittari toimii vain vaihtovirralla</li><li>Vastuksen resistanssi kasvaisi piirissä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Muut komponentit vaikuttaisivat lukemaan</strong></p><p>Resistanssimittari syöttää itse pienen virran, joka kulkisi piirissä myös rinnakkaisten haarojen kautta. Piirin oma jännite vääristäisi mittausta lisää.</p></details></div>
+<div class="q"><h3>Kaksi samanlaista paristoa kytketään rinnan, plusnavat yhteen ja miinusnavat yhteen. Mitä hyötyä tästä on yhteen paristoon verrattuna?</h3>
+<ol><li>Paristot kestävät kuormassa pidempään</li><li>Jännite kaksinkertaistuu</li><li>Kuorman resistanssi puolittuu</li><li>Virta kulkee vain yhdestä paristosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paristot kestävät kuormassa pidempään</strong></p><p>Rinnankytkennässä jännite pysyy yhden pariston suuruisena, mutta kuorman virta jakautuu paristoille. Siksi varausta riittää pidemmäksi ajaksi.</p></details></div>
+<div class="q"><h3>Lamppu A on sarjassa kahden rinnan kytketyn lampun B ja C kanssa. Kaikki lamput ovat samanlaisia. Miten A:n kirkkaus muuttuu, kun B irrotetaan?</h3>
+<ol><li>Se himmenee</li><li>Se kirkastuu</li><li>Se pysyy ennallaan</li><li>Se sammuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se himmenee</strong></p><p>Kun rinnankytkennästä poistuu haara, piirin kokonaisresistanssi kasvaa ja A:n läpi kulkeva virta pienenee. Lamppu C sen sijaan kirkastuu, koska koko virta kulkee nyt sen kautta.</p></details></div>
+<div class="q"><h3>Paristo, lamppu ja avoin kytkin ovat sarjassa. Kuinka suuri jännite on avoimen kytkimen napojen välillä?</h3>
+<ol><li>Pariston jännitteen suuruinen</li><li>Nolla, koska virta ei kulje</li><li>Puolet pariston jännitteestä</li><li>Sama kuin lampun yli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pariston jännitteen suuruinen</strong></p><p>Kun virtaa ei kulje, lampun jännitehäviö RI on nolla. Kirchhoffin toisen lain mukaan koko jännite on silloin kytkimen yli.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Coulombin laki ja sähkökenttä</h2>
+<div class="q"><h3>Varatulla sauvalla kosketetaan elektroskoopin nuppia, ja metalliliuskat erkanevat toisistaan. Miksi?</h3>
+<ol><li>Liuskat saavat samanmerkkisen varauksen</li><li>Liuskat saavat vastakkaiset varaukset</li><li>Liuskat magnetoituvat samaan suuntaan</li><li>Liuskat lämpenevät ja laajenevat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Liuskat saavat samanmerkkisen varauksen</strong></p><p>Varaus leviää johtavaa metallia pitkin nupista molempiin liuskoihin, ja samanmerkkiset varaukset hylkivät toisiaan. Mitä suurempi varaus on, sitä suurempi on liuskojen välinen kulma.</p></details></div>
+<div class="q"><h3>Voimalan savukaasuista poistetaan pölyä sähkösuodattimella. Mihin suodattimen toiminta perustuu?</h3>
+<ol><li>Varatut hiukkaset siirtyvät levyille sähkökentässä</li><li>Hiukkaset palavat suuressa jännitteessä kaasuksi</li><li>Magneettinen pöly tarttuu rautaisiin levyihin</li><li>Raskaat hiukkaset putoavat levyjen läpi pohjalle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Varatut hiukkaset siirtyvät levyille sähkökentässä</strong></p><p>Pölyhiukkaset varataan ensin voimakkaassa kentässä, ja vastakkaismerkkiset levyt vetävät niitä puoleensa. Levyt puhdistetaan ravistamalla pöly keräysastiaan.</p></details></div>
+<div class="q"><h3>Ohut vesisuihku taipuu kohti varattua kampaa, vaikka vesi on neutraalia. Mikä veden ominaisuus selittää ilmiön?</h3>
+<ol><li>Vesimolekyylien poolisuus</li><li>Veden suuri pintajännitys</li><li>Veden suuri lämpökapasiteetti</li><li>Vesimolekyylien pieni massa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vesimolekyylien poolisuus</strong></p><p>Vesimolekyylit kääntyvät niin, että niiden vastakkaismerkkinen pää on lähempänä kampaa. Lähempään päähän kohdistuva vetovoima on hylkivää voimaa suurempi.</p></details></div>
+<div class="q"><h3>Mihin eristetyn metallipallon ylimääräinen varaus asettuu tasapainossa?</h3>
+<ol><li>Pallon ulkopinnalle</li><li>Pallon keskipisteeseen</li><li>Tasaisesti koko palloon</li><li>Pallon alaosaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pallon ulkopinnalle</strong></p><p>Samanmerkkiset varaukset hylkivät toisiaan ja siirtyvät mahdollisimman kauas toisistaan. Tasapainossa johteen sisällä sähkökenttä on nolla.</p></details></div>
+<div class="q"><h3>Miten sähköinen vuorovaikutus eroaa gravitaatiosta?</h3>
+<ol><li>Se voi myös hylkiä</li><li>Se ei riipu etäisyydestä</li><li>Se vaatii kosketuksen</li><li>Se on aina heikompi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se voi myös hylkiä</strong></p><p>Varauksia on kahdenlaisia, joten sähköinen voima voi olla vetävä tai hylkivä. Kummankin voiman suuruus pienenee etäisyyden neliössä.</p></details></div>
+<div class="q"><h3>Varaus A on +2 µC ja varaus B on +6 µC. Miten varauksiin kohdistuvat sähköiset voimat vertautuvat toisiinsa?</h3>
+<ol><li>Ne ovat yhtä suuret</li><li>A:han kohdistuu suurempi voima</li><li>B:hen kohdistuu suurempi voima</li><li>Vain A:han kohdistuu voima</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne ovat yhtä suuret</strong></p><p>Voimat ovat Newtonin kolmannen lain voima ja vastavoima. Coulombin laissa molemmat varaukset vaikuttavat samaan voimaan.</p></details></div>
+<div class="q"><h3>Sähkökentän voimakkuus mitataan pienellä testivarauksella. Mittaus toistetaan samassa pisteessä kaksinkertaisella testivarauksella. Miten tulokset vertautuvat?</h3>
+<ol><li>Kentän voimakkuus on sama</li><li>Kentän voimakkuus kaksinkertaistuu</li><li>Kentän voimakkuus puolittuu</li><li>Kentän voimakkuus nelinkertaistuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kentän voimakkuus on sama</strong></p><p>Myös varaukseen kohdistuva voima kaksinkertaistuu, joten suhde E = F/q säilyy. Kenttä on tilan ominaisuus, joka ei riipu pienestä testivarauksesta.</p></details></div>
+<div class="q"><h3>Miksi sähkökentän kenttäviivat eivät voi leikata toisiaan?</h3>
+<ol><li>Kentällä on joka pisteessä vain yksi suunta</li><li>Kenttäviivat hylkivät toisiaan sähköisesti</li><li>Kenttä on nolla jokaisen viivan kohdalla</li><li>Viivat ovat aina toistensa suuntaisia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kentällä on joka pisteessä vain yksi suunta</strong></p><p>Kenttäviivan tangentti kertoo kentän suunnan. Leikkauspisteessä suuntia olisi kaksi, vaikka varaukseen vaikuttaa vain yksi kokonaisvoima.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Potentiaali ja kondensaattori</h2>
+<div class="q"><h3>Miksi lintu voi istua suurjännitejohdolla saamatta sähköiskua?</h3>
+<ol><li>Jalkojen välinen jännite on lähes nolla</li><li>Linnun jalat eivät johda sähköä</li><li>Johdon ympärillä on paksu muovieriste</li><li>Johdossa ei kulje virtaa linnun kohdalla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jalkojen välinen jännite on lähes nolla</strong></p><p>Virta tarvitsee potentiaalieron, ja linnun molemmat jalat ovat lähes samassa potentiaalissa. Vaara syntyisi, jos lintu koskettaisi samalla maadoitettua pylvästä tai toista johdinta.</p></details></div>
+<div class="q"><h3>Positiivinen varaus vapautetaan levosta sähkökentässä. Mihin suuntaan se lähtee liikkeelle, kun muita voimia ei ole?</h3>
+<ol><li>Kohti pienempää potentiaalia</li><li>Kohti suurempaa potentiaalia</li><li>Pitkin tasapotentiaalipintaa</li><li>Se pysyy paikallaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kohti pienempää potentiaalia</strong></p><p>Sähkökenttä osoittaa pienenevän potentiaalin suuntaan ja työntää positiivista varausta samaan suuntaan. Potentiaalienergia muuttuu liike-energiaksi.</p></details></div>
+<div class="q"><h3>Miten kahden rinnan kytketyn kondensaattorin kokonaiskapasitanssi lasketaan?</h3>
+<ol><li>Kapasitanssit lasketaan yhteen</li><li>Kapasitanssien käänteisarvot summataan</li><li>Kapasitanssit kerrotaan keskenään</li><li>Pienempi vähennetään suuremmasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kapasitanssit lasketaan yhteen</strong></p><p>Rinnankytkennässä kondensaattoreilla on sama jännite ja niiden varaukset summautuvat. Laskusääntö on siis päinvastainen kuin vastuksilla.</p></details></div>
+<div class="q"><h3>Miten puhelimen kapasitiivinen kosketusnäyttö havaitsee sormen?</h3>
+<ol><li>Sormi muuttaa näytön elektrodien kapasitanssia</li><li>Sormen lämpö muuttaa näytön elektrodien resistanssia</li><li>Sormen paino kytkee elektrodit yhteen</li><li>Sormi estää näytön valon heijastumisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sormi muuttaa näytön elektrodien kapasitanssia</strong></p><p>Sormi johtaa sähköä ja muuttaa sähkökenttää näytön pinnan lähellä. Siksi näyttö ei yleensä reagoi paksuun eristävään hansikkaaseen.</p></details></div>
+<div class="q"><h3>Levykondensaattori pidetään kytkettynä jännitelähteeseen, ja levyjen väli puolitetaan. Mitä levyjen varaukselle tapahtuu?</h3>
+<ol><li>Se kaksinkertaistuu</li><li>Se puolittuu</li><li>Se pysyy ennallaan</li><li>Se nelinkertaistuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kaksinkertaistuu</strong></p><p>Kapasitanssi on kääntäen verrannollinen levyjen väliin, joten se kaksinkertaistuu. Lähde pitää jännitteen vakiona, ja varaus Q = CU kasvaa samassa suhteessa.</p></details></div>
+<div class="q"><h3>Ladattu kondensaattori puretaan vastuksen kautta. Miten sen jännite muuttuu ajan kuluessa?</h3>
+<ol><li>Se laskee yhä hitaammin</li><li>Se laskee yhä nopeammin</li><li>Se laskee tasaisesti</li><li>Se putoaa heti nollaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se laskee yhä hitaammin</strong></p><p>Jännitteen pienetessä myös purkausvirta I = U/R pienenee, joten varaus vähenee koko ajan hitaammin. Kuvaaja on eksponentiaalisesti vähenevä.</p></details></div>
+<div class="q"><h3>Kondensaattorin jännite piirretään varauksen funktiona latauksen aikana. Mitä kuvaajan alle jäävä pinta-ala kertoo?</h3>
+<ol><li>Varastoituneen energian</li><li>Kondensaattorin kapasitanssin</li><li>Latausvirran suuruuden</li><li>Lataamiseen kuluneen ajan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Varastoituneen energian</strong></p><p>Kuvaaja on suora U = Q/C, ja sen alle jäävän kolmion pinta-ala on ½QU. Suoran kulmakerroin on kapasitanssin käänteisarvo.</p></details></div>
+<div class="q"><h3>Ladattu levykondensaattori irrotetaan lähteestä. Levyjä loitonnetaan varausten vuotamatta. Miten kentän energia muuttuu?</h3>
+<ol><li>Se kasvaa</li><li>Se pienenee</li><li>Se ei muutu</li><li>Se häviää kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kasvaa</strong></p><p>Levyjen vetovoimaa vastaan tehdään työtä. Varauksen säilyessä energia Q²/(2C) kasvaa kapasitanssin pienentyessä.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Puolijohteet ja sähköturvallisuus</h2>
+<div class="q"><h3>Mikä etu johdonsuojakatkaisijalla eli automaattisulakkeella on sulavaan sulakkeeseen verrattuna?</h3>
+<ol><li>Sen voi kytkeä uudelleen päälle</li><li>Se päästää läpi rajattoman virran</li><li>Se nostaa pistorasian jännitettä</li><li>Se toimii ilman sähkövirtaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sen voi kytkeä uudelleen päälle</strong></p><p>Katkaisijan bimetalli reagoi ylikuormitukseen ja sähkömagneetti oikosulkuun. Sulavassa sulakkeessa lanka palaa poikki, joten sulake on vaihdettava.</p></details></div>
+<div class="q"><h3>Mikä on transistorin tyypillinen tehtävä elektroniikassa?</h3>
+<ol><li>Toimia kytkimenä tai vahvistimena</li><li>Varastoida suuri sähköenergia</li><li>Muuttaa valoa sähkövirraksi</li><li>Muuntaa verkkojännitettä pienemmäksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Toimia kytkimenä tai vahvistimena</strong></p><p>Transistorissa pieni ohjaussignaali säätelee suurempaa virtaa. Mikropiirissä voi olla miljardeja transistoreita, jotka toimivat kytkiminä.</p></details></div>
+<div class="q"><h3>Minkä värinen suojamaajohdin on Suomen sähköasennuksissa?</h3>
+<ol><li>Keltavihreä</li><li>Sininen</li><li>Ruskea</li><li>Musta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Keltavihreä</strong></p><p>Keltavihreä on varattu vain suojamaadoitukselle. Sininen on nollajohdin, ja vaihejohtimet ovat tavallisesti ruskeita, mustia tai harmaita.</p></details></div>
+<div class="q"><h3>Aurinkokennoon osuu fotoni, jonka energia on puolijohteen energia-aukkoa pienempi. Miksi siitä ei saada sähköä?</h3>
+<ol><li>Se ei pysty irrottamaan elektronia sidoksesta</li><li>Se muuttuu kennossa elektroniksi</li><li>Se liikkuu kennoon saapuessaan aivan liian hitaasti</li><li>Se synnyttää kennoon liian suuren virran</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se ei pysty irrottamaan elektronia sidoksesta</strong></p><p>Fotoni synnyttää elektroni–aukko-parin vain, jos sen energia on vähintään energia-aukon suuruinen. Pitkäaaltoinen infrapunasäteily kulkee siksi piikennon läpi tai vain lämmittää sitä.</p></details></div>
+<div class="q"><h3>Miksi lämmitetty pii johtaa sähköä paremmin kuin kylmä pii?</h3>
+<ol><li>Vapaita varauksenkuljettajia syntyy lisää</li><li>Atomien lämpövärähtely heikkenee</li><li>Piin energia-aukko levenee selvästi</li><li>Elektronien varaus kasvaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vapaita varauksenkuljettajia syntyy lisää</strong></p><p>Lämpöenergia nostaa elektroneja johtavuusvyölle, ja niiden paikalle jää aukkoja. Metallissa varauksenkuljettajien määrä ei juuri muutu, joten sen resistanssi päinvastoin kasvaa.</p></details></div>
+<div class="q"><h3>Miten eristeen energiavyörakenne eroaa puolijohteen rakenteesta?</h3>
+<ol><li>Eristeen energia-aukko on suurempi</li><li>Eristeen energia-aukko on pienempi</li><li>Eristeellä ei ole valenssivyötä</li><li>Eristeen johtavuusvyö on täynnä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Eristeen energia-aukko on suurempi</strong></p><p>Puolijohteessa lämpöliike nostaa joitakin elektroneja aukon yli johtavuusvyölle. Eristeessä aukko on niin leveä, ettei elektroneja juuri siirry huoneenlämmössä.</p></details></div>
+<div class="q"><h3>Mitä pn-liitoksen tyhjennysalueelle tapahtuu, kun diodi kytketään estosuuntaan?</h3>
+<ol><li>Se levenee</li><li>Se kapenee</li><li>Se häviää</li><li>Se pysyy ennallaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se levenee</strong></p><p>Ulkoinen jännite vetää elektroneja ja aukkoja poispäin liitoksesta. Alueelle jää entistä vähemmän varauksenkuljettajia, joten virta ei käytännössä kulje.</p></details></div>
+<div class="q"><h3>Miksi tasasuuntaajan perään kytketään usein suuri kondensaattori?</h3>
+<ol><li>Se tasoittaa jännitteen vaihtelua</li><li>Se kääntää virran suunnan</li><li>Se nostaa verkkojännitteen taajuutta</li><li>Se suojaa käyttäjää sähköiskulta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se tasoittaa jännitteen vaihtelua</strong></p><p>Kondensaattori latautuu jännitteen huipuissa ja purkautuu kuormaan niiden välissä. Sykkivästä tasajännitteestä tulee näin lähes tasaista.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 270 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/fy5/">← FY5 Jaksollinen liike ja aallot</a><a href="/aineet/fy7/">FY7 Sähkömagnetismi ja valo →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI4 Solu ja perinnöllisyys: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#bi">Biologia</a></p>
+<h1>BI4 Solu ja perinnöllisyys</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli tumallisen solun rakenteesta ja toiminnasta: biomolekyylit, eläin-, kasvi- ja sienisolu, geenien ilmeneminen ja säätely, fotosynteesi ja soluhengitys, mitoosi ja meioosi sekä mendelistinen ja muu periytyminen.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Nimeät solun perusrakenteet</li><li>Selität solujen keskeisiä toimintoja</li><li>Hallitset periytymisen perusmekanismit ja sovellat niitä esimerkkeihin</li><li>Mikroskopoit soluja, tulkitset niiden rakenteita ja toteutat pienen kokeellisen työn</li></ul>
+<p>Arvioinnissa painottuvat biologisten käsitteiden ja ilmiöiden täsmällinen selittäminen, tiedon soveltaminen uusiin tilanteisiin, tutkimusaineistojen ja kuvaajien tulkinta sekä kyky arvioida biologiaan liittyviä väitteitä ja ratkaisuja perustellusti.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Solu tutkimuskohteena ja biomolekyylit</a></li><li><a href="#luku-2">Eläin-, kasvi- ja sienisolu</a></li><li><a href="#luku-3">Geenien ilmeneminen ja säätely</a></li><li><a href="#luku-4">Fotosynteesi ja soluhengitys</a></li><li><a href="#luku-5">Mitoosi ja meioosi</a></li><li><a href="#luku-6">Periytyminen</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Solu tutkimuskohteena ja biomolekyylit</h2>
+<div class="q"><h3>Mikä seuraavista löytyy jokaisesta solusta?</h3>
+<ol><li>soluseinä</li><li>viherhiukkanen</li><li>sentrioli</li><li>solukalvo</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>solukalvo</strong></p><p>Solukalvo ympäröi jokaista solua. Soluseinä on kasvi-, sieni- ja bakteerisoluissa sekä useimmilla arkeilla, viherhiukkanen kasvisoluista ja sentrioli yleensä eläinsoluista.</p></details></div>
+<div class="q"><h3>Miksi happi läpäisee solukalvon suoraan, mutta glukoosi tarvitsee kuljettajaproteiinin?</h3>
+<ol><li>Happi on sähköisesti varautunut ioni</li><li>Happi siirtyy aina ATP:n energialla</li><li>Happi liukenee vain kalvon proteiineihin</li><li>Happi on pieni ja pooliton molekyyli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Happi on pieni ja pooliton molekyyli</strong></p><p>Pienet poolittomat molekyylit kulkevat kalvon rasvaliukoisen sisäosan läpi diffuusiolla. Glukoosi on poolinen ja suurempi, joten se tarvitsee kuljettajaproteiinin.</p></details></div>
+<div class="q"><h3>Miten fosfolipidien tyydyttymättömät rasvahapot vaikuttavat solukalvoon?</h3>
+<ol><li>Kalvo muuttuu jäykemmäksi</li><li>Kalvo päästää ionit vapaasti läpi</li><li>Kalvo pysyy juoksevampana</li><li>Kalvo menettää proteiininsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kalvo pysyy juoksevampana</strong></p><p>Kaksoissidos taivuttaa rasvahappoketjun, joten lipidit eivät pakkaudu tiiviisti ja kalvo pysyy juoksevana. Monilla kylmässä elävillä eliöillä näitä rasvahappoja on kalvoissa runsaasti.</p></details></div>
+<div class="q"><h3>Entsyymi toimii 5 asteessa hyvin hitaasti, mutta sen teho palautuu, kun liuos lämmitetään 35 asteeseen. Mitä koe osoittaa?</h3>
+<ol><li>Kylmä ei tuhonnut entsyymin rakennetta</li><li>Kylmä katkaisi entsyymin peptidisidokset</li><li>Entsyymi kului loppuun kylmässä liuoksessa</li><li>Entsyymi muuttui kylmässä substraatiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kylmä ei tuhonnut entsyymin rakennetta</strong></p><p>Kylmässä molekyylit liikkuvat hitaasti ja törmäävät harvoin, mutta entsyymin rakenne säilyy. Siksi teho palautuu lämmitettäessä, toisin kuin kuumuuden denaturoimalla entsyymillä.</p></details></div>
+<div class="q"><h3>Rikottuja soluja sentrifugoidaan yhä suuremmalla nopeudella. Mikä soluelin painuu putken pohjalle ensimmäisenä?</h3>
+<ol><li>ribosomi</li><li>mitokondrio</li><li>tuma</li><li>lysosomi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tuma</strong></p><p>Suurin ja raskain soluelin painuu pohjaan jo hitaassa pyörityksessä. Mitokondrioihin ja lysosomeihin tarvitaan suurempi nopeus ja pieniin ribosomeihin kaikkein suurin.</p></details></div>
+<div class="q"><h3>Kasvisolu siirretään väkevään suolaliuokseen. Mitä solun sisällä tapahtuu ensimmäisenä?</h3>
+<ol><li>suola siirtyy soluun ja solu turpoaa nopeasti ja voi puhjeta</li><li>solu jakautuu heti kahtia</li><li>vesi siirtyy osmoosilla solusta ulos ja solulima kutistuu</li><li>solukalvo hajoaa ja solu sulautuu naapuriinsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vesi siirtyy osmoosilla solusta ulos ja solulima kutistuu</strong></p><p>Väkevä liuos vetää vettä solusta ulos, jolloin solulima kutistuu (plasmolyysi). Soluseinä ei estä kutistumista, mutta estää solun puhkeamisen laimeassa liuoksessa.</p></details></div>
+<div class="q"><h3>Puhdistetusta biomolekyylistä löytyy typpeä ja rikkiä mutta ei fosforia. Mikä molekyyli on todennäköisimmin kyseessä?</h3>
+<ol><li>Lähetti-RNA</li><li>Tärkkelys</li><li>Proteiini</li><li>Fosfolipidi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Proteiini</strong></p><p>Proteiinien aminohapoissa on typpeä, ja kahdessa niistä on myös rikkiä. RNA:ssa ja fosfolipideissä on fosforia, ja tärkkelyksessä on vain hiiltä, vetyä ja happea.</p></details></div>
+<div class="q"><h3>Mikä on mikroskoopin erotuskyky?</h3>
+<ol><li>suurin mahdollinen suurennos ilman kuvan vääristymistä</li><li>pienin etäisyys, jolla kaksi kohdetta erottuu</li><li>määrä, jonka näyte päästää läpi valoa</li><li>kuvan kirkkaus okulaarin läpi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pienin etäisyys, jolla kaksi kohdetta erottuu</strong></p><p>Suurennoksen kasvattaminen ei yksin paranna erotuskykyä, koska lähekkäiset kohteet sulautuvat yhteen. Valomikroskoopin erotuskykyä rajoittaa valon aallonpituus.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Eläin-, kasvi- ja sienisolu</h2>
+<div class="q"><h3>Mikä on tuman tärkein tehtävä tumallisessa solussa?</h3>
+<ol><li>tuottaa solun tarvitsema ATP soluhengityksellä</li><li>pilkkoa soluun otettuja aineita entsyymeillä</li><li>säilyttää perimä ja ohjata solun toimintaa</li><li>pakata proteiineja rakkuloihin eritettäviksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>säilyttää perimä ja ohjata solun toimintaa</strong></p><p>Tumassa on solun DNA, ja sieltä lähtevät geenien ohjeet proteiinien valmistukseen. ATP:tä tuottavat mitokondriot, pilkkomisesta huolehtivat lysosomit ja pakkaamisesta Golgin laite.</p></details></div>
+<div class="q"><h3>Raaka vihreä tomaatti muuttuu kypsyessään punaiseksi. Mitä solujen viherhiukkasille tapahtuu?</h3>
+<ol><li>Ne muuttuvat mitokondrioiksi</li><li>Ne muuttuvat värihiukkasiksi</li><li>Ne siirtyvät solunesterakkulaan</li><li>Ne erittyvät ulos soluista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne muuttuvat värihiukkasiksi</strong></p><p>Lehtivihreä hajoaa, ja viherhiukkasista kehittyy värihiukkasia eli kromoplasteja, joihin kertyy punaista lykopeenia. Viherhiukkaset ja värihiukkaset ovat molemmat plastideja.</p></details></div>
+<div class="q"><h3>Mikä solukalvon osa tunnistaa solun ulkopuolelta tulevan viestiaineen, kuten insuliinin?</h3>
+<ol><li>kolesterolimolekyyli</li><li>reseptoriproteiini</li><li>rasvahappoketju</li><li>fosfaattiryhmä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>reseptoriproteiini</strong></p><p>Viestiaine sitoutuu muodoltaan sopivaan reseptoriproteiiniin, mikä käynnistää solussa viestiketjun. Solu, jolla ei ole oikeaa reseptoria, ei reagoi viestiin.</p></details></div>
+<div class="q"><h3>Mikroskoopissa näkyvässä solussa on tuma, sentrioleja ja lysosomeja, mutta soluseinä puuttuu. Mistä solu on todennäköisimmin peräisin?</h3>
+<ol><li>Koivun lehdestä</li><li>Herkkusienen lakista</li><li>Hiiren maksasta</li><li>Kolibakteerista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hiiren maksasta</strong></p><p>Soluseinän puuttuminen sekä sentriolit viittaavat eläinsoluun. Kasveilla, sienillä ja useimmilla bakteereilla on soluseinä, eikä bakteerilla ole tumaa.</p></details></div>
+<div class="q"><h3>Mikä on sentriolien tehtävä eläinsolussa?</h3>
+<ol><li>ne tuottavat proteiineja solun ulkopuolelle</li><li>ne varastoivat tärkkelystä</li><li>ne hajottavat vetyperoksidia</li><li>ne osallistuvat jakautumiskaran järjestämiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne osallistuvat jakautumiskaran järjestämiseen</strong></p><p>Sentriolit kuuluvat sentrosomiin, joka järjestää jakautumiskaran mikrotubuluksia mitoosin aikana. Kasvisoluissa niitä yleensä ei ole, ja vetyperoksidia hajottavat peroksisomit.</p></details></div>
+<div class="q"><h3>Millainen kalvorakenne on yhteinen tumalle, mitokondriolle ja viherhiukkaselle?</h3>
+<ol><li>kaksinkertainen kalvo</li><li>yksinkertainen kalvo</li><li>selluloosasta tehty kalvo</li><li>ribosomeista koottu kalvo</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaksinkertainen kalvo</strong></p><p>Tumaa ympäröi kahdesta kalvosta koostuva tumakotelo, ja mitokondriolla ja viherhiukkasella on ulko- ja sisäkalvo. Esimerkiksi lysosomia ja vakuolia rajaa vain yksi kalvo.</p></details></div>
+<div class="q"><h3>Soluille annetaan hetken ajan radioaktiivisia aminohappoja, ja niiden kulkua seurataan. Missä järjestyksessä radioaktiivisuus havaitaan, kun solu valmistaa eritettävää proteiinia?</h3>
+<ol><li>Karkea solulimakalvosto, Golgin laite, solukalvo</li><li>Golgin laite, karkea solulimakalvosto, solukalvo</li><li>Tuma, Golgin laite, karkea solulimakalvosto</li><li>Lysosomi, karkea solulimakalvosto, Golgin laite</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Karkea solulimakalvosto, Golgin laite, solukalvo</strong></p><p>Aminohapot liitetään proteiiniksi karkean solulimakalvoston ribosomeissa. Proteiini kulkee kalvorakkuloissa Golgin laitteeseen ja sieltä solukalvolle eritettäväksi.</p></details></div>
+<div class="q"><h3>Mitä hyötyä on siitä, että mitokondrion sisäkalvo on voimakkaasti poimuttunut?</h3>
+<ol><li>Mitokondrion DNA pysyy erillään solulimasta</li><li>Glukoosi pääsee nopeammin mitokondrion sisään</li><li>Mitokondrio pystyy sitomaan enemmän valoa</li><li>ATP:tä tuottaville proteiineille on enemmän tilaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ATP:tä tuottaville proteiineille on enemmän tilaa</strong></p><p>Poimut kasvattavat sisäkalvon pinta-alaa. Kalvolla sijaitsevat elektroninsiirtoketju ja ATP-syntaasit, joten energiaa vapautuu tehokkaammin käyttöön.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Geenien ilmeneminen ja säätely</h2>
+<div class="q"><h3>Mikä on lähetti-RNA:n (mRNA) tehtävä?</h3>
+<ol><li>kuljettaa geenin ohjeen tumasta ribosomille</li><li>kuljettaa aminohappoja ribosomille proteiinisynteesiä varten</li><li>muodostaa ribosomin rakenteen</li><li>kiinnittyä tumakotelon sisäpintaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kuljettaa geenin ohjeen tumasta ribosomille</strong></p><p>RNA-polymeraasi valmistaa mRNA:n geenin DNA:n mallin mukaan, ja mRNA vie ohjeen tumasta solulimaan ribosomille. tRNA kuljettaa aminohappoja, ja ribosomit koostuvat rRNA:sta ja proteiineista.</p></details></div>
+<div class="q"><h3>Valkokärpässienen myrkky estää tuman RNA-polymeraasin toiminnan. Minkä tapahtuman se pysäyttää suoraan?</h3>
+<ol><li>Translaation</li><li>DNA:n kahdentumisen</li><li>Transkription</li><li>Proteiinin laskostumisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Transkription</strong></p><p>RNA-polymeraasi valmistaa lähetti-RNA:n DNA:n mallin mukaan eli tekee transkription. Kun uutta lähetti-RNA:ta ei synny, solun proteiinit loppuvat vähitellen, mikä tuhoaa etenkin maksasoluja.</p></details></div>
+<div class="q"><h3>Missä järjestyksessä geenin tieto kulkee proteiinisynteesissä?</h3>
+<ol><li>lähetti-RNA → DNA → proteiini</li><li>DNA → proteiini → lähetti-RNA</li><li>proteiini → lähetti-RNA → DNA</li><li>DNA → lähetti-RNA → proteiini</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>DNA → lähetti-RNA → proteiini</strong></p><p>Transkriptiossa geenin DNA:sta tehdään lähetti-RNA, ja translaatiossa ribosomi valmistaa sen ohjeen mukaan proteiinin. Proteiinista ei voi kopioida tietoa takaisin RNA:ksi tai DNA:ksi.</p></details></div>
+<div class="q"><h3>Montako erilaista kolmen emäksen kodonia RNA:n neljästä emäksestä voidaan muodostaa?</h3>
+<ol><li>12</li><li>64</li><li>20</li><li>81</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>64</strong></p><p>Jokaisessa kolmesta paikasta on neljä vaihtoehtoa, joten kodoneja on 4 · 4 · 4 = 64. Se riittää hyvin 20 aminohapolle, joten samaa aminohappoa voi vastata usea kodoni.</p></details></div>
+<div class="q"><h3>Perinnöllisessä sairaudessa solut eivät pysty korjaamaan UV-säteilyn aiheuttamia DNA-vaurioita. Mitä tästä todennäköisimmin seuraa?</h3>
+<ol><li>Ihosyövän riski kasvaa</li><li>Ihosolut muuttuvat haploideiksi</li><li>Geneettinen koodi vaihtuu</li><li>Ihosolujen DNA lakkaa mutatoitumasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ihosyövän riski kasvaa</strong></p><p>Korjausentsyymit poistavat normaalisti vaurioituneet kohdat ennen DNA:n kahdentumista. Ilman niitä mutaatioita kertyy myös solunjakautumista sääteleviin geeneihin.</p></details></div>
+<div class="q"><h3>DNA-polymeraasi liittää silloin tällöin väärän emäksen, mutta valmiissa DNA:ssa virheitä on hyvin vähän. Mistä tämä johtuu?</h3>
+<ol><li>Virheelliset solut eivät koskaan jakaudu</li><li>Entsyymit tarkistavat ja korjaavat juostetta</li><li>Väärä emäs irtoaa aina itsestään</li><li>Silmukointi poistaa virheelliset kohdat DNA:sta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Entsyymit tarkistavat ja korjaavat juostetta</strong></p><p>DNA-polymeraasi tarkistaa työtään kahdentumisen aikana, ja muut korjausentsyymit etsivät jäljelle jääneitä virheitä. Korjaamatta jäänyt virhe on mutaatio.</p></details></div>
+<div class="q"><h3>Kolibakteerin kasvualustaan lisätään laktoosia, ja laktoosia pilkkovien entsyymien geenit alkavat ilmetä. Mitä geenien säätelyssä tapahtuu?</h3>
+<ol><li>Repressoriproteiini sitoutuu promoottoriin</li><li>Laktoosi muuttaa geenien emäsjärjestystä</li><li>Repressoriproteiini irtoaa DNA:sta</li><li>Laktoosi toimii geenien uutena mallina</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Repressoriproteiini irtoaa DNA:sta</strong></p><p>Laktoosista muodostuva aine sitoutuu repressoriin, joka irtoaa DNA:sta ja päästää RNA-polymeraasin lukemaan geenit. Näin bakteeri tuottaa entsyymejä vain tarpeeseen.</p></details></div>
+<div class="q"><h3>Solun pinnan reseptoriin sitoutuu kasvutekijä, ja signaaliketju aktivoi tumassa transkriptiota lisäävän tekijän. Mikä on tapahtumaketjun todennäköisin lopputulos?</h3>
+<ol><li>tietyn geenin transkriptio lisääntyy</li><li>geenin DNA poistuu tumasta kokonaan ja jää solun ulkopuolelle</li><li>ribosomit katoavat solusta</li><li>solu lakkaa valmistamasta lähetti-RNA:ta kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tietyn geenin transkriptio lisääntyy</strong></p><p>Signaali lisää tiettyjen geenien transkriptiota, jolloin vastaavaa proteiinia syntyy enemmän. Ribosomit tai DNA eivät katoa, eikä solu lopeta RNA-synteesiä.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Fotosynteesi ja soluhengitys</h2>
+<div class="q"><h3>Mikä pigmentti antaa syksyn lehdille keltaisen värin, kun klorofylli hajoaa?</h3>
+<ol><li>melaniini</li><li>karotenoidit</li><li>hemoglobiini punasoluissa</li><li>rodopsiini</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>karotenoidit</strong></p><p>Karotenoidit ovat keltaisia ja oranssinpunaisia pigmenttejä, jotka ovat lehdessä klorofyllin rinnalla. Syksyllä klorofylli hajoaa, jolloin ne tulevat näkyviin.</p></details></div>
+<div class="q"><h3>Mistä kasvi saa hiilen orgaanisiin yhdisteisiinsä?</h3>
+<ol><li>maaperän humuksesta</li><li>vedestä ja ravinteista juurten kautta</li><li>hiilidioksidista ilmasta</li><li>lannoitteen typestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hiilidioksidista ilmasta</strong></p><p>Kasvit sitovat hiilen ilman hiilidioksidista yhteyttämisessä. Maaperän humus ei ole kasvin ensisijainen hiilen lähde, eikä lannoitteen typpi sisällä hiiltä.</p></details></div>
+<div class="q"><h3>Monet aavikkokasvit avaavat ilmarakonsa öisin ja varastoivat hiilidioksidin happoina päivää varten. Mitä hyötyä tästä on?</h3>
+<ol><li>Valoreaktiot toimivat pimeässä</li><li>Vettä haihtuu vähemmän</li><li>Soluhengitystä ei enää tarvita</li><li>Lehtivihreää ei kulu yhteyttämiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vettä haihtuu vähemmän</strong></p><p>Yö on viileämpi ja kosteampi kuin päivä, joten avoimista ilmaraoista haihtuu vähemmän vettä. Päivällä kasvi yhteyttää varastoimallaan hiilidioksidilla ilmaraot suljettuina.</p></details></div>
+<div class="q"><h3>Kasvi on himmeässä valossa, eikä sen ja ilman välillä siirry nettona lainkaan hiilidioksidia. Mitä tämä kertoo?</h3>
+<ol><li>Kasvin solut hengittävät mutta eivät yhteytä</li><li>Yhteyttäminen ja soluhengitys ovat yhtä nopeita</li><li>Yhteyttäminen on soluhengitystä selvästi nopeampaa</li><li>Soluhengitys on yhteyttämistä selvästi nopeampaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhteyttäminen ja soluhengitys ovat yhtä nopeita</strong></p><p>Kasvi käyttää yhteyttämisessä yhtä paljon hiilidioksidia kuin soluhengityksessä vapautuu. Valon lisääminen kääntäisi tilanteen niin, että kasvi sitoisi hiiltä nettona.</p></details></div>
+<div class="q"><h3>Kasvihuoneen ilmaan lisätään hiilidioksidia. Miksi tomaattien kasvu nopeutuu?</h3>
+<ol><li>hiilidioksidi estää soluhengityksen, jolloin kaikki sokeri jää kasvun käyttöön eikä energiaa kulu</li><li>hiilidioksidi lämmittää kasvihuoneen yli 40 asteeseen</li><li>hiilidioksidi on usein fotosynteesin rajoittava tekijä</li><li>hiilidioksidi toimii kasvin typpilannoitteena</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hiilidioksidi on usein fotosynteesin rajoittava tekijä</strong></p><p>Fotosynteesin nopeutta rajoittaa se tekijä, jota on vähiten suhteessa tarpeeseen: valo, lämpötila tai hiilidioksidi. Kasvit tarvitsevat soluhengitystä silti.</p></details></div>
+<div class="q"><h3>Mikä on NADH:n tehtävä soluhengityksessä?</h3>
+<ol><li>Kuljettaa elektroneja elektroninsiirtoketjuun</li><li>Kuljettaa happea mitokondrion sisäosaan</li><li>Katalysoida glukoosin hajoaminen solulimassa</li><li>Varastoida glukoosia solun myöhempään käyttöön</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuljettaa elektroneja elektroninsiirtoketjuun</strong></p><p>NAD⁺ vastaanottaa glukoosin hajotuksessa vapautuvia elektroneja ja pelkistyy NADH:ksi. Elektroninsiirtoketjussa niiden energia käytetään ATP:n tuottamiseen.</p></details></div>
+<div class="q"><h3>Vauvan ruskeassa rasvassa vetyionit palaavat mitokondrion sisäkalvon läpi kulkematta ATP-syntaasin kautta. Mihin ravinnon energia silloin päätyy?</h3>
+<ol><li>Se vapautuu lämpönä</li><li>Se varastoituu ATP:hen</li><li>Se sitoutuu glykogeeniin</li><li>Se siirtyy tuman DNA:han</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se vapautuu lämpönä</strong></p><p>Kun vetyionit ohittavat ATP-syntaasin, niiden pitoisuuseron energia muuttuu ATP:n sijasta lämmöksi. Näin vauva ja talvihorroksesta heräävä siili tuottavat lämpöä myös ilman lihasvärinää.</p></details></div>
+<div class="q"><h3>Mikä pyörittää suoraan ATP-syntaasia mitokondrion sisäkalvolla?</h3>
+<ol><li>Happimolekyylien virtaus kalvon läpi</li><li>Vetyionien virtaus kalvon läpi</li><li>Glukoosin hajoaminen entsyymin pinnalla</li><li>Hiilidioksidin sitoutuminen entsyymiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vetyionien virtaus kalvon läpi</strong></p><p>Elektroninsiirtoketju pumppaa vetyioneja kalvojen väliseen tilaan. Kun ne virtaavat pitoisuuseron suuntaan takaisin ATP-syntaasin läpi, entsyymi muodostaa ATP:tä.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Mitoosi ja meioosi</h2>
+<div class="q"><h3>Mitä meioosin toisessa jakautumisessa tapahtuu?</h3>
+<ol><li>Vastinkromosomit asettuvat pareiksi</li><li>Vastinkromosomit erkanevat toisistaan</li><li>Sisarkromatidit erkanevat toisistaan</li><li>DNA kahdentuu uudelleen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sisarkromatidit erkanevat toisistaan</strong></p><p>Toinen jakautuminen muistuttaa mitoosia, sillä kahdentuneiden kromosomien sisarkromatidit erkanevat eri soluihin. Vastinkromosomit ovat erkaantuneet jo ensimmäisessä jakautumisessa.</p></details></div>
+<div class="q"><h3>Mitä karyotyypistä eli solun järjestetystä kromosomikuvasta voi nähdä?</h3>
+<ol><li>yksittäisen geenin emäsjärjestyksen</li><li>solun tuottamien proteiinien määrän</li><li>mitokondrioiden määrän ja koon</li><li>kromosomien määrän ja rakenteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kromosomien määrän ja rakenteen</strong></p><p>Kuvassa kromosomit on järjestetty pareittain, joten ylimääräinen tai puuttuva kromosomi erottuu. Yhden emäksen muutos ei näy, vaan sen löytämiseen tarvitaan sekvensointia.</p></details></div>
+<div class="q"><h3>Miten syövän etäpesäke syntyy?</h3>
+<ol><li>Terve kudos tulehtuu bakteerien vuoksi</li><li>Kasvain painaa viereisiä hermoja</li><li>Syöpäsoluja kulkeutuu muualle elimistöön</li><li>Syöpä tarttuu ihmisestä toiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Syöpäsoluja kulkeutuu muualle elimistöön</strong></p><p>Pahanlaatuisesta kasvaimesta irronneet solut voivat kulkea veren tai imunesteen mukana ja alkaa jakautua uudessa paikassa. Siksi syöpä pyritään löytämään ennen leviämistä.</p></details></div>
+<div class="q"><h3>Mikä on mitoosin vaiheiden oikea järjestys?</h3>
+<ol><li>profaasi, metafaasi, anafaasi, telofaasi</li><li>metafaasi, profaasi, telofaasi, anafaasi</li><li>anafaasi, profaasi, metafaasi, telofaasi</li><li>telofaasi, anafaasi, metafaasi, profaasi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>profaasi, metafaasi, anafaasi, telofaasi</strong></p><p>Mitoosi etenee järjestyksessä profaasi, metafaasi, anafaasi ja telofaasi. Kromosomit tiivistyvät ensin, asettuvat keskelle, erkanevat napoihin ja tumakotelot palautuvat.</p></details></div>
+<div class="q"><h3>Miksi sipulin juurenkärki sopii mitoosin tarkasteluun mikroskoopilla?</h3>
+<ol><li>Siellä solut jakautuvat tiheästi</li><li>Siellä solut ovat haploideja</li><li>Siellä solut valmistavat siitepölyä</li><li>Siellä solut ovat lopettaneet kasvunsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Siellä solut jakautuvat tiheästi</strong></p><p>Juuri kasvaa pituutta kärjen kasvusolukosta, joten näytteessä on paljon soluja mitoosin eri vaiheissa. Sukusoluihin johtava meioosi tapahtuu kukassa.</p></details></div>
+<div class="q"><h3>Viljelymaljalla terveet solut lakkaavat jakautumasta, kun ne peittävät pohjan yhtenä kerroksena. Syöpäsolut kasautuvat päällekkäin. Mitä syöpäsoluilta puuttuu?</h3>
+<ol><li>Kyky käyttää viljelyliuoksen ravinteita</li><li>DNA:n kahdentuminen ennen solun jakautumista</li><li>Kyky muodostaa tumasukkula</li><li>Kosketuksen aiheuttama jakautumisen esto</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kosketuksen aiheuttama jakautumisen esto</strong></p><p>Terve solu lopettaa jakautumisen, kun se koskettaa naapurisoluja joka puolella. Syöpäsolut eivät tottele tällaisia pysäytysviestejä, joten ne kasvavat kasaksi.</p></details></div>
+<div class="q"><h3>Mitä kromosomien päissä oleville telomeereille tapahtuu useimmissa ihmisen elimistön soluissa solunjakautumisten myötä?</h3>
+<ol><li>Ne pitenevät joka kerta</li><li>Ne siirtyvät sentromeeriin</li><li>Ne muuttuvat uusiksi geeneiksi</li><li>Ne lyhenevät vähitellen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne lyhenevät vähitellen</strong></p><p>DNA:n kahdentuminen ei ulotu aivan juosteen päähän asti, joten telomeerit lyhenevät. Monet syöpäsolut kiertävät rajoituksen telomeraasientsyymin avulla.</p></details></div>
+<div class="q"><h3>Eläimen kromosomiluku on 2n = 6. Montako erilaista kromosomiyhdistelmää sen sukusoluihin voi syntyä, kun tekijäinvaihduntaa ei oteta huomioon?</h3>
+<ol><li>3</li><li>6</li><li>36</li><li>8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>8</strong></p><p>Vastinkromosomipareja on kolme, ja kukin pari jakautuu toisista riippumatta kahdella tavalla. Yhdistelmiä on siis 2 · 2 · 2 = 8, ja ihmisen 23 parilla niitä on yli kahdeksan miljoonaa.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Periytyminen</h2>
+<div class="q"><h3>Vanhemmat ovat AA × aa. Mikä on jälkeläisten genotyyppi ja ilmiasu?</h3>
+<ol><li>kaikki AA ja ilmiasu on väistyvä</li><li>puolet Aa ja puolet aa</li><li>kaikki Aa, ilmiasu vallitseva</li><li>kaikki aa ja ilmiasu on vallitseva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaikki Aa, ilmiasu vallitseva</strong></p><p>Vanhempien sukusolut ovat A ja a, joten kaikki jälkeläiset ovat Aa. Heterotsygootti näyttää vallitsevan ilmiasun, joten jälkeläiset ovat keskenään samanlaisia.</p></details></div>
+<div class="q"><h3>Punakukkaisen ja valkokukkaisen kasvin kaikki jälkeläiset ovat vaaleanpunaisia, ja niillä on kaksi eri alleelia. Millaisesta periytymisestä on kyse?</h3>
+<ol><li>Vallitsevasta</li><li>Välimuotoisesta</li><li>Väistyvästä</li><li>Sukupuoleen sitoutuneesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Välimuotoisesta</strong></p><p>Välimuotoisessa eli epätäydellisesti dominoivassa periytymisessä heterotsygootin ilmiasu on homotsygoottien väliltä. Kumpikaan alleeli ei peitä toista täysin.</p></details></div>
+<div class="q"><h3>Kissan turkin oranssin värin geeni on X-kromosomissa. Miksi oranssin ja mustan kirjava kissa on lähes aina naaras?</h3>
+<ol><li>Naaraalla on enemmän väriainetta</li><li>Naaraalla voi olla kumpikin alleeli</li><li>Uros ei peri geeniä lainkaan</li><li>Uroksen turkki vaalenee iän myötä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Naaraalla voi olla kumpikin alleeli</strong></p><p>Naaraalla on kaksi X-kromosomia, ja kussakin solussa toinen niistä on hiljennetty. Siksi osa turkista on oranssia ja osa mustaa. Uroksella on tavallisesti vain yksi X-kromosomi.</p></details></div>
+<div class="q"><h3>Kahdella samaa perinnöllistä sairautta sairastavalla vanhemmalla on terve lapsi. Miten yhden geenin sairaus todennäköisimmin periytyy?</h3>
+<ol><li>Vallitsevasti</li><li>Väistyvästi</li><li>Y-kromosomissa</li><li>Mitokondrioissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vallitsevasti</strong></p><p>Vanhemmat voivat olla heterotsygootteja, jolloin lapsi on saanut kummaltakin terveen alleelin. Väistyvässä sairaudessa kahden sairaan vanhemman kaikki lapset sairastuisivat.</p></details></div>
+<div class="q"><h3>Yksinkertaistetussa mallissa ruskea silmien väri (B) on vallitseva ja sininen (b) resessiivinen. Kahdella ruskeasilmäisellä vanhemmalla on sinisilmäinen lapsi. Mitkä ovat vanhempien genotyypit?</h3>
+<ol><li>molemmat ovat homotsygootteja (BB)</li><li>toinen on BB ja toinen on Bb</li><li>molemmat ovat heterotsygootteja (Bb)</li><li>molemmat ovat homotsygootteja (bb)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>molemmat ovat heterotsygootteja (Bb)</strong></p><p>Sinisilmäinen lapsi on bb, joten kummaltakin vanhemmalta on tullut b. Ruskeasilmäisinä vanhemmilla on myös B. Todellisuudessa silmien väriin vaikuttaa useampi geeni.</p></details></div>
+<div class="q"><h3>Risteytyksestä AaBb × aabb saadaan jälkeläisiä suhteessa 45 % AaBb, 45 % aabb, 5 % Aabb ja 5 % aaBb. Mitä tulos kertoo?</h3>
+<ol><li>Geenit sijaitsevat eri kromosomeissa</li><li>Geenit ovat kytkeytyneet toisiinsa</li><li>Alleelit A ja B ovat väistyviä</li><li>Alleelit a ja b ovat letaaleja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Geenit ovat kytkeytyneet toisiinsa</strong></p><p>Eri kromosomeissa olevat geenit tuottaisivat neljää tyyppiä yhtä paljon. Vanhempien alleeliyhdistelmien runsaus kertoo kytkennästä, ja harvinaiset tyypit ovat syntyneet tekijäinvaihdunnassa.</p></details></div>
+<div class="q"><h3>Terveillä vanhemmilla on väistyvästi periytyvää autosomaalista sairautta sairastava lapsi. Millä todennäköisyydellä tämän terve sisar on alleelin kantaja?</h3>
+<ol><li>1/2</li><li>1/4</li><li>2/3</li><li>3/4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2/3</strong></p><p>Vanhemmat ovat Aa × Aa, joten lapset ovat suhteessa 1 AA : 2 Aa : 1 aa. Terveen sisaren tiedetään olevan AA tai Aa, joten kolmesta yhtä todennäköisestä tapauksesta kaksi on kantajia.</p></details></div>
+<div class="q"><h3>Geenit A ja B ovat eri kromosomeissa. Millä todennäköisyydellä vanhempien AaBb × AaBb jälkeläinen on aabb?</h3>
+<ol><li>1/4</li><li>1/16</li><li>1/8</li><li>3/16</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/16</strong></p><p>Kummankin geenin kohdalla väistyvän homotsygootin todennäköisyys on 1/4. Eri kromosomeissa olevat geenit periytyvät toisistaan riippumatta, joten 1/4 · 1/4 = 1/16.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 306 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/bi3/">← BI3 Ihmisen vaikutukset ekosysteemeihin</a><a href="/aineet/bi5/">BI5 Ihmisen biologia →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

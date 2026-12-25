@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY3 Energia ja lämpö: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY3 Energia ja lämpö</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli voimasta vuorovaikutuksen mittana, mekaanisesta työstä, termodynaamisesta systeemistä ja tilanmuuttujista, lämpötilasta ja paineesta, sisäenergiasta ja lämpömäärästä, olomuodon muutoksista, lämpölaajenemisesta sekä kaasujen tilanmuutoksista ja ideaalikaasun tilanyhtälöstä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Käytät voiman ja työn käsitteitä energian siirtymisen kuvaamisessa</li><li>Kuvaat termodynaamista systeemiä tilanmuuttujien avulla</li><li>Selität lämpötilan, paineen ja hydrostaattisen paineen ilmiöitä</li><li>Lasket lämpömääriä aineen lämmetessä, jäähtyessä ja muuttaessa olomuotoaan</li><li>Selität lämpölaajenemista ja kaasujen tilanmuutoksia ja käytät ideaalikaasun tilanyhtälöä</li><li>Tulkitset mittauksia ja kuvaajia, esimerkiksi absoluuttisen nollapisteen ekstrapolointia</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ja ilmiöiden ymmärtäminen, suureyhtälöiden käyttö ja yksiköiden hallinta, ratkaisun perusteleminen sekä mittaustulosten, kuvaajien ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Voima ja mekaaninen työ</a></li><li><a href="#luku-2">Systeemi, lämpötila ja paine</a></li><li><a href="#luku-3">Sisäenergia ja lämpömäärä</a></li><li><a href="#luku-4">Olomuodon muutokset</a></li><li><a href="#luku-5">Lämpölaajeneminen</a></li><li><a href="#luku-6">Kaasujen tilanmuutokset ja ideaalikaasu</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Voima ja mekaaninen työ</h2>
+<div class="q"><h3>Kelkkaa vedetään vaakasuoralla jäällä vinosti ylöspäin suuntautuvalla köydellä. Mikä osa vetovoimasta tekee työtä?</h3>
+<ol><li>Liikkeen suuntainen komponentti</li><li>Pystysuora komponentti</li><li>Molemmat komponentit yhtä paljon</li><li>Kelkan painon suuruinen osa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Liikkeen suuntainen komponentti</strong></p><p>Työtä tekee vain se osa voimasta, joka on liikkeen suuntainen. Pystysuora komponentti keventää kelkkaa jäätä vasten, mutta se on kohtisuorassa liikettä vastaan.</p></details></div>
+<div class="q"><h3>Raskas kivi nostetaan pitkällä kangella. Mitä kangen käyttö pienentää ihannetapauksessa?</h3>
+<ol><li>Tarvittavaa voimaa</li><li>Tarvittavaa työtä</li><li>Kiven painoa</li><li>Käden liikkeen matkaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tarvittavaa voimaa</strong></p><p>Kangen päätä painetaan pienemmällä voimalla mutta pidemmän matkan. Tehty työ on sama kuin suoraan nostettaessa, eikä mikään yksinkertainen kone säästä työtä.</p></details></div>
+<div class="q"><h3>Pallo heitetään suoraan ylöspäin. Millaista työtä painovoima tekee palloon nousun aikana?</h3>
+<ol><li>Negatiivista</li><li>Positiivista</li><li>Nollan suuruista</li><li>Ensin positiivista, sitten negatiivista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Negatiivista</strong></p><p>Painovoima osoittaa alaspäin ja pallo liikkuu ylöspäin, joten voima vastustaa liikettä. Pudotessa painovoiman työ on positiivista.</p></details></div>
+<div class="q"><h3>Mitä voimaa kuvaavan nuolen pituus ilmaisee voimakuviossa?</h3>
+<ol><li>Voiman suuruuden</li><li>Voiman vaikutusajan</li><li>Voiman tekemän työn</li><li>Kappaleen nopeuden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Voiman suuruuden</strong></p><p>Nuolen pituus kuvaa voiman suuruutta ja kärki sen suuntaa. Yhtä suuret voimat piirretään yhtä pitkinä nuolina.</p></details></div>
+<div class="q"><h3>Vaaka-akselilla on kappaleen kulkema matka ja pystyakselilla liikkeen suuntainen voima. Mitä kuvaajan ja matka-akselin välinen pinta-ala ilmaisee?</h3>
+<ol><li>Voiman tekemän työn</li><li>Voiman antaman impulssin</li><li>Kappaleen kiihtyvyyden</li><li>Voiman keskimääräisen tehon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Voiman tekemän työn</strong></p><p>Pinta-alan yksikkö on N · m = J. Näin työn voi määrittää myös silloin, kun voima muuttuu matkan aikana.</p></details></div>
+<div class="q"><h3>Mistä perusvuorovaikutuksesta kitka, tukivoima ja jousivoima johtuvat?</h3>
+<ol><li>Sähkömagneettisesta</li><li>Gravitaatiosta</li><li>Vahvasta</li><li>Heikosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sähkömagneettisesta</strong></p><p>Kosketusvoimat syntyvät, kun kappaleiden atomien varatut hiukkaset vaikuttavat toisiinsa. Vahva ja heikko vuorovaikutus vaikuttavat vain atomiytimen mittakaavassa.</p></details></div>
+<div class="q"><h3>Laatikkoa työnnetään lattialla vakionopeudella. Kuinka suuren työn laatikkoon vaikuttavat voimat tekevät yhteensä?</h3>
+<ol><li>Nollan suuruisen</li><li>Kitkan työn suuruisen</li><li>Työntövoiman työn suuruisen</li><li>Painon työn suuruisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nollan suuruisen</strong></p><p>Vakionopeudella liike-energia ei muutu, joten kokonaistyö on nolla. Työntäjän positiivinen työ ja kitkan negatiivinen työ kumoavat toisensa.</p></details></div>
+<div class="q"><h3>Sama kuorma nostetaan samaan korkeuteen kahdesti tasaisella nopeudella, ensin hitaasti ja sitten nopeasti. Mitä voidaan sanoa nostotöistä?</h3>
+<ol><li>Ne ovat yhtä suuret</li><li>Hidas nosto vaatii enemmän työtä</li><li>Nopea nosto vaatii enemmän työtä</li><li>Nopea nosto puolittaa työn</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne ovat yhtä suuret</strong></p><p>Kummassakin nostossa voima on painon suuruinen ja matka sama, joten työ mgh on sama. Nopeassa nostossa teho on suurempi.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Systeemi, lämpötila ja paine</h2>
+<div class="q"><h3>Mihin auton hydraulisten jarrujen toiminta perustuu?</h3>
+<ol><li>Paine välittyy nesteessä joka suuntaan</li><li>Neste puristuu kokoon kuin jousi</li><li>Neste laajenee jarrun lämmetessä</li><li>Paine kasvaa nesteen virratessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paine välittyy nesteessä joka suuntaan</strong></p><p>Neste on lähes kokoonpuristumatonta, joten polkimen aiheuttama paineen lisäys välittyy yhtä suurena jokaiseen jarrusylinteriin (Pascalin laki).</p></details></div>
+<div class="q"><h3>Mikä seuraavista lämpötiloista on fysikaalisesti mahdoton?</h3>
+<ol><li>−300 °C</li><li>−200 °C</li><li>5 K</li><li>10 000 K</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−300 °C</strong></p><p>Alin mahdollinen lämpötila on −273,15 °C eli 0 K. Korkeat lämpötilat ovat mahdollisia: tähtien sisällä on miljoonia kelvinejä.</p></details></div>
+<div class="q"><h3>Naulaa painetaan samalla voimalla, mutta sen kärjen pinta-ala pienennetään kymmenesosaan. Miten kärjen paine puuta vasten muuttuu?</h3>
+<ol><li>Se kymmenkertaistuu</li><li>Se pienenee kymmenesosaan</li><li>Se satakertaistuu</li><li>Se pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kymmenkertaistuu</strong></p><p>Paine on p = F/A, joten se on kääntäen verrannollinen pinta-alaan. Samasta syystä terävä veitsi leikkaa paremmin kuin tylsä.</p></details></div>
+<div class="q"><h3>Miksi korvat voivat tuntua lukkiutuneilta, kun hissi nousee nopeasti korkealle?</h3>
+<ol><li>Tärykalvon eri puolilla on eri paine</li><li>Veri virtaa hississä poispäin korvista</li><li>Hissin melu jännittää tärykalvon</li><li>Ilman lämpötila korvassa laskee nopeasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tärykalvon eri puolilla on eri paine</strong></p><p>Ulkoilman paine pienenee noustessa, mutta välikorvan paine muuttuu viiveellä. Nieleminen avaa korvatorven ja tasaa paineen.</p></details></div>
+<div class="q"><h3>Tiiviisti korkitettu pullo kuumaa vettä jäähtyy pöydällä. Millaisen systeemin pullo ja vesi muodostavat?</h3>
+<ol><li>Suljetun</li><li>Avoimen</li><li>Eristetyn</li><li>Adiabaattisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suljetun</strong></p><p>Vettä ei poistu pullosta, mutta lämpöä siirtyy ympäristöön. Eristetystä systeemistä ei siirtyisi myöskään energiaa.</p></details></div>
+<div class="q"><h3>Vesi lämpenee 10 °C:sta 20 °C:seen. Miten sen absoluuttinen lämpötila muuttuu?</h3>
+<ol><li>Se kasvaa noin 3,5 %</li><li>Se kaksinkertaistuu</li><li>Se kasvaa noin 10 %</li><li>Se pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kasvaa noin 3,5 %</strong></p><p>Absoluuttinen lämpötila nousee 283 kelvinistä 293 kelviniin eli noin 3,5 %. Celsiusasteikon nollakohta on sovittu, joten sen lukemien suhteilla ei ole fysikaalista merkitystä.</p></details></div>
+<div class="q"><h3>Miksi vedessä olevaan kappaleeseen kohdistuu ylöspäin suuntautuva noste?</h3>
+<ol><li>Paine on alapinnalla yläpintaa suurempi</li><li>Paine on yläpinnalla alapintaa suurempi</li><li>Kappaleen massa pienenee vedessä</li><li>Maan vetovoima ei vaikuta vedessä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paine on alapinnalla yläpintaa suurempi</strong></p><p>Hydrostaattinen paine kasvaa syvyyden mukana, joten vesi työntää alapintaa voimakkaammin ylös kuin yläpintaa alas. Noste on yhtä suuri kuin syrjäytetyn veden paino.</p></details></div>
+<div class="q"><h3>Imukuppi on kiinni sileässä levyssä. Mitä tapahtuu, jos ilma pumpataan pois koko huoneesta?</h3>
+<ol><li>Kuppi irtoaa, koska ulkoinen paine häviää</li><li>Kuppi tarttuu lujemmin, koska tyhjiö imee sitä</li><li>Kuppi pysyy paikallaan, koska tyhjiö kupissa säilyy</li><li>Kuppi litistyy, koska ulkoinen paine kasvaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuppi irtoaa, koska ulkoinen paine häviää</strong></p><p>Tyhjiö ei vedä kuppia puoleensa, vaan ympäröivän ilman paine painaa sen levyä vasten. Ilman ulkoista painetta mikään ei pidä kuppia kiinni.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Sisäenergia ja lämpömäärä</h2>
+<div class="q"><h3>Kuiva hiekka kuumenee rannalla enemmän kuin samanmassainen vesimäärä, vaikka molemmat saavat yhtä paljon lämpöä. Mikä sen selittää?</h3>
+<ol><li>Hiekan ominaislämpökapasiteetti on pienempi</li><li>Hiekan ominaislämpökapasiteetti on suurempi</li><li>Hiekan ominaissulamislämpö on pienempi</li><li>Hiekan lämpölaajeneminen on suurempaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hiekan ominaislämpökapasiteetti on pienempi</strong></p><p>Yhtälöstä Q = cmΔT nähdään, että samalla lämpömäärällä ja massalla lämpötilan muutos on sitä suurempi, mitä pienempi c on.</p></details></div>
+<div class="q"><h3>Miksi metallit johtavat lämpöä yleensä paljon paremmin kuin muut kiinteät aineet?</h3>
+<ol><li>Vapaat elektronit kuljettavat energiaa</li><li>Metallien atomit eivät värähtele</li><li>Metallien tiheys on aina suurin</li><li>Metallin atomit virtaavat kylmään päähän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vapaat elektronit kuljettavat energiaa</strong></p><p>Metallissa osa elektroneista liikkuu vapaasti ja siirtää energiaa nopeasti kuumasta kohdasta kylmempään. Samat elektronit tekevät metalleista hyviä sähkönjohteita.</p></details></div>
+<div class="q"><h3>Kupissa on 80-asteista ja kylpyammeessa 40-asteista vettä. Mikä väite pitää paikkansa?</h3>
+<ol><li>Ammeen veden sisäenergia on suurempi</li><li>Kupin veden sisäenergia on suurempi</li><li>Vesien sisäenergiat ovat yhtä suuret</li><li>Kupin veden lämpökapasiteetti on suurempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ammeen veden sisäenergia on suurempi</strong></p><p>Lämpötila kuvaa hiukkasten keskimääräistä liike-energiaa, sisäenergia kaikkien hiukkasten energiaa yhteensä. Ammeessa hiukkasia on satoja kertoja enemmän.</p></details></div>
+<div class="q"><h3>Miksi fysiikassa ei sanota, että kuumassa kappaleessa on paljon lämpöä?</h3>
+<ol><li>Lämpö tarkoittaa siirtyvää energiaa</li><li>Lämpö on vain hiukkasten potentiaalienergiaa</li><li>Lämpöä on vain nesteissä ja kaasuissa</li><li>Lämpö tarkoittaa samaa kuin lämpötila</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lämpö tarkoittaa siirtyvää energiaa</strong></p><p>Kappaleella on sisäenergiaa, ja lämpö on energiaa, joka siirtyy lämpötilaeron vuoksi. Kun siirtyminen loppuu, energia on osa kappaleen sisäenergiaa.</p></details></div>
+<div class="q"><h3>Dieselmoottorissa polttoaine syttyy ilman sytytystulppaa. Mikä nostaa sylinterin ilman lämpötilan riittävän korkeaksi?</h3>
+<ol><li>Nopeassa puristuksessa tehty työ</li><li>Männän ja sylinterin välinen kitka</li><li>Pakokaasuista johtuva lämpö</li><li>Polttoaineen höyrystymisessä vapautuva lämpö</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nopeassa puristuksessa tehty työ</strong></p><p>Puristus on niin nopea, ettei lämpöä ehdi juuri siirtyä pois. Tehty työ kasvattaa siis ilman sisäenergiaa, ja lämpötila nousee satoihin asteisiin.</p></details></div>
+<div class="q"><h3>Mitä termodynamiikan toinen pääsääntö sanoo eristetyn systeemin entropiasta?</h3>
+<ol><li>Se ei voi pienentyä</li><li>Se ei voi kasvaa</li><li>Se on aina nolla</li><li>Se on yhtä suuri kuin sisäenergia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se ei voi pienentyä</strong></p><p>Entropia kuvaa energian jakautumista ja systeemin epäjärjestystä. Laki selittää, miksi lämpö siirtyy itsestään kuumasta kylmään eikä päinvastoin.</p></details></div>
+<div class="q"><h3>Kilogramma 90-asteista rautaa upotetaan kilogrammaan 10-asteista vettä eristetyssä astiassa. Mikä loppulämpötilasta pitää paikkansa?</h3>
+<ol><li>Se on lähempänä 10 °C:ta</li><li>Se on lähempänä 90 °C:ta</li><li>Se on tasan 50 °C</li><li>Se on alle 10 °C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on lähempänä 10 °C:ta</strong></p><p>Veden ominaislämpökapasiteetti on noin yhdeksänkertainen rautaan verrattuna. Siksi vesi lämpenee vain vähän, vaikka rauta jäähtyy paljon.</p></details></div>
+<div class="q"><h3>Kaasua puristetaan 300 J:n työllä, ja se luovuttaa samalla ympäristöön 300 J lämpöä. Miten kaasun sisäenergia muuttuu?</h3>
+<ol><li>Se ei muutu</li><li>Se kasvaa 300 J</li><li>Se kasvaa 600 J</li><li>Se pienenee 300 J</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se ei muutu</strong></p><p>Ensimmäisen pääsäännön mukaan ΔU = Q + W = −300 J + 300 J = 0 J. Ideaalikaasulla myös lämpötila pysyy silloin samana.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Olomuodon muutokset</h2>
+<div class="q"><h3>Mitä kastepiste tarkoittaa?</h3>
+<ol><li>Lämpötilaa, jossa vesihöyry alkaa tiivistyä</li><li>Lämpötilaa, jossa vesi alkaa kiehua</li><li>Lämpötilaa, jossa kaste alkaa jäätyä</li><li>Lämpötilaa, jossa ilmassa ei ole vesihöyryä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lämpötilaa, jossa vesihöyry alkaa tiivistyä</strong></p><p>Kylmään ilmaan mahtuu vähemmän vesihöyryä kuin lämpimään. Kun ilma jäähtyy kastepisteeseen, suhteellinen kosteus on 100 % ja vettä alkaa tiivistyä pinnoille.</p></details></div>
+<div class="q"><h3>Miksi vesi kuumenee kattilassa nopeammin, kun kansi on päällä?</h3>
+<ol><li>Haihtuminen vie vedestä vähemmän energiaa</li><li>Kansi alentaa selvästi veden kiehumispistettä</li><li>Kansi pienentää veden ominaislämpökapasiteettia</li><li>Vesi saa kannesta lisää lämpöenergiaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Haihtuminen vie vedestä vähemmän energiaa</strong></p><p>Avoimesta kattilasta vesihöyry karkaa ja vie höyrystymiseen tarvitun energian mukanaan. Kannen alla suuri osa höyrystä tiivistyy ja energia jää kattilaan.</p></details></div>
+<div class="q"><h3>Kirkkaana pakkasyönä auton ikkunaan muodostuu huurretta suoraan ilman vesihöyrystä. Mikä olomuodon muutos on kyseessä?</h3>
+<ol><li>Härmistyminen</li><li>Sublimoituminen</li><li>Tiivistyminen</li><li>Jähmettyminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Härmistyminen</strong></p><p>Härmistymisessä kaasu muuttuu suoraan kiinteäksi ilman nestevaihetta. Muutos on sublimoitumisen vastakohta, ja siinä vapautuu lämpöä.</p></details></div>
+<div class="q"><h3>Mikä olomuodon muutos on tiivistymisen vastakohta?</h3>
+<ol><li>Höyrystyminen</li><li>Jähmettyminen</li><li>Sulaminen</li><li>Härmistyminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Höyrystyminen</strong></p><p>Tiivistymisessä kaasu muuttuu nesteeksi ja luovuttaa lämpöä. Höyrystymisessä neste muuttuu kaasuksi ja sitoo yhtä paljon lämpöä.</p></details></div>
+<div class="q"><h3>Miksi veden höyrystäminen vaatii paljon enemmän energiaa kuin saman jäämäärän sulattaminen?</h3>
+<ol><li>Molekyylit irtoavat kokonaan toisistaan</li><li>Molekyylit hajoavat vedyksi ja hapeksi</li><li>Molekyylien massa kasvaa kiehuessa</li><li>Molekyylien liike pysähtyy kiehuessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Molekyylit irtoavat kokonaan toisistaan</strong></p><p>Sulaessa vain osa molekyylien välisistä vetysidoksista katkeaa, mutta höyryssä molekyylit ovat kaukana toisistaan. Itse vesimolekyylit eivät hajoa kummassakaan muutoksessa.</p></details></div>
+<div class="q"><h3>Ainetta lämmitetään vakioteholla. Lämpötilan kuvaaja nousee nesteenä jyrkemmin kuin kiinteänä. Mitä siitä voi päätellä?</h3>
+<ol><li>Nesteen ominaislämpökapasiteetti on pienempi</li><li>Nesteen ominaislämpökapasiteetti on suurempi</li><li>Aineen sulamislämpö on hyvin suuri</li><li>Aineen kiehumispiste on hyvin matala</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nesteen ominaislämpökapasiteetti on pienempi</strong></p><p>Massa ja lämmitysteho ovat samat, joten jyrkempi nousu tarkoittaa, että yhden asteen lämpenemiseen kuluu vähemmän energiaa. Sulamislämpö näkyy vaakasuoran osan pituudessa.</p></details></div>
+<div class="q"><h3>Mitä aineen kolmoispisteessä tapahtuu?</h3>
+<ol><li>Kaikki kolme olomuotoa ovat tasapainossa</li><li>Aine sulaa, kiehuu ja palaa samanaikaisesti</li><li>Nesteen ja kaasun ero häviää kokonaan</li><li>Aineen kaikki hiukkaset pysähtyvät paikoilleen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kaikki kolme olomuotoa ovat tasapainossa</strong></p><p>Kolmoispisteessä kiinteä aine, neste ja kaasu voivat esiintyä yhtä aikaa. Vedellä se on lämpötilassa 0,01 °C ja noin 0,61 kPa:n paineessa.</p></details></div>
+<div class="q"><h3>Vesi kiehuu avoimessa kattilassa. Mitä tapahtuu, kun levyn tehoa lisätään?</h3>
+<ol><li>Vesi höyrystyy nopeammin</li><li>Veden lämpötila nousee</li><li>Veden kiehumispiste nousee</li><li>Veden höyrystymislämpö kasvaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vesi höyrystyy nopeammin</strong></p><p>Kiehuvan veden lämpötila ei nouse, vaan lisäteho kuluu höyrystymiseen. Siksi ruoka ei kypsy nopeammin rajusti kiehuvassa vedessä.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Lämpölaajeneminen</h2>
+<div class="q"><h3>Miksi laboratoriolasi kestää nopeita lämpötilan muutoksia paremmin kuin tavallinen ikkunalasi?</h3>
+<ol><li>Sen lämpölaajeneminen on vähäistä</li><li>Sen lämpölaajeneminen on voimakasta</li><li>Sen sulamispiste on hyvin matala</li><li>Se johtaa lämpöä kuin metalli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sen lämpölaajeneminen on vähäistä</strong></p><p>Borosilikaattilasin lämpötilakerroin on noin kolmasosa ikkunalasin kertoimesta. Lasin kuuman ja kylmän osan välille syntyy siksi pienemmät jännitykset.</p></details></div>
+<div class="q"><h3>Miksi vesiputki voi haljeta kovalla pakkasella?</h3>
+<ol><li>Vesi laajenee jäätyessään</li><li>Vesi kutistuu jäätyessään</li><li>Putki laajenee pakkasessa</li><li>Jään tiheys on vettä suurempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vesi laajenee jäätyessään</strong></p><p>Jäätyvän veden tilavuus kasvaa noin yhdeksän prosenttia, ja suljetussa putkessa paine nousee suureksi. Useimmat muut aineet kutistuvat jähmettyessään.</p></details></div>
+<div class="q"><h3>Miksi metalliosan valumuotti tehdään hieman valmista osaa suuremmaksi?</h3>
+<ol><li>Metalli kutistuu jäähtyessään</li><li>Metalli laajenee jähmettyessään</li><li>Muotti laajenee jäähtyessään</li><li>Metallin massa pienenee jäähtyessä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Metalli kutistuu jäähtyessään</strong></p><p>Kuuma valu supistuu jähmettyessään ja jäähtyessään huoneenlämpöön. Muotin suurennus valitaan valettavan metallin mukaan.</p></details></div>
+<div class="q"><h3>Teräsvanne kuumennetaan ennen kuin se asetetaan puupyörän ympärille. Miksi vanne kiristyy lopuksi tiukasti pyörää vasten?</h3>
+<ol><li>Vanne supistuu jäähtyessään</li><li>Vanne laajenee jäähtyessään</li><li>Puu laajenee lämmetessään pysyvästi</li><li>Teräs sulaa kiinni puuhun</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vanne supistuu jäähtyessään</strong></p><p>Kuumana vanne on niin suuri, että se mahtuu pyörän ympärille. Jäähtyessään se supistuu ja puristaa pyörän osat yhteen.</p></details></div>
+<div class="q"><h3>Miksi pitkiin kaukolämpöputkiin tehdään U:n muotoisia mutkia?</h3>
+<ol><li>Mutka joustaa putken pidentyessä</li><li>Mutka hidastaa veden virtausta</li><li>Mutka estää putken lämpenemisen</li><li>Mutka pienentää lämpöhäviöitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mutka joustaa putken pidentyessä</strong></p><p>Kuuma putki pitenee. Mutka taipuu hieman, jolloin putkeen ja sen kiinnityksiin ei synny suuria jännityksiä.</p></details></div>
+<div class="q"><h3>Ontto ja umpinainen kuparipallo ovat samankokoisia ja samassa lämpötilassa. Molempia lämmitetään 50 °C. Miten niiden halkaisijat muuttuvat?</h3>
+<ol><li>Halkaisijat kasvavat yhtä paljon</li><li>Umpinaisen halkaisija kasvaa enemmän</li><li>Onton halkaisija kasvaa enemmän</li><li>Vain umpinaisen halkaisija kasvaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Halkaisijat kasvavat yhtä paljon</strong></p><p>Pituuden muutos riippuu vain aineesta, alkuperäisestä pituudesta ja lämpötilan muutoksesta. Ontelo laajenee kuin se olisi täynnä samaa ainetta.</p></details></div>
+<div class="q"><h3>Miten nestelämpömittarista saadaan herkempi eli patsas nousemaan enemmän yhtä astetta kohti?</h3>
+<ol><li>Ohennetaan mittarin putkea</li><li>Pienennetään nestesäiliötä</li><li>Paksunnetaan mittarin putkea</li><li>Valitaan vähän laajeneva neste</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ohennetaan mittarin putkea</strong></p><p>Sama tilavuuden lisäys nostaa patsasta sitä enemmän, mitä pienempi putken poikkipinta-ala on. Myös suurempi säiliö lisäisi herkkyyttä.</p></details></div>
+<div class="q"><h3>Suora bimetalliliuska on alumiinia ja terästä, ja alumiinin pituuden lämpötilakerroin on suurempi. Miten liuska taipuu lämmetessään?</h3>
+<ol><li>Alumiini jää ulkokaarelle</li><li>Teräs jää ulkokaarelle</li><li>Liuska pysyy suorana</li><li>Liuska vain pitenee</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Alumiini jää ulkokaarelle</strong></p><p>Alumiini pitenee enemmän, joten se asettuu pidemmälle eli ulommalle kaarelle. Jäähtyessään liuska taipuu toiseen suuntaan.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Kaasujen tilanmuutokset ja ideaalikaasu</h2>
+<div class="q"><h3>Miksi kuumailmapallo nousee ylöspäin?</h3>
+<ol><li>Kuuman ilman tiheys on pienempi</li><li>Kuuman ilman paine on suurempi</li><li>Kuumat molekyylit ovat kevyempiä</li><li>Kuumat molekyylit ovat suurempia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuuman ilman tiheys on pienempi</strong></p><p>Pallo on alhaalta auki, joten paine on sama kuin ulkona. Lämmetessään ilma laajenee ja osa siitä poistuu, jolloin pallo on syrjäyttämäänsä ilmaa kevyempi.</p></details></div>
+<div class="q"><h3>Kaasua lämmitetään jäykässä, suljetussa säiliössä. Millainen tilanmuutos on kyseessä?</h3>
+<ol><li>Isokoorinen</li><li>Isobaarinen</li><li>Isoterminen</li><li>Adiabaattinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Isokoorinen</strong></p><p>Isokoorisessa muutoksessa tilavuus pysyy vakiona. Isobaarisessa vakiona on paine ja isotermisessä lämpötila, ja adiabaattisessa lämpöä ei siirry.</p></details></div>
+<div class="q"><h3>Mikä pysyy vakiona kaasun isotermisessä tilanmuutoksessa?</h3>
+<ol><li>Lämpötila</li><li>Paine</li><li>Tilavuus</li><li>Tiheys</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lämpötila</strong></p><p>Isotermisessä muutoksessa lämpötila on vakio, isobaarisessa paine ja isokoorisessa tilavuus. Boylen laki koskee isotermistä muutosta.</p></details></div>
+<div class="q"><h3>Ruiskun pää on tukittu ja mäntää painetaan hitaasti sisään lämpötilan pysyessä samana. Miksi ilman paine ruiskussa kasvaa?</h3>
+<ol><li>Hiukkaset osuvat seinämiin tiheämmin</li><li>Hiukkaset liikkuvat entistä nopeammin</li><li>Hiukkaset muuttuvat raskaammiksi</li><li>Hiukkaset laajenevat puristuksessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hiukkaset osuvat seinämiin tiheämmin</strong></p><p>Samassa lämpötilassa hiukkasten keskivauhti ei muutu. Pienemmässä tilavuudessa ne törmäävät seinämiin useammin.</p></details></div>
+<div class="q"><h3>Miksi rengaspainemittarin lukemaa ei voi sijoittaa sellaisenaan ideaalikaasun tilanyhtälöön?</h3>
+<ol><li>Lukemasta puuttuu ulkoilman paine</li><li>Lukema riippuu renkaan massasta</li><li>Tilanyhtälö ei koske ilmaa</li><li>Mittari ilmoittaa ilman ainemäärän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lukemasta puuttuu ulkoilman paine</strong></p><p>Tilanyhtälössä tarvitaan absoluuttinen paine eli mitatun ylipaineen ja ilmanpaineen summa. Lukema 220 kPa tarkoittaa siis noin 320 kPa:n absoluuttista painetta.</p></details></div>
+<div class="q"><h3>Kaasun absoluuttinen lämpötila kaksinkertaistuu vakiopaineessa, eikä kaasua karkaa. Mitä kaasun tiheydelle tapahtuu?</h3>
+<ol><li>Se puolittuu</li><li>Se kaksinkertaistuu</li><li>Se pienenee neljäsosaan</li><li>Se pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se puolittuu</strong></p><p>Vakiopaineessa tilavuus kaksinkertaistuu lämpötilan mukana. Kun sama massa on kaksinkertaisessa tilavuudessa, tiheys on puolet alkuperäisestä.</p></details></div>
+<div class="q"><h3>Avoimessa pullossa olevaa ilmaa lämmitetään. Mikä pullon sisällä olevan ilman suure pienenee?</h3>
+<ol><li>Ainemäärä</li><li>Paine</li><li>Tilavuus</li><li>Molekyylien vauhti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ainemäärä</strong></p><p>Avoimessa pullossa paine pysyy ulkoilman paineena ja tilavuus pullon tilavuutena. Kun T kasvaa, osa ilmasta poistuu, jotta pV = nRT toteutuu.</p></details></div>
+<div class="q"><h3>Ideaalikaasun tilavuus esitetään lämpötilan (K) funktiona vakiopaineessa. Mittaus toistetaan samalla kaasumäärällä mutta suuremmassa paineessa. Miten kuvaaja muuttuu?</h3>
+<ol><li>Suora on loivempi</li><li>Suora on jyrkempi</li><li>Suora on vaakasuora</li><li>Suora muuttuu hyperbeliksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suora on loivempi</strong></p><p>Tilanyhtälöstä V = (nR/p)·T, joten suoran kulmakerroin nR/p pienenee paineen kasvaessa. Molemmat suorat osoittavat kohti absoluuttista nollapistettä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 276 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/fy2/">← FY2 Fysiikka, ympäristö ja yhteiskunta</a><a href="/aineet/fy4/">FY4 Voima ja liike →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

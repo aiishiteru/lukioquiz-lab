@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA10 3D-geometria: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA10 3D-geometria</h1>
+<p class="mut">LOPS 2021 · 2 op · 4 lukua</p>
+<p>Valtakunnallinen valinnainen moduuli: vektorit kolmiulotteisessa koordinaatistossa, piste- ja ristitulo, suorat ja tasot avaruudessa, kulmat sekä kahden muuttujan funktio ja pinta.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Laskee avaruuden vektoreilla ja käyttää pistetuloa.</li><li>Käyttää ristituloa normaalien ja pinta-alojen määrittämiseen.</li><li>Määrittää suoran ja tason yhtälöitä sekä niiden leikkauksia ja etäisyyksiä.</li><li>Tulkitsee kahden muuttujan funktioita ja pintoja avaruudessa.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Vektorit avaruudessa</a></li><li><a href="#luku-2">Ristitulo</a></li><li><a href="#luku-3">Suora ja taso</a></li><li><a href="#luku-4">Kulmat ja kahden muuttujan funktiot</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Vektorit avaruudessa</h2>
+<div class="q"><h3>Vektorin a = 3i − 4j + 12k suuntainen yksikkövektori saadaan jakamalla a eräällä luvulla. Mikä luku on?</h3>
+<ol><li>13</li><li>11</li><li>19</li><li>169</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13</strong></p><p>Jaetaan vektorin pituudella: |a| = √(3² + (−4)² + 12²) = √169 = 13. Tuloksen pituus on 1 ja suunta sama kuin vektorilla a.</p></details></div>
+<div class="q"><h3>Miten vektoreilla voi osoittaa, että avaruuden pisteet A, B ja C ovat samalla suoralla?</h3>
+<ol><li>vektorit AB ja AC ovat yhdensuuntaiset</li><li>vektorit AB ja AC ovat yhtä pitkät</li><li>vektorien AB ja AC pistetulo on nolla</li><li>vektorit AB ja AC ovat yksikkövektoreita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vektorit AB ja AC ovat yhdensuuntaiset</strong></p><p>Vektoreilla on yhteinen alkupiste A, joten yhdensuuntaisina ne ovat samalla suoralla. Silloin AC = t · AB jollakin luvulla t, kun A ja B ovat eri pisteet.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit (3, 4, −1) ja (1, −4, t) ovat kohtisuorassa?</h3>
+<ol><li>t = −13</li><li>t = 13</li><li>t = −11</li><li>t = −1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = −13</strong></p><p>Pistetulon on oltava nolla: 3 · 1 + 4 · (−4) + (−1)t = 0, josta t = −13.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit (1, −4, −1) ja (2, 3, t) ovat kohtisuorassa?</h3>
+<ol><li>t = −10</li><li>t = 10</li><li>t = −8</li><li>t = −1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = −10</strong></p><p>Pistetulon on oltava nolla: 1 · 2 + (−4) · 3 + (−1)t = 0, josta t = −10.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit (−2, −4, 1) ja (1, 3, t) ovat kohtisuorassa?</h3>
+<ol><li>t = 14</li><li>t = −14</li><li>t = 16</li><li>t = 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = 14</strong></p><p>Pistetulon on oltava nolla: (−2) · 1 + (−4) · 3 + 1t = 0, josta t = 14.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit (2, −1, 2) ja (−2, 2, t) ovat kohtisuorassa?</h3>
+<ol><li>t = 3</li><li>t = −3</li><li>t = 5</li><li>t = 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = 3</strong></p><p>Pistetulon on oltava nolla: 2 · (−2) + (−1) · 2 + 2t = 0, josta t = 3.</p></details></div>
+<div class="q"><h3>Millä t:n arvolla vektorit (−3, 4, −4) ja (0, 2, t) ovat kohtisuorassa?</h3>
+<ol><li>t = 2</li><li>t = −2</li><li>t = 4</li><li>t = −4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>t = 2</strong></p><p>Pistetulon on oltava nolla: (−3) · 0 + 4 · 2 + (−4)t = 0, josta t = 2.</p></details></div>
+<div class="q"><h3>Mikä on pisteiden (4, 2, 3) ja (6, −1, 9) etäisyys?</h3>
+<ol><li>7</li><li>11</li><li>49</li><li>√11</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>7</strong></p><p>AB = (2, −3, 6), ja sen pituus on √(4 + 9 + 36) = 7.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Ristitulo</h2>
+<div class="q"><h3>Vektorien a ja b ristitulo on nollavektori, eikä kumpikaan vektoreista ole nollavektori. Mitä vektoreista tiedetään?</h3>
+<ol><li>ne ovat yhdensuuntaiset</li><li>ne ovat kohtisuorassa</li><li>ne ovat yhtä pitkät</li><li>ne ovat yksikkövektoreita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat yhdensuuntaiset</strong></p><p>Ristitulon pituus on |a||b| sin α. Se on nolla, kun kulma on 0° tai 180°, eli vektorit ovat saman- tai vastakkaissuuntaiset.</p></details></div>
+<div class="q"><h3>Mikä on ristitulon a × b suunta?</h3>
+<ol><li>kohtisuorassa sekä a:ta että b:tä vastaan</li><li>a:n suuntainen</li><li>b:n suuntainen</li><li>aina z-akselin suuntainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kohtisuorassa sekä a:ta että b:tä vastaan</strong></p><p>Ristitulo on molempia tekijöitä vastaan kohtisuorassa (oikean käden sääntö).</p></details></div>
+<div class="q"><h3>Tasosta tunnetaan kolme pistettä A, B ja C, jotka eivät ole samalla suoralla. Mihin ristituloa AB × AC tarvitaan tason yhtälöä muodostettaessa?</h3>
+<ol><li>tason normaalivektorin määrittämiseen</li><li>tason suuntaisen vektorin määrittämiseen</li><li>pisteiden välisten etäisyyksien laskemiseen</li><li>tason ja origon välisen kulman laskemiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tason normaalivektorin määrittämiseen</strong></p><p>Ristitulo on kohtisuorassa molempia tason vektoreita vastaan. Normaalivektorin komponentit ovat tason yhtälön muuttujien kertoimet.</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (0, 0, 0), (4, 0, 0) ja (0, 5, 0). Mikä on kolmion pinta-ala?</h3>
+<ol><li>10</li><li>20</li><li>9</li><li>5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>10</strong></p><p>Kolmion ala on puolet suunnikkaan alasta: |a × b|/2 = 20/2 = 10.</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (0, 0, 0), (6, 0, 0) ja (0, 6, 0). Mikä on kolmion pinta-ala?</h3>
+<ol><li>18</li><li>36</li><li>12</li><li>9</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>18</strong></p><p>Kolmion ala on puolet suunnikkaan alasta: |a × b|/2 = 36/2 = 18.</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (0, 0, 0), (6, 0, 0) ja (0, 2, 0). Mikä on kolmion pinta-ala?</h3>
+<ol><li>6</li><li>12</li><li>8</li><li>3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6</strong></p><p>Kolmion ala on puolet suunnikkaan alasta: |a × b|/2 = 12/2 = 6.</p></details></div>
+<div class="q"><h3>Laske ristitulo (1, −1, 3) × (−3, 3, 2).</h3>
+<ol><li>(−11, −11, 0)</li><li>(11, 11, 0)</li><li>(7, −7, 6)</li><li>(−3, −3, 6)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−11, −11, 0)</strong></p><p>a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁) = (−11, −11, 0).</p></details></div>
+<div class="q"><h3>Laske ristitulo (−3, −3, −1) × (−1, 3, −2).</h3>
+<ol><li>(9, −5, −12)</li><li>(−9, 5, 12)</li><li>(3, 7, −6)</li><li>(3, −9, 2)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(9, −5, −12)</strong></p><p>a × b = (a₂b₃ − a₃b₂, a₃b₁ − a₁b₃, a₁b₂ − a₂b₁) = (9, −5, −12).</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Suora ja taso</h2>
+<div class="q"><h3>Suoran suuntavektori on yhdensuuntainen tason normaalivektorin kanssa. Miten suora on tasoon nähden?</h3>
+<ol><li>kohtisuorassa tasoa vastaan</li><li>tason suuntainen mutta sen ulkopuolella</li><li>kokonaan tasoon sisältyvä</li><li>45°:n kulmassa tasoon nähden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kohtisuorassa tasoa vastaan</strong></p><p>Normaalivektori on kohtisuorassa tasoa vastaan, joten samansuuntainen suorakin on. Suora on tason suuntainen silloin, kun sen suuntavektori on kohtisuorassa normaalia vastaan.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa, että kaksi avaruuden suoraa ovat ristikkäiset?</h3>
+<ol><li>ne eivät leikkaa eivätkä ole yhdensuuntaiset</li><li>ne leikkaavat toisensa aina suorassa kulmassa</li><li>ne ovat yhdensuuntaiset mutta eivät yhdy</li><li>ne ovat samassa tasossa mutta erisuuntaiset</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne eivät leikkaa eivätkä ole yhdensuuntaiset</strong></p><p>Ristikkäiset suorat eivät ole samassa tasossa. Tasossa tällaista tilannetta ei ole, sillä siinä erisuuntaiset suorat leikkaavat aina.</p></details></div>
+<div class="q"><h3>Mikä on pisteen (−3, −2, −1) kautta kulkevan tason yhtälö, kun normaalivektori on (2, −1, −2)?</h3>
+<ol><li>2x − y − 2z + 2 = 0</li><li>2x − y − 2z − 2 = 0</li><li>2x − y − 2z = 0</li><li>2x + y − 2z + 2 = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2x − y − 2z + 2 = 0</strong></p><p>Taso: 2(x − (−3)) + (−1)(y − (−2)) + (−2)(z − (−1)) = 0, josta 2x − y − 2z + 2 = 0.</p></details></div>
+<div class="q"><h3>Mikä on pisteen (3, 2, −2) kautta kulkevan tason yhtälö, kun normaalivektori on (−2, −3, −2)?</h3>
+<ol><li>−2x − 3y − 2z + 8 = 0</li><li>−2x − 3y − 2z − 8 = 0</li><li>−2x − 3y − 2z = 0</li><li>−2x + 3y − 2z + 8 = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−2x − 3y − 2z + 8 = 0</strong></p><p>Taso: (−2)(x − 3) + (−3)(y − 2) + (−2)(z − (−2)) = 0, josta −2x − 3y − 2z + 8 = 0.</p></details></div>
+<div class="q"><h3>Missä pisteessä suora (x, y, z) = (0, −1, −2) + t(−1, 2, −1) leikkaa tason z = 0?</h3>
+<ol><li>(2, −5, 0)</li><li>(0, −1, −2)</li><li>(1, −3, 0)</li><li>(−5, 2, 0)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(2, −5, 0)</strong></p><p>z-koordinaatti: −2 + (−1)t = 0, joten t = −2. Sijoitus antaa pisteen (2, −5, 0).</p></details></div>
+<div class="q"><h3>Mikä on pisteen (−3, 2, 1) kautta kulkevan tason yhtälö, kun normaalivektori on (−2, 2, −3)?</h3>
+<ol><li>−2x + 2y − 3z − 7 = 0</li><li>−2x + 2y − 3z + 7 = 0</li><li>−2x + 2y − 3z = 0</li><li>−2x − 2y − 3z − 7 = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−2x + 2y − 3z − 7 = 0</strong></p><p>Taso: (−2)(x − (−3)) + 2(y − 2) + (−3)(z − 1) = 0, josta −2x + 2y − 3z − 7 = 0.</p></details></div>
+<div class="q"><h3>Missä pisteessä suora (x, y, z) = (−1, 2, 2) + t(−1, 2, 2) leikkaa tason z = −2?</h3>
+<ol><li>(1, −2, −2)</li><li>(−1, 2, 2)</li><li>(0, 0, −2)</li><li>(−2, 1, −2)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(1, −2, −2)</strong></p><p>z-koordinaatti: 2 + 2t = −2, joten t = −2. Sijoitus antaa pisteen (1, −2, −2).</p></details></div>
+<div class="q"><h3>Missä pisteessä suora (x, y, z) = (−3, −3, 1) + t(−1, −2, −1) leikkaa tason z = 4?</h3>
+<ol><li>(0, 3, 4)</li><li>(−3, −3, 1)</li><li>(−1, 1, 4)</li><li>(3, 0, 4)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(0, 3, 4)</strong></p><p>z-koordinaatti: 1 + (−1)t = 4, joten t = −3. Sijoitus antaa pisteen (0, 3, 4).</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Kulmat ja kahden muuttujan funktiot</h2>
+<div class="q"><h3>Millaisia ovat funktion f(x, y) = x² + y² tasa-arvokäyrät f(x, y) = c, kun c &gt; 0?</h3>
+<ol><li>origokeskisiä ympyröitä</li><li>ylöspäin aukeavia paraabeleja</li><li>origon kautta kulkevia suoria</li><li>koordinaattiakselien suuntaisia suoria</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>origokeskisiä ympyröitä</strong></p><p>Yhtälö x² + y² = c on ympyrä, jonka säde on √c. Tasa-arvokäyrät ovat kuin kartan korkeuskäyriä: niillä funktion arvo on vakio.</p></details></div>
+<div class="q"><h3>Mitä tason ja suoran välinen kulma tarkoittaa?</h3>
+<ol><li>suoran ja sen tasolle projisoidun suoran välistä kulmaa</li><li>normaalin ja suoran välistä kulmaa aina</li><li>kahden tason välistä kulmaa</li><li>suoran ja x-akselin kulmaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suoran ja sen tasolle projisoidun suoran välistä kulmaa</strong></p><p>Kulma saadaan esimerkiksi laskemalla suuntavektorin ja normaalin välinen kulma ja vähentämällä se 90°:sta.</p></details></div>
+<div class="q"><h3>Mikä pinta on yhtälön z = x² + y² kuvaaja?</h3>
+<ol><li>ylöspäin aukeava paraboloidi</li><li>pallo</li><li>taso</li><li>kartio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ylöspäin aukeava paraboloidi</strong></p><p>Jokainen taso z = c &gt; 0 leikkaa pinnan ympyränä x² + y² = c, ja pinta kaartuu ylöspäin.</p></details></div>
+<div class="q"><h3>Kuinka suuri on tasojen y = 0 ja x + z = 0 välinen kulma?</h3>
+<ol><li>90,0°</li><li>30,0°</li><li>45,0°</li><li>60,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>90,0°</strong></p><p>Tasojen kulma on normaalien välinen (terävä) kulma: cos θ = 0,00, joten θ = 90,0°.</p></details></div>
+<div class="q"><h3>Kuinka suuri on tasojen y = 0 ja y + z = 0 välinen kulma?</h3>
+<ol><li>45,0°</li><li>30,0°</li><li>60,0°</li><li>90,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>45,0°</strong></p><p>Tasojen kulma on normaalien välinen (terävä) kulma: cos θ = 0,71, joten θ = 45,0°.</p></details></div>
+<div class="q"><h3>Kuinka suuri on tasojen x = 0 ja x + y = 0 välinen kulma?</h3>
+<ol><li>45,0°</li><li>30,0°</li><li>60,0°</li><li>90,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>45,0°</strong></p><p>Tasojen kulma on normaalien välinen (terävä) kulma: cos θ = 0,71, joten θ = 45,0°.</p></details></div>
+<div class="q"><h3>Kuinka suuri on vektoreiden (−1, −2, −2) ja (2, 3, 3) välinen kulma?</h3>
+<ol><li>174,2°</li><li>5,8°</li><li>84,2°</li><li>87,1°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>174,2°</strong></p><p>cos θ = (a · b)/(|a||b|) = −14/(3,00 · 4,69) ≈ −0,99, joten θ ≈ 174,2°.</p></details></div>
+<div class="q"><h3>Kuinka suuri on vektoreiden (2, 2, 2) ja (−2, 1, −3) välinen kulma?</h3>
+<ol><li>128,1°</li><li>51,9°</li><li>38,1°</li><li>64,1°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>128,1°</strong></p><p>cos θ = (a · b)/(|a||b|) = −8/(3,46 · 3,74) ≈ −0,62, joten θ ≈ 128,1°.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 196 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa9/">← MAA9 Talousmatematiikka</a><a href="/aineet/maa11/">MAA11 Algoritmit ja lukuteoria →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

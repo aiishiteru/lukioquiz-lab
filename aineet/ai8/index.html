@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI8 Kirjallisuus 2: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI8 Kirjallisuus 2</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Tarkastelet Suomen kirjallisuutta monimuotoisena, moniäänisenä ja monikielisenä ilmiönä osana maailmankirjallisuutta. Tutkit kirjallisuutta sen konteksteissa: tekijän ja lajin, historiallisessa, kulttuurisessa, poliittisessa ja yhteiskunnallisessa kontekstissa, ja tarkastelet tekstejä ihmiskuvan, identiteettien, maailmankuvan sekä arvo- ja aatemaailman muutosten näkökulmista.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Tunnet Suomen kirjallisuuden vaiheita ja monimuotoisuutta osana maailmankirjallisuutta</li><li>Tutkit kirjallisuutta eri konteksteissa</li><li>Tarkastelet tekstejä ihmiskuvan, identiteettien, maailmankuvan ja arvojen näkökulmista</li><li>Syvennät kirjallisuuden tulkinnan ja kirjallisuuskeskustelun taitoja</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Kansanrunoudesta kansalliseen kirjallisuuteen</a></li><li><a href="#luku-2">Realismista modernismiin</a></li><li><a href="#luku-3">Sota ja sodanjälkeinen kirjallisuus</a></li><li><a href="#luku-4">Monikielinen ja moniääninen nykykirjallisuus</a></li><li><a href="#luku-5">Maailmankirjallisuuden aikakaudet</a></li><li><a href="#luku-6">Kirjallisuus konteksteissaan</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Kansanrunoudesta kansalliseen kirjallisuuteen</h2>
+<div class="q"><h3>Mihin sotaan Runebergin Vänrikki Stoolin tarinoiden tapahtumat sijoittuvat?</h3>
+<ol><li>Suureen Pohjan sotaan 1700–1721</li><li>Kolmikymmenvuotiseen sotaan 1618–1648</li><li>Suomen sotaan 1808–1809</li><li>Krimin sotaan 1853–1856</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suomen sotaan 1808–1809</strong></p><p>Runoelma kuvaa sotaa, jonka seurauksena Ruotsi menetti Suomen Venäjälle. Se ilmestyi kahdessa osassa vuosina 1848 ja 1860 ja muokkasi pitkään käsityksiä suomalaisesta sotilaasta.</p></details></div>
+<div class="q"><h3>Miksi Kalevalan Aino on epätoivoinen?</h3>
+<ol><li>Louhi on vanginnut hänet Pohjolaan</li><li>Hänen poikansa on hukkunut Tuonelan jokeen</li><li>Hänet on luvattu Väinämöiselle vaimoksi</li><li>Ilmarinen on hylännyt hänet häissä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hänet on luvattu Väinämöiselle vaimoksi</strong></p><p>Joukahainen lupaa sisarensa Ainon Väinämöiselle pelastaakseen itsensä suosta. Aino ei halua vanhan miehen vaimoksi ja hukkuu lopulta veteen.</p></details></div>
+<div class="q"><h3>Miten vuonna 1849 ilmestynyt Uusi Kalevala erosi vuoden 1835 Kalevalasta?</h3>
+<ol><li>Se oli kirjoitettu ruotsiksi</li><li>Se oli muutettu proosaksi</li><li>Se oli selvästi laajempi</li><li>Se oli eri kokoajan työtä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se oli selvästi laajempi</strong></p><p>Lönnrot laajensi eeposta uudella aineistolla: runojen määrä kasvoi 32:sta 50:een. Nykyisin luettu Kalevala on juuri vuoden 1849 laitos.</p></details></div>
+<div class="q"><h3>Mikä merkitys Mikael Agricolan Abckirialla (1543) on kirjallisuuden historiassa?</h3>
+<ol><li>Se on ensimmäinen suomeksi kirjoitettu romaani</li><li>Se on ensimmäinen kansanrunojen kokoelma</li><li>Se on ensimmäinen painettu suomenkielinen kirja</li><li>Se on ensimmäinen suomennos koko Raamatusta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on ensimmäinen painettu suomenkielinen kirja</strong></p><p>Abckiria oli aapinen ja katekismus. Agricola suomensi myös Uuden testamentin (1548) ja loi pohjan suomen kirjakielelle.</p></details></div>
+<div class="q"><h3>Miten Runebergin Saarijärven Paavo toimii, kun hänen oma satonsa lopulta säilyy mutta halla vie naapurin viljan?</h3>
+<ol><li>Hän jatkaa pettuleivän syöntiä ja auttaa naapuria</li><li>Hän myy viljansa naapurille kovalla hinnalla</li><li>Hän muuttaa naapurinsa kanssa kaupunkiin</li><li>Hän luopuu maanviljelystä ja lähtee kerjuulle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän jatkaa pettuleivän syöntiä ja auttaa naapuria</strong></p><p>Paavo käskee yhä panna leipään petäjäistä. Runo rakensi ihannekuvaa sitkeästä, Jumalaan luottavasta ja auttavaisesta talonpojasta.</p></details></div>
+<div class="q"><h3>Miksi Fredrika Runeberg on kirjallisuushistoriallisesti merkittävä?</h3>
+<ol><li>Hän kokosi Kantelettaren lyyriset kansanrunot</li><li>Hän käänsi Seitsemän veljestä ruotsin kielelle</li><li>Hän kirjoitti varhaisen historiallisen romaanin</li><li>Hän perusti Suomen ensimmäisen teatterin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän kirjoitti varhaisen historiallisen romaanin</strong></p><p>Fredrika Runebergin romaani Rouva Katariina Boije ja hänen tyttärensä (1858) kuuluu Suomen varhaisimpiin historiallisiin romaaneihin. Se kuvaa isonvihan aikaa naisten kannalta.</p></details></div>
+<div class="q"><h3>Mikä oli Henrik Gabriel Porthanin merkitys suomalaiselle kirjallisuudelle 1700-luvulla?</h3>
+<ol><li>Hän tutki kansanrunoutta ja herätti kiinnostusta siihen</li><li>Hän kokosi Kantelettaren Karjalassa kerätyistä runoista</li><li>Hän kirjoitti ensimmäisen suomenkielisen romaanin</li><li>Hän perusti Suomalaisen Kirjallisuuden Seuran Helsinkiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän tutki kansanrunoutta ja herätti kiinnostusta siihen</strong></p><p>Porthan oli Turun akatemian professori, jonka tutkielma De poësi Fennica käsitteli suomalaista runoutta. Hänen työnsä pohjusti 1800-luvun kansanrunouden keruuta.</p></details></div>
+<div class="q"><h3>Kuka kirjoitti 1800-luvun alussa runon &quot;Arvon mekin ansaitsemme&quot;, jota pidetään varhaisena suomenkielisen kansallistunnon ilmauksena?</h3>
+<ol><li>Johan Ludvig Runeberg, joka kirjoitti runonsa ruotsiksi</li><li>Aleksis Kivi</li><li>Jaakko Juteini</li><li>Eino Leino</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jaakko Juteini</strong></p><p>Juteini oli varhaisia suomeksi kirjoittaneita runoilijoita. Hänen vapaa-ajattelua edustava kirjoituksensa takavarikoitiin 1820-luvulla.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Realismista modernismiin</h2>
+<div class="q"><h3>Minkä salaisuuden Minna Canthin Anna Liisa tunnustaa näytelmän lopussa?</h3>
+<ol><li>Varastaneensa isäntäväkensä rahat</li><li>Polttaneensa kotitalonsa tahallaan</li><li>Surmanneensa vastasyntyneen lapsensa</li><li>Karanneensa salaa kihlattunsa luota</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Surmanneensa vastasyntyneen lapsensa</strong></p><p>Anna Liisa tunnustaa menneen tekonsa, vaikka se tuhoaa hänen avioliittohaaveensa. Näytelmä (1895) kysyy syyllisyyden ohella, millaiseen asemaan nuori nainen jätettiin yksin.</p></details></div>
+<div class="q"><h3>Mihin Ilmari Kiannon romaanin Punainen viiva (1909) nimi viittaa?</h3>
+<ol><li>Äänestyslippuun vedettyyn viivaan</li><li>Venäjän ja Suomen väliseen rajaan</li><li>Velkakirjan alla olevaan merkkiin</li><li>Metsään hakattuun rautatielinjaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Äänestyslippuun vedettyyn viivaan</strong></p><p>Romaani kuvaa köyhän korpiperheen toiveita vuoden 1907 eduskuntavaaleissa, joissa äänestettiin vetämällä viiva. Lopussa veri tekee nimestä myös synkän symbolin.</p></details></div>
+<div class="q"><h3>Mikä Katri Valan esikoiskokoelmassa Kaukainen puutarha (1924) oli uutta?</h3>
+<ol><li>Vapaa mitta ja eksoottiset kuvat</li><li>Kalevalamitta ja vanhat loitsut</li><li>Loppusoinnut ja isänmaan ylistys</li><li>Murre ja humoristiset kansankuvat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vapaa mitta ja eksoottiset kuvat</strong></p><p>Katri Vala kuului Tulenkantajiin ja oli suomenkielisen vapaamittaisen runouden uranuurtajia. Hänen runoissaan on voimakkaita värejä ja kaukaisia maisemia.</p></details></div>
+<div class="q"><h3>Millainen ristiriita on Minna Canthin näytelmän Papin perhe (1891) keskiössä?</h3>
+<ol><li>Vanhoillisen isän ja uudenaikaisten lasten</li><li>Rikkaan tehtailijan ja lakkoilevien työläisten</li><li>Petetyn aviomiehen ja vaimon rakastajan</li><li>Köyhän torpparin ja ahneen kartanonherran</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vanhoillisen isän ja uudenaikaisten lasten</strong></p><p>Pastori hallitsee perhettään tiukasti, mutta lapset ovat omaksuneet uusia aatteita. Näytelmä tuo 1880-luvun aatteellisen murroksen yhden kodin sisälle.</p></details></div>
+<div class="q"><h3>Mitä tendenssikirjallisuus tarkoittaa 1880-luvun realismissa?</h3>
+<ol><li>kirjallisuutta, joka avoimesti pyrkii herättämään keskustelua yhteiskunnan epäkohdista ja muuttamaan niitä</li><li>kirjallisuutta, jossa pakoillaan todellisuutta satujen ja romanttisten seikkailujen maailmaan kaukana arjesta</li><li>kirjallisuutta vain aatelisille</li><li>runoutta ilman sanomaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kirjallisuutta, joka avoimesti pyrkii herättämään keskustelua yhteiskunnan epäkohdista ja muuttamaan niitä</strong></p><p>Esimerkiksi Minna Canthin näytelmät käsittelivät naisten asemaa ja köyhyyttä. Teoksia arvosteltiin aikanaan liiasta saarnaavuudesta.</p></details></div>
+<div class="q"><h3>Kuka kirjoitti humoristisen romaanin Tulitikkuja lainaamassa (1910)?</h3>
+<ol><li>Teuvo Pakkala</li><li>Juhani Aho</li><li>Maiju Lassila</li><li>Joel Lehtonen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Maiju Lassila</strong></p><p>Maiju Lassila oli Algot Untolan kirjailijanimi. Romaanissa vaatimaton lainausretki paisuu väärinkäsitysten ja huhujen ketjuksi.</p></details></div>
+<div class="q"><h3>Mitä L. Onervan romaani Mirdja (1908) kuvaa?</h3>
+<ol><li>Torpparia, joka raivaa suosta itselleen pellon</li><li>Pappia, joka matkustaa ensi kerran junalla</li><li>Naista, joka ei tyydy totuttuun naisen rooliin</li><li>Sotilasta, joka palaa rintamalta kotiinsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Naista, joka ei tyydy totuttuun naisen rooliin</strong></p><p>Mirdja etsii vapautta ja kokeilee erilaisia rooleja. Romaania pidetään suomenkielisen dekadenssin merkkiteoksena.</p></details></div>
+<div class="q"><h3>Mikä tekee Volter Kilven romaanista Alastalon salissa (1933) modernistisen?</h3>
+<ol><li>Yhteiskunnan epäkohtia arvostellaan suorasukaisesti repliikeissä</li><li>Saariston historiaa kerrotaan tiiviisti aikajärjestyksessä vuosisata kerrallaan</li><li>Tapahtumat etenevät nopeasti jännittävästä käänteestä toiseen</li><li>Muutamaa tuntia kuvataan satoja sivuja henkilöiden mielen kautta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Muutamaa tuntia kuvataan satoja sivuja henkilöiden mielen kautta</strong></p><p>Noin kuuden tunnin kokous täyttää liki tuhat sivua, koska kerronta seuraa ajatusten kulkua. Kilpeä on verrattu Joyceen ja Proustiin.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Sota ja sodanjälkeinen kirjallisuus</h2>
+<div class="q"><h3>Tove Janssonin Muumipeikko ja pyrstötähti (1946) kertoo maata lähestyvästä pyrstötähdestä. Mihin ajan kokemukseen uhka on usein yhdistetty?</h3>
+<ol><li>Maaltamuuton yksinäisyyteen</li><li>Avaruuslentojen alkamiseen</li><li>Sodan ja tuhon pelkoon</li><li>Ilmastonmuutoksen seurauksiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sodan ja tuhon pelkoon</strong></p><p>Kirja ilmestyi heti toisen maailmansodan jälkeen. Taivaalta tulevaa uhkaa on luettu pommitusten ja atomipommin herättämän pelon kuvana, vaikka tarina päättyy turvallisesti.</p></details></div>
+<div class="q"><h3>Mikä piirre tekee Tuntemattoman sotilaan Antti Rokasta upseereille hankalan?</h3>
+<ol><li>Hän taistelee taitavasti mutta halveksii muodollisuuksia</li><li>Hän kieltäytyy aseista uskonnollisen vakaumuksensa vuoksi</li><li>Hän noudattaa ohjesääntöä upseereitakin tarkemmin</li><li>Hän pakenee etulinjasta aina taistelun alkaessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän taistelee taitavasti mutta halveksii muodollisuuksia</strong></p><p>Rokka on pelätty taistelija, joka ei piittaa sotilaskurin ulkoisista merkeistä. Hahmo tuo esiin tavallisen sotilaan ja upseerien välisen jännitteen.</p></details></div>
+<div class="q"><h3>Kuka uudisti suomalaista lastenrunoutta kokoelmalla Tiitiäisen satupuu (1956)?</h3>
+<ol><li>Kirsi Kunnas</li><li>Eeva-Liisa Manner</li><li>Tove Jansson</li><li>Aila Meriluoto</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirsi Kunnas</strong></p><p>Kunnas toi lastenrunoihin nonsensea, sanaleikkejä ja vapaampaa rytmiä. Sodanjälkeinen modernismi uudisti siis myös lapsille kirjoitettua runoutta.</p></details></div>
+<div class="q"><h3>&quot;Alussa olivat suo, kuokka – ja Jussi.&quot; Mihin Täällä Pohjantähden alla -trilogian alku viittaa?</h3>
+<ol><li>Kalevalaan</li><li>Odysseiaan</li><li>Raamattuun</li><li>Seitsemään veljekseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Raamattuun</strong></p><p>Raamatun luomiskertomus ja Johanneksen evankeliumi alkavat sanalla &quot;alussa&quot;. Viittaus nostaa torpan raivaamisen oman maailman luomiseksi.</p></details></div>
+<div class="q"><h3>Mitä Märta Tikkasen Vuosisadan rakkaustarina (1978) kuvaa?</h3>
+<ol><li>Lotan rakkautta rintamalla</li><li>Sotalapsen paluuta Ruotsista</li><li>Elämää alkoholistin vaimona</li><li>Evakkoperheen uutta kotia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elämää alkoholistin vaimona</strong></p><p>Runomuotoinen teos kertoo perheestä, jossa mies on alkoholisti. Siitä tuli Pohjoismaissa tärkeä naisliikkeen ajan teos, koska yksityinen kokemus tehtiin julkiseksi.</p></details></div>
+<div class="q"><h3>Miksi Aila Meriluodon esikoiskokoelma Lasimaalaus (1946) puhutteli lukijoita?</h3>
+<ol><li>Se antoi äänen sodan kokeneelle nuorelle polvelle</li><li>Se kertoi kansalaissodan syistä torppareiden kannalta</li><li>Se ylisti jatkosodan voittoja ja kenraalien urotekoja</li><li>Se pilkkasi evakoita ja heidän murrettaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se antoi äänen sodan kokeneelle nuorelle polvelle</strong></p><p>Meriluoto oli kokoelman ilmestyessä vasta 22-vuotias. Teoksesta otettiin nopeasti useita painoksia, mikä on runokirjalle poikkeuksellista.</p></details></div>
+<div class="q"><h3>Kertoja raportoi vain henkilöiden teot ja puheet, ei heidän ajatuksiaan. Miksi tätä 1950-luvun modernistisessa proosassa käytettyä tapaa kutsutaan?</h3>
+<ol><li>Kaikkitietäväksi kerronnaksi</li><li>Tajunnanvirraksi</li><li>Vapaaksi epäsuoraksi esitykseksi</li><li>Behavioristiseksi kerronnaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Behavioristiseksi kerronnaksi</strong></p><p>Behavioristinen kerronta pysyy ulkoisesti havaittavassa käyttäytymisessä, ja lukija päättelee tunteet itse. Piirrettä on nähty esimerkiksi Antti Hyryn ja Veijo Meren proosassa.</p></details></div>
+<div class="q"><h3>Mikä oli vuonna 1936 perustettu Kiila?</h3>
+<ol><li>vasemmistolaisten kirjailijoiden ryhmä, jonka jäseniä vangittiin sota-aikana</li><li>kirkollinen kustantamo, joka julkaisi isänmaallista sotarunoutta ja virsikirjoja rintamalle</li><li>Helsingin teatteri</li><li>kirjallisuuspalkinto</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vasemmistolaisten kirjailijoiden ryhmä, jonka jäseniä vangittiin sota-aikana</strong></p><p>Ryhmään kuuluivat esimerkiksi Arvo Turtiainen ja Elvi Sinervo. Sodan jälkeen ryhmän jäsenet vaikuttivat 1940-luvun lopun kirjallisuuteen.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Monikielinen ja moniääninen nykykirjallisuus</h2>
+<div class="q"><h3>Nuortenkirjassa on yhtenäinen juoni, mutta se on kirjoitettu kokonaan lyhyinä säkeinä. Mikä laji on kyseessä?</h3>
+<ol><li>Kirjeromaani</li><li>Avainromaani</li><li>Novellikokoelma</li><li>Säeromaani</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Säeromaani</strong></p><p>Säeromaanissa romaanin pitkä juoni yhdistyy runon muotoon. Väljä asettelu ja tiivis kieli tekevät siitä nopealukuisen, ja laji on yleistynyt nuortenkirjallisuudessa.</p></details></div>
+<div class="q"><h3>Miksi nykyromaanista julkaistaan myös selkokielinen mukautus?</h3>
+<ol><li>Jotta teoksen tekijänoikeus saadaan päättymään</li><li>Jotta teos sopisi kirjallisuustieteen tutkimukseen</li><li>Jotta alkuteoksen murre säilyisi muuttumattomana</li><li>Jotta heikompi kielitaito ei estäisi lukemista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jotta heikompi kielitaito ei estäisi lukemista</strong></p><p>Selkomukautus lyhentää ja yksinkertaistaa kieltä ja rakennetta. Se avaa kirjallisuutta esimerkiksi suomen opiskelijoille ja lukijoille, joilla on lukemisvaikeuksia.</p></details></div>
+<div class="q"><h3>Miten äänikirja muuttaa romaanin vastaanottoa painettuun kirjaan verrattuna?</h3>
+<ol><li>Kertoja vaihtuu aina minäkertojaksi</li><li>Lukijan ääni tulkitsee tekstiä kuulijalle</li><li>Teoksen juoni lyhenee kolmasosaan</li><li>Kirjailija menettää tekijänoikeutensa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lukijan ääni tulkitsee tekstiä kuulijalle</strong></p><p>Ääneen lukija valitsee painotukset, tauot ja sävyn, jotka painetun kirjan lukija kuvittelee itse. Siksi sama teos voi tuntua äänikirjana erilaiselta.</p></details></div>
+<div class="q"><h3>Mitä lavarunous on?</h3>
+<ol><li>Näytelmäksi sovitettu romaani</li><li>Laulettua kalevalaista perinnettä</li><li>Kuvaksi ladottua painettua runoutta</li><li>Yleisölle esitettävää runoutta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yleisölle esitettävää runoutta</strong></p><p>Lavarunoudessa ääni, rytmi ja esiintyminen ovat osa runoa. Laji on tuonut runouteen uusia tekijöitä ja yleisöjä esimerkiksi poetry slam -kisoissa.</p></details></div>
+<div class="q"><h3>Mitä vakavaa aihetta Iida Rauman Finlandia-palkittu romaani Hävitys (2022) käsittelee?</h3>
+<ol><li>Talvisodan evakkojen kohtaloa</li><li>Siirtolaisuutta Yhdysvaltoihin</li><li>Koulussa tapahtuvaa väkivaltaa</li><li>Torpparien häätöjä tiloiltaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Koulussa tapahtuvaa väkivaltaa</strong></p><p>Romaani kuvaa, miten lapsena koettu henkinen ja fyysinen väkivalta vaikuttaa vielä aikuisena. Samalla se kytkee kiusaamisen laajempaan kysymykseen vallasta ja tuhoamisesta.</p></details></div>
+<div class="q"><h3>Miten Suomessa asuvan Hassan Blasimin novellit haastavat totuttua käsitystä suomalaisesta kirjallisuudesta?</h3>
+<ol><li>Ne on kirjoitettu arabiaksi</li><li>Ne ilmestyvät vain verkossa</li><li>Ne on kirjoitettu runomittaan</li><li>Ne kertovat vain Suomesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne on kirjoitettu arabiaksi</strong></p><p>Irakilaissyntyinen Blasim asuu Suomessa ja kirjoittaa arabiaksi. Hänen teoksensa osoittavat, ettei maan kirjallisuutta voi rajata vain suomeen ja ruotsiin.</p></details></div>
+<div class="q"><h3>Mihin historialliseen tilanteeseen Katja Ketun romaani Kätilö (2011) sijoittuu?</h3>
+<ol><li>Sisällissodan kevääseen</li><li>Lapin sodan vaiheisiin</li><li>Suuriin nälkävuosiin</li><li>Talvisodan alkuun</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lapin sodan vaiheisiin</strong></p><p>Romaani kertoo suomalaisen kätilön ja saksalaisupseerin suhteesta Lapissa. Se tuo sotakuvaukseen naisen ja pohjoisen näkökulman.</p></details></div>
+<div class="q"><h3>Mitä Sofi Oksasen romaani Puhdistus (2008) käsittelee?</h3>
+<ol><li>Viron historiaa ja miehityksiä kahden naisen tarinan kautta useilla aikatasoilla</li><li>Suomen sisällissotaa yhden perheen näkökulmasta vuoden 1918 keväänä Tampereella ja Pohjanmaalla</li><li>tieteiskuvitelmaa tulevaisuuden Helsingistä</li><li>saamelaisten poronhoitoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Viron historiaa ja miehityksiä kahden naisen tarinan kautta useilla aikatasoilla</strong></p><p>Romaani perustuu samannimiseen näytelmään. Se käsittelee myös naisiin kohdistuvaa väkivaltaa ja syyllisyyttä.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Maailmankirjallisuuden aikakaudet</h2>
+<div class="q"><h3>Mitä oppinut Faust tekee Goethen näytelmässä saadakseen elämältä enemmän?</h3>
+<ol><li>Pyhiinvaelluksen Jerusalemiin</li><li>Sopimuksen paholaisen kanssa</li><li>Hyökkäyksen kuninkaan linnaan</li><li>Keinotekoisen ihmisen ruumiinosista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sopimuksen paholaisen kanssa</strong></p><p>Faust lupaa sielunsa Mefistofeleelle, jos tämä pystyy tarjoamaan täydellisen hetken. Nimi elää yhä puheessa &quot;faustisesta&quot; sopimuksesta, jossa etu ostetaan liian kalliilla.</p></details></div>
+<div class="q"><h3>Kuka kirjoitti maagisen realismin klassikon Sadan vuoden yksinäisyys (1967)?</h3>
+<ol><li>Gabriel García Márquez</li><li>Jorge Luis Borges</li><li>Pablo Neruda</li><li>Isabel Allende</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Gabriel García Márquez</strong></p><p>Kolumbialaisen García Márquezin romaani seuraa Buendían sukua Macondon kylässä. Se teki latinalaisamerikkalaisesta kirjallisuudesta maailmanlaajuisen ilmiön.</p></details></div>
+<div class="q"><h3>Miksi Šeherazade kertoo tarinoita Tuhannen ja yhden yön kehyskertomuksessa?</h3>
+<ol><li>Voittaakseen kilpailun</li><li>Pelastaakseen henkensä</li><li>Opettaakseen lapsiaan</li><li>Ansaitakseen elantonsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pelastaakseen henkensä</strong></p><p>Kuningas surmauttaa vaimonsa hääyön jälkeen, mutta Šeherazade jättää tarinan aina kesken. Kehys sitoo yhteen eri alueilta peräisin olevia kertomuksia.</p></details></div>
+<div class="q"><h3>Mistä antiikin kreikkalainen runoilija Sapfo tunnetaan?</h3>
+<ol><li>Sankarieepoksista</li><li>Murhenäytelmistä</li><li>Eläinsaduista</li><li>Rakkausrunoista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Rakkausrunoista</strong></p><p>Sapfo eli Lesboksen saarella noin 600 eaa. ja kirjoitti lyriikkaa, jossa puhuja kuvaa omia tunteitaan. Runoista on säilynyt pääosin katkelmia.</p></details></div>
+<div class="q"><h3>Miksi Charles Baudelairen runokokoelma Pahan kukkia (1857) järkytti aikalaisiaan?</h3>
+<ol><li>Se hylkäsi kokonaan runomitan ja riimit</li><li>Se vaati Ranskan kuningasta eroamaan</li><li>Se oli kirjoitettu katujen slangilla</li><li>Se etsi kauneutta synnistä ja rumuudesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se etsi kauneutta synnistä ja rumuudesta</strong></p><p>Baudelaire tuomittiin sakkoihin moraalin loukkaamisesta, ja kuusi runoa kiellettiin. Hänen suurkaupunkikuvansa ja vertauskuvansa vaikuttivat symbolisteihin ja moderniin runouteen.</p></details></div>
+<div class="q"><h3>Miksi Goethen kirjeromaani Nuoren Wertherin kärsimykset (1774) ennakoi romantiikkaa?</h3>
+<ol><li>Sen päähenkilö asettaa tunteen järjen edelle</li><li>Sen kertoja luottaa tieteen edistykseen</li><li>Sen tyyli jäljittelee antiikin eeposta</li><li>Sen aiheena on teollisuustyöläisten arki</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sen päähenkilö asettaa tunteen järjen edelle</strong></p><p>Werther elää rajattoman tunteensa varassa ja tuhoutuu onnettomaan rakkauteen. Teos vastusti valistuksen järkiperäisyyttä ja innosti nuoria ympäri Eurooppaa.</p></details></div>
+<div class="q"><h3>Mitä 1600-luvun ranskalaisen klassismin draamalta vaadittiin?</h3>
+<ol><li>Ajan, paikan ja toiminnan ykseyttä</li><li>Tragedian ja komedian sekoittamista</li><li>Useita rinnakkaisia juonia ja paikkoja</li><li>Arkikieltä ja työväestön päähenkilöitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ajan, paikan ja toiminnan ykseyttä</strong></p><p>Kolmen ykseyden mukaan näytelmässä on yksi juoni, yksi paikka ja noin vuorokauden kesto. Säännöt johdettiin antiikin, etenkin Aristoteleen, runousopista.</p></details></div>
+<div class="q"><h3>Mitä barokin vanitas-aihe kuvaa kirjallisuudessa ja taiteessa?</h3>
+<ol><li>antiikin sankarien voittoja ja ikuista mainetta, joka säilyy sukupolvelta toiselle ja kunniaa</li><li>luonnon kauneutta</li><li>rakkauden voittoa</li><li>elämän ja maallisen omaisuuden katoavaisuutta, usein pääkallon tai sammuvan kynttilän avulla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>elämän ja maallisen omaisuuden katoavaisuutta, usein pääkallon tai sammuvan kynttilän avulla</strong></p><p>Latinan vanitas tarkoittaa turhuutta. Aihe muistutti katsojaa kuolevaisuudesta ja kehotti valmistautumaan iankaikkisuuteen.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Kirjallisuus konteksteissaan</h2>
+<div class="q"><h3>Virginia Woolfin romaanissa Mrs. Dalloway (1925) Septimus on sotilas, jonka mieli on järkkynyt. Mikä historiallinen tausta selittää hahmoa?</h3>
+<ol><li>Toinen maailmansota</li><li>Ranskan vallankumous</li><li>Venäjän sisällissota</li><li>Ensimmäinen maailmansota</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ensimmäinen maailmansota</strong></p><p>Romaanin tapahtumapäivä on kesällä 1923, jolloin monet veteraanit kärsivät yhä sodan henkisistä vammoista. Ajan lääkärit ymmärsivät tätä niin sanottua kranaattikauhua huonosti.</p></details></div>
+<div class="q"><h3>Mihin historialliseen kontekstiin George Orwellin Eläinten vallankumous (1945) viittaa?</h3>
+<ol><li>Ranskan suureen vallankumoukseen</li><li>Neuvostoliiton kehitykseen</li><li>Yhdysvaltain sisällissotaan</li><li>Espanjan siirtomaavaltaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Neuvostoliiton kehitykseen</strong></p><p>Eläintarina on allegoria Venäjän vallankumouksesta ja sen vääristymisestä Stalinin diktatuuriksi. Esimerkiksi Napoleon-sika vastaa Stalinia.</p></details></div>
+<div class="q"><h3>Miksi kirjallisuuden aikakausien rajavuosiin kannattaa suhtautua varauksella?</h3>
+<ol><li>Suuntaukset elävät usein rinnakkain</li><li>Teosten ilmestymisvuosia ei tunneta</li><li>Aikakaudet koskevat vain runoutta</li><li>Kirjailijat valitsevat itse aikakautensa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suuntaukset elävät usein rinnakkain</strong></p><p>Aikakaudet ovat tutkijoiden jälkikäteen tekemiä jäsennyksiä. Sama vuosikymmen voi tuottaa sekä realistisia että uusromanttisia teoksia, ja yksi kirjailija voi kuulua molempiin.</p></details></div>
+<div class="q"><h3>Ibsenin Nukkekotiin tehtiin Saksassa 1880 vaihtoehtoinen loppu, jossa Nora jää kotiin. Mitä se kertoo ajasta?</h3>
+<ol><li>Yleisö piti näytelmää liian vanhanaikaisena</li><li>Avioero oli kaikille helppo ja tavallinen</li><li>Näytelmissä ei saanut kuvata avioparia</li><li>Perheensä jättävä äiti rikkoi vahvaa normia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Perheensä jättävä äiti rikkoi vahvaa normia</strong></p><p>Noran lähtöä pidettiin sopimattomana, ja Ibsen kirjoitti lievemmän lopun vastentahtoisesti. Muutos näyttää, millaisia odotuksia vaimolle ja äidille asetettiin.</p></details></div>
+<div class="q"><h3>Miten Chinua Acheben romaani Kaikki hajoaa (1958) vastasi eurooppalaisiin Afrikka-kuvauksiin?</h3>
+<ol><li>Se kertoo löytöretkeilijän seikkailuista viidakossa</li><li>Se ihailee brittiläisen hallinnon tuomaa edistystä</li><li>Se kuvaa Afrikkaa vailla omaa historiaa ja kulttuuria</li><li>Se kuvaa siirtomaavallan tuloa igboyhteisön kannalta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kuvaa siirtomaavallan tuloa igboyhteisön kannalta</strong></p><p>Achebe näyttää monimutkaisen yhteisön, jolla on omat lakinsa ja tapansa ennen brittien tuloa. Romaani on jälkikoloniaalisen kirjallisuuden perusteos.</p></details></div>
+<div class="q"><h3>Mary Ann Evans julkaisi 1800-luvulla romaaninsa nimellä George Eliot. Mikä ajan kirjallisen elämän piirre auttaa ymmärtämään miehen nimeä?</h3>
+<ol><li>Naisilta oli kielletty lukeminen</li><li>Naisten romaaneja pidettiin kevyinä</li><li>Romaanit julkaistiin aina nimettöminä</li><li>Kirjailijan nimi kuului valtiolle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Naisten romaaneja pidettiin kevyinä</strong></p><p>Naisten kirjoittamia romaaneja vähäteltiin helposti viihteenä. Miehen nimi suojasi kirjailijaa ennakkoluuloilta ja samalla hänen yksityiselämäänsä.</p></details></div>
+<div class="q"><h3>Miksi Pentti Haanpään novellikokoelma Kenttä ja kasarmi (1928) johti siihen, että kustantajat karttoivat häntä vuosia?</h3>
+<ol><li>se kuvasi armeijan oloja kriittisesti, mitä pidettiin isänmaan halventamisena</li><li>koska teos oli kirjoitettu ruotsiksi eikä suomenkielinen yleisö ymmärtänyt sitä</li><li>koska teos oli plagiaatti</li><li>koska Haanpää oli ulkomaalainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se kuvasi armeijan oloja kriittisesti, mitä pidettiin isänmaan halventamisena</strong></p><p>Itsenäisyyden alkuvuosina armeija oli kansallinen symboli. Tapaus on esimerkki siitä, miten aikakauden arvot vaikuttavat teoksen vastaanottoon.</p></details></div>
+<div class="q"><h3>Lukija tulkitsee 1930-luvun runoa vain oman aikansa somekielen kautta. Mikä riski tulkinnassa on?</h3>
+<ol><li>runon rytmi muuttuu sen mukaan, kuka lukee</li><li>merkitykset voivat vääristyä anakronistisesti</li><li>runo menettää tekijänoikeutensa tulkinnassa</li><li>tulkinta on aina täsmälleen sama kuin tekijän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>merkitykset voivat vääristyä anakronistisesti</strong></p><p>Anakronismi tarkoittaa myöhemmän ajan käsitysten siirtämistä menneisyyteen. Konteksti auttaa ymmärtämään sanojen silloisia merkityksiä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 306 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai7/">← ÄI7 Vuorovaikutus 2</a><a href="/aineet/ai9/">ÄI9 Vuorovaikutus 3 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

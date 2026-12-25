@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI7 Vuorovaikutus 2: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI7 Vuorovaikutus 2</h1>
+<p class="mut">LOPS 2021 · 1 op · 3 lukua</p>
+<p>Harjoittelet esiintymistä ja käsittelet esiintymisjännitystä ja vireystilaa, esiintymisen vuorovaikutteisuutta ja yleisön vastuuta. Rakennat ja esität puheenvuoroja yksin, ryhmässä tai audiovisuaalisena tekstinä, harjoittelet kohdentamista, kontaktia ja havainnollistamista sekä tarkastelet vuorovaikutusta ja sen etiikkaa eri kanavissa, kuten sosiaalisessa mediassa.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Vahvistat esiintymisvarmuuttasi ja käsittelet esiintymisjännitystä</li><li>Rakennat ja esität tavoitteellisia puheenvuoroja eri tilanteissa</li><li>Toimit eettisesti eri viestintäkanavissa</li><li>Analysoit ja arvioit puhuttuja ja audiovisuaalisia tekstejä</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Esiintymisjännitys ja yleisö</a></li><li><a href="#luku-2">Puheenvuoron rakentaminen ja esittäminen</a></li><li><a href="#luku-3">Viestintäetiikka ja puhuttujen tekstien analyysi</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Esiintymisjännitys ja yleisö</h2>
+<div class="q"><h3>Esiintyjä ajattelee: &quot;Jos takeltelen kerrankin, koko puhe on pilalla ja kaikki nauravat.&quot; Millaista ajattelu on?</h3>
+<ol><li>Katastrofiajattelua</li><li>Mielikuvaharjoittelua</li><li>Yleisöanalyysia</li><li>Reflektointia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Katastrofiajattelua</strong></p><p>Katastrofiajattelussa pieni virhe paisuu mielessä täydelliseksi epäonnistumiseksi. Ajatusta voi koetella kysymällä, mitä takeltelusta todella seuraisi.</p></details></div>
+<div class="q"><h3>Ennen puhetta esiintyjän syke kiihtyy, kädet hikoilevat ja suu kuivuu. Mikä hormoni liittyy tähän äkilliseen reaktioon?</h3>
+<ol><li>Melatoniini</li><li>Insuliini</li><li>Kasvuhormoni</li><li>Adrenaliini</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Adrenaliini</strong></p><p>Jännittäessä elimistöön erittyy adrenaliinia, joka valmistaa kehoa toimintaan. Oireet ovat siis normaaleja ja menevät yleensä ohi puheen edetessä.</p></details></div>
+<div class="q"><h3>Jännittynyt puhuja huomaa harjoituksessa puhuvansa aivan liian nopeasti. Mikä keino kohdistuu suoraan ongelmaan?</h3>
+<ol><li>Uusien esimerkkien lisääminen puheen loppuun</li><li>Taukopaikkojen merkitseminen muistiinpanoihin</li><li>Puheen opetteleminen sanasta sanaan ulkoa</li><li>Dian taustavärin vaihtaminen rauhallisemmaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Taukopaikkojen merkitseminen muistiinpanoihin</strong></p><p>Jännitys nopeuttaa usein puhetta huomaamatta. Muistiinpanoihin merkityt tauot katkaisevat kiireen ja antavat samalla kuulijalle aikaa ajatella.</p></details></div>
+<div class="q"><h3>Miten hidas uloshengitys juuri ennen puhetta auttaa jännittäjää?</h3>
+<ol><li>Se nostaa sykettä ja vireyttä</li><li>Se poistaa jännityksen kokonaan</li><li>Se nopeuttaa puheen aloittamista</li><li>Se rauhoittaa kehon stressireaktiota</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se rauhoittaa kehon stressireaktiota</strong></p><p>Rauhallinen, pitkä uloshengitys hidastaa sykettä ja tasaa ääntä. Tavoite ei ole poistaa jännitystä vaan pitää se sopivana.</p></details></div>
+<div class="q"><h3>Millainen yleisö on heterogeeninen?</h3>
+<ol><li>Taustoiltaan ja tiedoiltaan vaihteleva</li><li>Aiheeseen kielteisesti suhtautuva</li><li>Kooltaan tavallista selvästi suurempi</li><li>Etäyhteydellä esitystä seuraava</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Taustoiltaan ja tiedoiltaan vaihteleva</strong></p><p>Heterogeeninen tarkoittaa epäyhtenäistä. Kun kuulijoiden lähtötiedot vaihtelevat, puhujan kannattaa selittää avainkäsitteet ja käyttää monenlaisia esimerkkejä.</p></details></div>
+<div class="q"><h3>Miksi esiintymisten jatkuva välttely yleensä pitää jännitystä yllä?</h3>
+<ol><li>Yleisö muistaa välttelijän aiemmat virheet</li><li>Esiintymistaito katoaa ilman harjoitusta heti</li><li>Keho tottuu jännitykseen liian nopeasti</li><li>Onnistumisen kokemuksia ei pääse kertymään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Onnistumisen kokemuksia ei pääse kertymään</strong></p><p>Välttely helpottaa hetkeksi, mutta pelätty tilanne jää kokeilematta. Asteittain vaikeutuvat esiintymiset osoittavat, että tilanteesta selviää.</p></details></div>
+<div class="q"><h3>Yleisö suhtautuu puhujan ehdotukseen epäillen. Mistä puhe kannattaa aloittaa?</h3>
+<ol><li>Tavoitteesta, jonka kaikki jakavat</li><li>Väitteestä, josta kiistellään eniten</li><li>Virheistä, joita yleisö on tehnyt</li><li>Vaatimuksesta hyväksyä ehdotus heti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tavoitteesta, jonka kaikki jakavat</strong></p><p>Yhteinen lähtökohta herättää luottamusta ja saa epäilevänkin yleisön kuuntelemaan. Kiistanalaiseen kohtaan voi edetä sen jälkeen.</p></details></div>
+<div class="q"><h3>Esiintyjä uskoo, että kaikki huomaavat hänen jännityksensä. Mitä valokeilailmiö (spotlight effect) tarkoittaa?</h3>
+<ol><li>esiintyjä näkee yleisön huonosti, koska valot ovat liian kirkkaat ja sokaisevat hänet</li><li>ihminen yliarvioi sen, kuinka paljon muut huomaavat hänen olemustaan ja virheitään</li><li>yleisö keskittyy vain valoihin</li><li>jännitys katoaa valossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ihminen yliarvioi sen, kuinka paljon muut huomaavat hänen olemustaan ja virheitään</strong></p><p>Tutkimuksissa ihmiset arvioivat muiden huomion selvästi todellista suuremmaksi. Tieto voi helpottaa esiintymisjännitystä.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Puheenvuoron rakentaminen ja esittäminen</h2>
+<div class="q"><h3>Kuulija kuvaa esitystä monotoniseksi. Mitä puheesta silloin puuttuu?</h3>
+<ol><li>Asiantuntemusta</li><li>Selkeää aihetta</li><li>Lähdeviitteitä</li><li>Äänen vaihtelua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Äänen vaihtelua</strong></p><p>Monotoninen eli yksitoikkoinen puhe etenee samalla sävelkorkeudella, voimakkuudella ja nopeudella. Vaihtelu auttaa kuulijaa erottamaan tärkeät kohdat.</p></details></div>
+<div class="q"><h3>Miksi havaintoesine kannattaa ottaa esiin vasta, kun siitä puhutaan?</h3>
+<ol><li>Se menettää muuten asiayhteytensä</li><li>Se korvaa muuten puheen johdannon</li><li>Se pidentää muuten esityksen kestoa</li><li>Se vie muuten huomion puheelta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se vie muuten huomion puheelta</strong></p><p>Näkyvillä oleva esine houkuttelee katsetta ja herättää kysymyksiä. Oikeaan aikaan näytettynä se tukee juuri sitä kohtaa, jota se havainnollistaa.</p></details></div>
+<div class="q"><h3>Palotarkastaja näyttää asukasillassa vaihe vaiheelta, miten palovaroitin testataan. Mikä on puheen päätavoite?</h3>
+<ol><li>Viihdyttää</li><li>Opastaa</li><li>Kiittää</li><li>Kiistellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Opastaa</strong></p><p>Opastavan puheen jälkeen kuulijan pitäisi osata tehdä jotakin. Siksi siinä edetään vaiheittain ja näytetään asia käytännössä.</p></details></div>
+<div class="q"><h3>Miksi puhuja kirjoittaa muistiinpanoihinsa &quot;noin 5 miljoonaa&quot; eikä &quot;4 987 312&quot;?</h3>
+<ol><li>Pyöristetty luku on helpompi omaksua kuultuna</li><li>Tarkkoja lukuja ei saa käyttää puheessa</li><li>Pyöristetty luku on tarkkaa lukua luotettavampi</li><li>Yleisö ei saa tietää, että luku on arvio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pyöristetty luku on helpompi omaksua kuultuna</strong></p><p>Kuulija ei voi palata lukuun kuten lukija. Pyöristys jää mieleen, ja tarkan luvun voi antaa dialla tai pyydettäessä.</p></details></div>
+<div class="q"><h3>Mikä muotoilu toimii parhaiten kuultuna?</h3>
+<ol><li>Kunnan asukkailleen osoittaman kyselyn vastaukset olivat yllättäviä.</li><li>Kyselyn, jonka kunta osoitti asukkailleen, vastaukset olivat yllättäviä.</li><li>Kunnan asukaskyselyn vastausten sisällön yllättävyys todettiin.</li><li>Kunta kysyi asukkailta. Vastaukset yllättivät.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kunta kysyi asukkailta. Vastaukset yllättivät.</strong></p><p>Kuulija omaksuu tiedon helpoimmin, kun yhdessä lauseessa on yksi asia. Pitkät määritteet ja väliin upotetut sivulauseet kuormittavat muistia, koska kuulija ei voi palata taaksepäin.</p></details></div>
+<div class="q"><h3>Dialla on pitkä teksti, jonka puhuja lukee ääneen sanasta sanaan. Miksi tapa haittaa kuulijaa?</h3>
+<ol><li>Puhuja joutuu puhumaan liian lyhyesti</li><li>Kuulija saa tiedon vain yhtä kautta</li><li>Luettu ja kuultu teksti kilpailevat huomiosta</li><li>Dian teksti muuttuu puhekieliseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Luettu ja kuultu teksti kilpailevat huomiosta</strong></p><p>Kuulija lukee yleensä eri tahtiin kuin puhuja puhuu, joten kanavat häiritsevät toisiaan. Toimivampi dia täydentää puhetta kuvalla tai avainsanalla.</p></details></div>
+<div class="q"><h3>Miten tukisanalistan käyttö eroaa valmiin käsikirjoituksen lukemisesta?</h3>
+<ol><li>Lopullinen sanamuoto syntyy puhuessa</li><li>Puheen rakenne jää suunnittelematta</li><li>Puheen sisältö opetellaan ulkoa</li><li>Puhujan ei tarvitse harjoitella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lopullinen sanamuoto syntyy puhuessa</strong></p><p>Tukisanat pitävät rakenteen koossa, mutta lauseet muotoillaan tilanteessa. Puhe kuulostaa siksi luontevammalta ja katse vapautuu yleisöön.</p></details></div>
+<div class="q"><h3>Miksi puheen lopussa kannattaa usein kerrata pääkohdat?</h3>
+<ol><li>puheen on oltava vähintään kymmenen minuuttia pitkä, ja kertaus pidentää sitä tarvittaessa</li><li>kertaus antaa esiintyjälle aikaa keksiä uusia asioita</li><li>kuulijat eivät muuten huomaa puheen loppuneen</li><li>kuulija ei voi palata taaksepäin kuten lukija, joten kertaus auttaa muistamaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kuulija ei voi palata taaksepäin kuten lukija, joten kertaus auttaa muistamaan</strong></p><p>Kuunneltu teksti on lineaarinen. Siksi rakenne, kertaukset ja selvät siirtymät ovat puheessa tärkeämpiä kuin kirjoitetussa tekstissä.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Viestintäetiikka ja puhuttujen tekstien analyysi</h2>
+<div class="q"><h3>Mikä litteraatin kohta paljastaa selvimmin, että teksti on spontaania puhetta?</h3>
+<ol><li>&quot;lähdimme matkaan jo keskiviikkona&quot;</li><li>&quot;matka alkoi keskiviikkona aamulla&quot;</li><li>&quot;keskiviikko oli lähtöpäivämme&quot;</li><li>&quot;me lähdettiin ti- eiku keskiviikkona&quot;</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>&quot;me lähdettiin ti- eiku keskiviikkona&quot;</strong></p><p>Itsekorjaus kesken sanan on tyypillinen suunnittelemattomalle puheelle. Kirjoitetusta tekstistä tällaiset kohdat yleensä poistetaan ennen julkaisemista.</p></details></div>
+<div class="q"><h3>Podcastin juontaja kehuu kahvimerkkiä, ja kahvin valmistaja maksaa kehuista. Mitä juontajan pitää tehdä?</h3>
+<ol><li>Kehua yhtä paljon kilpailijoita</li><li>Siirtää kehut jakson loppuun</li><li>Lukea kehut sanatarkasti paperista</li><li>Kertoa kaupallisesta yhteistyöstä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kertoa kaupallisesta yhteistyöstä</strong></p><p>Mainos on voitava tunnistaa mainokseksi myös podcastissa. Kuulija osaa arvioida kehuja oikein vasta, kun hän tietää, että niistä on maksettu.</p></details></div>
+<div class="q"><h3>Puhuja sanoo: &quot;MINÄ en sulkenut ovea&quot;, ja painottaa ensimmäistä sanaa. Mitä painotus antaa ymmärtää?</h3>
+<ol><li>Joku muu sulki oven</li><li>Ovi jäi kokonaan auki</li><li>Puhuja sulki ikkunan</li><li>Puhuja avasi oven</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Joku muu sulki oven</strong></p><p>Painotus nostaa sanan muiden vaihtoehtojen vastakohdaksi. Pelkästä kirjoitetusta lauseesta tämä merkitys voi jäädä huomaamatta.</p></details></div>
+<div class="q"><h3>Mikä tehtävä sanoilla &quot;niinku&quot; ja &quot;tota&quot; usein on puheessa?</h3>
+<ol><li>Ne osoittavat puheenvuoron päättyneen</li><li>Ne muuttavat väitteen kysymykseksi</li><li>Ne merkitsevät suoran lainauksen lopun</li><li>Ne antavat aikaa suunnitella jatkoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne antavat aikaa suunnitella jatkoa</strong></p><p>Täytesanat ovat spontaanin puheen luonnollinen piirre. Ne pitävät puheenvuoron puhujalla, kun hän miettii jatkoa.</p></details></div>
+<div class="q"><h3>Opiskelija julkaisee kuvakaappauksen suljetusta ryhmäkeskustelusta. Mikä on keskeinen viestintäeettinen ongelma?</h3>
+<ol><li>Kirjoitettu viesti ei ole vuorovaikutusta</li><li>Viestit oli tarkoitettu rajatulle joukolle</li><li>Kuvakaappaus on lähteenä aina väärennetty</li><li>Ryhmän ylläpitäjä omistaa kaikki viestit</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Viestit oli tarkoitettu rajatulle joukolle</strong></p><p>Kirjoittajat valitsivat sanansa tutulle ryhmälle. Laajempaan levittämiseen kuuluu pyytää heidän suostumuksensa.</p></details></div>
+<div class="q"><h3>Poliitikko aloittaa puheensa sanoilla &quot;rakkaat ystävät&quot; eikä &quot;arvoisat kuulijat&quot;. Mihin puhuttelu pyrkii?</h3>
+<ol><li>Korostamaan puhujan virka-asemaa</li><li>Rajaamaan puheen aihetta tarkemmin</li><li>Osoittamaan väitteet tosiksi</li><li>Luomaan läheisyyttä kuulijoihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Luomaan läheisyyttä kuulijoihin</strong></p><p>Puhuttelu rakentaa puhujan ja yleisön suhdetta. &quot;Rakkaat ystävät&quot; asettaa puhujan kuulijoiden joukkoon, &quot;arvoisat kuulijat&quot; on muodollisempi ja etäisempi.</p></details></div>
+<div class="q"><h3>Martin Luther King toisti puheessaan usean virkkeen alussa sanoja &quot;Minulla on unelma&quot;. Mikä retorinen keino tämä on?</h3>
+<ol><li>Eufemismi</li><li>Litoteesi</li><li>Epifora</li><li>Anafora</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Anafora</strong></p><p>Anaforassa sama ilmaus toistuu peräkkäisten jaksojen alussa. Puheessa se luo rytmiä ja sitoo erilliset kuvat yhdeksi näyksi.</p></details></div>
+<div class="q"><h3>Mitä demagogia tarkoittaa?</h3>
+<ol><li>kansan tunteisiin ja ennakkoluuloihin vetoavaa vallantavoittelua, jossa tarjotaan liian yksinkertaisia ratkaisuja</li><li>kansanvaltaista päätöksentekoa, jossa kaikki asiat ratkaistaan kansanäänestyksellä ja asiantuntijoita kuunnellaan</li><li>väittelytaidon opettamista</li><li>rauhallista asiapuhetta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kansan tunteisiin ja ennakkoluuloihin vetoavaa vallantavoittelua, jossa tarjotaan liian yksinkertaisia ratkaisuja</strong></p><p>Demagogi voi luoda vihollisia ja kärjistää vastakkainasetteluja. Puheen analyysi auttaa tunnistamaan keinot.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 153 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai6/">← ÄI6 Kirjoittaminen 1</a><a href="/aineet/ai8/">ÄI8 Kirjallisuus 2 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY9 Fysiikan kertauskurssi: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY9 Fysiikan kertauskurssi</h1>
+<p class="mut">Koulukohtainen kertauskurssi (LOPS 2021) · 1 op · 3 lukua</p>
+<p>Kertaat fysiikan moduulien FY1–FY8 keskeiset sisällöt ylioppilaskoetta varten: mittaamisen, energian ja lämmön, liikkeen, voiman ja jaksollisen liikkeen sekä sähkön, sähkömagnetismin ja modernin fysiikan. Tehtävät yhdistävät eri moduulien käsitteitä ja mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Käytät suureita, yksiköitä ja mittaustulosten tarkkuutta oikein</li><li>Sovellat energiaperiaatetta, lämpöopin ja kaasujen malleja</li><li>Ratkaiset liikkeen, voiman ja jaksollisen liikkeen tehtäviä</li><li>Selität sähkön, sähkömagnetismin ja modernin fysiikan ilmiöitä</li><li>Valmistaudut ylioppilaskokeen fysiikan tehtävätyyppeihin</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ymmärtäminen, suureyhtälöiden käyttö, yksiköiden hallinta ja ratkaisun perusteleminen. Kurssi on koulukohtainen kertauskurssi (LOPS 2021), ja tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Kertaus: Mittaaminen, energia ja lämpö</a></li><li><a href="#luku-2">Kertaus: Liike, voima ja jaksollinen liike</a></li><li><a href="#luku-3">Kertaus: Sähkö, sähkömagnetismi ja moderni fysiikka</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Kertaus: Mittaaminen, energia ja lämpö</h2>
+<div class="q"><h3>Mitä yksikköä vastaa volttiampeerisekunti (V·A·s)?</h3>
+<ol><li>Joulea</li><li>Wattia</li><li>Coulombia</li><li>Newtonia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Joulea</strong></p><p>Voltti kertaa ampeeri on watti, ja watti kertaa sekunti on joule. Sama yksikkö sopii siis sekä sähköenergialle että lämmölle ja mekaaniselle työlle.</p></details></div>
+<div class="q"><h3>Mikä vaihe on yhteinen kivihiili- ja ydinvoimalan sähköntuotannolle?</h3>
+<ol><li>Vesihöyry pyörittää turbiinia</li><li>Polttoaine reagoi hapen kanssa</li><li>Raskaat ytimet halkeavat</li><li>Savukaasut lämmittävät ilmakehää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vesihöyry pyörittää turbiinia</strong></p><p>Molemmissa polttoaineen energia lämmittää vettä höyryksi, ja turbiini pyörittää generaattoria. Vain lämmön lähde on eri: palaminen tai fissio.</p></details></div>
+<div class="q"><h3>Miksi sähkölinjan johtimet riippuvat alempana, kun niissä kulkee suuri virta?</h3>
+<ol><li>Johtimet lämpenevät ja pitenevät</li><li>Johtimien massa kasvaa virrasta</li><li>Johtimiin kertyy sähkövarausta</li><li>Maan vetovoima kasvaa virrasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Johtimet lämpenevät ja pitenevät</strong></p><p>Johtimen resistanssissa syntyy Joulen lämpöä, ja lämpenevä metalli laajenee. Sama tapahtuu kuumana kesäpäivänä.</p></details></div>
+<div class="q"><h3>Heikkoa säteilylähdettä mitataan minuutin sijasta tunnin ajan. Miksi tulos on luotettavampi?</h3>
+<ol><li>Satunnaisvaihtelun suhteellinen osuus pienenee</li><li>Lähteen aktiivisuus kasvaa pitkän mittauksen aikana</li><li>Taustasäteily lakkaa pitkässä mittauksessa</li><li>Mittarin systemaattinen virhe häviää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Satunnaisvaihtelun suhteellinen osuus pienenee</strong></p><p>Hajoamiset ovat satunnaisia, joten pieni pulssimäärä vaihtelee suhteellisesti paljon. Taustasäteily ja mittarin systemaattinen virhe on otettava huomioon erikseen.</p></details></div>
+<div class="q"><h3>Jäätä lämmitetään vakioteholla, kunnes kaikki on höyrystynyt. Mikä vaihe näkyy lämpötila–aika-kuvaajassa pisimpänä vaakasuorana osana?</h3>
+<ol><li>Veden höyrystyminen</li><li>Jään sulaminen</li><li>Jään lämpeneminen</li><li>Nestemäisen veden lämpeneminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Veden höyrystyminen</strong></p><p>Veden ominaishöyrystymislämpö on lähes seitsenkertainen jään ominaissulamislämpöön verrattuna. Lämpenemisen aikana kuvaaja nousee eikä ole vaakasuora.</p></details></div>
+<div class="q"><h3>Miksi lauhdevoimalaitoksen hyötysuhde jää selvästi alle 100 %:n?</h3>
+<ol><li>lämpövoimakoneen on luovutettava osa lämmöstä ympäristöön</li><li>generaattori kuluttaa kaiken tuotetun sähkön</li><li>polttoaine palaa vain osittain</li><li>sähköverkko hukkaa yli puolet tuotetusta sähköstä ennen kuluttajia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lämpövoimakoneen on luovutettava osa lämmöstä ympäristöön</strong></p><p>Termodynamiikan toisen pääsäännön mukaan lämpöä ei voi muuttaa kokonaan työksi. Yhteistuotannossa hukkalämpö käytetään kaukolämpönä.</p></details></div>
+<div class="q"><h3>Kaksi aikaa, 12,3 s ja 4,56 s, lasketaan yhteen. Miten summa ilmoitetaan?</h3>
+<ol><li>16,9 s</li><li>16,86 s</li><li>16,8 s</li><li>17 s</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>16,9 s</strong></p><p>Yhteen- ja vähennyslaskussa tulos ilmoitetaan epätarkimman lähtöarvon desimaalien tarkkuudella. 16,86 s pyöristyy 16,9 s:iin.</p></details></div>
+<div class="q"><h3>Kaasun paine esitetään tilavuuden funktiona laajenemisen aikana. Mitä kuvaajan alle jäävä pinta-ala kertoo?</h3>
+<ol><li>Kaasun tekemän työn</li><li>Kaasun lämpötilan</li><li>Kaasun ainemäärän</li><li>Kaasun tiheyden muutoksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kaasun tekemän työn</strong></p><p>Vakiopaineessa työ on W = pΔV, ja vaihtelevassa paineessa sitä vastaa pinta-ala. Yksiköt täsmäävät: 1 Pa · 1 m³ = 1 J.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Kertaus: Liike, voima ja jaksollinen liike</h2>
+<div class="q"><h3>Verrataan kahden protonin välistä sähköistä voimaa ja gravitaatiovoimaa. Mikä pitää paikkansa?</h3>
+<ol><li>Sähköinen voima on paljon suurempi</li><li>Gravitaatiovoima on paljon suurempi</li><li>Voimat ovat lähes yhtä suuret</li><li>Suurempi voima riippuu etäisyydestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sähköinen voima on paljon suurempi</strong></p><p>Protonien massa on niin pieni, että gravitaatio on noin 10³⁶ kertaa heikompi. Suhde on sama kaikilla etäisyyksillä, koska molemmat voimat noudattavat käänteisen neliön lakia.</p></details></div>
+<div class="q"><h3>Hissi putoaa vapaasti ilman kitkaa ja ilmanvastusta. Mitä hississä oleva henkilövaaka näyttää matkustajan painoksi?</h3>
+<ol><li>Nollaa</li><li>Todellista painoa</li><li>Kaksinkertaista painoa</li><li>Puolta painosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nollaa</strong></p><p>Matkustaja ja vaaka putoavat samalla kiihtyvyydellä g, joten vaaka ei kohdista matkustajaan tukivoimaa. Painovoima vaikuttaa silti koko ajan.</p></details></div>
+<div class="q"><h3>Pallo heitetään vinosti ylös, eikä ilmanvastusta oteta huomioon. Mikä suure pysyy vakiona koko lennon ajan?</h3>
+<ol><li>Nopeuden vaakasuora komponentti</li><li>Nopeuden pystysuora komponentti</li><li>Pallon liikemäärän suunta</li><li>Pallon potentiaalienergia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nopeuden vaakasuora komponentti</strong></p><p>Painovoima vaikuttaa vain pystysuunnassa, joten vaakasuunnassa ei ole kiihtyvyyttä. Pystysuora nopeus muuttuu 9,81 m/s joka sekunti.</p></details></div>
+<div class="q"><h3>Luoti uppoaa langasta riippuvaan puupalaan. Millä säilymislailla lasketaan niiden yhteinen nopeus heti osuman jälkeen?</h3>
+<ol><li>Liikemäärän säilymislailla</li><li>Liike-energian säilymislailla</li><li>Mekaanisen energian säilymislailla</li><li>Varauksen säilymislailla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Liikemäärän säilymislailla</strong></p><p>Törmäys on kimmoton, joten suuri osa liike-energiasta muuttuu lämmöksi, mutta liikemäärä säilyy. Vasta osuman jälkeinen heilahdus lasketaan mekaanisen energian säilymisellä.</p></details></div>
+<div class="q"><h3>Lankaheiluri ja vaakasuora jousivärähtelijä viedään Kuuhun. Kumman jaksonaika muuttuu?</h3>
+<ol><li>Vain heilurin</li><li>Vain jousivärähtelijän</li><li>Molempien</li><li>Ei kummankaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vain heilurin</strong></p><p>Heilurin jaksonaika riippuu putoamiskiihtyvyydestä, joka on Kuussa pienempi. Jousivärähtelijän jaksonaika määräytyy vain massasta ja jousivakiosta.</p></details></div>
+<div class="q"><h3>Kaksi positiivisesti varattua palloa päästetään levosta irti lähekkäin kitkattomalla alustalla. Miten pallojen liike muuttuu niiden loitotessa?</h3>
+<ol><li>Vauhti kasvaa ja kiihtyvyys pienenee</li><li>Vauhti kasvaa ja kiihtyvyys kasvaa</li><li>Vauhti pienenee ja kiihtyvyys pienenee</li><li>Vauhti ja kiihtyvyys pysyvät vakioina</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vauhti kasvaa ja kiihtyvyys pienenee</strong></p><p>Hylkivä voima heikkenee etäisyyden kasvaessa, joten kiihtyvyys pienenee. Voima on silti koko ajan liikkeen suuntainen, joten vauhti kasvaa.</p></details></div>
+<div class="q"><h3>Mitä liikemäärä–aika-kuvaajan kulmakerroin kertoo?</h3>
+<ol><li>Kokonaisvoiman</li><li>Kiihtyvyyden</li><li>Liike-energian</li><li>Impulssin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kokonaisvoiman</strong></p><p>Newtonin toisen lain mukaan kokonaisvoima on liikemäärän muutosnopeus, F = Δp/Δt. Jos kuvaaja on vaakasuora, kokonaisvoima on nolla.</p></details></div>
+<div class="q"><h3>Henkilöauto ja kuorma-auto törmäävät. Kumpaan kohdistuu suurempi voima?</h3>
+<ol><li>voimat ovat yhtä suuret ja vastakkaissuuntaiset</li><li>kuorma-autoon, koska se on raskaampi</li><li>henkilöautoon, koska se on kevyempi</li><li>nopeammin liikkuneeseen ajoneuvoon, koska sen liikemäärä on suurempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>voimat ovat yhtä suuret ja vastakkaissuuntaiset</strong></p><p>Newtonin III laki: voima ja vastavoima ovat yhtä suuret. Henkilöauton kiihtyvyys on silti suurempi, koska sen massa on pienempi.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kertaus: Sähkö, sähkömagnetismi ja moderni fysiikka</h2>
+<div class="q"><h3>Mikä rakenne on sekä LEDissä että aurinkokennossa?</h3>
+<ol><li>pn-liitos</li><li>Käämi</li><li>Hehkulanka</li><li>Rautasydän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pn-liitos</strong></p><p>LEDin pn-liitoksessa sähköenergia muuttuu valoksi ja aurinkokennon liitoksessa valo sähköenergiaksi. Laitteet hyödyntävät samaa ilmiötä vastakkaisiin suuntiin.</p></details></div>
+<div class="q"><h3>Sama sähkökone voi toimia sekä moottorina että generaattorina. Mikä muuttuu, kun moottorista tulee generaattori?</h3>
+<ol><li>Energian muuntumisen suunta</li><li>Magneettikentän tarpeellisuus</li><li>Käämin johdinmateriaali</li><li>Sähkövarauksen säilyminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Energian muuntumisen suunta</strong></p><p>Moottori muuttaa sähköenergiaa liike-energiaksi ja generaattori päinvastoin. Esimerkiksi sähköauton moottori lataa jarrutettaessa akkua.</p></details></div>
+<div class="q"><h3>Mikä seuraavista säteilylajeista läpäisee ainetta parhaiten?</h3>
+<ol><li>gammasäteily</li><li>alfasäteily</li><li>beetasäteily</li><li>näkyvä valo</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>gammasäteily</strong></p><p>Alfasäteilyn pysäyttää paperi, beetasäteilyn ohut metallilevy, mutta gammasäteily vaimenee vasta paksussa lyijyssä tai betonissa.</p></details></div>
+<div class="q"><h3>Mikä havainto osoittaa, että elektroneilla on aaltoluonne?</h3>
+<ol><li>Elektronit taipuvat kiteessä diffraktiokuvioksi</li><li>Elektronit kaartuvat magneettikentässä</li><li>Elektronit kiihtyvät sähkökentässä</li><li>Elektronit irtoavat metallista valon vaikutuksesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elektronit taipuvat kiteessä diffraktiokuvioksi</strong></p><p>Kiteen atomitasot toimivat elektroniaalloille hilan tavoin. Diffraktio ja interferenssi ovat aalloille tyypillisiä ilmiöitä.</p></details></div>
+<div class="q"><h3>Miten gammasäteily eroaa röntgensäteilystä syntytavaltaan?</h3>
+<ol><li>Se syntyy atomiytimen siirtymissä</li><li>Se syntyy uloimpien elektronien siirtymissä</li><li>Se syntyy elektronien jarruuntuessa metallissa</li><li>Se syntyy molekyylien värähtelyistä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se syntyy atomiytimen siirtymissä</strong></p><p>Molemmat ovat suurienergistä sähkömagneettista säteilyä. Röntgensäteily syntyy, kun nopeat elektronit jarruuntuvat tai sisäkuorten elektronit siirtyvät, gammasäteily taas ytimen viritystilan purkautuessa.</p></details></div>
+<div class="q"><h3>Mikä määrää ensisijaisesti LEDin lähettämän valon värin?</h3>
+<ol><li>Puolijohteen energia-aukon suuruus</li><li>LEDin läpi kulkevan virran suunta</li><li>Sarjaan kytketyn vastuksen koko</li><li>LEDin kuoren lämpötila</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Puolijohteen energia-aukon suuruus</strong></p><p>Elektronin ja aukon yhdistyessä vapautuu fotoni, jonka energia on suunnilleen energia-aukon suuruinen. Suurempi aukko tuottaa siis lyhytaaltoisempaa valoa.</p></details></div>
+<div class="q"><h3>Protoni ja elektroni kiihdytetään levosta yhtä suurella jännitteellä. Mikä suure on niille kiihdytyksen jälkeen yhtä suuri?</h3>
+<ol><li>Liike-energia</li><li>Vauhti</li><li>Liikemäärä</li><li>De Broglien aallonpituus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Liike-energia</strong></p><p>Varausten suuruus on sama e, joten kumpikin saa energian eU. Kevyempi elektroni saa suuremman vauhdin, mutta protonin liikemäärä on suurempi.</p></details></div>
+<div class="q"><h3>Röntgenputken kiihdytysjännite kaksinkertaistetaan. Miten säteilyn lyhin aallonpituus muuttuu?</h3>
+<ol><li>Se puolittuu</li><li>Se kaksinkertaistuu</li><li>Se pysyy ennallaan</li><li>Se pienenee neljäsosaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se puolittuu</strong></p><p>Suurin fotonin energia on eU, joten se kaksinkertaistuu. Aallonpituus λ = hc/(eU) on kääntäen verrannollinen jännitteeseen.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 115 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/fy8/">← FY8 Aine, säteily ja kvantittuminen</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

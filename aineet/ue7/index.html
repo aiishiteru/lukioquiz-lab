@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE7 Uskonnon kertauskurssi: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ue">Uskonto ja elämänkatsomustieto</a></p>
+<h1>UE7 Uskonnon kertauskurssi</h1>
+<p class="mut">Koulukohtainen kertauskurssi (LOPS 2021) · 1 op · 3 lukua</p>
+<p>Kertaat uskonnon moduulien UE1–UE6 keskeiset sisällöt ylioppilaskoetta varten: uskonnon tutkimuksen käsitteet ja lähestymistavat, juutalaisuuden, kristinuskon ja islamin perusteet, maailman uskonnot ja uskonnolliset liikkeet sekä uskonnon suhteen kulttuuriin, yhteiskuntaan, tieteeseen ja mediaan. Tehtävissä vertaillaan perinteitä, tulkitaan lähteitä ja sovelletaan uskontotieteen käsitteitä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Kertaat uskonnon ja uskontotieteen keskeiset käsitteet</li><li>Vertailet uskontoperinteitä ja niiden sisäistä moninaisuutta</li><li>Tulkitset uskonnollisia lähteitä, ilmiöitä ja tilastoja</li><li>Valmistaudut ylioppilaskokeen tehtävätyyppeihin</li></ul>
+<p>Arvioinnissa painottuvat uskontojen ja uskontotieteen käsitteiden hallinta, perinteiden vertailu sekä uskonnollisten ilmiöiden ja lähteiden kriittinen tulkinta.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Kertaus: Uskonnon tutkimus ja Abrahamin uskonnot</a></li><li><a href="#luku-2">Kertaus: Maailman uskonnot ja liikkeet</a></li><li><a href="#luku-3">Kertaus: Uskonto, kulttuuri ja yhteiskunta</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Kertaus: Uskonnon tutkimus ja Abrahamin uskonnot</h2>
+<div class="q"><h3>Kenet islam vapauttaa ramadanin paastosta?</h3>
+<ol><li>kaikki alle 30-vuotiaat</li><li>vain imaamit</li><li>kaikki muslimit, jotka asuvat muslimienemmistöisten maiden ulkopuolella</li><li>esimerkiksi sairaat, matkalla olevat ja raskaana olevat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>esimerkiksi sairaat, matkalla olevat ja raskaana olevat</strong></p><p>Paasto on velvollisuus terveille aikuisille, mutta esimerkiksi sairaat, matkustajat, raskaana olevat ja lapset on vapautettu. Väliin jääneet päivät voi usein paastota myöhemmin.</p></details></div>
+<div class="q"><h3>Kristinuskoon liitytään yleensä kasteessa. Miten islamiin liitytään?</h3>
+<ol><li>lausumalla uskontunnustus</li><li>saamalla kaste moskeijassa</li><li>matkustamalla Mekkaan</li><li>läpäisemällä imaamin koe</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lausumalla uskontunnustus</strong></p><p>Uskontunnustuksen eli šahadan vilpitön lausuminen riittää, ja siihen toivotaan yleensä todistajia. Pyhiinvaellus kuuluu velvollisuuksiin vasta uskoon liittymisen jälkeen.</p></details></div>
+<div class="q"><h3>Kristillisessä Raamatussa on Vanha ja Uusi testamentti. Miksi nimitys &quot;Vanha testamentti&quot; ei sovi juutalaisuuden näkökulmaan?</h3>
+<ol><li>Juutalaisuus ei pidä tekstejä pyhinä</li><li>Juutalaisuus ei tunnusta Uutta testamenttia</li><li>Tekstit syntyivät vasta Jeesuksen jälkeen</li><li>Tekstit on kirjoitettu juutalaisille vierailla kielillä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Juutalaisuus ei tunnusta Uutta testamenttia</strong></p><p>Sana vanha viittaa kristilliseen käsitykseen uudesta liitosta. Juutalaiset käyttävät nimitystä Tanak, ja tutkimuksessa puhutaan usein Heprealaisesta Raamatusta.</p></details></div>
+<div class="q"><h3>Miten papin asema katolisessa kirkossa eroaa rabbin asemasta juutalaisuudessa?</h3>
+<ol><li>Pappi saa avioitua, rabbi elää selibaatissa</li><li>Pappi tulkitsee lakia, rabbi toimittaa uhreja</li><li>Pappi valitaan suvun, rabbi iän perusteella</li><li>Pappi toimittaa sakramentteja, rabbi on opettaja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pappi toimittaa sakramentteja, rabbi on opettaja</strong></p><p>Katolinen pappi vihitään virkaan, johon kuuluu esimerkiksi ehtoollisen toimittaminen. Rabbi on ennen kaikkea oppinut ja lain tuntija, eikä synagogan rukoushetki edellytä hänen läsnäoloaan.</p></details></div>
+<div class="q"><h3>Miten Tanak eroaa protestanttisesta Vanhasta testamentista?</h3>
+<ol><li>Tanakista puuttuvat Mooseksen kirjat</li><li>Tanak sisältää myös evankeliumit</li><li>Tanak on kirjoitettu kokonaan kreikaksi, kun taas Vanha testamentti on alun perin hepreaa</li><li>kirjat ovat pääosin samat, mutta niiden järjestys ja jako ovat erilaiset</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kirjat ovat pääosin samat, mutta niiden järjestys ja jako ovat erilaiset</strong></p><p>Tanak jakautuu Lakiin, Profeettoihin ja Kirjoituksiin, ja esimerkiksi Malakian kirja ei ole sen viimeinen kirja kuten Vanhassa testamentissa. Sisällöltään ne vastaavat pitkälti toisiaan.</p></details></div>
+<div class="q"><h3>Islam kutsuu juutalaisia ja kristittyjä &quot;kirjan kansaksi&quot;. Mihin nimitys perustuu?</h3>
+<ol><li>He ovat saaneet aiemman ilmoituksen Jumalalta</li><li>He ovat hyväksyneet Koraanin pyhäksi kirjaksi</li><li>He ovat kirjoittaneet osan Koraanin suurista</li><li>He ovat opettaneet arabeille kirjoitustaidon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>He ovat saaneet aiemman ilmoituksen Jumalalta</strong></p><p>Islamin mukaan Jumala antoi ilmoituksen jo Moosekselle ja Jeesukselle ennen Muhammadia. Siksi juutalaisilla ja kristityillä on ollut islamilaisessa perinteessä erityinen asema.</p></details></div>
+<div class="q"><h3>Mikä yhdistää juutalaista bar mitsvaa ja luterilaista konfirmaatiota?</h3>
+<ol><li>Nuoren asema yhteisössä vahvistuu</li><li>Nuori valitsee itselleen uuden nimen</li><li>Nuori vihitään papin tehtäviin</li><li>Nuori kastetaan toisen kerran</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nuoren asema yhteisössä vahvistuu</strong></p><p>Kumpikin on aikuistumiseen liittyvä siirtymäriitti, jota edeltää opetus. Yhteisön jäsen nuori on jo ennestään: juutalaiseksi yleensä synnytään, ja konfirmoitava on kastettu.</p></details></div>
+<div class="q"><h3>Tutkija järjestää aikajanalle kolme tapahtumaa: Jeesuksen ristiinnaulitsemisen, hidžran ja Jerusalemin ensimmäisen temppelin tuhon. Mikä on oikea järjestys vanhimmasta uusimpaan?</h3>
+<ol><li>ristiinnaulitseminen, temppelin tuho, hidžra</li><li>temppelin tuho, hidžra, ristiinnaulitseminen</li><li>temppelin tuho, ristiinnaulitseminen, hidžra</li><li>hidžra, temppelin tuho, ristiinnaulitseminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>temppelin tuho, ristiinnaulitseminen, hidžra</strong></p><p>Babylonialaiset tuhosivat ensimmäisen temppelin noin vuonna 587 eaa., Jeesus kuoli noin vuonna 30 ja hidžra tapahtui vuonna 622. Järjestys vastaa myös uskontojen syntyä.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Kertaus: Maailman uskonnot ja liikkeet</h2>
+<div class="q"><h3>Moni japanilainen käy shintopyhäkössä uutenavuotena ja buddhalaisessa temppelissä vainajien muistojuhlassa. Mitä tämä kertoo?</h3>
+<ol><li>eri perinteiden menoihin voi osallistua rinnakkain</li><li>shinto ja buddhalaisuus ovat sama uskonto</li><li>japanilaiset vaihtavat uskontoa vuosittain</li><li>buddhalaisuus on Japanissa kielletty muina aikoina</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eri perinteiden menoihin voi osallistua rinnakkain</strong></p><p>Japanissa uskonnollisuus näkyy ennen kaikkea tapoina ja juhlina, eikä yhteen uskontoon sitoutumista pidetä välttämättömänä. Siksi samat ihmiset voivat osallistua sekä shinton että buddhalaisuuden menoihin.</p></details></div>
+<div class="q"><h3>Mitkä neljä uskontoa ovat syntyneet Intian niemimaan alueella?</h3>
+<ol><li>hindulaisuus, buddhalaisuus, taolaisuus ja shintolaisuus</li><li>hindulaisuus, islam, jainalaisuus ja zarathustralaisuus</li><li>hindulaisuus, buddhalaisuus, jainalaisuus ja sikhiläisyys</li><li>buddhalaisuus, kungfutselaisuus, sikhiläisyys ja bahá'í</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hindulaisuus, buddhalaisuus, jainalaisuus ja sikhiläisyys</strong></p><p>Näille uskonnoille on yhteistä ajatus jälleensyntymästä ja karmasta, vaikka ne tulkitsevat niitä eri tavoin. Taolaisuus ja kungfutselaisuus syntyivät Kiinassa ja shintolaisuus Japanissa.</p></details></div>
+<div class="q"><h3>Miksi alkuperäiskansojen uskontoja tutkitaan paljon suullisen perinteen avulla?</h3>
+<ol><li>Niiden kirjat on kielletty tutkijoilta</li><li>Ne ovat syntyneet vasta viime vuosina</li><li>Niillä ei yleensä ole omaa pyhää kirjaa</li><li>Ne kieltävät uskomuksista kirjoittamisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Niillä ei yleensä ole omaa pyhää kirjaa</strong></p><p>Myytit, laulut ja rituaalit ovat siirtyneet sukupolvelta toiselle kertomalla ja tekemällä. Vanhat kirjalliset kuvaukset ovat usein ulkopuolisten, kuten lähetystyöntekijöiden, laatimia.</p></details></div>
+<div class="q"><h3>Mitä pyhiinvaeltajat ennen kaikkea tekevät hindulaisessa Kumbh Mela -juhlassa?</h3>
+<ol><li>Kiertävät mustaa kiveä</li><li>Heittelevät väriä toistensa päälle</li><li>Kylpevät pyhässä joessa</li><li>Paastoavat kuukauden vuorella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kylpevät pyhässä joessa</strong></p><p>Kylvyn uskotaan puhdistavan ja auttavan vapautumaan jälleensyntymien kierrosta. Neljässä kaupungissa vuorotteleva juhla on maailman suurimpia ihmisten kokoontumisia.</p></details></div>
+<div class="q"><h3>Miten dalai-laman seuraaja on perinteisesti löydetty?</h3>
+<ol><li>Etsimällä lapsi, jona hän on syntynyt uudelleen</li><li>Valitsemalla hänen vanhin poikansa</li><li>Äänestämällä kaikkien munkkien kesken</li><li>Antamalla tehtävä vanhimmalle munkille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Etsimällä lapsi, jona hän on syntynyt uudelleen</strong></p><p>Tiibetinbuddhalaisuudessa eräiden opettajien uskotaan syntyvän uudelleen auttamaan muita. Seuraajan valinnasta on tullut myös poliittinen kiista Kiinan ja maanpaossa elävien tiibetiläisten välillä.</p></details></div>
+<div class="q"><h3>Mikä käsitys erottaa buddhalaisuuden selvimmin hindulaisuuden atman-opista?</h3>
+<ol><li>Ihmisellä ei ole pysyvää minää</li><li>Teoilla ei ole mitään seurauksia</li><li>Elämä päättyy lopullisesti kuolemaan</li><li>Maailman on luonut yksi jumala</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ihmisellä ei ole pysyvää minää</strong></p><p>Hindulaisuudessa atman on ihmisen ikuinen ydin. Buddhalaisuuden anatta-opin mukaan minä on jatkuvasti muuttuva kokonaisuus, vaikka molemmat perinteet opettavat karmaa ja jälleensyntymää.</p></details></div>
+<div class="q"><h3>Miten ahimsa näkyy jainalaisuudessa ehdottomammin kuin useimmissa muissa perinteissä?</h3>
+<ol><li>jainalaiset hylkäävät kasvisruoan</li><li>ahimsa koskee jainalaisilla vain ihmisiä</li><li>munkit pyrkivät välttämään pienimpienkin elävien olentojen vahingoittamista</li><li>jainalaisuudessa ahimsa velvoittaa vain maallikoita mutta ei munkkeja tai nunnia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>munkit pyrkivät välttämään pienimpienkin elävien olentojen vahingoittamista</strong></p><p>Jainalaismunkki voi pyyhkiä polkuaan ja käyttää suuliinaa, ettei vahingoita hyönteisiä. Hindulaisuudessa ahimsa on tärkeä hyve, mutta sen noudattaminen vaihtelee.</p></details></div>
+<div class="q"><h3>Uuden liikkeen karismaattinen perustaja kuolee. Mikä auttaa Weberin mukaan liikettä säilymään?</h3>
+<ol><li>Jäsenet lakkaavat kokoontumasta yhdessä</li><li>Kaikki perustajan opetukset hylätään</li><li>Johtajuus siirtyy viroille ja säännöille</li><li>Ryhmä kieltää uudet jäsenet kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Johtajuus siirtyy viroille ja säännöille</strong></p><p>Weber puhui karisman arkipäiväistymisestä: yhden ihmisen vetovoima muuttuu pysyväksi järjestelmäksi. Liikkeet, joissa näin ei käy, usein hajoavat perustajan kuoltua.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kertaus: Uskonto, kulttuuri ja yhteiskunta</h2>
+<div class="q"><h3>Miksi juuri sunnuntai on länsimaissa vakiintunut viikoittaiseksi vapaapäiväksi?</h3>
+<ol><li>Se oli Rooman markkinoiden päivä</li><li>Se on juutalaisuuden sapatti</li><li>Se on kuukauden pyhin päivä</li><li>Se on kristittyjen jumalanpalveluspäivä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on kristittyjen jumalanpalveluspäivä</strong></p><p>Varhaiset kristityt kokoontuivat sunnuntaisin ylösnousemuksen muistoksi, ja keisari Konstantinus teki päivästä lepopäivän 300-luvulla. Uskonnollinen perinne jäsentää siis myös uskonnottomien viikkoa.</p></details></div>
+<div class="q"><h3>Vähälle käytölle jäänyt kirkkorakennus myydään ja muutetaan ravintolaksi. Mitä yhteiskunnallista kehitystä tämä ilmentää?</h3>
+<ol><li>ekumeniaa</li><li>sekularisaatiota</li><li>fundamentalismia</li><li>synkretismiä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sekularisaatiota</strong></p><p>Kun jäsenmäärät ja osallistuminen laskevat, seurakunnilla ei ole varaa tai tarvetta ylläpitää kaikkia tiloja. Uusi käyttö herättää usein keskustelua rakennuksen pyhyydestä ja kulttuuriarvosta.</p></details></div>
+<div class="q"><h3>Minkä uskonnon symboli on kuvattuna kaikkien Pohjoismaiden valtiolipuissa?</h3>
+<ol><li>Islamin</li><li>Juutalaisuuden</li><li>Muinaisskandinaavisen uskonnon</li><li>Kristinuskon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kristinuskon</strong></p><p>Lippujen ristikuvio on peräisin kristinuskosta, ja vanhin niistä on Tanskan lippu. Nykyisin risti mielletään usein ennen kaikkea kansalliseksi ja pohjoismaiseksi tunnukseksi.</p></details></div>
+<div class="q"><h3>Miksi Suvivirttä voidaan laulaa koulun kevätjuhlassa, vaikka koulu on katsomuksellisesti neutraali?</h3>
+<ol><li>koska kaikki oppilaat kuuluvat kirkkoon</li><li>koska uskonnonvapaus ei koske kouluja</li><li>koska perusopetuslaki velvoittaa laulamaan virsiä kaikissa koulujen juhlissa</li><li>sitä pidetään kulttuuriperintönä, eikä yksi virsi tee juhlasta uskonnollista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sitä pidetään kulttuuriperintönä, eikä yksi virsi tee juhlasta uskonnollista</strong></p><p>Oikeuskäytännössä yksittäinen virsi kevätjuhlassa on katsottu perinteeksi, kun juhlan kokonaisuus ei ole uskonnollinen. Uskonnolliset tilaisuudet, kuten jumalanpalvelus, ovat sen sijaan vapaaehtoisia.</p></details></div>
+<div class="q"><h3>Väittämä kuuluu: &quot;Suomessa uskonto on täysin yksityisasia.&quot; Mikä havainto puhuu selvimmin väittämää vastaan?</h3>
+<ol><li>Moni rukoilee vain kotonaan yksin</li><li>Kahden kirkon asemasta on omat lakinsa</li><li>Kirkkoon kuuluvien osuus on laskenut</li><li>Jäsenyydestä saa päättää itse</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kahden kirkon asemasta on omat lakinsa</strong></p><p>Luterilaisella ja ortodoksisella kirkolla on julkisoikeudellinen asema ja verotusoikeus, joten uskonto kuuluu myös julkisiin rakenteisiin. Yksilön usko voi silti olla hyvin yksityistä.</p></details></div>
+<div class="q"><h3>Miksi uskonnollisten yhteisöjen julkinen rooli herättää Suomessa keskustelua?</h3>
+<ol><li>koska uskonnolliset yhteisöt eivät saa ottaa kantaa yhteiskunnallisiin asioihin</li><li>koska lait eivät koske uskonnollisia yhteisöjä</li><li>koska kirkot ovat valtion virastoja</li><li>koska uskonnon ja yhteiskunnan rajoja arvioidaan uudelleen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>koska uskonnon ja yhteiskunnan rajoja arvioidaan uudelleen</strong></p><p>Sekularisaatio ja moniuskontoistuminen muuttavat sitä, mitä yhteisöiltä odotetaan. Esimerkiksi koulujen juhlat ja kirkon rahoitus ovat toistuvia keskustelunaiheita.</p></details></div>
+<div class="q"><h3>Kansalaisjärjestö hakee julkista tukea uskonnollisen yhteisön auttamistyöhön. Mikä on perusteltu lähtökohta tuen arvioinnille?</h3>
+<ol><li>tukea voi saada, jos järjestö sitoutuu luopumaan uskonnollisesta taustastaan</li><li>tukea arvioidaan auttamistyön perusteella tasapuolisesti, suosimatta mitään uskontoa</li><li>tuki jaetaan uskontokuntien jäsenmäärien suhteessa</li><li>tuki myönnetään vain, jos kaikki avun saajat kuuluvat samaan uskontoon kuin hakeva järjestö</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tukea arvioidaan auttamistyön perusteella tasapuolisesti, suosimatta mitään uskontoa</strong></p><p>Julkisen tuen tulee perustua yhdenvertaisiin kriteereihin ja tuettavaan toimintaan, ei järjestön uskoon. Pelkkä uskonnollinen tausta ei estä eikä oikeuta tukea, eikä apua saa rajata uskonnon perusteella.</p></details></div>
+<div class="q"><h3>Missä yhteydessä sana fundamentalismi otettiin käyttöön?</h3>
+<ol><li>Yhdysvaltain protestanttien keskuudessa</li><li>Iranin islamilaisessa vallankumouksessa</li><li>Katolisen kirkon vastauskonpuhdistuksessa</li><li>Intian itsenäisyystaistelussa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhdysvaltain protestanttien keskuudessa</strong></p><p>Sana juontuu 1910-luvun kirjasarjasta The Fundamentals, joka puolusti uskon peruskohtia liberaalia teologiaa vastaan. Vasta myöhemmin sanaa alettiin käyttää muidenkin uskontojen liikkeistä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 132 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/et6/">← ET6 Tulevaisuus</a><a href="/aineet/et7/">ET7 Elämänkatsomustiedon kertauskurssi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

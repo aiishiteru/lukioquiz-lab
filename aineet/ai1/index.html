@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI1 Tekstien tulkinta ja kirjoittaminen: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI1 Tekstien tulkinta ja kirjoittaminen</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Opit erittelemään ja tulkitsemaan keskeisiä tekstilajeja: kertovia, kuvaavia, ohjaavia, kantaa ottavia ja pohtivia tekstejä. Analysoit tekstin tavoitetta, kohderyhmää, kontekstia, rakennetta ja ilmaisutapoja, harjoittelet kirjoittamisen prosessia sekä referointia ja kommentointia, tutustut moniäänisyyteen ja intertekstuaalisuuteen ja huollat kieltäsi ja tekstiäsi.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Syvennät tekstilajitaitojasi ja tunnistat keskeisiä tekstilajeja</li><li>Analysoit tekstin tavoitetta, kohderyhmää, kontekstia, rakennetta ja ilmaisutapoja</li><li>Kehität kirjoittamisen prosessia yksin ja yhdessä sekä tekstien pohjalta kirjoittamista</li><li>Tunnistat tekstien moniäänisyyden ja intertekstuaalisuuden</li><li>Huollat kieltäsi ja tekstiäsi yleiskielen normien mukaan</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Tekstilajit</a></li><li><a href="#luku-2">Tekstin analyysi</a></li><li><a href="#luku-3">Kirjoittamisen prosessi</a></li><li><a href="#luku-4">Referointi ja kommentointi</a></li><li><a href="#luku-5">Moniäänisyys ja intertekstuaalisuus</a></li><li><a href="#luku-6">Kielenhuolto</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Tekstilajit</h2>
+<div class="q"><h3>Lehden uutisen vieressä on toimittajan omalla nimellään kirjoittama lyhyt arvio siitä, mitä päätöksestä seuraa. Mikä juttutyyppi se on?</h3>
+<ol><li>Sähke</li><li>Ingressi</li><li>Haastattelu</li><li>Kommentti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kommentti</strong></p><p>Kommentissa toimittaja tulkitsee ja arvioi uutisen aihetta omissa nimissään. Se pidetään erillään uutisesta, jotta lukija erottaa tiedon ja näkemyksen.</p></details></div>
+<div class="q"><h3>Mikä on romaanin takakansitekstin päätehtävä?</h3>
+<ol><li>Kertoa juoni loppuun asti</li><li>Arvioida teosta puolueettomasti</li><li>Luetella teoksen kaikki henkilöt</li><li>Houkutella lukemaan teos</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Houkutella lukemaan teos</strong></p><p>Takakansiteksti esittelee ja myy kirjaa, joten se herättää uteliaisuutta mutta jättää ratkaisut kertomatta. Siksi se ei ole puolueeton arvio.</p></details></div>
+<div class="q"><h3>Miksi kirjan takakansiteksti ei ole arvostelu, vaikka se kehuisi teosta?</h3>
+<ol><li>se on aina kirjailijan itsensä kirjoittama</li><li>se kertoo vain kirjan ulkoiset tiedot</li><li>se kirjoitetaan ennen kuin kirja on valmis</li><li>kustantaja laatii sen kirjan myymiseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kustantaja laatii sen kirjan myymiseksi</strong></p><p>Takakansiteksti esittelee kirjan houkuttelevasti ja toimii mainoksena. Kriitikko taas arvioi teosta riippumattomasti, myös sen heikkouksia.</p></details></div>
+<div class="q"><h3>Mikä on kainalojuttu lehdessä?</h3>
+<ol><li>lehden kannan esittävä kirjoitus</li><li>pääjuttua täydentävä lyhyt juttu</li><li>lukijan lähettämä mielipideteksti</li><li>etusivulla julkaistava pääuutinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pääjuttua täydentävä lyhyt juttu</strong></p><p>Kainalojuttu julkaistaan pääjutun yhteydessä ja syventää sitä esimerkiksi taustatiedolla tai toisella näkökulmalla.</p></details></div>
+<div class="q"><h3>Mikä erottaa pakinan tavallisesta mielipidekirjoituksesta?</h3>
+<ol><li>pakina käsittelee aihettaan leikillisesti ja liioitellen, usein ironian keinoin</li><li>pakina perustuu aina tutkimusaineistoon ja lähdeviitteisiin, joten se on tieteellinen tekstilaji</li><li>pakina on uutisen alalaji</li><li>pakinassa ei saa olla kirjoittajan nimeä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pakina käsittelee aihettaan leikillisesti ja liioitellen, usein ironian keinoin</strong></p><p>Pakinoitsija voi kuvata arjen ilmiöitä humoristisesti ja kärjistäen, mutta tekstillä on usein vakava viesti. Suomessa tunnettuja pakinoitsijoita ovat esimerkiksi Olli ja Origo.</p></details></div>
+<div class="q"><h3>Teksti jakaa harrastukset kolmeen ryhmään ja selittää, miten ryhmät eroavat toisistaan. Millainen teksti on pääasiassa?</h3>
+<ol><li>Kertova</li><li>Ohjaava</li><li>Kantaa ottava</li><li>Erittelevä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Erittelevä</strong></p><p>Erittelevä teksti jakaa ilmiön osiin ja selittää osien suhteita. Kertova teksti etenisi tapahtumien mukaan, ohjaava neuvoisi ja kantaa ottava puolustaisi näkemystä.</p></details></div>
+<div class="q"><h3>Tietosanakirjan artikkeli määrittelee käsitteen, jakaa sen alalajeihin ja selittää niiden erot. Mikä tekstityyppi hallitsee artikkelia?</h3>
+<ol><li>perusteleva</li><li>kertova</li><li>erittelevä</li><li>ohjaava</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>erittelevä</strong></p><p>Erittelevä teksti jäsentää asian osiin ja selittää niiden suhteita. Perusteleva teksti puolustaisi väitettä ja kertova etenisi tapahtumasta toiseen.</p></details></div>
+<div class="q"><h3>Teksti alkaa: ”Kaupunginvaltuusto päätti eilen sulkea kolme kirjastoa.” Toinen kappale kertoo yksityiskohtia, lopussa on taustaa. Mikä tekstilaji ja rakenne on kyseessä?</h3>
+<ol><li>essee, jossa pohditaan aihetta eri näkökulmista ja edetään kohti omaa johtopäätöstä</li><li>kolumni, jossa kirjoittaja esittää henkilökohtaisen mielipiteensä</li><li>novelli, jossa juoni etenee kohti huipennusta</li><li>uutinen, jonka rakenne on käänteinen kolmio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>uutinen, jonka rakenne on käänteinen kolmio</strong></p><p>Uutisessa tärkein asia kerrotaan ensin ja vähemmän tärkeät myöhemmin. Rakennetta kutsutaan käänteiseksi kolmioksi.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Tekstin analyysi</h2>
+<div class="q"><h3>Artikkelissa puhutaan likviditeetistä, kassavirrasta ja velkavivusta selittämättä sanoja. Mitä sanasto kertoo tekstin kohderyhmästä?</h3>
+<ol><li>lukijoiden oletetaan vastustavan yrityksiä</li><li>lukijoiden oletetaan tuntevan talousasioita</li><li>lukijoiden oletetaan olevan alan aloittelijoita</li><li>lukijoiden oletetaan etsivän viihteellistä luettavaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lukijoiden oletetaan tuntevan talousasioita</strong></p><p>Selittämätön ammattisanasto rajaa kohderyhmää. Suurelle yleisölle kirjoitettaessa termit avattaisiin tai korvattaisiin yleiskielisillä sanoilla.</p></details></div>
+<div class="q"><h3>&quot;Etelässä satoi koko viikon. Pohjoisessa sen sijaan paistoi aurinko.&quot; Mitä suhdetta sanat &quot;sen sijaan&quot; ilmaisevat?</h3>
+<ol><li>Vastakohtaisuutta</li><li>Syy-yhteyttä</li><li>Aikajärjestystä</li><li>Ehtoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vastakohtaisuutta</strong></p><p>Sidosilmaus &quot;sen sijaan&quot; asettaa kaksi asiaa vastakkain. Syytä osoittaisi esimerkiksi &quot;siksi&quot; ja aikajärjestystä &quot;sen jälkeen&quot;.</p></details></div>
+<div class="q"><h3>&quot;Kirjasto suljettiin talvella. Se avataan uudelleen toukokuussa.&quot; Millä keinolla jälkimmäinen virke on sidottu edelliseen?</h3>
+<ol><li>sidesanalla</li><li>synonyymillä</li><li>yläkäsitteellä</li><li>pronominilla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pronominilla</strong></p><p>Pronomini &quot;se&quot; viittaa edellisen virkkeen kirjastoon. Viittaussuhteet ovat tavallinen tapa luoda sidosteisuutta.</p></details></div>
+<div class="q"><h3>Kirjoittaja puhuu &quot;tulijoiden tulvasta&quot; ja &quot;patojen murtumisesta&quot;. Miten metafora ohjaa lukijaa näkemään maahanmuuton?</h3>
+<ol><li>ihmisten omana valintana</li><li>hitaana sopeutumisena</li><li>hallitsemattomana uhkana</li><li>taloudellisena voimavarana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hallitsemattomana uhkana</strong></p><p>Tulvametafora esittää ihmiset luonnonvoimana, jolta pitää suojautua. Samalla yksilöt ja heidän syynsä jäävät näkymättömiin.</p></details></div>
+<div class="q"><h3>Mitä eufemismi tarkoittaa?</h3>
+<ol><li>liioittelua, jolla asia tehdään suuremmaksi kuin se oikeasti on, esimerkiksi mainonnassa</li><li>vierasperäistä sanaa, jolle ei ole suomenkielistä vastinetta</li><li>kiertoilmausta, joka pehmentää ikävää asiaa</li><li>sanaa, joka kuulostaa samalta kuin sen merkitys</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kiertoilmausta, joka pehmentää ikävää asiaa</strong></p><p>Esimerkiksi &quot;tehostaminen&quot; voi tarkoittaa irtisanomisia ja &quot;nukkui pois&quot; kuolemaa. Eufemismit voivat myös peittää asioita.</p></details></div>
+<div class="q"><h3>Kirjoittaja käyttää samasta koirasta vuorotellen sanoja &quot;Musti&quot;, &quot;vanha koira&quot; ja &quot;eläin&quot;. Millä keinolla virkkeet sitoutuvat toisiinsa?</h3>
+<ol><li>Sama sana toistetaan jokaisessa virkkeessä</li><li>Kohteeseen viitataan pelkillä pronomineilla</li><li>Virkkeiden suhde osoitetaan sidesanoilla</li><li>Samaan kohteeseen viitataan eri nimityksillä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Samaan kohteeseen viitataan eri nimityksillä</strong></p><p>Saman kohteen eri nimitykset luovat sidosteisuutta ilman toistoa. Samalla ne voivat tuoda esiin kohteesta uusia puolia.</p></details></div>
+<div class="q"><h3>Mikä ero on tekstin aiheella ja pääajatuksella?</h3>
+<ol><li>Aihe on kirjoittajan väite, pääajatus sen perustelu</li><li>Aihe on tekstin kohde, pääajatus siitä sanottu asia</li><li>Aihe selviää lopusta, pääajatus aina otsikosta</li><li>Aihe koskee tekstin tyyliä, pääajatus rakennetta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aihe on tekstin kohde, pääajatus siitä sanottu asia</strong></p><p>Tekstin aihe voi olla vaikkapa koulumatkat ja pääajatus se, että pitkät koulumatkat heikentävät nuorten jaksamista.</p></details></div>
+<div class="q"><h3>Mitä niin sanottu Betteridgen laki sanoo kysymysmuotoisista otsikoista, kuten &quot;Onko suklaa terveysruokaa?&quot;</h3>
+<ol><li>niihin voi yleensä vastata &quot;ei&quot;, koska kysymysmuodolla vältetään väitteen esittäminen suoraan</li><li>kysymysotsikko kertoo aina, että jutussa on tieteellisesti varmistettu ja kiistaton vastaus kysymykseen</li><li>kysymysotsikot ovat kiellettyjä journalismissa</li><li>kysymysotsikko on aina uutinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>niihin voi yleensä vastata &quot;ei&quot;, koska kysymysmuodolla vältetään väitteen esittäminen suoraan</strong></p><p>Kysymysotsikko herättää kiinnostusta ilman, että toimittajan tarvitsee sitoutua väitteeseen. Lukijan kannattaa tarkistaa, mitä jutussa todella osoitetaan.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kirjoittamisen prosessi</h2>
+<div class="q"><h3>Miksi kirjoittajan kannattaa usein kirjoittaa ensin keskeneräinen raakaversio?</h3>
+<ol><li>koska raakaversio palautetaan aina sellaisenaan opettajalle arvioitavaksi ilman muokkausta sekä ilman korjauksia</li><li>koska raakaversiossa ei tarvitse ajatella</li><li>koska raakaversio on lopullinen teksti</li><li>ajatukset saa ensin paperille, ja tekstiä on helpompi parantaa, kun siitä on jo jotain muokattavaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ajatukset saa ensin paperille, ja tekstiä on helpompi parantaa, kun siitä on jo jotain muokattavaa</strong></p><p>Kirjoittaminen on prosessi: luonnostelu, muokkaaminen ja viimeistely ovat eri vaiheita. Täydellisyyden tavoittelu heti alussa voi estää etenemisen.</p></details></div>
+<div class="q"><h3>Kirjoittaja jumittuu johdantoon, vaikka tietää jo, mitä aikoo sanoa käsittelyosassa. Mikä auttaa parhaiten eteenpäin?</h3>
+<ol><li>Johdannon hiominen virheettömäksi</li><li>Aiheen vaihtaminen toiseen</li><li>Käsittelyosan kirjoittaminen ensin</li><li>Kappalejaosta luopuminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käsittelyosan kirjoittaminen ensin</strong></p><p>Tekstiä ei tarvitse kirjoittaa siinä järjestyksessä kuin se luetaan. Johdanto on helpompi muotoilla, kun tietää, mihin se johdattaa.</p></details></div>
+<div class="q"><h3>Mikä on ajatuksena prosessikirjoittamisessa?</h3>
+<ol><li>teksti kirjoitetaan kerralla valmiiksi mahdollisimman nopeasti</li><li>teksti kootaan muiden kirjoittamista valmiista kappaleista</li><li>teksti arvioidaan vain lopullisen kieliasun perusteella</li><li>teksti kehittyy vaiheittain palautteen ja muokkauksen avulla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>teksti kehittyy vaiheittain palautteen ja muokkauksen avulla</strong></p><p>Prosessikirjoittamisessa huomio on koko työskentelyssä: ideoinnissa, luonnoksissa, palautteessa ja uudelleen kirjoittamisessa.</p></details></div>
+<div class="q"><h3>Miksi oikeinkirjoituksen tarkistusohjelma ei välttämättä huomaa virhettä virkkeessä &quot;Söin aamulla kaurapuron&quot;?</h3>
+<ol><li>Virke on ohjelmalle liian lyhyt</li><li>Ohjelma tarkistaa vain välimerkit</li><li>&quot;Puro&quot; on olemassa oleva sana</li><li>Ohjelma ei tunnista substantiiveja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>&quot;Puro&quot; on olemassa oleva sana</strong></p><p>Ohjelma vertaa sanoja sanastoon, ja sekä &quot;kaura&quot; että &quot;puro&quot; löytyvät sieltä. Siksi teksti on luettava läpi myös itse.</p></details></div>
+<div class="q"><h3>Miten lausejäsennys eroaa sanajäsennyksestä?</h3>
+<ol><li>siihen merkitään asiat ilman mitään järjestystä</li><li>siihen kirjataan myös, mitä kustakin asiasta sanotaan</li><li>siihen kootaan käytettyjen lähteiden tiedot</li><li>siihen kirjoitetaan koko teksti valmiiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>siihen kirjataan myös, mitä kustakin asiasta sanotaan</strong></p><p>Sanajäsennyksessä lukisi &quot;kustannukset&quot;, lausejäsennyksessä esimerkiksi &quot;Uudistus maksaa vähemmän kuin luullaan&quot;. Kokonaiset lauseet paljastavat, onko sanottavaa.</p></details></div>
+<div class="q"><h3>Miksi johdanto kannattaa usein muotoilla uudelleen vasta, kun muu teksti on valmis?</h3>
+<ol><li>johdantoon kuuluu tiivistää kaikki tekstin perustelut</li><li>käsittely on voinut muuttua johdannon lupauksista</li><li>johdantoa ei saa kirjoittaa ennen lopetusta</li><li>johdannon virheet eivät näy keskeneräisessä tekstissä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>käsittely on voinut muuttua johdannon lupauksista</strong></p><p>Ajatukset tarkentuvat kirjoittaessa, joten alkuperäinen johdanto voi johdattaa väärään aiheeseen tai näkökulmaan. Lopuksi alun ja käsittelyn voi sovittaa yhteen.</p></details></div>
+<div class="q"><h3>Mitä tarkoitetaan, kun kirjoittamista kutsutaan rekursiiviseksi eli palautuvaksi prosessiksi?</h3>
+<ol><li>Vaiheet tehdään aina samassa järjestyksessä</li><li>Teksti palautetaan arvioitavaksi osissa</li><li>Kirjoittaja käyttää vanhoja tekstejään uudelleen</li><li>Aiempiin vaiheisiin palataan tarpeen mukaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aiempiin vaiheisiin palataan tarpeen mukaan</strong></p><p>Kirjoittaja voi esimerkiksi muokatessaan huomata aukon ja palata ideoimaan. Vaiheet siis limittyvät eivätkä seuraa toisiaan suoraviivaisesti.</p></details></div>
+<div class="q"><h3>Miksi luonnoksen sisältö ja rakenne kannattaa muokata ennen pilkkuja ja kirjoitusvirheitä?</h3>
+<ol><li>välimerkit eivät vaikuta valmiin tekstin ymmärtämiseen</li><li>rakennetta ei saa enää muuttaa palautteen saamisen jälkeen</li><li>kieliasun korjaaminen kuuluu lukijalle eikä kirjoittajalle</li><li>osa hiotuista virkkeistä voi vielä poistua tai muuttua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>osa hiotuista virkkeistä voi vielä poistua tai muuttua</strong></p><p>Työ kannattaa tehdä suurista kokonaisuuksista pieniin, jotta aikaa ei kulu sellaisten virkkeiden hiomiseen, jotka lopulta poistetaan.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Referointi ja kommentointi</h2>
+<div class="q"><h3>Mikä pitkän mielipidekirjoituksen osa kannattaa ensimmäisenä jättää pois lyhyestä referaatista?</h3>
+<ol><li>Kirjoittajan pääväite</li><li>Yksittäiset esimerkit</li><li>Tärkeimmät perustelut</li><li>Lopun johtopäätös</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksittäiset esimerkit</strong></p><p>Referaatti välittää tekstin ytimen eli väitteen, keskeiset perustelut ja johtopäätöksen. Esimerkit havainnollistavat niitä, joten niistä voi karsia.</p></details></div>
+<div class="q"><h3>Haluat lisätä suoraan lainaukseen oman selventävän sanasi. Miten merkitset lisäyksen?</h3>
+<ol><li>kaarisulkeisiin</li><li>ajatusviivojen väliin</li><li>hakasulkeisiin</li><li>puolilainausmerkkeihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hakasulkeisiin</strong></p><p>Hakasulkeet osoittavat, että sana on lainaajan lisäämä: &quot;Juuri sinä vuonna [1998] muutimme.&quot; Kaarisulkeet voisivat kuulua alkuperäiseen tekstiin.</p></details></div>
+<div class="q"><h3>&quot;Matti oli muka sairaana.&quot; Miten sana &quot;muka&quot; vaikuttaa referointiin?</h3>
+<ol><li>kirjoittaja vahvistaa tiedon omalla havainnollaan</li><li>kirjoittaja epäilee tiedon paikkansapitävyyttä</li><li>kirjoittaja osoittaa myötätuntoa Mattia kohtaan</li><li>kirjoittaja kertoo lainaavansa Mattia sanatarkasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kirjoittaja epäilee tiedon paikkansapitävyyttä</strong></p><p>Sana &quot;muka&quot; esittää tiedon jonkun toisen väitteenä ja ilmaisee samalla, ettei puhuja usko siihen. Neutraaliin referaattiin se ei sovi.</p></details></div>
+<div class="q"><h3>Mitä merkintä [sic] tarkoittaa lainauksessa?</h3>
+<ol><li>lainaaja on korjannut lähteen kirjoitusvirheet ja muuttanut tekstin yleiskielen mukaiseksi ennen lainaamista</li><li>lainaus on keksitty</li><li>lainauksesta on jätetty osa pois</li><li>lainaus on kirjoitettu juuri näin, vaikka siinä on virhe tai poikkeava muoto</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lainaus on kirjoitettu juuri näin, vaikka siinä on virhe tai poikkeava muoto</strong></p><p>Merkinnällä lainaaja osoittaa, ettei virhe ole hänen. Väliin jätetty kohta merkitään puolestaan esimerkiksi kahdella ajatusviivalla tai hakasulkeissa olevilla pisteillä.</p></details></div>
+<div class="q"><h3>&quot;Tutkija sanoo, että tulos on luotettava.&quot; Mikä lauseenvastike vastaa että-lausetta?</h3>
+<ol><li>Tutkija sanoo tulos olevan luotettava.</li><li>Tutkija sanoo tuloksen olleen luotettava.</li><li>Tutkija sanoo tuloksen olevan luotettava.</li><li>Tutkija sanoo tuloksesta olevan luotettava.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tutkija sanoo tuloksen olevan luotettava.</strong></p><p>Referatiivisessa lauseenvastikkeessa tekijä on genetiivissä (&quot;tuloksen&quot;). Muoto &quot;olevan&quot; ilmaisee samanaikaisuutta, &quot;olleen&quot; aiempaa aikaa.</p></details></div>
+<div class="q"><h3>&quot;Muutan Ouluun&quot;, Sara sanoi. Miten puhujaan viittaava persoona muuttuu, kun lause esitetään epäsuorasti?</h3>
+<ol><li>Ensimmäisestä kolmanteen</li><li>Ensimmäisestä toiseen</li><li>Kolmannesta ensimmäiseen</li><li>Toisesta kolmanteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ensimmäisestä kolmanteen</strong></p><p>Epäsuorassa esityksessä näkökulma vaihtuu referoijalle: Sara sanoi, että hän muuttaa Ouluun. Puhujan minä-muodosta tulee siis hän-muoto.</p></details></div>
+<div class="q"><h3>Mikä virke on kielellisesti moitteeton referointi?</h3>
+<ol><li>Virtasen mukaan hän väittää lukemisen auttavan.</li><li>Virtanen toteaa lukemisen auttaa keskittymään.</li><li>Virtasen mielestä kertoo lukemisen hyödyistä.</li><li>Virtasen mukaan lukeminen parantaa keskittymistä.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Virtasen mukaan lukeminen parantaa keskittymistä.</strong></p><p>Lähteen osoittamiseen riittää &quot;Virtasen mukaan&quot;. Jos perään lisätään vielä &quot;hän väittää&quot;, sama asia ilmaistaan kahdesti.</p></details></div>
+<div class="q"><h3>Mitä referointiverbi &quot;myöntää&quot; vihjaa lukijalle?</h3>
+<ol><li>että lähde esittää asian täysin neutraalisti ilman mitään sävyä tai asennetta</li><li>että lähde on kirjoittanut asian eikä sanonut sitä ääneen</li><li>että lähde on väärässä</li><li>että lähde hyväksyy asian, jota se ei ehkä mielellään sanoisi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>että lähde hyväksyy asian, jota se ei ehkä mielellään sanoisi</strong></p><p>Referointiverbit ovat harvoin täysin neutraaleja. Esimerkiksi &quot;kertoo&quot; on neutraalimpi kuin &quot;myöntää&quot; tai &quot;väittää&quot;.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Moniäänisyys ja intertekstuaalisuus</h2>
+<div class="q"><h3>Kameravalvontaa käsittelevän kolumnin otsikko on &quot;Iso veli valvoo&quot;. Mihin teokseen otsikko viittaa?</h3>
+<ol><li>Aldous Huxleyn romaaniin Uljas uusi maailma</li><li>George Orwellin romaaniin Vuonna 1984</li><li>Ray Bradburyn romaaniin Fahrenheit 451</li><li>Margaret Atwoodin romaaniin Orjattaresi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>George Orwellin romaaniin Vuonna 1984</strong></p><p>Orwellin dystopiassa Iso veli on valtion johtaja, jonka nimissä kansalaisia tarkkaillaan. Viittaus tuo kolumniin ajatuksen uhkaavasta valvonnasta.</p></details></div>
+<div class="q"><h3>Pieni kahvila voittaa oikeudessa suuryhtiön, ja lehti kutsuu tapausta Daavidin ja Goljatin taisteluksi. Mistä vertaus on peräisin?</h3>
+<ol><li>Kalevalasta</li><li>Raamatusta</li><li>Odysseiasta</li><li>Grimmin saduista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Raamatusta</strong></p><p>Vanhassa testamentissa nuori Daavid voittaa lingolla jättiläissoturi Goljatin. Viittaus korostaa heikomman yllättävää voittoa vahvemmasta.</p></details></div>
+<div class="q"><h3>Kahvilan ikkunassa lukee: &quot;Tulin, join, virkistyin.&quot; Kenen kuuluisaa lausetta teksti muuntelee?</h3>
+<ol><li>Aleksanteri Suuren</li><li>Sokrateen</li><li>Julius Caesarin</li><li>Napoleonin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Julius Caesarin</strong></p><p>Caesarin sanoiksi mainitaan &quot;Tulin, näin, voitin&quot;. Muunnelma huvittaa vain lukijaa, joka tunnistaa alkuperäisen lauseen.</p></details></div>
+<div class="q"><h3>&quot;Naapuri oli muka koko viikon sairaana.&quot; Mitä sana &quot;muka&quot; kertoo?</h3>
+<ol><li>Puhuja säälii naapuria</li><li>Puhuja epäilee tietoa</li><li>Puhuja on tiedosta varma</li><li>Puhuja siteeraa lääkäriä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Puhuja epäilee tietoa</strong></p><p>Sana &quot;muka&quot; osoittaa, että väite on jonkun toisen eikä puhuja usko siihen. Näin yhteen lauseeseen mahtuu kaksi ääntä.</p></details></div>
+<div class="q"><h3>Romaanin luku on kirjoitettu kokouspöytäkirjan muotoon, vaikka siinä kuvataan perheriitaa. Mitä muodon lainaaminen saa aikaan?</h3>
+<ol><li>Riita muuttuu todelliseksi tapahtumaksi</li><li>Lukija saa tietää riidan syyllisen heti</li><li>Arkinen riita näyttää viralliselta asialta</li><li>Kertoja katoaa koko romaanista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Arkinen riita näyttää viralliselta asialta</strong></p><p>Toisen tekstilajin muodon lainaaminen on yksi intertekstuaalisuuden keino. Muodon ja aiheen ristiriita voi tuntua koomiselta tai paljastaa henkilöistä jotakin uutta.</p></details></div>
+<div class="q"><h3>Mainoksessa tuotteen kuvaan liitetään lause ”Olipa kerran…”. Mitä intertekstuaalinen viittaus tekee?</h3>
+<ol><li>se kertoo, että tuote on valmistettu satuja varten ja sopii vain lapsille</li><li>se on tekijänoikeusrikos, koska satuja ei saa lainata</li><li>se liittää tuotteen satujen maailmaan ja herättää lukijassa satuihin liittyviä mielikuvia</li><li>sillä ei ole merkitystä mainoksen tulkinnalle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se liittää tuotteen satujen maailmaan ja herättää lukijassa satuihin liittyviä mielikuvia</strong></p><p>Intertekstuaalisuus tarkoittaa tekstin vuoropuhelua muiden tekstien kanssa. Viittaus tuo mukanaan alkuperäisen yhteyden merkityksiä.</p></details></div>
+<div class="q"><h3>Margaret Atwoodin Penelopeia kertoo Homeroksen Odysseian tapahtumat Odysseuksen vaimon näkökulmasta. Mitä tällainen uudelleenkirjoitus tekee?</h3>
+<ol><li>kopioi alkuperäisen tekstin sanasta sanaan nykykielelle, jotta nuoret lukijat ymmärtäisivät sen helpommin</li><li>kumoaa alkuperäisen teoksen tekijänoikeuden</li><li>lyhentää eepoksen tiivistelmäksi</li><li>antaa äänen alkuperäisessä tekstissä sivuun jääneelle henkilölle ja haastaa tutun tulkinnan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>antaa äänen alkuperäisessä tekstissä sivuun jääneelle henkilölle ja haastaa tutun tulkinnan</strong></p><p>Uudelleenkirjoitukset ovat intertekstuaalisuuden muoto. Ne edellyttävät, että lukija tuntee lähtötekstin ainakin pääpiirteittäin, ja niiden merkitys syntyy eroista.</p></details></div>
+<div class="q"><h3>Kirjoittaja kertoo antiikin jumalten sankariteot uudelleen arkisena perheriitana. Mikä intertekstuaalinen laji on kyseessä?</h3>
+<ol><li>pastissi</li><li>sitaatti</li><li>travestia</li><li>allegoria</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>travestia</strong></p><p>Travestiassa ylevä aihe puetaan siihen sopimattomaan, arkiseen muotoon, mistä syntyy koomisuutta. Pastissi jäljittelisi alkuperäistä tyyliä.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Kielenhuolto</h2>
+<div class="q"><h3>Miten lyhenne EU kirjoitetaan genetiivissä?</h3>
+<ol><li>EUn</li><li>EU:n</li><li>EU-n</li><li>EU'n</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>EU:n</strong></p><p>Kirjaimittain luettavaan lyhenteeseen pääte liitetään kaksoispisteellä. Sanan tavoin luettavaan lyhenteeseen pääte tulee suoraan, esimerkiksi Kelan ja Naton.</p></details></div>
+<div class="q"><h3>Miten nimi Erkki ja sana setä yhdistetään yhdyssanaksi?</h3>
+<ol><li>kirjoittamalla ne suoraan yhteen</li><li>välilyönnillä ja yhdysmerkillä</li><li>ajatusviivalla ilman välilyöntejä</li><li>yhdysmerkillä ilman välilyöntejä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yhdysmerkillä ilman välilyöntejä</strong></p><p>Kun yhdyssanan alkuosa on erisnimi, väliin tulee yhdysmerkki: Erkki-setä. Välilyönti tarvitaan vain moniosaisen nimen jälkeen: Savon Sanomat -lehti.</p></details></div>
+<div class="q"><h3>Missä virkkeessä pilkkua on käytetty yleiskielen ohjeiden mukaan?</h3>
+<ol><li>Matti osti kaupasta leipää, ja maitoa koko viikoksi.</li><li>Matti tietää että konsertti alkaa illalla seitsemältä.</li><li>Matti soitti pianoa, ja yleisö kuunteli hiljaa takarivissä.</li><li>Matti joka soittaa pianoa, harjoittelee joka ilta.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Matti soitti pianoa, ja yleisö kuunteli hiljaa takarivissä.</strong></p><p>Kaksi kokonaista päälausetta, joilla on eri subjekti, erotetaan pilkulla myös ja-sanan edellä. Rinnasteisten sanojen väliin ja-sanan edelle pilkkua ei tule, ja sivulause erotetaan pilkuin.</p></details></div>
+<div class="q"><h3>Minkä nimi kirjoitetaan keskellä virkettä pienellä alkukirjaimella?</h3>
+<ol><li>Metsähallituksen</li><li>Kansallisarkiston</li><li>oikeusministeriön</li><li>Ilmatieteen laitoksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>oikeusministeriön</strong></p><p>Ministeriöiden ja oikeusistuinten nimet kirjoitetaan pienellä. Virastojen, laitosten ja arkistojen nimet aloitetaan tavallisesti isolla.</p></details></div>
+<div class="q"><h3>Mihin puolipiste sopii?</h3>
+<ol><li>päälauseen ja sitä seuraavan että-lauseen väliin</li><li>kahden toisiinsa läheisesti liittyvän päälauseen väliin</li><li>johtolauseen ja sitä seuraavan suoran lainauksen väliin</li><li>lyhenteen ja siihen liitettävän taivutuspäätteen väliin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kahden toisiinsa läheisesti liittyvän päälauseen väliin</strong></p><p>Puolipiste erottaa vahvemmin kuin pilkku mutta heikommin kuin piste. Lainauksen edelle ja lyhenteen päätteeseen kuuluu kaksoispiste.</p></details></div>
+<div class="q"><h3>Missä virkkeessä verbin luku on yleiskielen mukainen?</h3>
+<ol><li>Kumpikin joukkue ovat valmiita.</li><li>Kumpikin joukkue on valmis.</li><li>Molemmat joukkueet on valmiita.</li><li>Molemmat joukkueet on valmis.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kumpikin joukkue on valmis.</strong></p><p>Sana &quot;kumpikin&quot; vaatii yksikön: kumpikin on. Sana &quot;molemmat&quot; on monikollinen, joten sen kanssa verbikin on monikossa: molemmat ovat.</p></details></div>
+<div class="q"><h3>Mikä kellonajan merkintä noudattaa suomen yleiskielen suositusta?</h3>
+<ol><li>Kokous alkaa klo. 9:00 aamupäivällä</li><li>Kokous alkaa kello: 9,00.</li><li>Kokous alkaa klo 9.00.</li><li>Kokous alkaa klo 9h.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kokous alkaa klo 9.00.</strong></p><p>Suomessa tunnit ja minuutit erotetaan suosituksen mukaan pisteellä (klo 9.15). Lyhenne klo kirjoitetaan ilman pistettä.</p></details></div>
+<div class="q"><h3>Miten kirjoitetaan yhdysadjektiivi, jonka osat ovat rinnasteisia, kuten &quot;suomalainen ja ruotsalainen sopimus&quot;?</h3>
+<ol><li>suomalais-ruotsalainen</li><li>suomalaisruotsalainen, koska yhdyssanat kirjoitetaan aina yhteen ilman viivaa</li><li>suomalainen-ruotsalainen</li><li>suomalais ruotsalainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suomalais-ruotsalainen</strong></p><p>Rinnasteisten osien väliin tulee yhdysmerkki, kuten sanoissa suomalais-ugrilainen ja sosiaali- ja terveysministeriö.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 306 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><span></span><a href="/aineet/ai2/">ÄI2 Kieli- ja tekstitietoisuus →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

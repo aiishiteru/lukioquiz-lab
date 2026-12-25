@@ -444,6 +444,9 @@ const liveBox = slot => `<div class="live-box" data-live-ad="${slot}"></div>`;
    moveBefore() keeps an iframe loaded while it moves (Chrome/Edge 133+); elsewhere appendChild does the move and the iframe
    reloads. A new ad is asked for only when the page (view + subject) changes. */
 const RAD = new Map();
+/* AdSense rejected the site on 2026-12-25 for ads on screens without publisher content (Google's policy: no ads on navigation,
+   account or empty screens). Real ads load only on these views; an unfilled slot stays hidden (a/style.css). */
+const AD_VIEWS = new Set(['subject', 'results', 'yo', 'yotrain']);
 const radMove = (parent, node) => { if (parent.moveBefore) { try { parent.moveBefore(node, null); return; } catch (e) {} } parent.appendChild(node); };
 function parkLiveAds() {
   if (!LIVE_ADS || !RAD.size) return;
@@ -454,7 +457,7 @@ function parkLiveAds() {
 function mountLiveAds(app) { /* app as an argument: the first render runs inside OP.makeApp, before the global is set */
   if (!LIVE_ADS) return;
   const page = app.view + '|' + (app.p.s || ''), seen = new Set();
-  document.querySelectorAll('#app [data-live-ad]').forEach(box => {
+  if (AD_VIEWS.has(app.view)) document.querySelectorAll('#app [data-live-ad]').forEach(box => {
     const slot = box.dataset.liveAd, key = slot + '|' + page;
     if (seen.has(key) || !AD_UNITS[slot]) return;
     let ins = RAD.get(key);

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI5 Tekstien tulkinta 1: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI5 Tekstien tulkinta 1</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Tarkastelet sananvapautta, mediakritiikkiä ja mediaetiikkaa, tunnistat tekstien ideologisuutta sekä mielipiteen ja tutkimustiedon eroja. Erittelet vaikuttamisen kielellisiä ja audiovisuaalisia keinoja, argumentointia ja retoriikkaa, harjoittelet lähdekritiikkiä, tiedonhankintaa ja tekijänoikeuksien huomioimista sekä analysoit ja tuotat kantaa ottavia tekstejä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Tarkastelet sananvapautta, mediakritiikkiä ja mediaetiikkaa</li><li>Tunnistat tekstien ideologisuutta ja erotat mielipiteen tutkimustiedosta</li><li>Erittelet vaikuttamisen keinoja, argumentointia ja retoriikkaa</li><li>Arvioit lähteitä kriittisesti ja huomioit tekijänoikeudet</li><li>Analysoit ja tuotat kantaa ottavia tekstejä</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Sananvapaus ja mediaetiikka</a></li><li><a href="#luku-2">Ideologisuus, mielipide ja tutkimustieto</a></li><li><a href="#luku-3">Vaikuttamisen keinot</a></li><li><a href="#luku-4">Argumentointi ja retoriikka</a></li><li><a href="#luku-5">Lähdekritiikki ja tekijänoikeudet</a></li><li><a href="#luku-6">Kantaa ottavien tekstien analyysi ja tuottaminen</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Sananvapaus ja mediaetiikka</h2>
+<div class="q"><h3>Toimittaja pyytää ministeriöltä nähtäväkseen jo tehdyn päätöksen asiakirjat. Mihin periaatteeseen pyyntö nojaa?</h3>
+<ol><li>Julkisuusperiaatteeseen</li><li>Lähdesuojan periaatteeseen</li><li>Vastineoikeuteen</li><li>Sitaattioikeuteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Julkisuusperiaatteeseen</strong></p><p>Perustuslain mukaan viranomaisten asiakirjat ovat julkisia, ellei niiden julkisuutta ole välttämättömistä syistä lailla rajoitettu. Se tekee vallankäytön valvomisen mahdolliseksi.</p></details></div>
+<div class="q"><h3>Toimittaja luopuu kriittisen jutun aiheesta, koska pelkää joutuvansa verkkohäirinnän kohteeksi. Mikä ilmiö on kyseessä?</h3>
+<ol><li>Ennakkosensuuri</li><li>Esteellisyys</li><li>Itsesensuuri</li><li>Lähdesuoja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Itsesensuuri</strong></p><p>Itsesensuurissa ihminen rajoittaa omaa ilmaisuaan seurausten pelossa. Kukaan ei kiellä julkaisemista, mutta yleisö jää silti ilman tietoa.</p></details></div>
+<div class="q"><h3>Miksi Journalistin ohjeissa vaaditaan erityistä varovaisuutta alaikäisiä koskevissa jutuissa?</h3>
+<ol><li>Lapsilla ei ole sananvapautta ennen täysi-ikäisyyttä</li><li>Lapsi ei aina osaa arvioida julkisuuden seurauksia</li><li>Lasten kertomat asiat ovat yleensä keksittyjä</li><li>Laki kieltää kaiken lapsia koskevan uutisoinnin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lapsi ei aina osaa arvioida julkisuuden seurauksia</strong></p><p>Julkaistu tieto voi seurata lasta pitkään. Toimitus joutuu siksi harkitsemaan julkaisemista, vaikka lapsi tai huoltaja suostuisi siihen.</p></details></div>
+<div class="q"><h3>Toimittaja kirjoittaa matkajutun hotellista, joka tarjosi hänelle ilmaisen yöpymisen. Mitä lukijalle pitää kertoa?</h3>
+<ol><li>Että juttu on kirjoitettu kotona</li><li>Että hotellissa on muitakin vieraita</li><li>Että hotelli maksoi yöpymisen</li><li>Että toimittaja pitää matkustamisesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Että hotelli maksoi yöpymisen</strong></p><p>Lukija voi arvioida jutun riippumattomuutta vasta, kun sidonnaisuus on näkyvissä. Avoimuus suojaa myös toimituksen uskottavuutta.</p></details></div>
+<div class="q"><h3>Mitä JSN:n antamasta langettavasta päätöksestä seuraa tiedotusvälineelle?</h3>
+<ol><li>Sen on julkaistava päätös</li><li>Se menettää julkaisulupansa</li><li>Se maksaa sakkoa valtiolle</li><li>Sen päätoimittaja erotetaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sen on julkaistava päätös</strong></p><p>Julkisen sanan neuvosto on alan itsesääntelyelin eikä tuomioistuin, joten se ei määrää rangaistuksia. Langettavan päätöksen saanut väline sitoutuu julkaisemaan sen.</p></details></div>
+<div class="q"><h3>Mitä tiedotusvälineen on tehtävä, kun Julkisen sanan neuvosto antaa sille huomautuksen?</h3>
+<ol><li>Julkaistava huomautus</li><li>Maksettava sakko valtiolle</li><li>Erotettava jutun tekijä</li><li>Haettava uutta julkaisulupaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Julkaistava huomautus</strong></p><p>JSN on alan itsesääntelyelin, ei tuomioistuin. Siksi seuraamus on julkisuus: väline julkaisee saamansa huomautuksen omalle yleisölleen.</p></details></div>
+<div class="q"><h3>Mitä Journalistin ohjeet edellyttävät, kun toimittajalla on henkilökohtainen kytkös käsiteltävään asiaan?</h3>
+<ol><li>toimittajan on aina kirjoitettava juttu, koska hän tuntee asian parhaiten ja voi kertoa sen luotettavimmin asiasta</li><li>kytköksellä ei ole merkitystä</li><li>toimittajan on erottava</li><li>toimittajan on vältettävä tehtäviä, joissa hän on esteellinen, esimerkiksi oman sukulaisensa yrityksen uutisointia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>toimittajan on vältettävä tehtäviä, joissa hän on esteellinen, esimerkiksi oman sukulaisensa yrityksen uutisointia</strong></p><p>Esteellisyys voi heikentää yleisön luottamusta, vaikka juttu olisi totta. Siksi esteellinen toimittaja jättää aiheen toiselle.</p></details></div>
+<div class="q"><h3>Lehti julkaisee rikoksesta epäillyn nimen ennen syytteen nostamista. Mitä journalistin ohjeet tästä sanovat?</h3>
+<ol><li>nimi on julkaistava aina heti, koska sananvapaus velvoittaa kertomaan kaiken tiedetyn yleisölle</li><li>nimen julkaisemisessa on oltava erityisen harkitseva, ja syyttömyysolettama on muistettava</li><li>nimen saa julkaista vain, jos epäilty antaa luvan</li><li>ohjeet eivät koske rikosuutisia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>nimen julkaisemisessa on oltava erityisen harkitseva, ja syyttömyysolettama on muistettava</strong></p><p>Journalistin ohjeiden mukaan nimen julkaisu vaatii harkintaa. Julkisen sanan neuvosto valvoo hyvää journalistista tapaa.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Ideologisuus, mielipide ja tutkimustieto</h2>
+<div class="q"><h3>Mikä on ajatushautomo?</h3>
+<ol><li>Yliopiston vertaisarviointia hoitava yksikkö</li><li>Raporteilla politiikkaan vaikuttava organisaatio</li><li>Toimituksen sisäinen faktantarkistusryhmä</li><li>Kansalaisten vapaa keskustelualusta verkossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Raporteilla politiikkaan vaikuttava organisaatio</strong></p><p>Ajatushautomot tuottavat selvityksiä ja ehdotuksia yhteiskunnalliseen keskusteluun. Lukijan kannattaa selvittää, mikä puolue, järjestö tai rahoittaja hautomon takana on.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on arvoväite eikä tosiasiaväite?</h3>
+<ol><li>Lukeminen on arvokkaampaa kuin pelaaminen.</li><li>Kirjastossa kävi viime vuonna tuhat lainaajaa.</li><li>Kirjasto avataan arkisin kello kymmenen.</li><li>Lukeminen kasvattaa sanavarastoa.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lukeminen on arvokkaampaa kuin pelaaminen.</strong></p><p>Arvoväite kertoo, mitä pidetään hyvänä tai tärkeänä, eikä sitä voi ratkaista mittaamalla. Tosiasiaväite voidaan tarkistaa, vaikka se osoittautuisi vääräksi.</p></details></div>
+<div class="q"><h3>Verkkopalvelun algoritmi tarjoaa käyttäjälle yhä enemmän samanlaista sisältöä kuin hän on ennen klikannut. Mitä tästä voi syntyä?</h3>
+<ol><li>Vertaisarviointi</li><li>Tieteellinen konsensus</li><li>Näennäinen tasapuolisuus</li><li>Suodatinkupla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suodatinkupla</strong></p><p>Suodatinkuplassa palvelu karsii automaattisesti pois sisältöä, joka ei vastaa aiempia valintoja. Käyttäjä ei välttämättä huomaa, mitä jää näkemättä.</p></details></div>
+<div class="q"><h3>Millainen on tutkimuksen edustava otos?</h3>
+<ol><li>Siihen kuuluvat vain alan asiantuntijat</li><li>Siihen valitaan innokkaimmat vastaajat</li><li>Se muistuttaa koko tutkittavaa joukkoa</li><li>Se koostuu tutkijan omista tutuista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se muistuttaa koko tutkittavaa joukkoa</strong></p><p>Edustavan otoksen tulokset voi yleistää koko joukkoon. Vapaaehtoisesti vastanneet ovat usein keskimääräistä kiinnostuneempia aiheesta, mikä vinouttaa tulosta.</p></details></div>
+<div class="q"><h3>Teksti näyttää tieteelliseltä ja vilisee vaikeita termejä, mutta sen väitteitä ei voi mitenkään testata. Miksi tällaista kutsutaan?</h3>
+<ol><li>Kansantajuistamiseksi</li><li>Perustutkimukseksi</li><li>Näennäistieteeksi</li><li>Vertaisarvioinniksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Näennäistieteeksi</strong></p><p>Näennäistiede jäljittelee tieteen ulkoasua mutta ei noudata sen menetelmiä. Tieteellinen väite on muotoiltava niin, että se voidaan myös osoittaa vääräksi.</p></details></div>
+<div class="q"><h3>Haluat tietää, mitä kymmenet samaa aihetta käsittelevät tutkimukset yhdessä osoittavat. Millaista julkaisua etsit?</h3>
+<ol><li>Yksittäistä tapaustutkimusta</li><li>Systemaattista katsausta</li><li>Tutkijan kirjoittamaa kolumnia</li><li>Vertaisarvioimatonta käsikirjoitusta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Systemaattista katsausta</strong></p><p>Systemaattinen katsaus kokoaa ja arvioi aiheen aiemmat tutkimukset ennalta sovitulla tavalla. Se antaa vahvemman näytön kuin yksi tutkimus.</p></details></div>
+<div class="q"><h3>Mainoksessa äiti pesee pyykkiä ja isä korjaa autoa, eikä kukaan kommentoi työnjakoa. Miten ideologia näkyy?</h3>
+<ol><li>Sukupuolirooleja arvostellaan avoimesti</li><li>Sukupuoliroolit esitetään itsestäänselvyytenä</li><li>Tuotteen teho perustellaan tutkimuksella</li><li>Katsojalle esitetään vastakkaisia näkemyksiä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sukupuoliroolit esitetään itsestäänselvyytenä</strong></p><p>Ideologia toimii usein huomaamatta: se, mitä kuvataan tavallisena ja kommentoimatta, vahvistaa käsitystä normaalista.</p></details></div>
+<div class="q"><h3>Mitä näennäinen tasapuolisuus (false balance) tarkoittaa tiedeuutisoinnissa?</h3>
+<ol><li>toimittaja haastattelee vain yhtä tutkijaa, jotta juttu pysyy lyhyenä ja helppolukuisena</li><li>kaikki näkökulmat jätetään pois</li><li>vähemmistökanta esitetään yhtä painavana kuin laaja tieteellinen konsensus</li><li>uutinen on aina puolueeton</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vähemmistökanta esitetään yhtä painavana kuin laaja tieteellinen konsensus</strong></p><p>Esimerkiksi ilmastonmuutoksesta tai rokotteista uutisoitaessa kahden &quot;yhtä vahvan&quot; kannan asetelma voi antaa harhaanjohtavan kuvan tutkimustiedosta.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Vaikuttamisen keinot</h2>
+<div class="q"><h3>Hajuvesimainoksessa näkyy vain auringonlasku, meri ja tuotteen nimi, ei tietoa tuoksusta. Millaista mainontaa tämä on?</h3>
+<ol><li>Vertailevaa mainontaa</li><li>Piilomainontaa</li><li>Informoivaa mainontaa</li><li>Mielikuvamainontaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mielikuvamainontaa</strong></p><p>Mielikuvamainonta liittää tuotteeseen tunteita ja elämäntyylin sen sijaan, että kertoisi ominaisuuksista. Tuotteen nimi näkyy, joten kyse ei ole piilomainonnasta.</p></details></div>
+<div class="q"><h3>Yritys maksaa siitä, että elokuvan sankari käyttää sen tunnistettavaa puhelinta. Mikä markkinoinnin keino on kyseessä?</h3>
+<ol><li>Viherpesu</li><li>Hintavertailu</li><li>Tuotesijoittelu</li><li>Suoramarkkinointi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tuotesijoittelu</strong></p><p>Tuotesijoittelussa tuote näkyy osana ohjelman tai elokuvan maailmaa. Katsoja liittää siihen hahmon ominaisuuksia huomaamatta välttämättä mainontaa.</p></details></div>
+<div class="q"><h3>Verkkokaupan alennusilmoituksessa &quot;Osta&quot;-painike on suuri ja vihreä, mutta &quot;Ei kiitos&quot; on pientä harmaata tekstiä. Mihin asettelu pyrkii?</h3>
+<ol><li>Ohjaamaan valintaa ostamiseen</li><li>Helpottamaan hintojen vertailua</li><li>Kertomaan tuotteen haitoista</li><li>Lisäämään sivuston tietoturvaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ohjaamaan valintaa ostamiseen</strong></p><p>Ulkoasu tekee toisesta vaihtoehdosta helpomman huomata ja valita. Harhaanjohtavia käyttöliittymän ratkaisuja kutsutaan pimeiksi käytännöiksi.</p></details></div>
+<div class="q"><h3>Miten sana &quot;pakolaisvyöry&quot; ohjaa lukijan suhtautumista?</h3>
+<ol><li>Se rinnastaa ihmiset luonnonvoimaan</li><li>Se ilmoittaa tulijoiden täsmällisen määrän</li><li>Se korostaa tulijoiden yksilöllisyyttä</li><li>Se kuvaa tilannetta neutraalilla termillä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se rinnastaa ihmiset luonnonvoimaan</strong></p><p>Vyöry-metafora esittää tulijat hallitsemattomana, uhkaavana massana. Neutraalimpi ilmaus olisi esimerkiksi pakolaisten määrän kasvu.</p></details></div>
+<div class="q"><h3>Avustusjärjestön kirjeessä kerrotaan yhden lapsen tarina eikä tilastoa miljoonista. Miksi keino toimii?</h3>
+<ol><li>Yksi tapaus todistaa tilastoa enemmän</li><li>Tilastojen käyttö keräyksessä on kiellettyä</li><li>Tarina tekee kirjeestä puolueettoman</li><li>Yksittäinen ihminen herättää myötätuntoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksittäinen ihminen herättää myötätuntoa</strong></p><p>Lukijan on helpompi samastua yhteen ihmiseen kuin suureen lukuun. Yksi tarina ei silti kerro, kuinka yleinen ongelma on.</p></details></div>
+<div class="q"><h3>Media pitää yhtä aihetta viikkoja etusivulla, ja yleisö alkaa pitää sitä ajan tärkeimpänä kysymyksenä. Miksi vaikutusta kutsutaan?</h3>
+<ol><li>Astroturfingiksi</li><li>Kehäpäätelmäksi</li><li>Sosiaaliseksi todisteeksi</li><li>Agendan asettamiseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Agendan asettamiseksi</strong></p><p>Agendan asettaminen (agenda setting) koskee sitä, mistä aiheista ihmiset ajattelevat. Kehystäminen puolestaan vaikuttaa siihen, miten aihetta katsotaan.</p></details></div>
+<div class="q"><h3>Kauppias tarjoaa ilmaisen maistiaisen, ja asiakas tuntee olevansa ostoksen velkaa. Mihin vaikuttaminen perustuu?</h3>
+<ol><li>Niukkuuteen</li><li>Auktoriteettiin</li><li>Vastakkainasetteluun</li><li>Vastavuoroisuuteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vastavuoroisuuteen</strong></p><p>Ihmisillä on taipumus vastata saamaansa palvelukseen palveluksella. Pienikin lahja voi siksi lisätä halua ostaa tai lahjoittaa.</p></details></div>
+<div class="q"><h3>Mitä astroturfing tarkoittaa vaikuttamisessa?</h3>
+<ol><li>näennäisen kansalaisliikkeen luomista, vaikka toiminnan takana on yritys, puolue tai valtio</li><li>keinonurmen asentamista urheilukentille, josta on tullut poliittinen kiistakysymys monissa kunnissa</li><li>tähtitieteen popularisointia</li><li>avointa poliittista mainontaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>näennäisen kansalaisliikkeen luomista, vaikka toiminnan takana on yritys, puolue tai valtio</strong></p><p>Nimi viittaa keinonurmimerkkiin AstroTurf: liike näyttää ruohonjuuritason liikkeeltä, mutta ei ole sitä. Esimerkiksi tekaistut arvostelut ja botit ovat astroturfingia.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Argumentointi ja retoriikka</h2>
+<div class="q"><h3>&quot;Puin onnensukat, ja sen jälkeen joukkue voitti. Voitto johtui siis sukista.&quot; Mikä päättelyssä on vikana?</h3>
+<ol><li>Vastapuolen kanta vääristellään</li><li>Ajallinen järjestys tulkitaan syyksi</li><li>Väitettä perustellaan väitteellä itsellään</li><li>Tarjolla esitetään vain kaksi vaihtoehtoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ajallinen järjestys tulkitaan syyksi</strong></p><p>Se, että asia tapahtuu toisen jälkeen, ei vielä osoita syy-yhteyttä. Virhe tunnetaan latinankielisellä nimellä post hoc.</p></details></div>
+<div class="q"><h3>&quot;Näin meillä on tehty aina, joten tapaa ei pidä muuttaa.&quot; Mikä argumentointivirhe virkkeessä on?</h3>
+<ol><li>Enemmistöön vetoaminen</li><li>Tietämättömyyteen vetoaminen</li><li>Perinteeseen vetoaminen</li><li>Henkilöön käyminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Perinteeseen vetoaminen</strong></p><p>Tavan ikä ei yksin osoita, että tapa on hyvä tai oikea. Perusteluksi tarvittaisiin tieto siitä, mitä hyötyä tavasta on.</p></details></div>
+<div class="q"><h3>Tutkija pyytää rahoitusta raadilta ja vetoaa omiin aiempiin tuloksiinsa ja kokemukseensa. Mitä vakuuttamisen keinoa hän käyttää?</h3>
+<ol><li>Eetosta</li><li>Paatosta</li><li>Kairosta</li><li>Analogiaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Eetosta</strong></p><p>Eetos rakentuu siitä, että yleisö pitää puhujaa pätevänä ja luotettavana. Paatos vetoaisi raadin tunteisiin.</p></details></div>
+<div class="q"><h3>Puhuja suosittelee kansankokoukselle uuden lain hyväksymistä. Mihin Aristoteleen puhelajiin puhe kuuluu?</h3>
+<ol><li>Oikeuspuheeseen</li><li>Juhlapuheeseen</li><li>Poliittiseen puheeseen</li><li>Ylistyspuheeseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Poliittiseen puheeseen</strong></p><p>Aristoteles jakoi puheet kolmeen lajiin: poliittinen puhe neuvoo tulevista päätöksistä, oikeuspuhe käsittelee mennyttä tekoa ja juhlapuhe ylistää tai moittii.</p></details></div>
+<div class="q"><h3>Puhuja sanoo: &quot;Onnettomuudet lisääntyivät sata prosenttia!&quot; Todellisuudessa niiden määrä nousi yhdestä kahteen. Miksi ilmaus johtaa harhaan?</h3>
+<ol><li>Prosentti on laskettu väärin</li><li>Onnettomuuksia ei voi laskea</li><li>Prosentti peittää pienet määrät</li><li>Luku pienentää todellista kasvua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Prosentti peittää pienet määrät</strong></p><p>Suhteellinen kasvu on oikein laskettu, mutta kuulija kuvittelee helposti suuren muutoksen. Prosenttiluvun rinnalle kannattaa aina kysyä myös lukumäärää.</p></details></div>
+<div class="q"><h3>&quot;Kaikki tilaajat saavat alennuksen. Mari on tilaaja. Mari saa siis alennuksen.&quot; Millaista päättely on?</h3>
+<ol><li>Induktiivista</li><li>Deduktiivista</li><li>Kehämäistä</li><li>Analogista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Deduktiivista</strong></p><p>Deduktiossa yleisestä säännöstä johdetaan yksittäistapausta koskeva päätelmä. Induktio etenee päinvastoin yksittäisistä havainnoista yleistykseen.</p></details></div>
+<div class="q"><h3>&quot;Hissi on korjattava, koska pyörätuolin käyttäjä ei pääse nyt kirjastoon.&quot; Mikä on perustelun julki lausumaton taustaoletus?</h3>
+<ol><li>Hissin korjaaminen on halpaa</li><li>Pyörätuolin käyttäjiä on paljon</li><li>Kirjastossa on uusia kirjoja</li><li>Kirjastoon pitää päästä kaikkien</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirjastoon pitää päästä kaikkien</strong></p><p>Taustaoletus yhdistää perustelun väitteeseen, vaikka sitä ei sanota ääneen. Argumentin voi kiistää myös kyseenalaistamalla tämän oletuksen.</p></details></div>
+<div class="q"><h3>Mitä antiikin retoriikan käsite kairos tarkoittaa?</h3>
+<ol><li>oikeaa hetkeä ja tilannetta, jolloin puhe tai argumentti tehoaa parhaiten</li><li>puhujan luotettavuutta ja asiantuntemusta, jonka varaan yleisö voi luottaa</li><li>tunteisiin vetoamista</li><li>puheen pituutta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>oikeaa hetkeä ja tilannetta, jolloin puhe tai argumentti tehoaa parhaiten</strong></p><p>Sama argumentti voi toimia yhdessä tilanteessa ja epäonnistua toisessa. Vaikuttava viestijä huomioi ajankohdan, yleisön ja tilanteen.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Lähdekritiikki ja tekijänoikeudet</h2>
+<div class="q"><h3>Hakukoneen ensimmäisen tuloksen vieressä lukee &quot;Sponsoroitu&quot;. Mitä merkintä kertoo?</h3>
+<ol><li>Sivusto on viranomaisen</li><li>Tieto on tarkistettu</li><li>Paikasta on maksettu</li><li>Sivu on luetuin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paikasta on maksettu</strong></p><p>Sponsoroitu tulos on mainos, joten sen sijainti ei kerro luotettavuudesta. Muidenkaan tulosten järjestys ei takaa, että tieto pitää paikkansa.</p></details></div>
+<div class="q"><h3>Opiskelija epäilee tuntemattoman sivuston luotettavuutta. Hän avaa uuden välilehden ja etsii, mitä muut lähteet kertovat sivuston ylläpitäjästä. Miksi tapa on hyvä?</h3>
+<ol><li>Muut lähteet ovat aina samaa mieltä sivuston kanssa</li><li>Hakukone poistaa epäluotettavat sivut tuloksista</li><li>Sivuston oma esittely voi antaa siitä liian hyvän kuvan</li><li>Ylläpitäjän nimi riittää osoittamaan tiedot oikeiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sivuston oma esittely voi antaa siitä liian hyvän kuvan</strong></p><p>Tapaa kutsutaan sivuttaisluvuksi eli lateraaliseksi lukemiseksi. Myös faktantarkistajat selvittävät lähteen taustan muualta kuin sivustolta itseltään.</p></details></div>
+<div class="q"><h3>Miten faktantarkistaja arvioi tuntematonta verkkosivustoa tehokkaimmin?</h3>
+<ol><li>Lukee sivuston omat esittelytekstit tarkasti</li><li>Arvioi sivuston ulkoasun ammattimaisuutta</li><li>Katsoo, kuinka paljon sivustolla on kävijöitä</li><li>Selvittää, mitä muut kertovat julkaisijasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Selvittää, mitä muut kertovat julkaisijasta</strong></p><p>Sivuttaislukemisessa poistutaan sivustolta ja etsitään tietoa sen taustoista muualta. Sivuston oma esittely ja siisti ulkoasu voivat johtaa harhaan.</p></details></div>
+<div class="q"><h3>Mitä kysymys &quot;cui bono?&quot; (&quot;kenen hyödyksi?&quot;) auttaa arvioimaan lähdekritiikissä?</h3>
+<ol><li>onko lähde kirjoitettu latinaksi ja onko se siksi vanhempi kuin muut tutkimukset tai kuuluisampi</li><li>onko lähde ilmainen</li><li>onko lähteessä kuvia</li><li>kenen etuja tieto palvelee ja voiko lähteellä olla syy esittää asia tietyllä tavalla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kenen etuja tieto palvelee ja voiko lähteellä olla syy esittää asia tietyllä tavalla</strong></p><p>Hyötyjän tunnistaminen ei yksin tee tiedosta väärää, mutta se auttaa huomaamaan mahdollisen puolueellisuuden ja vertaamaan muihin lähteisiin.</p></details></div>
+<div class="q"><h3>Kaksi kirjailijaa kirjoittaa toisistaan tietämättä romaanin autiolle saarelle joutuneesta tytöstä. Miksi kumpikaan ei loukkaa toisen tekijänoikeutta?</h3>
+<ol><li>Romaanit eivät kuulu tekijänoikeuden piiriin</li><li>Pelkkä idea ei saa tekijänoikeuden suojaa</li><li>Oikeus kuuluu ensin julkaisseelle kirjailijalle</li><li>Oikeus alkaa vasta teoksen rekisteröinnistä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pelkkä idea ei saa tekijänoikeuden suojaa</strong></p><p>Tekijänoikeus suojaa teoksen omaperäistä ilmaisua, ei aihetta tai ideaa. Samasta aiheesta voi siis syntyä monta itsenäistä teosta.</p></details></div>
+<div class="q"><h3>Kuvan Creative Commons -lisenssissä on merkintä ND. Mitä se kieltää?</h3>
+<ol><li>Kaupallisen käytön</li><li>Käytön opetuksessa</li><li>Alkuperäisen kuvan jakamisen</li><li>Muokatun version jakamisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Muokatun version jakamisen</strong></p><p>ND tulee sanoista no derivatives, ei muunnelmia. Kaupallisen käytön kieltää merkintä NC, ja BY edellyttää tekijän mainitsemista.</p></details></div>
+<div class="q"><h3>Runoilija kuoli kesällä 1990. Minkä vuoden loppuun asti hänen runonsa ovat Suomessa tekijänoikeuden suojaamia?</h3>
+<ol><li>2040</li><li>2030</li><li>1990</li><li>2060</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2060</strong></p><p>Suoja kestää 70 vuotta tekijän kuolinvuoden päättymisestä: 1990 + 70 = 2060. Sen jälkeen runoja saa julkaista ilman lupaa.</p></details></div>
+<div class="q"><h3>Haluat videoosi Mozartin sinfonian orkesterin tänä vuonna julkaisemalta levyltä. Mikä levyllä on suojattu?</h3>
+<ol><li>Sävellys, vaikka tallenne on vapaa</li><li>Tallenne, vaikka sävellys on vapaa</li><li>Sekä sävellys että tallenne</li><li>Ei sävellys eikä tallenne</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tallenne, vaikka sävellys on vapaa</strong></p><p>Mozart kuoli 1791, joten sävellyksen suoja on päättynyt. Muusikoilla ja äänitteen tuottajalla on kuitenkin tuoreeseen tallenteeseen lähioikeudet.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Kantaa ottavien tekstien analyysi ja tuottaminen</h2>
+<div class="q"><h3>Mielipidekirjoitus alkaa: &quot;Antti Laine vaati uimahallin sulkemista (PL 3.5.).&quot; Miksi aiempi kirjoitus mainitaan?</h3>
+<ol><li>Kirjoittaja saa siten luvan julkaista tekstinsä</li><li>Lukija tietää, mihin keskusteluun teksti liittyy</li><li>Lehti voi poistaa aiemman kirjoituksen</li><li>Teksti muuttuu mielipiteestä uutiseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lukija tietää, mihin keskusteluun teksti liittyy</strong></p><p>Mielipidesivulla tekstit vastaavat usein toisilleen. Kun kirjoitus, johon vastataan, on nimetty, lukija voi tarkistaa, onko sen kanta esitetty oikein.</p></details></div>
+<div class="q"><h3>Taiteilijaryhmä julkaisee tekstin, jossa se julistaa, millaista uuden taiteen pitää olla. Mitä tekstilajia teksti edustaa?</h3>
+<ol><li>Manifestia</li><li>Arvostelua</li><li>Tiedotetta</li><li>Pakinaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Manifestia</strong></p><p>Manifesti on ryhmän julkinen ohjelmanjulistus, jossa esitetään aatteet ja tavoitteet. Arvostelu käsittelisi jo olemassa olevaa teosta.</p></details></div>
+<div class="q"><h3>Pakinoitsija kirjoittaa: &quot;Hienoa, että bussi tulee vain kerran tunnissa. Ehdin opetella aikataulun ulkoa.&quot; Mikä on hänen kantansa?</h3>
+<ol><li>Vuorojen määrä on sopiva</li><li>Aikataulut ovat liian vaikeita</li><li>Bussit ovat usein myöhässä</li><li>Busseja kulkee liian harvoin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Busseja kulkee liian harvoin</strong></p><p>Kehu on ironiaa: näennäinen hyöty on niin pieni, että se paljastaa epäkohdan. Ironiassa todellinen kanta on pääteltävä sanojen takaa.</p></details></div>
+<div class="q"><h3>Miksi kansalainen julkaisee ministerille osoittamansa kirjeen sanomalehdessä?</h3>
+<ol><li>Hän hakee asialleen yleisön tukea</li><li>Hän haluaa pitää viestin luottamuksellisena</li><li>Laki velvoittaa julkaisemaan kirjeen</li><li>Hän odottaa vastausta lehden toimitukselta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän hakee asialleen yleisön tukea</strong></p><p>Avoimella kirjeellä on kaksi yleisöä: nimetty vastaanottaja ja lukijat. Julkisuus luo vastaanottajalle painetta vastata.</p></details></div>
+<div class="q"><h3>Kirjoittaja esittää ensin havaintonsa ja kertoo kantansa vasta lopussa. Mitä hyötyä järjestyksestä voi olla?</h3>
+<ol><li>Kiireinen lukija näkee kannan heti alussa</li><li>Epäileväkin lukija ehtii punnita perusteet</li><li>Kirjoittajan ei tarvitse perustella kantaansa</li><li>Vastaväitteitä ei enää voi esittää tekstille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Epäileväkin lukija ehtii punnita perusteet</strong></p><p>Kun kanta tulee vasta perustelujen jälkeen, eri mieltä oleva lukija ei torju tekstiä heti. Jos kanta taas on alussa, teksti on nopeampi hahmottaa.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on kannanoton analyysia eikä oma vastaus kannanottoon?</h3>
+<ol><li>Kirjoittaja on aivan oikeassa verotuksesta.</li><li>Veroja pitäisi mielestäni nostaa enemmän.</li><li>Verotuksesta on kirjoitettu jo tarpeeksi.</li><li>Kirjoittaja vetoaa oikeudenmukaisuuteen.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirjoittaja vetoaa oikeudenmukaisuuteen.</strong></p><p>Analyysissa osoitetaan, mitä teksti tekee ja millä keinoilla. Se, onko analysoija samaa mieltä verotuksesta, on eri kysymys.</p></details></div>
+<div class="q"><h3>Millainen kantaa ottava teksti on pamfletti?</h3>
+<ol><li>Toimituksen nimetön pääkirjoitus</li><li>Puolueeton katsaus tutkimustietoon</li><li>Viranomaisen virallinen tiedote</li><li>Kärkevä kiistakirjoitus tai -kirja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kärkevä kiistakirjoitus tai -kirja</strong></p><p>Pamfletti ajaa asiaansa jyrkästi ja usein provosoiden. Se pyrkii herättämään keskustelua eikä edes yritä olla tasapuolinen.</p></details></div>
+<div class="q"><h3>Poliitikko sanoo: &quot;Me kaikki tiedämme, että meidän on toimittava nyt.&quot; Mitä me-puheella tavoitellaan?</h3>
+<ol><li>puhuja korostaa olevansa eri mieltä yleisön kanssa ja haluaa erottautua kuulijoistaan kokonaan ja vastustaa heitä</li><li>yhteisyyttä: kuulija liitetään puhujan joukkoon, jolloin väitteestä tulee vaikeampi olla eri mieltä</li><li>puhuja puhuu vain itsestään</li><li>me-puhe on kielivirhe</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yhteisyyttä: kuulija liitetään puhujan joukkoon, jolloin väitteestä tulee vaikeampi olla eri mieltä</strong></p><p>Me-puhe voi luoda yhteenkuuluvuutta, mutta myös häivyttää erimielisyyttä. Kannattaa kysyä, keitä &quot;me&quot; todella tarkoittaa.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 306 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai4/">← ÄI4 Kirjallisuus 1</a><a href="/aineet/ai6/">ÄI6 Kirjoittaminen 1 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

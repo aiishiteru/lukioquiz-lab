@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI10 Kirjoittaminen 2: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI10 Kirjoittaminen 2</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Suunnittelet ja tuotat kantaa ottavia ja pohtivia tekstejä. Kehität tiedonhallinnan taitoja, lähteiden arviointia ja tekijänoikeuksien huomioimista, harjoittelet kirjoittamisen eri vaiheiden ja ajankäytön hallintaa, aiheen rajaamista, näkökulman ja aineistojen valintaa ja aineistojen käyttöä tekstissä sekä muokkaat ja viimeistelet tekstejä omaäänisiksi.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Suunnittelet ja kirjoitat kantaa ottavia ja pohtivia tekstejä</li><li>Käytät ja arvioit lähteitä ja aineistoja ja huomioit tekijänoikeudet</li><li>Hallitset kirjoittamisen vaiheet ja ajankäytön</li><li>Muokkaat ja viimeistelet tekstejä omaäänisiksi ja huollettuun yleiskieleen</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Kantaa ottavan tekstin suunnittelu</a></li><li><a href="#luku-2">Pohtiva teksti ja essee</a></li><li><a href="#luku-3">Aineistojen valinta ja käyttö</a></li><li><a href="#luku-4">Lähteet ja tekijänoikeudet kirjoittajan työssä</a></li><li><a href="#luku-5">Kirjoittamisen vaiheet ja ajankäyttö</a></li><li><a href="#luku-6">Viimeistely, omaäänisyys ja kielenhuolto</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Kantaa ottavan tekstin suunnittelu</h2>
+<div class="q"><h3>Väite on ”Koulujen pitäisi tarjota maksuton aamupala”. Mikä seuraavista on sen perustelu?</h3>
+<ol><li>nälkäisenä on vaikea keskittyä aamun oppitunneilla</li><li>aamupalasta on keskusteltu paljon eri kunnissa viime vuosina</li><li>osa kouluista tarjoaa jo välipalaa iltapäivällä oppilaille</li><li>maksuton aamupala pitäisi ottaa käyttöön kaikissa kouluissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>nälkäisenä on vaikea keskittyä aamun oppitunneilla</strong></p><p>Perustelu kertoo, miksi väite pitää paikkansa, kuten tässä aamunälän vaikutus oppimiseen. Tieto keskustelusta tai nykytilasta ei tue vaatimusta, ja vaihtoehto ”maksuton aamupala pitäisi…” vain toistaa väitteen.</p></details></div>
+<div class="q"><h3>Perustelut ovat: &quot;Liikunta parantaa kuntoa&quot; ja &quot;Liikkuessa fyysinen suorituskyky kohenee&quot;. Mikä niissä on ongelmana?</h3>
+<ol><li>Ne sanovat saman asian kahdesti</li><li>Ne ovat keskenään ristiriidassa</li><li>Ne koskevat kahta eri ilmiötä</li><li>Ne vetoavat vain tunteisiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne sanovat saman asian kahdesti</strong></p><p>Kaksi eri sanoin ilmaistua mutta samansisältöistä perustelua ei ole kahta perustelua. Toinen kannattaa vaihtaa uuteen näkökulmaan, esimerkiksi mielialaan tai yhteisöllisyyteen.</p></details></div>
+<div class="q"><h3>Kirjoittaja ehdottaa kouluun taukoliikuntaa ja kertoo, että naapurikaupungissa kokeilu vähensi oppilaiden niskakipuja. Millaiseen perusteluun hän nojaa?</h3>
+<ol><li>Periaatteeseen</li><li>Perinteeseen</li><li>Seurauksiin</li><li>Auktoriteettiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Seurauksiin</strong></p><p>Seurausperustelu osoittaa, mitä hyötyä tai haittaa ehdotuksesta on. Periaatteeseen vedottaisiin, jos kirjoittaja sanoisi esimerkiksi, että jokaisella on oikeus terveelliseen koulupäivään.</p></details></div>
+<div class="q"><h3>Kirjoittaja vaatii aluksi kirjaston säilyttämistä mutta perustelee lopulta vain, miksi lukeminen on hyödyllistä. Mikä suunnittelussa on pettänyt?</h3>
+<ol><li>Teesi on esitetty tekstissä liian varhain</li><li>Perustelut tukevat eri väitettä kuin teesiä</li><li>Teksti on suunnattu liian suurelle yleisölle</li><li>Perusteluja on käytetty yhtä väitettä kohti liikaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Perustelut tukevat eri väitettä kuin teesiä</strong></p><p>Lukemisen hyödyt eivät vielä osoita, että juuri tämä kirjasto pitää säilyttää. Suunnitelmasta kannattaa tarkistaa, vastaako jokainen perustelu kysymykseen, miksi teesi pitää hyväksyä.</p></details></div>
+<div class="q"><h3>&quot;Koulupäivän pitäisi alkaa kello yhdeksän.&quot; Millainen väite tämä on?</h3>
+<ol><li>Tilastoilla mitattava tosiasia</li><li>Tulevaisuutta koskeva ennuste</li><li>Käsitteen määritelmä</li><li>Toimintaa vaativa suositus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Toimintaa vaativa suositus</strong></p><p>Suositus kertoo, mitä pitäisi tehdä, joten se kaipaa tuekseen sekä tietoa vaikutuksista että arvoja. Pelkkä tieto unirytmistä ei vielä yksin riitä perusteluksi muutokselle.</p></details></div>
+<div class="q"><h3>Kioskiyrittäjä vaatii mielipidekirjoituksessa, että koulun lähikioski saa jatkaa toimintaansa. Mitä hänen olisi reilua kertoa lukijoille?</h3>
+<ol><li>Että hän on kirjoittanut lehteen ennenkin</li><li>Että hän omistaa kyseisen kioskin</li><li>Että hän on käynyt samaa koulua</li><li>Että hän tietää muidenkin kioskien hinnat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Että hän omistaa kyseisen kioskin</strong></p><p>Kirjoittajan oma etu ei tee perusteluista vääriä, mutta lukijan pitää voida ottaa se huomioon. Salattu sidonnaisuus vie paljastuessaan uskottavuuden koko tekstiltä.</p></details></div>
+<div class="q"><h3>Kirjoittaja vaatii muutosta kouluruokaan vain sillä perusteella, ettei ruoka maistu hänelle itselleen. Mikä on perustelun heikkous?</h3>
+<ol><li>omia kokemuksia ei saa koskaan käyttää kantaa ottavassa tekstissä</li><li>ruoan maku ei ole sopiva aihe kantaa ottavaan tekstiin lainkaan</li><li>yksi kokemus ei osoita, että ongelma koskee muitakin oppilaita</li><li>perustelu on liian tunteeton, jotta se voisi vakuuttaa lukijan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yksi kokemus ei osoita, että ongelma koskee muitakin oppilaita</strong></p><p>Yksittäinen kokemus on heikko perustelu, jos väite koskee kaikkia; sitä tukisi esimerkiksi oppilaskysely. Oma kokemus sopii kyllä havainnollistavaksi esimerkiksi.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on arvoperustelu väitteelle ”Kaupungin pitää lisätä pyöräteitä”?</h3>
+<ol><li>pyöräilijöiden määrä on kasvanut kaupungissa viime vuosina</li><li>pyörätien rakentaminen maksaa vähemmän kuin uusi autotie</li><li>pyöräteiden puute lisää onnettomuuksia vilkkaissa risteyksissä</li><li>jokaisella on oikeus turvalliseen tapaan liikkua kaupungissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jokaisella on oikeus turvalliseen tapaan liikkua kaupungissa</strong></p><p>Arvoperustelu vetoaa siihen, mitä pidetään oikeana tai tärkeänä, kuten oikeuteen ja turvallisuuteen. Muut ovat tosiasiaperusteluja, jotka voi tarkistaa tiedosta.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Pohtiva teksti ja essee</h2>
+<div class="q"><h3>Mikä kysymys on pohtivan esseen näkökulmaksi liian suppea, koska siihen voi vastata pelkällä faktalla?</h3>
+<ol><li>Mitä sivistys tarkoittaa hakukoneiden aikana?</li><li>Voiko koulussa oppia olemaan luova?</li><li>Kenelle ihminen opiskelee, itselleen vai muille?</li><li>Minä vuonna Suomen ensimmäinen lukio perustettiin?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Minä vuonna Suomen ensimmäinen lukio perustettiin?</strong></p><p>Pohtiva teksti tarvitsee avoimen kysymyksen, jota voi tarkastella eri puolilta. Tarkistettavissa oleva vuosiluku voi toimia taustatietona, mutta se ei anna aihetta punnintaan.</p></details></div>
+<div class="q"><h3>Miten esseen kappalejako tukee pohdintaa?</h3>
+<ol><li>jokaisen kappaleen on oltava täsmälleen yhtä pitkä kuin muiden kappaleiden</li><li>uusi kappale aloitetaan aina, kun virkkeessä mainitaan uusi henkilö</li><li>kappalejaolla ei ole merkitystä, kunhan teksti on kokonaisuutena riittävän pitkä</li><li>kukin kappale käsittelee yhtä näkökulmaa, ja kappaleet liittyvät toisiinsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kukin kappale käsittelee yhtä näkökulmaa, ja kappaleet liittyvät toisiinsa</strong></p><p>Kappale on ajatuskokonaisuus: siinä käsitellään yhtä asiaa, ja siirtymät sitovat kappaleet toisiinsa. Pituus tai henkilöiden mainitseminen ei ratkaise kappalejakoa.</p></details></div>
+<div class="q"><h3>Mikä on luontevaa esseessä mutta poikkeuksellista tieteellisessä artikkelissa?</h3>
+<ol><li>Lähteiden merkitseminen tekstiin</li><li>Henkilökohtainen, polveileva eteneminen</li><li>Keskeisten käsitteiden määrittely</li><li>Väitteiden perusteleminen tiedolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Henkilökohtainen, polveileva eteneminen</strong></p><p>Essee saa edetä kirjoittajan ajatuksen mukaan ja käyttää omia kokemuksia. Tieteellinen artikkeli noudattaa vakiintunutta rakennetta, jotta tutkimusta voi arvioida.</p></details></div>
+<div class="q"><h3>Essee alkaa bussissa kuullusta riidasta ja laajenee pohtimaan, miksi julkisissa tiloissa käyttäydytään tietyllä tavalla. Miten ajattelu etenee?</h3>
+<ol><li>Yleisestä yksittäiseen</li><li>Seurauksesta ratkaisuun</li><li>Yksittäisestä yleiseen</li><li>Väitteestä vastaväitteeseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksittäisestä yleiseen</strong></p><p>Konkreettinen havainto avaa aiheen, ja pohdinta nostaa siitä esiin yleisen ilmiön. Päinvastainen esitys alkaisi yleisestä periaatteesta ja etenisi esimerkkiin.</p></details></div>
+<div class="q"><h3>Kuluttamista arvosteleva esseisti tunnustaa omistavansa kahdeksat lenkkarit. Miten itseironia vaikuttaa tekstiin?</h3>
+<ol><li>Kirjoittaja kumoaa koko tekstinsä väitteen</li><li>Kirjoittaja vaihtaa puheenaihetta</li><li>Kirjoittaja asettuu lukijan rinnalle</li><li>Kirjoittaja syyllistää lukijaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirjoittaja asettuu lukijan rinnalle</strong></p><p>Kun kirjoittaja näkee ongelman myös itsessään, teksti ei kuulosta saarnalta. Samalla esille tulee pohdinnan arvoinen ristiriita arvojen ja tekojen välillä.</p></details></div>
+<div class="q"><h3>Mikä seuraavista virkkeistä sisältää paradoksin?</h3>
+<ol><li>Mitä enemmän valinnanvaraa, sitä vaikeampi on olla vapaa.</li><li>Mitä enemmän harjoittelee, sitä paremmaksi soittajaksi tulee.</li><li>Vapaus on yksi länsimaisen kulttuurin tärkeimmistä arvoista.</li><li>Vapaa-aika on lisääntynyt sadassa vuodessa huomattavasti.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mitä enemmän valinnanvaraa, sitä vaikeampi on olla vapaa.</strong></p><p>Paradoksi on näennäisesti mahdoton tai ristiriitainen ajatus, josta löytyy tarkemmin katsottuna perää. Esseessä se on hyvä pohdinnan lähtökohta, koska se vaatii selitystä.</p></details></div>
+<div class="q"><h3>Esseisti kirjoittaa: &quot;Väitin äsken, että kiire on oma valinta. Yksinhuoltajan aamu saa minut epäröimään.&quot; Mitä itsensä korjaaminen tuo esseeseen?</h3>
+<ol><li>Se tekee ajattelun etenemisen näkyväksi</li><li>Se osoittaa, että essee on yhä luonnos</li><li>Se siirtää vastuun väitteestä lukijalle</li><li>Se muuttaa esseen puolueettomaksi raportiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se tekee ajattelun etenemisen näkyväksi</strong></p><p>Essee on nimensä mukaisesti yritys, jossa kirjoittaja saa koetella omia ajatuksiaan. Vastaesimerkin ottaminen vakavasti syventää pohdintaa, kun korjaus on harkittu.</p></details></div>
+<div class="q"><h3>Ystävyyttä pohtiva essee kertoo, mistä sana &quot;toveri&quot; on peräisin ja mitä se on ennen tarkoittanut. Miten tieto voi palvella pohdintaa?</h3>
+<ol><li>Se todistaa, mikä ystävyyden ainoa oikea merkitys on</li><li>Se korvaa kirjoittajan oman näkökulman aiheeseen</li><li>Se siirtää esseen sanakirja-artikkelin tekstilajiin</li><li>Se näyttää, miten käsitys ihmissuhteesta on muuttunut</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se näyttää, miten käsitys ihmissuhteesta on muuttunut</strong></p><p>Sanan historia avaa pohdintaan ajallisen ulottuvuuden. Alkuperä ei kuitenkaan määrää nykyistä merkitystä, joten siitä ei voi päätellä, mitä ystävyys &quot;oikeasti&quot; on.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Aineistojen valinta ja käyttö</h2>
+<div class="q"><h3>Mikä virke esittelee aineiston tekstissä asianmukaisesti?</h3>
+<ol><li>Luin jostain netin keskustelupalstalta, että nuorten liikunta on vähentynyt viime vuosina tosi paljon.</li><li>Tilastokeskuksen vuonna 2023 julkaiseman tilaston mukaan nuorten liikunta on vähentynyt.</li><li>Kaikki tietävät, että nuorten liikunta on vähentynyt viime aikoina.</li><li>Nuorten liikunta on vähentynyt (lähde: internet, katsottu joskus).</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tilastokeskuksen vuonna 2023 julkaiseman tilaston mukaan nuorten liikunta on vähentynyt.</strong></p><p>Hyvä esittely kertoo, kuka aineiston on tuottanut ja milloin, jolloin lukija voi arvioida sen luotettavuutta. Epämääräinen viittaus nettiin ei yksilöi lähdettä.</p></details></div>
+<div class="q"><h3>Kirjoitat jatkosodan ajan arjesta. Mikä seuraavista on primaarilähde?</h3>
+<ol><li>Historian oppikirjan luku</li><li>Tietosanakirjan artikkeli</li><li>Tutkijan uusi artikkeli</li><li>Vuonna 1942 kirjoitettu kirje</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vuonna 1942 kirjoitettu kirje</strong></p><p>Primaarilähde on peräisin tutkittavalta ajalta tai suoraan kokijalta. Oppikirja ja artikkeli ovat sekundaarilähteitä, koska ne tulkitsevat aikaa jälkikäteen.</p></details></div>
+<div class="q"><h3>Aineistona on tutkimus energiajuomien hyödyistä, ja sen on maksanut juomavalmistaja. Miten tieto kannattaa ottaa huomioon omassa tekstissä?</h3>
+<ol><li>Kertoa lukijalle tutkimuksen rahoittaja</li><li>Jättää rahoittaja mainitsematta kohteliaisuudesta</li><li>Pitää tulosta varmasti väärennettynä</li><li>Pitää tulosta muita tutkimuksia luotettavampana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kertoa lukijalle tutkimuksen rahoittaja</strong></p><p>Rahoitus ei yksin todista tulosta vääräksi, mutta se on syy tarkkaan lukemiseen. Lukija voi arvioida perustelua vain, jos hän tietää sidonnaisuudesta.</p></details></div>
+<div class="q"><h3>Kyselyn mukaan joka viides oppilas ei lue vapaa-ajallaan lainkaan. Mitä oppilaiden haastattelut voivat lisätä tähän tietoon?</h3>
+<ol><li>Lukemattomuuden syitä ja kokemuksia</li><li>Lukevien oppilaiden tarkan osuuden</li><li>Todisteen, että kyselyn tulos on väärä</li><li>Tuloksen, jonka voi yleistää koko maahan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lukemattomuuden syitä ja kokemuksia</strong></p><p>Määrällinen aineisto kertoo, kuinka yleinen ilmiö on, ja laadullinen aineisto auttaa ymmärtämään sitä. Kirjoittaja voi käyttää niitä rinnakkain: ensin mittakaava, sitten selitys.</p></details></div>
+<div class="q"><h3>Viisi nuorta lukee viikossa 1, 1, 2, 2 ja 14 tuntia. Keskiarvo on 4 ja mediaani 2 tuntia. Miksi mediaani kuvaa tyypillistä lukijaa paremmin?</h3>
+<ol><li>Mediaanissa on mukana useampi vastaaja</li><li>Keskiarvo lasketaan vain ääriarvoista</li><li>Mediaani on aina keskiarvoa pienempi</li><li>Yksi poikkeava luku nostaa keskiarvoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksi poikkeava luku nostaa keskiarvoa</strong></p><p>Mediaani on suuruusjärjestykseen pantujen lukujen keskimmäinen, joten yksi 14 tuntia lukeva ei juuri vaikuta siihen. Mediaani voi olla keskiarvoa pienempi tai suurempi.</p></details></div>
+<div class="q"><h3>Tilaston mukaan suuressa kaupungissa varastetaan vuodessa enemmän pyöriä kuin pienessä. Mihin luvut pitää suhteuttaa ennen kuin väittää suurta kaupunkia turvattomammaksi?</h3>
+<ol><li>Varastettujen pyörien hintaan</li><li>Kaupungin perustamisvuoteen</li><li>Poliisin ratkaisemiin juttuihin</li><li>Asukkaiden määrään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Asukkaiden määrään</strong></p><p>Suuressa kaupungissa on enemmän ihmisiä ja pyöriä, joten varkauksiakin kertyy enemmän. Vertailukelpoinen luku on esimerkiksi varkauksien määrä tuhatta asukasta kohti.</p></details></div>
+<div class="q"><h3>Kolumnisti Virtanen vastustaa aineistossa etätyötä. Mikä muotoilu erottaa hänen mielipiteensä tosiasiasta?</h3>
+<ol><li>Virtasen mielestä etätyö heikentää yhteishenkeä.</li><li>Etätyö heikentää yhteishenkeä, kuten tiedetään.</li><li>Virtanen on todistanut etätyön haitalliseksi.</li><li>Etätyö heikentää työpaikan yhteishenkeä.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Virtasen mielestä etätyö heikentää yhteishenkeä.</strong></p><p>Ilmaus &quot;Virtasen mielestä&quot; kertoo, kenen näkemyksestä on kyse. Jos se jätetään pois, lukija voi pitää kolumnin väitettä tosiasiana tai kirjoittajan omana kantana.</p></details></div>
+<div class="q"><h3>Lukemisen suosiota esittävä käyrä alkaa vuodesta, jolloin lukeminen oli poikkeuksellisen vähäistä. Mihin kirjoittajan pitää varautua?</h3>
+<ol><li>Nousu näyttää todellista suuntaa jyrkemmältä</li><li>Lasku näyttää todellista suuntaa jyrkemmältä</li><li>Käyrä ei voi kertoa muutoksesta mitään</li><li>Kaikki käyrän yksittäiset luvut ovat vääriä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nousu näyttää todellista suuntaa jyrkemmältä</strong></p><p>Kun vertailukohta on harvinaisen matala, lähes mikä tahansa myöhempi luku näyttää kasvulta. Siksi kannattaa etsiä pidempi aikasarja ennen johtopäätöstä.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Lähteet ja tekijänoikeudet kirjoittajan työssä</h2>
+<div class="q"><h3>Mitä tarkoittaa Creative Commons -lisenssi?</h3>
+<ol><li>lupa käyttää teosta ainoastaan kaupallisiin tarkoituksiin ja mainoksiin</li><li>aika tekijän kuolemasta, jonka jälkeen teos muuttuu vapaasti käytettäväksi</li><li>lisenssi, joka kertoo, millä ehdoilla teosta saa käyttää ilman erillistä lupaa</li><li>maksu, joka tekijälle suoritetaan jokaisesta tekstiin otetusta lainauksesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lisenssi, joka kertoo, millä ehdoilla teosta saa käyttää ilman erillistä lupaa</strong></p><p>Lisenssi kertoo, saako teosta käyttää, muokata tai julkaista ja millä ehdoilla, esimerkiksi tekijä mainiten. Se ei ole maksu eikä lupa pelkästään kaupalliseen käyttöön.</p></details></div>
+<div class="q"><h3>Opiskelija kirjoittaa esseetä ilmastonmuutoksen vaikutuksista Suomessa. Mikä lähde on todennäköisesti luotettavin?</h3>
+<ol><li>Ilmatieteen laitoksen julkaisema raportti</li><li>nimettömän kirjoittajan keskustelupalstaviesti</li><li>energiayhtiön mainos, jossa kerrotaan sen tuotteista</li><li>tunnetun somevaikuttajan video aiheesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ilmatieteen laitoksen julkaisema raportti</strong></p><p>Asiantuntijalaitoksen raportti perustuu tutkimukseen ja on tarkistettavissa. Mainoksella on kaupallinen tavoite, eikä nimetön viesti kerro tekijän asiantuntemuksesta.</p></details></div>
+<div class="q"><h3>Romaani on ilmestynyt alun perin espanjaksi. Kenellä on tekijänoikeus sen suomennoksen sanamuotoon?</h3>
+<ol><li>Suomen kirjastoilla</li><li>Teoksen lukijoilla</li><li>Ei kenelläkään</li><li>Suomentajalla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suomentajalla</strong></p><p>Käännös on kääntäjän luovaa työtä, ja hän saa tekijänoikeuden teokseen siinä muodossa. Alkuperäisen tekijän oikeudet säilyvät, joten käännöksen julkaisemiseen tarvitaan myös lupa häneltä.</p></details></div>
+<div class="q"><h3>Kaksi opiskelijaa kirjoittaa novellin niin tiiviisti yhdessä, ettei osuuksia voi erottaa. Toinen haluaa julkaista sen. Mitä hän tarvitsee?</h3>
+<ol><li>Kustantajan kirjallisen luvan</li><li>Myös toisen tekijän luvan</li><li>Äidinkielen opettajan luvan</li><li>Vain oman harkintansa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Myös toisen tekijän luvan</strong></p><p>Yhteisteoksen tekijänoikeus kuuluu tekijöille yhteisesti, joten julkaisemisesta päätetään yhdessä. Jos osuudet olisivat itsenäisiä, kumpikin voisi päättää omasta osuudestaan.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa parafraasi lähteen käytössä?</h3>
+<ol><li>lähteen sisällön kertomista omin sanoin ja lähteen merkitsemistä</li><li>lähteen sanatarkkaa kopiointia ilman lainausmerkkejä, kun sanoja vaihdetaan vain vähän</li><li>lähteen käyttämistä vain kuvituksena ilman sisällön viittausta</li><li>lähteen mainitsematta jättämistä, kun teksti on lyhyt</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lähteen sisällön kertomista omin sanoin ja lähteen merkitsemistä</strong></p><p>Parafraasi on oman tekstin muotoilua, mutta ajatus on lähteen, joten viittaus on silti tarpeen. Lähes sanatarkka kopiointi ilman merkintää on plagiointia.</p></details></div>
+<div class="q"><h3>Kirjoittaja julkaisee tunnetusta laulusta pilkallisen mukaelman ilman tekijän lupaa. Miksi se voi olla Suomessa laillista?</h3>
+<ol><li>Laulujen sanoja ei suojaa mikään laki</li><li>Laissa on parodiaa koskeva poikkeus</li><li>Tunnettuja teoksia saa käyttää vapaasti</li><li>Maininta alkuperästä korvaa aina luvan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laissa on parodiaa koskeva poikkeus</strong></p><p>Tekijänoikeuslakiin lisättiin vuonna 2023 säännös, joka sallii teoksen käytön parodiassa, karikatyyrissä ja pastississa. Pelkkä kopiointi pilailun varjolla ei kuitenkaan ole parodiaa.</p></details></div>
+<div class="q"><h3>Luet Lahden kirjasta, mitä Virtanen on väittänyt, etkä saa Virtasen omaa teosta käsiisi. Miten viittaat rehellisesti?</h3>
+<ol><li>Virtasen ajatukseen Lahden kirjan kautta</li><li>Suoraan vain Virtasen alkuperäiseen teokseen</li><li>Vain Lahteen ajatuksen keksijänä</li><li>Kumpaankin kuin olisit lukenut molemmat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Virtasen ajatukseen Lahden kirjan kautta</strong></p><p>Lukijan pitää nähdä, että tieto on toisen käden lähteestä, sillä Lahti on voinut tulkita Virtasta omalla tavallaan. Jos mahdollista, kannattaa aina etsiä alkuperäinen teos.</p></details></div>
+<div class="q"><h3>Miksi tieteellisen artikkelin lähdetietoihin merkitään usein DOI-tunnus?</h3>
+<ol><li>Se johtaa artikkeliin, vaikka verkko-osoite muuttuisi</li><li>Se todistaa artikkelin tulokset tieteellisesti oikeiksi</li><li>Se antaa oikeuden kopioida artikkelin kokonaan</li><li>Se kertoo, montako kertaa artikkelia on siteerattu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se johtaa artikkeliin, vaikka verkko-osoite muuttuisi</strong></p><p>DOI on verkkojulkaisun pysyvä tunniste, joten lukija löytää lähteen myös sivuston uudistuttua. Tunnus ei takaa tutkimuksen laatua eikä muuta tekijänoikeuksia.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Kirjoittamisen vaiheet ja ajankäyttö</h2>
+<div class="q"><h3>Hyvin kirjoitettu kappale ei sovi lopulliseen näkökulmaan. Mikä on toimiva ratkaisu?</h3>
+<ol><li>Siirtää se talteen toiseen tiedostoon</li><li>Jättää se paikalleen vaivannäön vuoksi</li><li>Vaihtaa koko tekstin otsikko sen mukaan</li><li>Sijoittaa se tekstin viimeiseksi kappaleeksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Siirtää se talteen toiseen tiedostoon</strong></p><p>Kappaleeseen käytetty työ ei ole syy pitää sitä mukana, jos se vie lukijan sivuraiteelle. Talteen siirretty teksti on helpompi poistaa, ja sitä voi hyödyntää myöhemmin.</p></details></div>
+<div class="q"><h3>Miten pomodoro-tekniikka rytmittää kirjoittamista?</h3>
+<ol><li>Lyhyet työjaksot ja tauot vuorottelevat</li><li>Teksti kirjoitetaan lopusta alkuun</li><li>Kaikki työ tehdään yhtenä pitkänä jaksona</li><li>Jokaiselle kappaleelle varataan oma päivä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lyhyet työjaksot ja tauot vuorottelevat</strong></p><p>Perinteisessä pomodorossa kirjoitetaan 25 minuuttia keskittyneesti ja pidetään sitten noin viiden minuutin tauko. Lyhyt, rajattu jakso madaltaa aloittamisen kynnystä.</p></details></div>
+<div class="q"><h3>Kaksi opiskelijaa muokkaa samaa tekstiä. Miksi korjaukset kannattaa tehdä muutosten seuranta päällä?</h3>
+<ol><li>Toinen näkee korjaukset ja voi hylätä ne</li><li>Ohjelma korjaa silloin kaikki kielivirheet</li><li>Tekstistä syntyy samalla lähdeluettelo</li><li>Kumpikaan ei voi enää poistaa tekstiä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Toinen näkee korjaukset ja voi hylätä ne</strong></p><p>Muutosten seuranta merkitsee lisäykset ja poistot näkyviin, ja ne voi hyväksyä tai hylätä yksitellen. Näin kummankin osuus säilyy eikä mikään muutu toisen tietämättä.</p></details></div>
+<div class="q"><h3>Kirjoittaja lupaa näyttää ystävälleen joka perjantai kaksi uutta sivua. Mihin ongelmaan tapa ensisijaisesti auttaa?</h3>
+<ol><li>Lähteiden puutteeseen</li><li>Työn lykkäämiseen</li><li>Aiheen laajuuteen</li><li>Kielivirheisiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Työn lykkäämiseen</strong></p><p>Toiselle annettu lupaus ja lyhyt määräaika tekevät työstä aloitettavan kokoisen. Pitkässä tehtävässä kaukainen palautuspäivä ei yksin riitä saamaan työtä käyntiin.</p></details></div>
+<div class="q"><h3>Kirjoittaja arvioi, että essee vie kuusi tuntia, mutta varaa siihen kahdeksan. Mitä varten ylimääräinen aika on?</h3>
+<ol><li>Tekstin pidentämistä varten</li><li>Aiheen vaihtamista varten</li><li>Yllättäviä viivästyksiä varten</li><li>Lähteiden kopioimista varten</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yllättäviä viivästyksiä varten</strong></p><p>Pelivaraa tarvitaan siksi, että työn kesto arvioidaan helposti liian lyhyeksi. Aikataulu kestää silloin esimerkiksi sairastumisen tai yhden puuttuvan lähteen.</p></details></div>
+<div class="q"><h3>Mikä muutos on oikolukua eikä sisällön muokkaamista?</h3>
+<ol><li>Puuttuvan pilkun lisääminen</li><li>Heikon perustelun vaihtaminen</li><li>Kappaleiden järjestäminen uudelleen</li><li>Uuden esimerkin kirjoittaminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Puuttuvan pilkun lisääminen</strong></p><p>Oikoluvussa korjataan oikeinkirjoitus, välimerkit ja lyöntivirheet. Se kannattaa jättää viimeiseksi, koska muokkauksessa osa virkkeistä vielä muuttuu.</p></details></div>
+<div class="q"><h3>Opiskelija hakee yhä uusia lähteitä eikä aloita kirjoittamista, vaikka tieto alkaa toistua. Mitä hänen kannattaa tehdä?</h3>
+<ol><li>Lukea aiheesta kaikki, mitä kirjastosta löytyy</li><li>Vaihtaa aihe sellaiseen, josta on vähemmän lähteitä</li><li>Kopioida lähteistä pitkiä kohtia tekstin pohjaksi</li><li>Kirjoittaa luonnos ja hakea puuttuva tieto myöhemmin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirjoittaa luonnos ja hakea puuttuva tieto myöhemmin</strong></p><p>Tiedonhaku voi huomaamatta muuttua kirjoittamisen lykkäämiseksi. Luonnos paljastaa, mitä tietoa todella tarvitaan, jolloin loppuvaiheen haku on täsmällistä.</p></details></div>
+<div class="q"><h3>Tehtävässä on kaksi tuntia aikaa, ja kirjoittaja haluaa säästää aikaa valitsemalla aiheen nopeasti. Mikä strategia on järkevin?</h3>
+<ol><li>valita aihe, josta ei tiedä mitään, jotta teksti on yllättävä</li><li>kirjoittaa kaksi eri tekstiä ja valita niistä parempi kesken ajan</li><li>valita aihe, josta aineistot ja näkökulma ovat jo selvillä</li><li>jättää aiheen valinta kokonaan ja kirjoittaa satunnaisesta aiheesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>valita aihe, josta aineistot ja näkökulma ovat jo selvillä</strong></p><p>Aihe, jonka aineistot ja näkökulma ovat hallinnassa, säästää aikaa koko prosessissa. Aiheeseen tutustuminen vasta kirjoittaessa vie ajan pois tekstiltä.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Viimeistely, omaäänisyys ja kielenhuolto</h2>
+<div class="q"><h3>Mikä merkki kuuluu kohtaan, joka nimessä &quot;Etelä_Suomi&quot; on merkitty alaviivalla?</h3>
+<ol><li>Välilyönti</li><li>Ajatusviiva</li><li>Kaksoispiste</li><li>Yhdysmerkki</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhdysmerkki</strong></p><p>Kun erisnimen alkuun liitetään ilmansuunta, väliin tulee lyhyt yhdysmerkki ja molemmat osat kirjoitetaan isolla: Etelä-Suomi. Asukas on kuitenkin eteläsuomalainen, yhteen ja pienellä.</p></details></div>
+<div class="q"><h3>Missä virkkeessä sanat on kirjoitettu yhteen ja erilleen oikein?</h3>
+<ol><li>Talo näyttää niinkuin uudelta.</li><li>Pihalla on muunmuassa kiikku.</li><li>Alun perin talo oli koulu.</li><li>Sensijaan sauna purettiin.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Alun perin talo oli koulu.</strong></p><p>Sanaparit alun perin, niin kuin, muun muassa ja sen sijaan kirjoitetaan yleiskielessä erilleen. Ne lausutaan usein yhteen, mikä houkuttelee kirjoittamaan ne yhdyssanoiksi.</p></details></div>
+<div class="q"><h3>Miten sana vaaka taipuu genetiivissä?</h3>
+<ol><li>vaaan</li><li>vaakan</li><li>vaa'an</li><li>vaa'akan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vaa'an</strong></p><p>Kun k katoaa taivutuksessa ja kaksi samaa vokaalia jää eri tavuihin, niiden väliin merkitään heittomerkki. Samoin taipuvat esimerkiksi raaka : raa'an ja ruoko : ruo'on.</p></details></div>
+<div class="q"><h3>Mikä lause on kieliopillisesti oikein?</h3>
+<ol><li>Hän ei ole vielä lukenut kirjan.</li><li>Hänen ei ole vielä lukeneet kirjaa.</li><li>Hän ei ole vielä lukenut kirjaa.</li><li>Hän on ei vielä lukenut kirjaa.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän ei ole vielä lukenut kirjaa.</strong></p><p>Kieltolauseessa objekti on partitiivissa (kirjaa), joten ”lukenut kirjan” on väärin. Lisäksi kieltoverbi tulee ennen apuverbiä ja subjekti on nominatiivissa.</p></details></div>
+<div class="q"><h3>Teoksen nimestä Seitsemän veljestä ja sanasta romaani tehdään yhdyssana. Miten yhdysmerkki merkitään?</h3>
+<ol><li>Välilyönti tulee vain merkin perään</li><li>Välilyönti tulee merkin molemmin puolin</li><li>Välilyöntiä ei tule kummallekaan puolelle</li><li>Välilyönti tulee vain merkin eteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Välilyönti tulee vain merkin eteen</strong></p><p>Oikea muoto on Seitsemän veljestä -romaani. Kun alkuosassa on useita erillisiä sanoja, välilyönti osoittaa, että merkki liittyy koko nimeen eikä vain viimeiseen sanaan.</p></details></div>
+<div class="q"><h3>Kenen pyörästä on yleiskielessä kyse virkkeessä &quot;Matti korjasi hänen pyöränsä&quot;?</h3>
+<ol><li>Matin omasta</li><li>Matin ja puhujan yhteisestä</li><li>Jonkun muun kuin Matin</li><li>Virkkeen kirjoittajan omasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jonkun muun kuin Matin</strong></p><p>Kun omistaja on lauseen subjekti, riittää pelkkä omistusliite: Matti korjasi pyöränsä. Sana hänen osoittaa, että pyörä kuuluu toiselle, aiemmin mainitulle henkilölle.</p></details></div>
+<div class="q"><h3>Miten ilmaus &quot;20:ssä kunnassa&quot; kirjoitetaan kokonaan kirjaimin?</h3>
+<ol><li>kaksikymmenessä kunnassa</li><li>kahdessakymmenessä kunnassa</li><li>kahdessakymmentä kunnassa</li><li>kaksikymmentässä kunnassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kahdessakymmenessä kunnassa</strong></p><p>Yhdysluvun molemmat osat taipuvat samassa sijassa: kahdessa ja kymmenessä. Jos sana kunnassa jo näyttää sijan, numeroin riittää usein kirjoittaa &quot;20 kunnassa&quot;.</p></details></div>
+<div class="q"><h3>Missä virkkeessä relatiivipronomini on yleiskielen mukainen?</h3>
+<ol><li>Tämä on parasta, jota olen syönyt.</li><li>Tapasin naapurin, mikä muutti eilen.</li><li>Tämä on parasta, mitä olen syönyt.</li><li>Tapasin naapurin, kuka muutti eilen.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tämä on parasta, mitä olen syönyt.</strong></p><p>Pelkän superlatiivin, kuten sanan parasta, jäljessä käytetään mikä-pronominia. Ihmiseen viitataan yleiskielessä joka-pronominilla: naapuri, joka muutti eilen.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 288 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai9/">← ÄI9 Vuorovaikutus 3</a><a href="/aineet/ai11/">ÄI11 Tekstien tulkinta 2 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

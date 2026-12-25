@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI6 Biotekniikka ja sen sovellukset: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#bi">Biologia</a></p>
+<h1>BI6 Biotekniikka ja sen sovellukset</h1>
+<p class="mut">LOPS 2021 · 2 op · 5 lukua</p>
+<p>Valinnainen moduuli mikrobeista ja biotekniikasta: bakteerit, virukset ja antibioottiresistenssi, mikrobien hyödyntäminen, geenitekniikan menetelmät, kuten PCR, restriktioentsyymit, sekvensointi ja CRISPR, sekä biotekniikan sovellukset jalostuksessa, lääketieteessä, teollisuudessa ja ympäristönsuojelussa ja niiden etiikka.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Tunnet mikrobien rakenteet ja perustoiminnot</li><li>Kerrot esimerkkejä mikrobien hyödyntämisestä biotekniikassa</li><li>Tiedät, miten nukleiinihappoja hyödynnetään geenitekniikassa</li><li>Selität biotekniikan keskeisiä sovelluksia ja perustelet niiden merkityksen</li><li>Arvioit biotekniikan mahdollisuuksia ja riskejä ja esität perusteltuja eettisiä näkemyksiä</li><li>Suunnittelet ja toteutat biologian soveltamiseen liittyvän kokeellisen työn</li></ul>
+<p>Arvioinnissa painottuvat biologisten käsitteiden ja ilmiöiden täsmällinen selittäminen, tiedon soveltaminen uusiin tilanteisiin, tutkimusaineistojen ja kuvaajien tulkinta sekä kyky arvioida biologiaan liittyviä väitteitä ja ratkaisuja perustellusti.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Mikrobit: bakteerit, virukset ja sienet</a></li><li><a href="#luku-2">Mikrobit biotekniikassa</a></li><li><a href="#luku-3">Geenitekniikan menetelmät</a></li><li><a href="#luku-4">Jalostus ja lääketiede</a></li><li><a href="#luku-5">Genomitieto, ympäristö, teollisuus ja etiikka</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Mikrobit: bakteerit, virukset ja sienet</h2>
+<div class="q"><h3>Minkä eliöryhmän lajeja elää tyypillisesti kuumissa lähteissä ja hyvin suolaisissa järvissä?</h3>
+<ol><li>Homeiden</li><li>Arkkien</li><li>Hiivojen</li><li>Alkueläinten</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Arkkien</strong></p><p>Monet arkit ovat sopeutuneet ääriolosuhteisiin, ja niiden entsyymit kestävät esimerkiksi kuumuutta. Arkkeja elää kuitenkin myös tavallisissa ympäristöissä, kuten maaperässä.</p></details></div>
+<div class="q"><h3>Miksi useimmat eläinten virukset eivät tartu ihmiseen?</h3>
+<ol><li>Ihmisen vasta-aineet tuhoavat kaikki eläinvirukset</li><li>Eläinten viruksilla ei ole perintöainesta</li><li>Ne eivät kiinnity ihmisen solujen reseptoreihin</li><li>Ihmisen solujen soluseinä pysäyttää ne</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne eivät kiinnity ihmisen solujen reseptoreihin</strong></p><p>Viruksen pintaproteiinin on sovittava isäntäsolun reseptoriin, jotta virus pääsee soluun. Joskus muuntunut virus pystyy siirtymään lajista toiseen, jolloin syntyy zoonoosi.</p></details></div>
+<div class="q"><h3>Miksi huuliherpes voi uusiutua vuosia ensimmäisen tartunnan jälkeen?</h3>
+<ol><li>Virus muuttuu bakteeriksi</li><li>Virus jää elimistöön piilevänä</li><li>Virus lisääntyy ilman isäntäsolua</li><li>Virus muodostaa kestäviä itiöitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Virus jää elimistöön piilevänä</strong></p><p>Herpesvirus jää hermosoluihin lepotilaan ja voi aktivoitua esimerkiksi stressin tai auringonvalon vaikutuksesta. Lääkitys lyhentää oireita mutta ei poista virusta.</p></details></div>
+<div class="q"><h3>Miksi antibioottikuuri voi laukaista hiivatulehduksen?</h3>
+<ol><li>Antibiootti on hiivasienen ravintoa</li><li>Bakteerit muuttuvat kuurissa hiivoiksi</li><li>Hiiva tarttuu antibioottitabletista</li><li>Hiivaa hillitsevät bakteerit vähenevät</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hiivaa hillitsevät bakteerit vähenevät</strong></p><p>Antibiootti tappaa myös limakalvojen hyödyllisiä bakteereja, jotka kilpailevat hiivan kanssa tilasta ja ravinnosta. Hiiva on sieni, joten bakteerilääke ei vaikuta siihen.</p></details></div>
+<div class="q"><h3>Jäykkäkouristusbakteeri kasvaa vain hapettomassa. Mikä vamma on siksi tartunnan kannalta vaarallisin?</h3>
+<ol><li>pinnallinen naarmu poskessa</li><li>auringon polttama iho</li><li>syvä ja likainen pistohaava</li><li>mustelma ehjän ihon alla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>syvä ja likainen pistohaava</strong></p><p>Bakteerin itiöitä on yleisesti maaperässä, ja syvässä haavassa ne voivat itää, koska happea on vähän. Bakteerin hermomyrkky aiheuttaa kouristuksia, joilta rokote suojaa.</p></details></div>
+<div class="q"><h3>Laboratoriovälineet steriloidaan autoklaavissa 121 asteen paineistetulla höyryllä eikä vain keittämällä. Miksi?</h3>
+<ol><li>Kiehuva vesi lisää bakteerien mutaatioita</li><li>Virukset lisääntyvät kiehuvassa vedessä</li><li>Bakteeri-itiöt voivat kestää keittämisen</li><li>Keittäminen tuhoaa vain sieniä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Bakteeri-itiöt voivat kestää keittämisen</strong></p><p>Tavalliset bakteerisolut kuolevat keitettäessä, mutta lepotilassa olevat itiöt voivat säilyä elossa. Paineen ansiosta höyry on yli 100-asteista, ja se tuhoaa myös itiöt.</p></details></div>
+<div class="q"><h3>Miksi antibioottien tehoa testataan agarmaljalla?</h3>
+<ol><li>agar tuhoaa kaikki bakteerit, jotka eivät reagoi lääkkeeseen</li><li>agar tuottaa antibioottia lisää maljalle</li><li>malja pitää virukset elossa ja kasvattaa niitä</li><li>kirkas alue lääkkeen ympärillä osoittaa kasvun estyneen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kirkas alue lääkkeen ympärillä osoittaa kasvun estyneen</strong></p><p>Antibioottikokeessa bakteerit leviävät maljalle. Jos antibiootti estää kasvua, sen ympärille jää kirkas estovyöhyke, joka kertoo bakteerin herkkyydestä lääkkeelle.</p></details></div>
+<div class="q"><h3>Maitonäyte laimennetaan tuhatkertaisesti, ja laimennosta levitetään maljalle 0,1 ml. Maljalle kasvaa 50 pesäkettä. Montako elävää bakteeria oli millilitrassa maitoa?</h3>
+<ol><li>50 000</li><li>5 000</li><li>5 000 000</li><li>500 000</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>500 000</strong></p><p>Laimennoksessa oli 50 / 0,1 = 500 bakteeria millilitrassa. Kun se kerrotaan laimennoksella 1 000, saadaan 500 000, jos jokainen pesäke on peräisin yhdestä bakteerista.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Mikrobit biotekniikassa</h2>
+<div class="q"><h3>Miten laktoositonta maitoa valmistetaan biotekniikan avulla?</h3>
+<ol><li>mikrobeilla tuotettu laktaasi pilkkoo laktoosin</li><li>maidosta suodatetaan kaikki proteiinit pois</li><li>maitoon lisätään hiivaa, joka tuottaa alkoholia</li><li>lehmät jalostetaan tuottamaan laktoositonta maitoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mikrobeilla tuotettu laktaasi pilkkoo laktoosin</strong></p><p>Laktaasientsyymi pilkkoo maitosokerin glukoosiksi ja galaktoosiksi. Entsyymi tuotetaan teollisesti mikrobeilla fermentorissa, ja sama periaate on monen elintarvike-entsyymin taustalla.</p></details></div>
+<div class="q"><h3>Nurmirehu tiivistetään ilmatiiviisti paaliin tai siiloon säilörehuksi. Mikä estää rehua pilaantumasta?</h3>
+<ol><li>Homesienten tuottama penisilliini</li><li>Hiivojen tuottama happikaasu</li><li>Kasvisolujen jatkama yhteyttäminen</li><li>Maitohappobakteerien tuottama happo</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Maitohappobakteerien tuottama happo</strong></p><p>Hapettomissa oloissa maitohappobakteerit käyttävät kasvien sokereita ja tuottavat maitohappoa. Matala pH estää haitallisten bakteerien kasvun, ja hapettomuus estää homehtumisen.</p></details></div>
+<div class="q"><h3>Mikä on maidon pastöroinnin tarkoitus?</h3>
+<ol><li>Hapattaa maito lisättyjen bakteerien avulla</li><li>Poistaa maidosta laktoosi entsyymillä</li><li>Lisätä maitoon hyödyllisiä mikrobeja</li><li>Tuhota taudinaiheuttajat kuumentamalla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tuhota taudinaiheuttajat kuumentamalla</strong></p><p>Lyhyt kuumennus esimerkiksi 72 asteessa tappaa taudinaiheuttajat ja vähentää muita mikrobeja. Osa mikrobeista säilyy hengissä, joten maito on silti pidettävä kylmässä.</p></details></div>
+<div class="q"><h3>Miksi suurta bioreaktoria täytyy usein jäähdyttää?</h3>
+<ol><li>Mikrobit jakautuvat vain jäisessä nesteessä</li><li>Kylmä muuttaa mikrobien perimän halutuksi</li><li>Kylmä lisää kaikkien entsyymien nopeutta</li><li>Mikrobien aineenvaihdunta tuottaa lämpöä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mikrobien aineenvaihdunta tuottaa lämpöä</strong></p><p>Osa ravinteiden energiasta vapautuu lämpönä. Suuressa säiliössä lämpöä kertyy paljon, ja ylikuumeneminen heikentäisi mikrobien ja niiden entsyymien toimintaa.</p></details></div>
+<div class="q"><h3>Kaivoksessa metalleja irrotetaan malmista bioliuotuksella. Mikä on mikrobien tehtävä?</h3>
+<ol><li>Ne muuttavat kiven puhtaaksi metalliksi</li><li>Ne hapettavat malmin rikkiyhdisteitä</li><li>Ne yhteyttävät malmikasan sisällä</li><li>Ne sitovat metallit soluseiniensä sisään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne hapettavat malmin rikkiyhdisteitä</strong></p><p>Rautaa ja rikkiä hapettavat mikrobit saavat reaktioista energiaa ja tuottavat hapanta liuosta, johon metallit liukenevat. Menetelmää käytetään Suomessa nikkelin ja sinkin tuotannossa Sotkamossa.</p></details></div>
+<div class="q"><h3>Jätevedenpuhdistamon typenpoistossa on ilmastamaton vaihe. Mitä siinä tapahtuu?</h3>
+<ol><li>Ammonium hapettuu nitraatiksi</li><li>Typpikaasu sitoutuu ammoniumiksi</li><li>Fosfaatti saostuu lietteeseen</li><li>Nitraatti muuttuu typpikaasuksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nitraatti muuttuu typpikaasuksi</strong></p><p>Hapettomissa oloissa denitrifioivat bakteerit käyttävät nitraattia hapen sijasta, ja typpi vapautuu ilmaan. Sitä ennen toiset bakteerit hapettavat ammoniumin nitraatiksi ilmastetussa altaassa.</p></details></div>
+<div class="q"><h3>Miksi monet vasta-ainelääkkeet tuotetaan nisäkässoluissa eikä kolibakteerissa?</h3>
+<ol><li>Nisäkässolu jakautuu bakteeria nopeammin</li><li>Kolibakteeri käyttää eri geneettistä koodia</li><li>Kolibakteerissa ei ole lainkaan ribosomeja</li><li>Nisäkässolu liittää proteiiniin oikeat sokeriosat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nisäkässolu liittää proteiiniin oikeat sokeriosat</strong></p><p>Vasta-aine on suuri proteiini, joka vaatii oikean laskostumisen ja sokeriosien liittämisen toimiakseen hyvin. Bakteerista puuttuvat tähän tarvittavat solulimakalvosto ja Golgin laite.</p></details></div>
+<div class="q"><h3>Miksi oluen valmistuksessa ohran annetaan ensin itää eli mallastua?</h3>
+<ol><li>Itävä ohra tuottaa oluen alkoholin</li><li>Itäminen tappaa kaikki hiivasolut</li><li>Idut sitovat käymisen hiilidioksidin</li><li>Jyvien entsyymit alkavat pilkkoa tärkkelystä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jyvien entsyymit alkavat pilkkoa tärkkelystä</strong></p><p>Hiiva ei pysty käyttämään tärkkelystä, mutta mallastuksessa syntyvät amylaasientsyymit pilkkovat sen sokereiksi. Vasta tämän jälkeen hiiva käyttää sokerin alkoholiksi.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Geenitekniikan menetelmät</h2>
+<div class="q"><h3>Miksi PCR-reaktio jäähdytetään kuumennuksen jälkeen noin 50–65 asteeseen?</h3>
+<ol><li>Jotta alukkeet kiinnittyvät DNA:han</li><li>Jotta DNA-juosteet erkanevat toisistaan</li><li>Jotta polymeraasi hajoaa vaarattomaksi</li><li>Jotta DNA pilkkoutuu lyhyiksi paloiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jotta alukkeet kiinnittyvät DNA:han</strong></p><p>Matalammassa lämpötilassa alukkeet pariutuvat vastinjaksojensa kanssa. Sen jälkeen lämpötila nostetaan yleensä noin 72 asteeseen, jossa polymeraasi rakentaa uutta juostetta.</p></details></div>
+<div class="q"><h3>Miten sekvensointia voi käyttää kahden lajin sukulaisuuden arviointiin?</h3>
+<ol><li>mittaamalla lajien DNA:n kokonaismassaa</li><li>vertaamalla saman geenin emäsjärjestysten eroja</li><li>laskemalla lajien kromosomien lukumäärän</li><li>tutkimalla, kumpi laji on suurempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vertaamalla saman geenin emäsjärjestysten eroja</strong></p><p>Mitä vähemmän saman geenin emäsjärjestyksissä on eroja, sitä lähempää sukua lajit yleensä ovat. Kromosomimäärä tai DNA:n määrä ei kerro sukulaisuudesta luotettavasti.</p></details></div>
+<div class="q"><h3>DNA:ta eristetään banaanista. Miksi suodatetun soluliuoksen päälle kaadetaan kylmää alkoholia?</h3>
+<ol><li>Soluseinät hajoavat</li><li>DNA kahdentuu nopeammin</li><li>DNA saostuu näkyväksi</li><li>DNA muuttuu RNA:ksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>DNA saostuu näkyväksi</strong></p><p>DNA liukenee veteen mutta ei kylmään alkoholiin, joten se saostuu vaaleiksi säikeiksi nesteiden rajapintaan. Solut on rikottu jo aiemmin murskaamalla ja pesuaineella.</p></details></div>
+<div class="q"><h3>Miksi agrobakteeria käytetään kasvien geenimuuntelussa?</h3>
+<ol><li>Se siirtää luonnostaan DNA:ta kasvisoluun</li><li>Se tuhoaa kasvisolusta tuman ja mitokondriot</li><li>Se tuottaa kasville valmiita siemeniä</li><li>Se muuttaa kasvin DNA:n rengasmaiseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se siirtää luonnostaan DNA:ta kasvisoluun</strong></p><p>Agrobakteeri aiheuttaa luonnossa kasvaimia liittämällä osan plasmidistaan kasvin perimään. Kun kasvaingeenit korvataan halutulla geenillä, bakteerista saadaan kasveille sopiva geeninsiirtäjä.</p></details></div>
+<div class="q"><h3>Miksi siirtogeenistä hiirtä tehtäessä geeni ruiskutetaan hedelmöittyneeseen munasoluun eikä aikuiseen hiireen?</h3>
+<ol><li>Geeni voi päätyä kaikkiin hiiren soluihin</li><li>Munasolussa ei ole omaa perintöainesta</li><li>Aikuisen solut eivät sisällä DNA:ta</li><li>Munasolu tuhoaa vieraan DNA:n nopeasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Geeni voi päätyä kaikkiin hiiren soluihin</strong></p><p>Kun geeni liittyy yksisoluisen alkion perimään, se kopioituu jokaisessa solunjakautumisessa. Silloin se on myös sukusoluissa ja voi periytyä seuraavalle sukupolvelle.</p></details></div>
+<div class="q"><h3>PCR-ajossa myös näyte, johon ei lisätty lainkaan DNA:ta, antaa geelille selvän juovan. Mitä tämä todennäköisesti kertoo?</h3>
+<ol><li>Reagensseihin on päässyt vierasta DNA:ta</li><li>Polymeraasi on lakannut toimimasta</li><li>Geelin sähkövirta on ollut koko ajon poikki</li><li>Näytteiden DNA on hajonnut emäksiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Reagensseihin on päässyt vierasta DNA:ta</strong></p><p>Näyte ilman DNA:ta on negatiivinen kontrolli, jossa ei pitäisi syntyä tuotetta. Juova paljastaa kontaminaation, joten muidenkaan näytteiden tuloksiin ei voi luottaa.</p></details></div>
+<div class="q"><h3>Cas9 katkaisee geenin, ja solu korjaa katkoksen itse ilman mallia. Miksi geeni usein lakkaa toimimasta?</h3>
+<ol><li>Cas9 jää pysyvästi geenin tilalle</li><li>Korjauskohtaan jää lisäyksiä tai poistumia</li><li>Solu poistaa samalla koko kromosomin</li><li>Ohjaava RNA muuttuu geenin osaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Korjauskohtaan jää lisäyksiä tai poistumia</strong></p><p>Kun solu liittää katkenneet päät suoraan yhteen, emäksiä häviää tai tulee helposti lisää. Muutos voi siirtää lukukehystä, jolloin proteiinista tulee toimimaton.</p></details></div>
+<div class="q"><h3>Isyystestissä lapsen, äidin ja mahdollisen isän DNA-profiilit ajetaan geelillä. Milloin mies voi olla lapsen isä?</h3>
+<ol><li>miehen kaikki juovat löytyvät myös lapselta</li><li>lapsen juovat, joita äidillä ei ole, löytyvät mieheltä</li><li>lapsella ja miehellä ei ole yhtään yhteistä juovaa</li><li>lapsen juovat ovat täsmälleen samat kuin miehellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lapsen juovat, joita äidillä ei ole, löytyvät mieheltä</strong></p><p>Lapsi saa puolet DNA:staan äidiltä ja puolet isältä, joten jokaisen juovan on löydyttävä jommaltakummalta. Lapsi ei peri kaikkia isän alleeleja, joten isän kaikki juovat eivät näy lapsella.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Jalostus ja lääketiede</h2>
+<div class="q"><h3>Keräkaali, parsakaali ja kukkakaali ovat samaa lajia. Miten niistä on tullut niin erinäköisiä?</h3>
+<ol><li>Ne kasvatettiin eri lämpötiloissa</li><li>Niihin siirrettiin geenejä muista lajeista</li><li>Viljelijät valitsivat eri ominaisuuksia</li><li>Ne risteytettiin kolmen eri suvun kanssa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Viljelijät valitsivat eri ominaisuuksia</strong></p><p>Ihminen on satojen vuosien ajan jatkanut viljelyä yksilöillä, joilla oli esimerkiksi suuri lehtikerä tai paksut kukinnot. Sama jalostustapa on tuottanut myös koirarodut.</p></details></div>
+<div class="q"><h3>Potilaan verta muodostavat kantasolut korjataan geenihoidolla. Periytyykö korjaus hänen myöhemmin syntyville lapsilleen?</h3>
+<ol><li>Kyllä, koska veri kulkee kaikkialle</li><li>Kyllä, mutta vain hänen tyttärilleen</li><li>Ei, koska sukusolut eivät muuttuneet</li><li>Ei, koska korjattu geeni ei kopioidu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ei, koska sukusolut eivät muuttuneet</strong></p><p>Verisoluihin tehty muutos on somaattinen eli koskee vain potilaan omia elimistön soluja. Lapset saavat perimänsä sukusoluista, joissa alkuperäinen alleeli on tallella.</p></details></div>
+<div class="q"><h3>Mitä heteroosi eli risteytyselinvoima tarkoittaa?</h3>
+<ol><li>Risteymät ovat aina lisääntymiskyvyttömiä</li><li>Risteymät muistuttavat vain toista vanhempaa</li><li>Risteymät ovat vanhempiaan elinvoimaisempia</li><li>Risteymät periyttävät ominaisuutensa muuttumattomina</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Risteymät ovat vanhempiaan elinvoimaisempia</strong></p><p>Kahden erilaisen linjan risteymässä haitalliset väistyvät alleelit jäävät usein piiloon, ja sato voi olla suuri. Etu heikkenee seuraavissa sukupolvissa, joten viljelijä ostaa siemenet uudelleen.</p></details></div>
+<div class="q"><h3>Mihin jalostuseläinten genominen valinta perustuu?</h3>
+<ol><li>Ulkoisiin tuntomerkkeihin</li><li>Mitattuun kasvunopeuteen</li><li>Rehun ravintoarvoon</li><li>Perimän DNA-merkkeihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Perimän DNA-merkkeihin</strong></p><p>Eläimen jalostusarvo ennustetaan sen koko perimästä luettujen merkkien avulla. Näin hyvät yksilöt löydetään jo nuorina ennen kuin niiden omia tuotoksia tai jälkeläisiä voidaan mitata.</p></details></div>
+<div class="q"><h3>Miten geenipyssyllä siirretään DNA:ta kasvin soluihin?</h3>
+<ol><li>DNA:lla päällystettyjä metallihiukkasia ammutaan soluihin</li><li>Virukset kuljettavat DNA:n soluihin veden mukana</li><li>DNA imeytyy juurista soluihin lannoitteen tavoin</li><li>Soluihin suunnataan säteilyä, joka muuttuu DNA:ksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>DNA:lla päällystettyjä metallihiukkasia ammutaan soluihin</strong></p><p>Pienet kulta- tai volframihiukkaset läpäisevät soluseinän, ja osa DNA:sta voi liittyä kasvin perimään. Menetelmä sopii myös lajeille, joihin geeninsiirto bakteerin avulla ei onnistu.</p></details></div>
+<div class="q"><h3>Jalostaja valitsee pellon korkeimmat ohrat vanhemmiksi, mutta jälkeläiset ovat yhtä korkeita kuin koko edellinen sukupolvi keskimäärin. Mikä selittää tuloksen?</h3>
+<ol><li>Korkeuserot johtuivat kasvuympäristöstä</li><li>Korkeus periytyi vain emokasvilta</li><li>Korkeuden alleelit olivat vallitsevia</li><li>Valinta muutti ohran kromosomilukua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Korkeuserot johtuivat kasvuympäristöstä</strong></p><p>Valinta tehoaa vain, jos yksilöiden väliset erot ovat perinnöllisiä. Jos korkeimmat ohrat olivat vain saaneet enemmän ravinteita tai valoa, etu ei siirry jälkeläisille.</p></details></div>
+<div class="q"><h3>Satoisaan vehnälajikkeeseen risteytetään villikasvilta taudinkestävyys. Miksi kestäviä jälkeläisiä risteytetään yhä uudelleen satoisan lajikkeen kanssa?</h3>
+<ol><li>Taudinkestävyyden geeni monistuu</li><li>Kasvien mutaatiot loppuvat kokonaan</li><li>Villikasvin muut geenit karsiutuvat</li><li>Jälkeläisistä tulee uusi villilaji</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Villikasvin muut geenit karsiutuvat</strong></p><p>Jokaisessa takaisinristeytyksessä villikasvin osuus perimästä keskimäärin puolittuu. Kun samalla valitaan aina kestävät yksilöt, tuloksena on lähes alkuperäinen lajike, jossa on uusi kestävyysgeeni.</p></details></div>
+<div class="q"><h3>Miksi kolmella kromosomistolla varustettu vesimeloni ei tee kunnollisia siemeniä?</h3>
+<ol><li>Kromosomit eivät jakaudu tasan meioosissa</li><li>Kasvin solut eivät pysty jakautumaan mitoosilla</li><li>Kasvilla ei ole lainkaan kukkia tai emiä</li><li>Kasvin solut hylkivät ylimääräistä perimää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kromosomit eivät jakaudu tasan meioosissa</strong></p><p>Triploidilla on jokaista kromosomia kolme, joten ne eivät asetu pareittain eikä meioosi tuota toimivia sukusoluja. Tavallinen kasvu onnistuu silti mitoosin avulla.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Genomitieto, ympäristö, teollisuus ja etiikka</h2>
+<div class="q"><h3>Mikä on esimerkki eläinkokeen korvaamisesta 3R-periaatteen mukaan?</h3>
+<ol><li>aineen testaaminen soluviljelmällä</li><li>suurempien häkkien rakentaminen hiirille</li><li>kivunlievityksen antaminen koe-eläimille</li><li>kokeen tekeminen pienemmällä eläinmäärällä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>aineen testaaminen soluviljelmällä</strong></p><p>Korvaamisessa eläintä ei käytetä lainkaan, vaan tieto saadaan esimerkiksi soluviljelmästä tai tietokonemallista. Eläinmäärän pienentäminen on vähentämistä ja olojen kohentaminen parantamista.</p></details></div>
+<div class="q"><h3>Mitä tuotteen elinkaariarvioinnissa selvitetään, kun biomuovipussia verrataan fossiiliseen muovipussiin?</h3>
+<ol><li>Pussin kestävyys yhdellä kauppareissulla</li><li>Vaikutukset raaka-aineesta jätteeseen</li><li>Pussin hinta ja myyntimäärä kaupassa</li><li>Valmistajan voitto koko vuoden ajalta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vaikutukset raaka-aineesta jätteeseen</strong></p><p>Elinkaariarvioinnissa lasketaan mukaan raaka-aineen tuotanto, valmistus, käyttö ja jätevaihe. Biopohjainen tuote ei ole aina parempi, jos esimerkiksi raaka-aineen viljely kuormittaa paljon.</p></details></div>
+<div class="q"><h3>Mitä vuonna 2003 päättyneessä ihmisen genomiprojektissa selvitettiin?</h3>
+<ol><li>ihmisen kaikkien proteiinien muoto</li><li>jokaisen geenin aiheuttamat sairaudet</li><li>ihmisen DNA:n emäsjärjestys</li><li>ihmisen suoliston kaikki bakteerit</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ihmisen DNA:n emäsjärjestys</strong></p><p>Kansainvälinen hanke tuotti ihmisen perimän vertailujärjestyksen, johon yksilöiden DNA:ta voidaan verrata. Viimeiset vaikeasti luettavat kohdat täydennettiin vasta myöhemmin.</p></details></div>
+<div class="q"><h3>Pariskunnan lähisuvussa on vakava perinnöllinen sairaus, ja he suunnittelevat lasta. Mitä perinnöllisyysneuvonta tarjoaa heille?</h3>
+<ol><li>Tietoa riskistä ja vaihtoehdoista</li><li>Määräyksen olla hankkimatta lapsia</li><li>Lääkkeen, joka korjaa tautialleelin</li><li>Varmuuden siitä, että lapsi on terve</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tietoa riskistä ja vaihtoehdoista</strong></p><p>Neuvonnassa arvioidaan sairauden periytymistapa ja riski sekä kerrotaan tutkimusmahdollisuuksista. Päätökset tekee perhe itse, eikä neuvonta ohjaa tiettyyn ratkaisuun.</p></details></div>
+<div class="q"><h3>Miksi DNA-tunnistuksessa verrataan monia perimän toistojaksokohtia eikä vain yhtä?</h3>
+<ol><li>Yhdessä kohdassa ei ole lainkaan emäksiä</li><li>Toistojaksot kertovat henkilön tarkan iän</li><li>Sattumalta samanlaisten profiilien riski pienenee</li><li>Yksittäinen kohta löytyy vain identtisiltä kaksosilta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sattumalta samanlaisten profiilien riski pienenee</strong></p><p>Yksittäinen toistojakso voi olla samanlainen monella ihmisellä. Kun kohtia on useita, sama yhdistelmä on kahdella muulla kuin identtisellä kaksosella erittäin epätodennäköinen.</p></details></div>
+<div class="q"><h3>Mitä muinais-DNA:n tutkimus on tuonut ihmisen historian tutkimukseen?</h3>
+<ol><li>muinais-DNA:sta voidaan kloonata sukupuuttoon kuolleita ihmislajeja elävinä</li><li>muinais-DNA osoittaa, että nykyihmisellä ei ole lainkaan neandertalilaisperimää</li><li>muinais-DNA:n avulla voidaan lukea suoraan esihistoriallisten ihmisten kieli</li><li>luiden DNA:sta voidaan selvittää väestöjen sukulaisuuksia ja muuttoliikkeitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>luiden DNA:sta voidaan selvittää väestöjen sukulaisuuksia ja muuttoliikkeitä</strong></p><p>Esimerkiksi Svante Pääbo sai Nobelin palkinnon (2022) neandertalinihmisen genomin selvittämisestä. Nykyihmisen perimässä on pieni osuus neandertalilaisperäistä DNA:ta.</p></details></div>
+<div class="q"><h3>Mikä on keskeinen seikka, kun punnitaan biotekniikan hoitojen eettistä hyväksyttävyyttä?</h3>
+<ol><li>hoito on aina ilmainen, riskitön ja kaikille saatavilla</li><li>eettiset kysymykset koskevat vain eläimiä ja niiden hoitoa</li><li>hoito ei vaikuta kehoon pitkäaikaisesti</li><li>hyödyt on punnittava riskeihin ja saatavuuteen nähden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hyödyt on punnittava riskeihin ja saatavuuteen nähden</strong></p><p>Hoidon hyöty ei poista eettisiä kysymyksiä. Pitää arvioida riskit, hoitojen saatavuus ja potilaan suostumus, sillä hoidot voivat olla kalliita ja vaikuttaa pitkään.</p></details></div>
+<div class="q"><h3>Miksi geeniajuri voi levittää muokatun geenin nopeasti koko luonnonpopulaatioon?</h3>
+<ol><li>Geeni tarttuu yksilöstä toiseen kosketuksessa</li><li>Geeni periytyy lähes kaikille jälkeläisille</li><li>Geeni kaksinkertaistaa jälkeläisten määrän</li><li>Geeni estää muiden mutaatioiden syntymisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Geeni periytyy lähes kaikille jälkeläisille</strong></p><p>Tavallisesti alleeli periytyy puolelle jälkeläisistä, mutta geeniajuri kopioi itsensä myös vastinkromosomiin. Menetelmää on tutkittu malariahyttysten torjuntaan, ja sen peruuttamattomuus huolestuttaa.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 253 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/bi5/">← BI5 Ihmisen biologia</a><a href="/aineet/bi7/">BI7 Biologian kertauskurssi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

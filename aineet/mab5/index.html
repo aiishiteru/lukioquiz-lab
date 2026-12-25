@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB5 Tilastot ja todennäköisyys: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB5 Tilastot ja todennäköisyys</h1>
+<p class="mut">LOPS 2021 · 2 op · 3 lukua</p>
+<p>Tilastoaineiston havainnollistaminen ja tunnusluvut, regressio ja korrelaatio, poikkeavat havainnot ja ennusteet sekä todennäköisyyden käsite, laskusäännöt ja kombinaatiot.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Havainnollistaa tilastoaineistoja ja määrittää tunnuslukuja.</li><li>Tulkitsee regressiota ja korrelaatiota sekä tekee ennusteita.</li><li>Laskee todennäköisyyksiä laskusääntöjen, tuloperiaatteen ja kombinaatioiden avulla.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Tilastolliset tunnusluvut</a></li><li><a href="#luku-2">Regressio ja korrelaatio</a></li><li><a href="#luku-3">Todennäköisyys</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Tilastolliset tunnusluvut</h2>
+<div class="q"><h3>Mainoksen pylväsdiagrammissa vertaillaan myyntimääriä 98 ja 102, mutta pystyakseli alkaa luvusta 95. Miten tämä vaikuttaa lukijaan?</h3>
+<ol><li>ero näyttää todellista suuremmalta</li><li>ero näyttää todellista pienemmältä</li><li>järjestys näyttää vaihtuneen</li><li>keskiarvo näyttää liian pieneltä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ero näyttää todellista suuremmalta</strong></p><p>Pylväiden korkeudet näyttävät suhtautuvan kuin 3 : 7, vaikka todellinen ero on noin 4 %. Pylväsdiagrammin akselin pitäisi yleensä alkaa nollasta.</p></details></div>
+<div class="q"><h3>Kahden ryhmän kokeen keskiarvo on 30 pistettä. Ryhmän A keskihajonta on 3 ja ryhmän B 9 pistettä. Mitä tästä voi päätellä?</h3>
+<ol><li>B:ssä tulokset vaihtelivat enemmän</li><li>B:ssä oli enemmän opiskelijoita</li><li>A:ssa mediaani oli suurempi</li><li>A:ssa koe osattiin paremmin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>B:ssä tulokset vaihtelivat enemmän</strong></p><p>Keskihajonta mittaa, kuinka hajallaan havainnot ovat keskiarvon ympärillä. Se ei kerro osaamisen tasosta eikä ryhmän koosta.</p></details></div>
+<div class="q"><h3>Mikä on aineiston 16; 16; 8; −3; 22; 2 vaihteluväli?</h3>
+<ol><li>[−3, 22]</li><li>[16, 2]</li><li>[2, 16]</li><li>[0, 22]</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>[−3, 22]</strong></p><p>Vaihteluväli on pienimmän ja suurimman havainnon muodostama väli: pienin on −3 ja suurin 22.</p></details></div>
+<div class="q"><h3>Mikä on aineiston −8; 20; 12; 1; 0; 18 vaihteluväli?</h3>
+<ol><li>[−8, 20]</li><li>[−8, 18]</li><li>[0, 18]</li><li>[0, 20]</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>[−8, 20]</strong></p><p>Vaihteluväli on pienimmän ja suurimman havainnon muodostama väli: pienin on −8 ja suurin 20.</p></details></div>
+<div class="q"><h3>Mikä on aineiston 25; 12; 10; 15; −1; −7 vaihteluväli?</h3>
+<ol><li>[−7, 25]</li><li>[25, −7]</li><li>[−1, 15]</li><li>[0, 25]</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>[−7, 25]</strong></p><p>Vaihteluväli on pienimmän ja suurimman havainnon muodostama väli: pienin on −7 ja suurin 25.</p></details></div>
+<div class="q"><h3>Mikä on poikkeava havainto?</h3>
+<ol><li>muista selvästi erottuva arvo, joka voi vääristää keskiarvoa</li><li>aineiston keskimmäinen arvo</li><li>yleisin arvo</li><li>aina mittausvirhe</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>muista selvästi erottuva arvo, joka voi vääristää keskiarvoa</strong></p><p>Poikkeava havainto voi olla virhe tai aito ääriarvo; se vaikuttaa erityisesti keskiarvoon.</p></details></div>
+<div class="q"><h3>Mikä kaavio sopii parhaiten osuuksien esittämiseen kokonaisuudesta?</h3>
+<ol><li>sektoridiagrammi (piirakka)</li><li>viivadiagrammi</li><li>hajontakuvio</li><li>histogrammi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sektoridiagrammi (piirakka)</strong></p><p>Sektoridiagrammi näyttää, kuinka suuri osa kokonaisuudesta kukin luokka on.</p></details></div>
+<div class="q"><h3>Mitä keskihajonta kuvaa?</h3>
+<ol><li>havaintojen vaihtelua keskiarvon ympärillä</li><li>aineiston yleisintä arvoa</li><li>suurimman ja pienimmän arvon summaa</li><li>havaintojen lukumäärää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>havaintojen vaihtelua keskiarvon ympärillä</strong></p><p>Keskihajonta kertoo, kuinka paljon havainnot keskimäärin poikkeavat keskiarvosta.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Regressio ja korrelaatio</h2>
+<div class="q"><h3>Kahdeksan havaintopistettä sijaitsee tarkasti samalla laskevalla suoralla. Mikä on korrelaatiokerroin?</h3>
+<ol><li>−1</li><li>0</li><li>−0,8</li><li>−8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−1</strong></p><p>Täydellinen laskeva lineaarinen riippuvuus antaa arvon −1. Korrelaatiokerroin on aina välillä [−1, 1], eikä suoran jyrkkyys vaikuta siihen.</p></details></div>
+<div class="q"><h3>Korrelaatiokerroin on −0,9. Mikä kuvaus sopii?</h3>
+<ol><li>voimakas negatiivinen lineaarinen riippuvuus</li><li>heikko positiivinen riippuvuus</li><li>ei riippuvuutta</li><li>voimakas positiivinen riippuvuus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>voimakas negatiivinen lineaarinen riippuvuus</strong></p><p>Itseisarvo lähellä yhtä: voimakas. Merkki negatiivinen: toisen kasvaessa toinen pienenee.</p></details></div>
+<div class="q"><h3>Mitä hajontakuviosta voi päätellä?</h3>
+<ol><li>muuttujien välisen riippuvuuden suunnan ja voimakkuuden</li><li>aineiston keskiarvon tarkasti</li><li>syy-yhteyden</li><li>havaintojen lukumäärän ainoastaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>muuttujien välisen riippuvuuden suunnan ja voimakkuuden</strong></p><p>Pisteparvien muoto kertoo, onko riippuvuus lineaarista ja kuinka voimakasta se on.</p></details></div>
+<div class="q"><h3>Mitä positiivinen korrelaatio tarkoittaa?</h3>
+<ol><li>kun toinen muuttuja kasvaa, toinenkin kasvaa yleensä</li><li>muuttujat ovat riippumattomia</li><li>toinen muuttuja pienenee, kun toinen kasvaa</li><li>muuttujat ovat yhtä suuret</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun toinen muuttuja kasvaa, toinenkin kasvaa yleensä</strong></p><p>Positiivisessa korrelaatiossa pisteet asettuvat nousevan suoran ympärille.</p></details></div>
+<div class="q"><h3>Hajontakuviossa pisteet muodostavat selvän alaspäin aukeavan paraabelin, ja korrelaatiokerroin on lähes 0. Mikä on oikea tulkinta?</h3>
+<ol><li>muuttujien riippuvuus ei ole lineaarinen</li><li>muuttujat eivät riipu toisistaan lainkaan</li><li>korrelaatiokerroin on laskettu väärin</li><li>muuttujien riippuvuus on voimakkaasti laskeva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>muuttujien riippuvuus ei ole lineaarinen</strong></p><p>Korrelaatiokerroin mittaa vain lineaarista riippuvuutta. Siksi hajontakuvio kannattaa aina katsoa ennen johtopäätöksiä.</p></details></div>
+<div class="q"><h3>Regressiomalli on tehty aineistosta, jossa x on välillä 0–40. Kuinka luotettava on mallin ennuste kohdassa x = 120?</h3>
+<ol><li>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</li><li>täysin luotettava</li><li>yhtä luotettava kuin havaintoalueella</li><li>aina liian suuri</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</strong></p><p>Mallin käyttäminen havaintoalueen ulkopuolella (ekstrapolointi) on epävarmaa.</p></details></div>
+<div class="q"><h3>Regressiomalli on tehty aineistosta, jossa x on välillä 0–20. Kuinka luotettava on mallin ennuste kohdassa x = 80?</h3>
+<ol><li>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</li><li>täysin luotettava</li><li>yhtä luotettava kuin havaintoalueella</li><li>aina liian suuri</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</strong></p><p>Mallin käyttäminen havaintoalueen ulkopuolella (ekstrapolointi) on epävarmaa.</p></details></div>
+<div class="q"><h3>Regressiomalli on tehty aineistosta, jossa x on välillä 0–8. Kuinka luotettava on mallin ennuste kohdassa x = 80?</h3>
+<ol><li>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</li><li>täysin luotettava</li><li>yhtä luotettava kuin havaintoalueella</li><li>aina liian suuri</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</strong></p><p>Mallin käyttäminen havaintoalueen ulkopuolella (ekstrapolointi) on epävarmaa.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Todennäköisyys</h2>
+<div class="q"><h3>Mikä on varman tapahtuman todennäköisyys?</h3>
+<ol><li>1</li><li>0</li><li>0,5</li><li>100</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1</strong></p><p>Todennäköisyys on aina välillä 0–1; varma tapahtuma saa arvon 1.</p></details></div>
+<div class="q"><h3>Millä todennäköisyydellä nopanheitossa saadaan parillinen luku?</h3>
+<ol><li>1/2</li><li>1/6</li><li>1/3</li><li>2/3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/2</strong></p><p>Suotuisia tuloksia on 3 (2, 4 ja 6) kuudesta.</p></details></div>
+<div class="q"><h3>Sateen todennäköisyys on lauantaina 0,5 ja sunnuntaina 0,5, toisistaan riippumatta. Opiskelija laskee, että viikonloppuna sataa varmasti, koska 0,5 + 0,5 = 1. Mikä on todennäköisyys, että sataa ainakin toisena päivänä?</h3>
+<ol><li>0,75</li><li>1</li><li>0,5</li><li>0,25</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,75</strong></p><p>Kumpanakaan päivänä ei sada todennäköisyydellä 0,5 · 0,5 = 0,25, joten vastaus on 1 − 0,25. Yhteenlasku laskee molempien päivien sateen kahteen kertaan.</p></details></div>
+<div class="q"><h3>Kolikkoa heitetään 4 kertaa. Millä todennäköisyydellä saadaan vähintään yksi klaava?</h3>
+<ol><li>15/16</li><li>1/16</li><li>1/4</li><li>1/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>15/16</strong></p><p>Komplementti: ei yhtään klaavaa = kaikki kruunia, todennäköisyys 1/16. Siis 1 − 1/16 = 15/16.</p></details></div>
+<div class="q"><h3>Kolikkoa heitetään 3 kertaa. Millä todennäköisyydellä saadaan vähintään yksi klaava?</h3>
+<ol><li>7/8</li><li>1/8</li><li>3/8</li><li>1/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>7/8</strong></p><p>Komplementti: ei yhtään klaavaa = kaikki kruunia, todennäköisyys 1/8. Siis 1 − 1/8 = 7/8.</p></details></div>
+<div class="q"><h3>Linja-auto on myöhässä todennäköisyydellä 0,9 ja juna todennäköisyydellä 0,7, toisistaan riippumatta. Millä todennäköisyydellä kumpikaan ei ole myöhässä?</h3>
+<ol><li>0,03</li><li>0,37</li><li>0,63</li><li>0,6</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,03</strong></p><p>Kertolaskusääntö komplementeille: (1 − 0,9) · (1 − 0,7) = 0,03.</p></details></div>
+<div class="q"><h3>Linja-auto on myöhässä todennäköisyydellä 0,4 ja juna todennäköisyydellä 0,7, toisistaan riippumatta. Millä todennäköisyydellä kumpikaan ei ole myöhässä?</h3>
+<ol><li>0,18</li><li>0,72</li><li>0,28</li><li>0,1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,18</strong></p><p>Kertolaskusääntö komplementeille: (1 − 0,4) · (1 − 0,7) = 0,18.</p></details></div>
+<div class="q"><h3>Linja-auto on myöhässä todennäköisyydellä 0,4 ja juna todennäköisyydellä 0,5, toisistaan riippumatta. Millä todennäköisyydellä kumpikaan ei ole myöhässä?</h3>
+<ol><li>0,3</li><li>0,8</li><li>0,2</li><li>0,1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,3</strong></p><p>Kertolaskusääntö komplementeille: (1 − 0,4) · (1 − 0,5) = 0,3.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 149 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab4/">← MAB4 Matemaattisia malleja</a><a href="/aineet/mab6/">MAB6 Talousmatematiikan alkeet →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

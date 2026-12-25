@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB7 Talousmatematiikka: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB7 Talousmatematiikka</h1>
+<p class="mut">LOPS 2021 · 1 op · 3 lukua</p>
+<p>Aritmeettiset ja geometriset lukujonot ja summat, koronkorko, nykyarvo ja diskonttaus sekä talletukset ja lainat. Keskeiset sisällöt ovat samat kuin pitkän oppimäärän moduulissa MAA9.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Tunnistaa aritmeettisen ja geometrisen lukujonon ja laskee niiden summia.</li><li>Laskee koronkorkoa, nykyarvoa ja diskontattuja arvoja.</li><li>Mallintaa talletuksia ja lainoja lukujonojen ja summien avulla.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Lukujonot ja summat</a></li><li><a href="#luku-2">Koronkorko ja nykyarvo</a></li><li><a href="#luku-3">Talletukset ja lainat</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Lukujonot ja summat</h2>
+<div class="q"><h3>Mikä on aritmeettisen jonon yleisen termin kaava?</h3>
+<ol><li>aₙ = a₁ + (n − 1)d</li><li>aₙ = a₁ · qⁿ⁻¹</li><li>aₙ = a₁ + nd</li><li>aₙ = n · d</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>aₙ = a₁ + (n − 1)d</strong></p><p>Jokainen askel lisää erotuksen d, ja askelia on n − 1.</p></details></div>
+<div class="q"><h3>Mikä on geometrisen jonon summan kaava (q ≠ 1)?</h3>
+<ol><li>Sₙ = a₁(1 − qⁿ)/(1 − q)</li><li>Sₙ = n(a₁ + aₙ)/2</li><li>Sₙ = a₁qⁿ</li><li>Sₙ = a₁ + qⁿ</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sₙ = a₁(1 − qⁿ)/(1 − q)</strong></p><p>Geometrisen summan kaava: Sₙ = a₁(1 − qⁿ)/(1 − q).</p></details></div>
+<div class="q"><h3>Opiskelija laskee summan 12 + 15 + 18 + … + 60 yhteenlaskettavien määrän: (60 − 12)/3 = 16. Mikä on oikein?</h3>
+<ol><li>yhteenlaskettavia on 17</li><li>yhteenlaskettavia on 15</li><li>yhteenlaskettavia on 20</li><li>opiskelijan tulos on oikein</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yhteenlaskettavia on 17</strong></p><p>Luku 16 kertoo askelten määrän. Yhteenlaskettavia on yksi enemmän, koska myös ensimmäinen luku 12 lasketaan mukaan.</p></details></div>
+<div class="q"><h3>Laske aritmeettisen summan 14 + 17 + 20 + … + 104 arvo.</h3>
+<ol><li>1829</li><li>3224</li><li>1770</li><li>59</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1829</strong></p><p>Termejä on 31. Sₙ = n(a₁ + aₙ)/2 = 31 · (14 + 104)/2 = 1829.</p></details></div>
+<div class="q"><h3>Laske aritmeettisen summan 7 + 12 + 17 + … + 112 arvo.</h3>
+<ol><li>1309</li><li>2464</li><li>1249,5</li><li>59,5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1309</strong></p><p>Termejä on 22. Sₙ = n(a₁ + aₙ)/2 = 22 · (7 + 112)/2 = 1309.</p></details></div>
+<div class="q"><h3>Laske aritmeettisen summan 11 + 12 + 13 + … + 53 arvo.</h3>
+<ol><li>1376</li><li>2279</li><li>1344</li><li>32</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1376</strong></p><p>Termejä on 43. Sₙ = n(a₁ + aₙ)/2 = 43 · (11 + 53)/2 = 1376.</p></details></div>
+<div class="q"><h3>Laske aritmeettisen summan 9 + 12 + 15 + … + 123 arvo.</h3>
+<ol><li>2574</li><li>4797</li><li>2508</li><li>66</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2574</strong></p><p>Termejä on 39. Sₙ = n(a₁ + aₙ)/2 = 39 · (9 + 123)/2 = 2574.</p></details></div>
+<div class="q"><h3>Laske aritmeettisen summan 7 + 8 + 9 + … + 51 arvo.</h3>
+<ol><li>1305</li><li>2295</li><li>1276</li><li>29</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1305</strong></p><p>Termejä on 45. Sₙ = n(a₁ + aₙ)/2 = 45 · (7 + 51)/2 = 1305.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Koronkorko ja nykyarvo</h2>
+<div class="q"><h3>Mitä tulevan rahasumman nykyarvolle tapahtuu, kun laskentakorko nousee ja muu pysyy samana?</h3>
+<ol><li>se pienenee</li><li>se suurenee</li><li>se ei muutu</li><li>se muuttuu negatiiviseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se pienenee</strong></p><p>Tuleva summa jaetaan luvulla (1 + i)ⁿ, ja suurempi korko kasvattaa jakajaa. Korkeammalla korolla pienempi summa riittää kasvamaan samaan määrään.</p></details></div>
+<div class="q"><h3>Mitä diskonttaus tarkoittaa?</h3>
+<ol><li>tulevan rahamäärän arvon laskemista nykyhetkeen</li><li>koron lisäämistä pääomaan</li><li>lainan maksamista</li><li>valuutan vaihtamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tulevan rahamäärän arvon laskemista nykyhetkeen</strong></p><p>Diskonttauksessa tuleva summa jaetaan korkotekijällä, jolloin saadaan sen nykyarvo.</p></details></div>
+<div class="q"><h3>2000 € kasvoi 5 vuodessa koronkoron avulla summaan 2208,16 €. Mikä oli vuotuinen korko?</h3>
+<ol><li>2 %</li><li>2,08 %</li><li>10,4 %</li><li>3 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2 %</strong></p><p>Koronkorkokaava on (1 + p)⁵ = 2208,16 / 2000 = 1,10408. Otetaan viides juuri: 1 + p = (1,10408)^(1/5) ≈ 1,02. Näin p ≈ 0,02 eli vuotuinen korko on 2 %. Tarkistus: 2000 · 1,02⁵ ≈ 2208,16 €.</p></details></div>
+<div class="q"><h3>2000 € kasvoi 3 vuodessa koronkoron avulla summaan 2382,03 €. Mikä oli vuotuinen korko?</h3>
+<ol><li>6 %</li><li>6,37 %</li><li>19,1 %</li><li>7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6 %</strong></p><p>Koronkorkokaava on (1 + p)³ = 2382,03 / 2000 = 1,19102. Otetaan kolmas juuri: 1 + p = (1,19102)^(1/3) ≈ 1,06. Näin p ≈ 0,06 eli vuotuinen korko on 6 %. Tarkistus: 2000 · 1,06³ ≈ 2382,03 €.</p></details></div>
+<div class="q"><h3>1000 € kasvoi 2 vuodessa koronkoron avulla summaan 1060,90 €. Mikä oli vuotuinen korko?</h3>
+<ol><li>3 %</li><li>3,04 %</li><li>6,1 %</li><li>4 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3 %</strong></p><p>Koronkorkokaava on (1 + p)² = 1060,90 / 1000 = 1,0609. Otetaan neliöjuuri: 1 + p = (1,0609)^(1/2) ≈ 1,03. Näin p ≈ 0,03 eli vuotuinen korko on 3 %. Tarkistus: 1000 · 1,03² ≈ 1060,90 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan 10 000 €. Vuotuinen korko on 4 %, ja korko lisätään pääomaan vuosittain. Paljonko tilillä on 15 vuoden kuluttua?</h3>
+<ol><li>18 009,44 €</li><li>16 000,00 €</li><li>17 316,76 €</li><li>6000,00 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>18 009,44 €</strong></p><p>10 000 € · 1,04¹⁵ ≈ 18 009,44 €. Yksinkertainen korko antaisi vähemmän: 16 000,00 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan 10 000 €. Vuotuinen korko on 4 %, ja korko lisätään pääomaan vuosittain. Paljonko tilillä on 7 vuoden kuluttua?</h3>
+<ol><li>13 159,32 €</li><li>12 800,00 €</li><li>12 653,19 €</li><li>2800,00 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13 159,32 €</strong></p><p>10 000 € · 1,04⁷ ≈ 13 159,32 €. Yksinkertainen korko antaisi vähemmän: 12 800,00 €.</p></details></div>
+<div class="q"><h3>Säästötilin vuosikorko on 3 %. Korosta maksetaan vuosittain 30 %:n lähdevero, ja loppu korko jää tilille. Millä luvulla talletus kertautuu vuodessa?</h3>
+<ol><li>1,021</li><li>1,009</li><li>1,027</li><li>1,030</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,021</strong></p><p>Verojen jälkeen korosta jää 70 %: 0,7 · 3 % = 2,1 %. Vero ei koske itse pääomaa.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Talletukset ja lainat</h2>
+<div class="q"><h3>Tilille talletetaan 1 000 € jokaisen vuoden alussa viiden vuoden ajan, ja vuosikorko on 3 %. Opiskelija laskee tilin saldon viidennen vuoden lopussa lausekkeella 5 000 · 1,03⁵. Miksi tulos on väärä?</h3>
+<ol><li>kaikki talletukset eivät kasva korkoa viittä vuotta</li><li>korkoa kertyy vain ensimmäiselle talletukselle</li><li>viimeiselle talletukselle ei kerry korkoa lainkaan</li><li>talletukset kasvavat korkoa yli viisi vuotta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaikki talletukset eivät kasva korkoa viittä vuotta</strong></p><p>Ensimmäinen talletus kasvaa korkoa viisi vuotta, mutta viimeinen vain yhden. Oikea tulos on geometrinen summa 1 000 · (1,03 + 1,03² + … + 1,03⁵).</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 3000 €. Korko on 5 % vuodessa. Paljonko tilillä on 7. vuoden lopussa?</h3>
+<ol><li>25 647,33 €</li><li>21 000,00 €</li><li>24 426,03 €</li><li>29 549,11 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>25 647,33 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 7 vuotta. Summa on geometrinen: 3000 · 1,05 · (1,05⁷ − 1)/0,05 ≈ 25 647,33 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 3000 €. Korko on 3 % vuodessa. Paljonko tilillä on 5. vuoden lopussa?</h3>
+<ol><li>16 405,23 €</li><li>15 000,00 €</li><li>15 927,41 €</li><li>17 389,11 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>16 405,23 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 5 vuotta. Summa on geometrinen: 3000 · 1,03 · (1,03⁵ − 1)/0,03 ≈ 16 405,23 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 3000 €. Korko on 4 % vuodessa. Paljonko tilillä on 9. vuoden lopussa?</h3>
+<ol><li>33 018,32 €</li><li>27 000,00 €</li><li>31 748,39 €</li><li>38 429,42 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>33 018,32 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 9 vuotta. Summa on geometrinen: 3000 · 1,04 · (1,04⁹ − 1)/0,04 ≈ 33 018,32 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 3000 €. Korko on 2 % vuodessa. Paljonko tilillä on 6. vuoden lopussa?</h3>
+<ol><li>19 302,85 €</li><li>18 000,00 €</li><li>18 924,36 €</li><li>20 270,92 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>19 302,85 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 6 vuotta. Summa on geometrinen: 3000 · 1,02 · (1,02⁶ − 1)/0,02 ≈ 19 302,85 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 1000 €. Korko on 2 % vuodessa. Paljonko tilillä on 8. vuoden lopussa?</h3>
+<ol><li>8754,63 €</li><li>8000,00 €</li><li>8582,97 €</li><li>9373,28 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>8754,63 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 8 vuotta. Summa on geometrinen: 1000 · 1,02 · (1,02⁸ − 1)/0,02 ≈ 8754,63 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 500 €. Korko on 4 % vuodessa. Paljonko tilillä on 7. vuoden lopussa?</h3>
+<ol><li>4107,11 €</li><li>3500,00 €</li><li>3949,15 €</li><li>4605,76 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4107,11 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 7 vuotta. Summa on geometrinen: 500 · 1,04 · (1,04⁷ − 1)/0,04 ≈ 4107,11 €.</p></details></div>
+<div class="q"><h3>Tilille talletetaan jokaisen vuoden alussa 500 €. Korko on 3 % vuodessa. Paljonko tilillä on 6. vuoden lopussa?</h3>
+<ol><li>3331,23 €</li><li>3000,00 €</li><li>3234,20 €</li><li>3582,16 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3331,23 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 6 vuotta. Summa on geometrinen: 500 · 1,03 · (1,03⁶ − 1)/0,03 ≈ 3331,23 €.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 147 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab6/">← MAB6 Talousmatematiikan alkeet</a><a href="/aineet/mab8/">MAB8 Matemaattinen analyysi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

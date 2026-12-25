@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UE6 Uskonto, tiede ja media: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ue">Uskonto ja elämänkatsomustieto</a></p>
+<h1>UE6 Uskonto, tiede ja media</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Tarkastelet uskonnon tutkimuksen näkökulmia ja menetelmiä eri tieteenaloilla, uskonnollista mediaa ja median käyttöä uskonnoissa, uskonnollisen kielen ja kuvaston käyttöä eri medioissa, uskontojen mediajulkisuutta sekä uskontoilmiön käsittelyä mediassa, esimerkiksi konfliktien, rauhantyön, ympäristön, etiikan ja uskontokritiikin yhteydessä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Hahmotat uskonnon tutkimuksen näkökulmia ja menetelmiä eri tieteenaloilla</li><li>Analysoit uskontoon liittyviä teemoja ja sisältöjä mediassa</li><li>Arvioit kriittisesti uskontoon liittyvää informaatiota ja sen lähteitä</li><li>Kehität valmiuksia tuottaa ja esittää uskontoon liittyvää tietoa</li></ul>
+<p>Arvioinnissa painottuvat uskontoihin liittyvien käsitteiden ja ilmiöiden täsmällinen hallinta, uskontojen sisäisen monimuotoisuuden ja yhteiskunnallisten vaikutusten ymmärtäminen, lähteiden ja mediasisältöjen kriittinen tulkinta sekä kyky perustella ja vertailla eri näkökulmia asiallisesti.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Uskontotiede ja teologia</a></li><li><a href="#luku-2">Tutkimusmenetelmät</a></li><li><a href="#luku-3">Uskonnollinen media</a></li><li><a href="#luku-4">Uskonnollinen kieli ja kuvasto mediassa</a></li><li><a href="#luku-5">Uskontojen mediajulkisuus</a></li><li><a href="#luku-6">Uskonnot, konfliktit, rauha ja etiikka mediassa</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Uskontotiede ja teologia</h2>
+<div class="q"><h3>Mikä seuraavista kysymyksistä on sellainen, johon uskontotiede ei pyri vastaamaan?</h3>
+<ol><li>Miten pääsiäistä vietetään Kreikassa?</li><li>Miksi pyhiinvaellus on suosittua?</li><li>Onko ylösnousemususko totta?</li><li>Kuka saa johtaa rituaalia?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Onko ylösnousemususko totta?</strong></p><p>Uskontotiede kuvaa ja selittää sitä, mitä ihmiset uskovat ja tekevät. Uskon totuutta ei voi ratkaista empiirisellä aineistolla, joten sitä pohditaan teologiassa ja uskonnonfilosofiassa.</p></details></div>
+<div class="q"><h3>Feministinen teologi tutkii Raamatun tulkintoja. Mihin hän kiinnittää erityisesti huomiota?</h3>
+<ol><li>kopioinnin virheisiin</li><li>sukupuoleen ja valtaan</li><li>ajanlaskun tarkkuuteen</li><li>säkeiden runomittaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sukupuoleen ja valtaan</strong></p><p>Feministinen teologia kysyy esimerkiksi, miten naisten rooleja on tulkittu ja kenen ääni on jäänyt kuulumatta. Se on yksi esimerkki siitä, miten tutkijan kysymykset ohjaavat tulkintaa.</p></details></div>
+<div class="q"><h3>Haudasta löytyy amuletteja ja uhriastioita. Mitä uskontoarkeologi voi selvittää juuri tällaisista löydöistä?</h3>
+<ol><li>Millaisia hautausmenoja yhteisöllä oli</li><li>Millä sanoilla vainajan puolesta rukoiltiin</li><li>Oliko vainajan usko vilpitöntä</li><li>Saapuiko vainaja tuonpuoleiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Millaisia hautausmenoja yhteisöllä oli</strong></p><p>Uskontoarkeologia tutkii uskonnon aineellisia jäänteitä, kuten hautoja, uhriesineitä ja pyhäkköjen raunioita. Ne ovat tärkeitä varsinkin silloin, kun kirjoituksia ei ole säilynyt.</p></details></div>
+<div class="q"><h3>Mitä patristiikan eli kirkkoisien tutkija lukee työssään?</h3>
+<ol><li>reformaation johtajien kirjeenvaihtoa</li><li>varhaisten kristittyjen opettajien tekstejä</li><li>nykyseurakuntien toimintakertomuksia</li><li>israelilaisten profeettojen ennustuksia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>varhaisten kristittyjen opettajien tekstejä</strong></p><p>Kirkkoisät, kuten Augustinus, muotoilivat kristinuskon oppia ensimmäisinä vuosisatoina. Heidän kirjoituksensa auttavat ymmärtämään, miten esimerkiksi kolminaisuusoppi kehittyi.</p></details></div>
+<div class="q"><h3>Mikä on hermeneutiikan keskeinen kysymys uskonnollisten tekstien tutkimuksessa?</h3>
+<ol><li>Kuinka laajalle teksti on aikanaan levinnyt?</li><li>Mistä materiaalista kirja on valmistettu?</li><li>Onko tekstin kuvaama ihme tapahtunut?</li><li>Miten tekstejä ymmärretään ja tulkitaan?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Miten tekstejä ymmärretään ja tulkitaan?</strong></p><p>Hermeneutiikka tarkastelee, miten lukijan oma tilanne ja tekstin syntyaika vaikuttavat merkitykseen. Se kehittyi aluksi juuri Raamatun ja lakitekstien tulkinnan parissa.</p></details></div>
+<div class="q"><h3>Sosiologi Thomas Luckmann puhui näkymättömästä uskonnosta. Mitä hän tarkoitti?</h3>
+<ol><li>Salassa kokoontuvien kiellettyjen yhteisöjen toimintaa</li><li>Yksityistä merkityksen etsimistä kirkkojen ulkopuolella</li><li>Uskoa henkiolentoihin, joita ei voi havaita</li><li>Hiljaista rukousta yhteisen jumalanpalveluksen aikana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksityistä merkityksen etsimistä kirkkojen ulkopuolella</strong></p><p>Luckmannin mukaan uskonto ei katoa kirkkojen heikentyessä vaan siirtyy yksityiselämään. Ihmiset rakentavat merkityksiä esimerkiksi perheestä, itsensä toteuttamisesta ja omista arvoistaan.</p></details></div>
+<div class="q"><h3>Mitä Mircea Eliade tarkoitti hierofanialla?</h3>
+<ol><li>uskonnon taloudellista hyötyä yhteisölle, joka ylläpitää pyhäkköä ja perii vierailijoilta maksuja</li><li>pyhän ilmenemistä jossakin maallisessa, kuten paikassa, puussa tai kivessä</li><li>pappien vaalia</li><li>uskonnon katoamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pyhän ilmenemistä jossakin maallisessa, kuten paikassa, puussa tai kivessä</strong></p><p>Eliaden mukaan uskonnollinen ihminen jakaa maailman pyhään ja profaaniin. Hänen fenomenologista otettaan on kritisoitu siitä, että se jättää historialliset erot vähemmälle.</p></details></div>
+<div class="q"><h3>Mitä reduktionismi tarkoittaa uskonnon tutkimuksessa?</h3>
+<ol><li>uskonnon kuvaamista sen harjoittajien omin sanoin</li><li>uskonnon selittämistä kokonaan muilla, esimerkiksi psykologisilla tekijöillä</li><li>uskontojen vertailua keskenään</li><li>uskonnollisten tekstien syntyhistorian tutkimista historiallis-kriittisin menetelmin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>uskonnon selittämistä kokonaan muilla, esimerkiksi psykologisilla tekijöillä</strong></p><p>Reduktionismi palauttaa uskonnon esimerkiksi aivotoimintaan tai yhteiskunnallisiin tarpeisiin. Sitä on arvosteltu siitä, että se voi ohittaa uskovien oman kokemuksen.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Tutkimusmenetelmät</h2>
+<div class="q"><h3>Millaisen otoksen perusteella koko Suomen aikuisväestön uskonnollisuudesta voi päätellä luotettavimmin?</h3>
+<ol><li>vapaaehtoisista ilmoittautujista kootun</li><li>satunnaisesti väestöstä poimitun</li><li>yhden suuren seurakunnan jäsenistä kootun</li><li>tutkijan omista verkostoista kootun</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>satunnaisesti väestöstä poimitun</strong></p><p>Satunnaisotoksessa jokaisella on tunnettu mahdollisuus tulla valituksi, joten tulos voidaan yleistää väestöön. Suurikaan aineisto ei auta, jos vastaajat ovat valikoituneet.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on katsomustutkimukseen sopiva avoin haastattelukysymys?</h3>
+<ol><li>Miten kuvailisit omaa katsomustasi?</li><li>Kuulutko johonkin uskontokuntaan?</li><li>Rukoiletko päivittäin vai harvemmin?</li><li>Oletko käynyt rippikoulun?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Miten kuvailisit omaa katsomustasi?</strong></p><p>Avoimeen kysymykseen vastataan omin sanoin, joten vastaaja voi nostaa esiin itselleen tärkeitä asioita. Suljettu kysymys rajaa vastauksen valmiisiin vaihtoehtoihin.</p></details></div>
+<div class="q"><h3>Miksi katsomuskysely kannattaa kokeilla ensin muutamalla ihmisellä?</h3>
+<ol><li>Lopullisia vastauksia tarvitaan vähemmän</li><li>Tuloksista tulee varmasti yleistettäviä</li><li>Vastaajilta ei tarvita enää suostumusta</li><li>Epäselvät kysymykset huomataan ajoissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Epäselvät kysymykset huomataan ajoissa</strong></p><p>Esitestaus paljastaa esimerkiksi monitulkintaiset sanat ja puuttuvat vastausvaihtoehdot. Korjaaminen on myöhäistä, kun varsinainen aineisto on jo kerätty.</p></details></div>
+<div class="q"><h3>Tutkija tekee ensin tuhannen vastaajan kyselyn rukoilemisesta ja haastattelee sitten kymmentä vastaajaa. Mitä haastattelut tuovat lisää?</h3>
+<ol><li>tilastollista yleistettävyyttä</li><li>varmuutta rukousten tehosta</li><li>syvyyttä vastausten merkityksiin</li><li>suuremman vastausprosentin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>syvyyttä vastausten merkityksiin</strong></p><p>Kysely näyttää, kuinka yleistä rukoileminen on, ja haastattelut kertovat, mitä se ihmisille merkitsee. Määrällisen ja laadullisen aineiston yhdistämistä kutsutaan monimenetelmäiseksi tutkimukseksi.</p></details></div>
+<div class="q"><h3>Tutkija haluaa verrata, miten eri ikäryhmien vastaukset rukoilemisesta poikkeavat toisistaan. Mikä tapa sopii kyselyaineistoon?</h3>
+<ol><li>Litterointi</li><li>Ristiintaulukointi</li><li>Teemahaastattelu</li><li>Osallistuva havainnointi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ristiintaulukointi</strong></p><p>Ristiintaulukossa näkyy samalla kertaa kaksi muuttujaa, tässä ikä ja rukoileminen. Muut vaihtoehdot liittyvät laadullisen aineiston hankkimiseen tai käsittelyyn.</p></details></div>
+<div class="q"><h3>Tutkija liittyy uskonnolliseen ryhmään kertomatta kenellekään tekevänsä tutkimusta. Mikä eettinen periaate vaarantuu?</h3>
+<ol><li>tulosten tilastollinen yleistettävyys</li><li>lähteiden avoin saatavuus</li><li>tutkittavien tietoinen suostumus</li><li>tutkijan oikeus sananvapauteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tutkittavien tietoinen suostumus</strong></p><p>Ihmisillä on oikeus tietää tutkimuksesta ja päättää osallistumisestaan. Peitehavainnointi vaatii poikkeuksellisen painavat perusteet ja eettisen arvioinnin.</p></details></div>
+<div class="q"><h3>Tutkija etsii haastateltaviksi uskonnollisesta liikkeestä eronneita. Mitä hän tekee käyttäessään lumipallo-otantaa?</h3>
+<ol><li>Arpoo haastateltavat väestörekisteristä</li><li>Pyytää haastateltavia ehdottamaan uusia</li><li>Valitsee saman määrän joka ikäryhmästä</li><li>Haastattelee kaikki yhdellä kerralla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pyytää haastateltavia ehdottamaan uusia</strong></p><p>Menetelmä sopii vaikeasti tavoitettaviin ryhmiin, joista ei ole luetteloa. Heikkoutena on, että haastateltavat voivat kaikki kuulua samaan tuttavapiiriin.</p></details></div>
+<div class="q"><h3>Tutkija päättää mitata uskonnollisuutta kysymällä, kuinka usein ihminen rukoilee ja käy jumalanpalveluksissa. Mitä hän näin tekee käsitteelle?</h3>
+<ol><li>trianguloi sen</li><li>operationalisoi sen</li><li>anonymisoi sen</li><li>litteroi sen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>operationalisoi sen</strong></p><p>Operationalisointi muuttaa abstraktin käsitteen mitattavaan muotoon. Valitut mittarit vaikuttavat siihen, kuinka uskonnolliselta väestö tuloksissa näyttää.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Uskonnollinen media</h2>
+<div class="q"><h3>Mikä on kosher-puhelin, jota osa tiukan linjan ortodoksijuutalaisista käyttää?</h3>
+<ol><li>Puhelin, jonka verkkokäyttöä on rajattu</li><li>Puhelin, jossa ei ole eläinperäisiä aineita</li><li>Puhelin, joka toimii vain sapattina</li><li>Puhelin, joka tunnistaa kosher-ruoan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Puhelin, jonka verkkokäyttöä on rajattu</strong></p><p>Rajauksilla halutaan suojata käyttäjää yhteisön sopimattomina pitämiltä sisällöiltä. Esimerkki näyttää, että yhteisö voi muokata teknologiaa eikä vain hyväksyä tai torjua sitä.</p></details></div>
+<div class="q"><h3>Mikä on uskonnollinen blogi?</h3>
+<ol><li>kirkon virallinen säännöstö verkossa</li><li>uskonnollisten tuotteiden, kuten ikonien ja rukousnauhojen, verkkokauppa</li><li>uskontoa tai hengellisyyttä käsittelevä, päivittyvä verkkojulkaisu</li><li>radiossa lähetettävä hartausohjelma</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>uskontoa tai hengellisyyttä käsittelevä, päivittyvä verkkojulkaisu</strong></p><p>Blogia voi pitää yksittäinen ihminen tai yhteisö. Yksityisen bloggaajan teksti ei välttämättä edusta yhteisön virallista kantaa, joten sitä luetaan lähdekriittisesti.</p></details></div>
+<div class="q"><h3>Reformaation lentolehtisissä paavi piirrettiin usein pilakuvaksi. Miksi kuvat olivat 1500-luvulla tehokas viestintäkeino?</h3>
+<ol><li>Tekstien painaminen oli kiellettyä</li><li>Kirkot kieltäytyivät pitämästä saarnoja</li><li>Kuvat säilyivät paavin sensuurilta salassa</li><li>Useimmat ihmiset eivät osanneet lukea</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Useimmat ihmiset eivät osanneet lukea</strong></p><p>Puupiirros avautui myös lukutaidottomalle, ja tekstiä luettiin ääneen toisille. Painokoneella halpoja lehtisiä saatiin levitettyä nopeasti laajalle alueelle.</p></details></div>
+<div class="q"><h3>Mitä uskonnon medioituminen tarkoittaa?</h3>
+<ol><li>Uskonto mukautuu median toimintatapoihin</li><li>Media siirtyy uskonnollisten yhteisöjen omistukseen</li><li>Uskonnosta raportoiminen rajataan juhlapyhiin</li><li>Uskonto häviää mediasta vähitellen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Uskonto mukautuu median toimintatapoihin</strong></p><p>Uskontoa kohdataan yhä useammin median välityksellä, ja sen esitystavat noudattavat median ehtoja. Esimerkiksi tilaisuus voidaan suunnitella niin, että se näyttää hyvältä kameran kautta.</p></details></div>
+<div class="q"><h3>Seuraaja kokee tuntevansa hengellisen tubettajan kuin ystävän, vaikka he eivät ole koskaan tavanneet. Miten ilmiötä kutsutaan?</h3>
+<ol><li>uskonnolliseksi synkretismiksi</li><li>parasosiaaliseksi suhteeksi</li><li>vertaisarvioinniksi</li><li>digitaaliseksi kuiluksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>parasosiaaliseksi suhteeksi</strong></p><p>Parasosiaalinen suhde on yksipuolinen: seuraaja tietää vaikuttajasta paljon, mutta tämä ei tunne seuraajaa. Tunne läheisyydestä voi lisätä vaikuttajan hengellistä arvovaltaa.</p></details></div>
+<div class="q"><h3>Paavin pääsiäissiunaus Urbi et orbi televisioidaan kymmeniin maihin. Mitä sen nimi tarkoittaa?</h3>
+<ol><li>papeille ja maallikoille</li><li>kaupungille ja maailmalle</li><li>taivaalle ja maalle</li><li>eläville ja kuolleille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaupungille ja maailmalle</strong></p><p>Kaupunki on Rooma, jonka piispa paavi on. Nykyisin siunaus tavoittaa katolilaiset maailmanlaajuisesti radion, television ja verkon kautta, joten nimi toteutuu median avulla.</p></details></div>
+<div class="q"><h3>Kristilliset lähetysjärjestöt ovat lähettäneet radio-ohjelmia lyhytaalloilla naapurivaltioista. Millaisia kuulijoita näin on erityisesti tavoiteltu?</h3>
+<ol><li>lähetystyön kieltävien maiden asukkaita</li><li>länsimaisten yliopistojen opiskelijoita</li><li>omien seurakuntien vakituisia jäseniä</li><li>suurkaupunkien televisionkatsojia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lähetystyön kieltävien maiden asukkaita</strong></p><p>Lyhytaallot kantavat kauas valtionrajojen yli, eikä vastaanottoa ole helppo estää kokonaan. Radio on tavoittanut myös lukutaidottomia ja syrjäseutujen asukkaita.</p></details></div>
+<div class="q"><h3>Tutkija Christopher Helland erotti toisistaan uskontoa koskevan tiedon verkossa ja verkossa harjoitetun uskonnon. Mikä on esimerkki jälkimmäisestä?</h3>
+<ol><li>Seurakunnan aukioloajat kotisivuilla</li><li>Tietosanakirjan artikkeli buddhalaisuudesta</li><li>Kirkon tiedote uudesta piispasta</li><li>Yhteinen rukoushetki videopuhelussa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhteinen rukoushetki videopuhelussa</strong></p><p>Hellandin käsitteet ovat religion online eli uskonto verkossa ja online religion eli verkkouskonto. Jälkimmäisessä ihmiset osallistuvat itse, eivät vain vastaanota tietoa.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Uskonnollinen kieli ja kuvasto mediassa</h2>
+<div class="q"><h3>Lehti kutsuu suosittua sijoitusneuvojaa &quot;pörssiguruksi&quot;. Mitä sana guru merkitsee alkuperäisessä yhteydessään?</h3>
+<ol><li>temppelin vartijaa</li><li>taivaallista sanansaattajaa</li><li>hengellistä opettajaa</li><li>kiertävää kauppiasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hengellistä opettajaa</strong></p><p>Hindulaisuudessa guru ohjaa oppilasta hengellisellä tiellä, ja sikhiläisyydessä nimitys kuuluu uskonnon johtajille. Mediassa sana tarkoittaa asiantuntijaa, jolla on innokkaita seuraajia.</p></details></div>
+<div class="q"><h3>Mitä ilmaus &quot;laupias samarialainen&quot; tarkoittaa uutisessa?</h3>
+<ol><li>naapurustoa vahtivaa kansalaista</li><li>pyyteetöntä auttajaa, joka auttaa vierasta hädässä</li><li>uskonnollista saarnaajaa</li><li>vierasta, joka käyttää toisen ystävällisyyttä hyväkseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pyyteetöntä auttajaa, joka auttaa vierasta hädässä</strong></p><p>Ilmaus tulee Jeesuksen vertauksesta, jossa halveksittu samarialainen auttaa ryöstettyä miestä. Uutisissa sillä kuvataan auttajaa, joka ei odota mitään vastineeksi.</p></details></div>
+<div class="q"><h3>Kun media kertoo sadan ihmisen &quot;vaelluksesta&quot; jonottamaan uutta puhelinta, se vertaa tilannetta pyhiinvaellukseen. Mitä vertaus antaa ymmärtää?</h3>
+<ol><li>Tuotteella on kannattajilleen lähes pyhä arvo</li><li>Puhelinta käytetään uskonnon harjoittamiseen</li><li>Jonottajat kuuluvat samaan seurakuntaan</li><li>Yritys tukee taloudellisesti kirkkojen työtä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tuotteella on kannattajilleen lähes pyhä arvo</strong></p><p>Kielikuva siirtää uskonnollisen omistautumisen kulutuskulttuuriin. Samalla siihen voi sisältyä ironiaa: kirjoittaja vihjaa, että tavaraa ihaillaan liikaa.</p></details></div>
+<div class="q"><h3>Moni kirosana, kuten &quot;helvetti&quot; ja &quot;perkele&quot;, on uskonnollista sanastoa. Mihin tällaisten sanojen teho kirosanoina perustuu?</h3>
+<ol><li>sanojen vieraskieliseen alkuperään</li><li>pyhän ja pelätyn tabun rikkomiseen</li><li>Raamatun kehotukseen käyttää niitä</li><li>sanojen neutraaliin perusmerkitykseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pyhän ja pelätyn tabun rikkomiseen</strong></p><p>Asiaa, jota pidetään pyhänä tai vaarallisena, ei saa mainita turhaan, ja kiellon rikkominen tuo sanaan voimaa. Maallistuneessa kulttuurissa uskonnollinen merkitys on usein jo haalistunut.</p></details></div>
+<div class="q"><h3>Uutisen mukaan pörssiyhtiö on &quot;jättiläinen savijaloilla&quot;. Mitä Danielin kirjasta tuleva kielikuva kertoo yhtiöstä?</h3>
+<ol><li>Se kasvaa hitaasti mutta varmasti</li><li>Se hyötyy köyhien kustannuksella</li><li>Se näyttää vahvalta mutta on hauras</li><li>Se palvelee kahta herraa yhtä aikaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se näyttää vahvalta mutta on hauras</strong></p><p>Danielin kirjassa kuningas näkee unessa komean patsaan, jonka jalat ovat osaksi savea ja murskautuvat. Ilmaus tarkoittaa mahtavaa asiaa, jonka perusta ei kestä.</p></details></div>
+<div class="q"><h3>Mihin Vanhan testamentin tapaan sana syntipukki perustuu?</h3>
+<ol><li>Vuohia uhrattiin sadon kiitokseksi</li><li>Eläimeen siirrettiin kansan synnit</li><li>Paimen rankaisi laumasta karannutta</li><li>Varas joutui maksamaan sakon vuohina</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Eläimeen siirrettiin kansan synnit</strong></p><p>Sovituspäivänä pukin päälle siirrettiin symbolisesti synnit ja se ajettiin erämaahan. Nykykielessä syntipukki on se, jonka niskoille muiden viat pannaan.</p></details></div>
+<div class="q"><h3>Otsikon mukaan joukkue &quot;kävi läpi kiirastulen&quot; ennen mestaruutta. Mistä kristillisestä käsityksestä kielikuva on peräisin?</h3>
+<ol><li>maailman tuhoutumisesta tulessa</li><li>pyhän tulen vartioimisesta temppelissä</li><li>kuolemanjälkeisestä puhdistumisesta</li><li>ihmisen luomisesta savesta ja tulesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kuolemanjälkeisestä puhdistumisesta</strong></p><p>Katolisessa opissa kiirastuli puhdistaa vainajan ennen taivasta. Arkikielessä se tarkoittaa raskasta koettelemusta, jonka jälkeen on luvassa parempaa.</p></details></div>
+<div class="q"><h3>Uutisotsikossa kerrotaan poliitikon &quot;ristiretkestä&quot; korruptiota vastaan. Miksi sanavalintaa voi pitää ongelmallisena?</h3>
+<ol><li>koska sana ristiretki tarkoittaa nykykielessä vain retkeilyä ristin muotoisella reitillä eikä sovi politiikkaan</li><li>koska poliitikot eivät saa olla uskonnollisia</li><li>ilmaus viittaa keskiajan uskonsotiin, ja se voi herättää kielteisiä mielikuvia esimerkiksi muslimien keskuudessa</li><li>sana on kielletty laissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ilmaus viittaa keskiajan uskonsotiin, ja se voi herättää kielteisiä mielikuvia esimerkiksi muslimien keskuudessa</strong></p><p>Uskonnollisperäiset ilmaukset elävät arkikielessä, mutta niiden historiallinen tausta voi kantaa toisenlaisia merkityksiä eri yleisöille. Toimittajan kannattaa tunnistaa tämä.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Uskontojen mediajulkisuus</h2>
+<div class="q"><h3>Lehden jokaisessa islamia käsittelevässä jutussa on kuva kasvot peittävään huntuun pukeutuneesta naisesta. Miksi kuvavalinta on ongelmallinen?</h3>
+<ol><li>Kasvohunnun kuvaaminen on kielletty lailla</li><li>Islam kieltää kaikki valokuvat ihmisistä</li><li>Harvinainen tapa alkaa edustaa kaikkia</li><li>Juttujen aiheet jäävät lukijalta huomaamatta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Harvinainen tapa alkaa edustaa kaikkia</strong></p><p>Useimmat musliminaiset eivät peitä kasvojaan, ja moni ei käytä huivia lainkaan. Toistuva kuva luo stereotypian, vaikka yksittäinen juttu olisi tasapuolinen.</p></details></div>
+<div class="q"><h3>Lehti lainaa imaamin tunnin puheesta yhden jyrkän lauseen eikä kerro, että hän siteerasi vastustajaansa. Mikä jutussa on vikana?</h3>
+<ol><li>Lainaus on julkaistu liian myöhään</li><li>Lainaus on liian pitkä uutiseen</li><li>Lainaus on irrotettu asiayhteydestä</li><li>Lainaus on merkitty lainausmerkein</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lainaus on irrotettu asiayhteydestä</strong></p><p>Sanatarkkakin lainaus voi johtaa harhaan, jos puhetilanne jätetään kertomatta. Lukija voi tarkistaa asian etsimällä alkuperäisen puheen tai toisen lähteen.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa uutisen taustoitus?</h3>
+<ol><li>asian syiden ja yhteyksien selittämistä</li><li>uutisen kuvan vaihtamista</li><li>uutisen lyhentämistä</li><li>uutisen julkaisemista myöhemmin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>asian syiden ja yhteyksien selittämistä</strong></p><p>Taustoitus kertoo, miksi jotain tapahtui ja mihin se liittyy. Esimerkiksi uskonnollinen konflikti voi avautua vasta historian ja politiikan kautta.</p></details></div>
+<div class="q"><h3>Mitä tutkitaan, kun tarkastellaan muslimien representaatiota televisiosarjoissa?</h3>
+<ol><li>Määrää, jolla he katsovat sarjoja</li><li>Tapaa, jolla heidät esitetään</li><li>Palkkaa, jota näyttelijät saavat</li><li>Lakeja, jotka koskevat sarjojen myyntiä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tapaa, jolla heidät esitetään</strong></p><p>Representaatio tarkoittaa esittämistä: millaisia rooleja, ääniä ja ominaisuuksia ryhmä saa. Tutkija voi esimerkiksi laskea, kuinka usein muslimihahmo on lääkäri ja kuinka usein rikollinen.</p></details></div>
+<div class="q"><h3>Boston Globen toimitus julkaisi vuonna 2002 laajan juttusarjan katolisesta kirkosta. Mitä se paljasti?</h3>
+<ol><li>paavin salaisen vaalirahoituksen</li><li>pappien hyväksikäyttörikosten peittelyn</li><li>kirkon maaomistusten myynnin</li><li>väärennetyt ihmeparantumiset</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pappien hyväksikäyttörikosten peittelyn</strong></p><p>Jutut osoittivat, että kirkon johto oli siirtänyt syyllistyneitä pappeja seurakunnasta toiseen. Paljastus käynnisti selvityksiä monissa maissa, ja siitä kertoo elokuva Spotlight.</p></details></div>
+<div class="q"><h3>Mitä agenda-setting-teoria esittää median vallasta?</h3>
+<ol><li>Media määrää, mitä mieltä yleisö on uskonnoista</li><li>Media seuraa aina uskonnollisten johtajien toiveita</li><li>Media menettää valtansa, kun aiheita on paljon</li><li>Media vaikuttaa siihen, mitä aiheita pidetään tärkeinä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Media vaikuttaa siihen, mitä aiheita pidetään tärkeinä</strong></p><p>Paljon esillä oleva aihe alkaa tuntua yhteiskunnallisesti tärkeältä. Jos uskonto on uutisissa lähinnä terrorismin yhteydessä, sitä aletaan pitää turvallisuuskysymyksenä.</p></details></div>
+<div class="q"><h3>Uutisessa puhutaan &quot;arabeista ja muista muslimeista&quot;, vaikka haastateltava on libanonilainen kristitty. Mikä virhe jutussa on tehty?</h3>
+<ol><li>vähemmistö on jätetty kokonaan mainitsematta</li><li>etninen ryhmä on sekoitettu uskontoon</li><li>uskonnon oppi on tulkittu liian kirjaimellisesti</li><li>mielipide on esitetty uutisen muodossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>etninen ryhmä on sekoitettu uskontoon</strong></p><p>Arabi viittaa kieleen ja kulttuuriin, muslimi uskontoon. Suuri osa muslimeista ei ole arabeja: väkiluvultaan suuria muslimimaita ovat esimerkiksi Indonesia ja Pakistan.</p></details></div>
+<div class="q"><h3>Tutkija laskee, kuinka monessa uutisessa islam mainitaan terrorismin ja kuinka monessa arjen yhteydessä. Millaista mediatutkimusta tämä on?</h3>
+<ol><li>yleisön vastaanoton tutkimusta</li><li>määrällistä sisällön erittelyä</li><li>laadullista teemahaastattelua</li><li>osallistuvaa kenttähavainnointia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>määrällistä sisällön erittelyä</strong></p><p>Laskemalla voidaan osoittaa, millaisiin aiheisiin uskonto julkisuudessa toistuvasti liitetään. Menetelmä ei yksin kerro, miten lukijat jutut tulkitsevat.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Uskonnot, konfliktit, rauha ja etiikka mediassa</h2>
+<div class="q"><h3>Vuonna 1989 ajatollah Khomeini antoi fatwan, jossa vaadittiin kirjailija Salman Rushdien surmaamista. Mihin tapaus herätti keskustelua?</h3>
+<ol><li>sananvapauden ja uskonnon suhteeseen</li><li>kirkon ja valtion taloudelliseen eroon</li><li>naisten asemaan uskonnon johtajina</li><li>uskonnonopetuksen sisältöön kouluissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sananvapauden ja uskonnon suhteeseen</strong></p><p>Rushdien romaani Saatanalliset säkeet koettiin islamia loukkaavaksi. Kaikki muslimioppineet eivät hyväksyneet fatwaa, ja tapaukseen viitataan yhä, kun pohditaan taiteen ja pilkan rajoja.</p></details></div>
+<div class="q"><h3>Mikä on totuus- ja sovintokomissio?</h3>
+<ol><li>kirkon hallintoelin</li><li>median valvontaelin</li><li>elin, joka selvittää menneitä vääryyksiä ja edistää sovintoa</li><li>kansainvälinen tuomioistuin, joka tuomitsee sotarikoksista syytettyjä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>elin, joka selvittää menneitä vääryyksiä ja edistää sovintoa</strong></p><p>Tunnetuin esimerkki on Etelä-Afrikan apartheidin jälkeinen komissio, jota johti arkkipiispa Desmond Tutu. Tavoitteena oli totuuden selvittäminen ja yhteiskunnan eheytyminen.</p></details></div>
+<div class="q"><h3>Miksi Punainen Risti käyttää monissa muslimienemmistöisissä maissa tunnuksena punaista puolikuuta?</h3>
+<ol><li>Järjestö toimii siellä moskeijoiden alaisena</li><li>Risti yhdistettiin siellä kristinuskoon</li><li>Järjestö auttaa siellä vain muslimeja</li><li>Risti on kielletty kansainvälisissä sopimuksissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Risti yhdistettiin siellä kristinuskoon</strong></p><p>Ristitunnus ei ole tarkoitettu uskonnolliseksi, mutta se toi mieleen ristiretket. Puolueettomuus on avustustyössä tärkeää, joten järjestö on hyväksynyt useita tunnuksia.</p></details></div>
+<div class="q"><h3>Katolinen Sant'Egidio-yhteisö isännöi Roomassa neuvotteluja, jotka päättivät Mosambikin sisällissodan 1992. Mikä teki yhteisöstä sopivan välittäjän?</h3>
+<ol><li>Sillä oli omia rauhanturvajoukkoja</li><li>Molemmat osapuolet luottivat siihen</li><li>Se hallitsi maan luonnonvaroja</li><li>Se edusti toista sodan osapuolta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Molemmat osapuolet luottivat siihen</strong></p><p>Yhteisö oli tehnyt maassa avustustyötä ja tunsi molemmat osapuolet, mutta sillä ei ollut omaa valtapyrkimystä. Esimerkki näyttää, miten uskonnollinen toimija voi täydentää valtioiden diplomatiaa.</p></details></div>
+<div class="q"><h3>Tanska kielsi vuonna 2023 lailla uskonnollisten tekstien julkisen häpäisyn Koraanin polttamisten jälkeen. Mitä arvoja keskustelussa punnittiin vastakkain?</h3>
+<ol><li>tasa-arvoa ja taloudellista kasvua</li><li>yksityisyyttä ja tiedon avoimuutta</li><li>sananvapautta ja turvallisuutta</li><li>opetuksen vapautta ja perinteitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sananvapautta ja turvallisuutta</strong></p><p>Lain kannattajat vetosivat maan turvallisuuteen ja kansainvälisiin suhteisiin, arvostelijat oikeuteen kritisoida uskontoja. Vastaavaa keskustelua on käyty myös muissa Pohjoismaissa.</p></details></div>
+<div class="q"><h3>Mikä merkitys RTLM-radioasemalla oli Ruandan kansanmurhassa vuonna 1994?</h3>
+<ol><li>Se välitti rauhanneuvotteluja</li><li>Se yllytti tappamaan tutseja</li><li>Se varoitti tutseja hyökkäyksistä</li><li>Se lähetti kirkkojen rauhanrukouksia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se yllytti tappamaan tutseja</strong></p><p>Asema kutsui tutseja torakoiksi ja lietsoi vihaa heitä kohtaan. Aseman vastuuhenkilöitä tuomittiin myöhemmin, ja tapaus muistuttaa ihmisyyden kieltävän kielen vaaroista.</p></details></div>
+<div class="q"><h3>Mikä vähemmistö joutui vuonna 2017 pakenemaan joukoittain buddhalaisenemmistöisestä Myanmarista Bangladeshiin?</h3>
+<ol><li>Uiguurit</li><li>Tamilit</li><li>Kurdit</li><li>Rohingyat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Rohingyat</strong></p><p>Rohingyat ovat pääosin muslimeja, ja Myanmar on evännyt heiltä kansalaisuuden. Tapaus muistuttaa, että myös buddhalaisuutta on käytetty kansallismielisen vihan tukena.</p></details></div>
+<div class="q"><h3>Intian Ayodhyassa hindunationalistit hajottivat moskeijan vuonna 1992 ja vaativat paikalle temppeliä. Mihin vaatimus perustui?</h3>
+<ol><li>Paikalla oli Gandhin alkuperäinen hauta</li><li>Paikan uskottiin olevan Buddhan koti</li><li>Paikka oli luvattu sikhien pyhäköksi</li><li>Paikkaa pidettiin Raman syntymäpaikkana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paikkaa pidettiin Raman syntymäpaikkana</strong></p><p>Hajottamista seurasivat väkivaltaisuudet, joissa kuoli noin kaksituhatta ihmistä. Paikalle on sittemmin rakennettu Raman temppeli, ja kiista kertoo uskonnon ja nationalismin kytköksestä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 288 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ue5/">← UE5 Uskonto taiteissa ja populaarikulttuurissa</a><a href="/aineet/et1/">ET1 Minä ja hyvä elämä →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

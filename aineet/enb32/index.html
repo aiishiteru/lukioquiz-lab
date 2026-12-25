@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENB32 Perustason alkeet 2: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#enb">Englanti, lyhyt</a></p>
+<h1>ENB32 Perustason alkeet 2</h1>
+<p class="mut">LOPS 2021 · 2 op · 5 lukua</p>
+<p>Arki ja ajankohdat: päivät, kuukaudet ja kellonajat, ruoka ja ostokset sekä preesensin käyttö.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Kerrot arjestasi ja ajankohdista</li><li>Asioit kaupassa ja kahvilassa</li><li>Käytät preesensiä ja verbiä have</li><li>Ymmärrät hintoja ja lyhyitä viestejä</li></ul>
+<p>Arvioinnissa painottuvat ymmärtäminen, arkiset vuorovaikutustilanteet ja perusrakenteiden hallinta.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Days, months and time</a></li><li><a href="#luku-2">Food and drink</a></li><li><a href="#luku-3">Present simple</a></li><li><a href="#luku-4">Shopping and prices</a></li><li><a href="#luku-5">Have and have got</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Days, months and time</h2>
+<div class="q"><h3>&quot;The bus leaves at 9 a.m.&quot; When does it leave?</h3>
+<ol><li>illalla</li><li>keskiyöllä</li><li>aamulla</li><li>iltapäivällä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>aamulla</strong></p><p>Lyhenne a.m. tarkoittaa aikaa keskiyöstä puoleenpäivään ja p.m. aikaa puolestapäivästä keskiyöhön. Illalla yhdeksältä on siis 9 p.m.</p></details></div>
+<div class="q"><h3>Which day comes after Wednesday?</h3>
+<ol><li>Thursday</li><li>Tuesday</li><li>Friday</li><li>Monday</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Thursday</strong></p><p>Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday. Viikonpäivät kirjoitetaan englanniksi isolla alkukirjaimella.</p></details></div>
+<div class="q"><h3>Which day comes after Monday?</h3>
+<ol><li>Sunday</li><li>Tuesday</li><li>Thursday</li><li>Friday</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tuesday</strong></p><p>Maanantain (Monday) jälkeen tulee tiistai = Tuesday. Viikonpäivät kirjoitetaan englanniksi isolla alkukirjaimella.</p></details></div>
+<div class="q"><h3>&quot;The course starts in early March.&quot; When does the course start?</h3>
+<ol><li>maaliskuun lopussa</li><li>maaliskuun alussa</li><li>ennen maaliskuuta</li><li>varhain aamulla maaliskuussa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>maaliskuun alussa</strong></p><p>Early kuukauden nimen edessä tarkoittaa kuukauden alkua. Vastaavasti late March on maaliskuun loppu.</p></details></div>
+<div class="q"><h3>How do you say the date 24.12. in English?</h3>
+<ol><li>the twenty-four December</li><li>the fourth of December</li><li>the twenty-fourth of December</li><li>the twenty-fourth of October</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>the twenty-fourth of December</strong></p><p>Päivämäärä sanotaan järjestysluvulla: the twenty-fourth of December tai December the twenty-fourth.</p></details></div>
+<div class="q"><h3>&quot;It's half past three&quot; means</h3>
+<ol><li>3.30</li><li>3.15</li><li>2.30</li><li>3.45</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3.30</strong></p><p>Half past three = puoli neljä, eli 3.30. Englanniksi sanotaan 'puoli yli kolme', ei 'puoli neljä'.</p></details></div>
+<div class="q"><h3>&quot;I go to the gym every other day.&quot; When does the speaker go to the gym?</h3>
+<ol><li>joka ikinen päivä</li><li>joka toinen päivä</li><li>kaksi kertaa päivässä</li><li>kerran viikossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>joka toinen päivä</strong></p><p>Every other day tarkoittaa joka toinen päivä, esimerkiksi maanantaina, keskiviikkona ja perjantaina. Joka päivä on every day.</p></details></div>
+<div class="q"><h3>&quot;We are staying in Spain for a fortnight.&quot; How long is the holiday?</h3>
+<ol><li>four nights</li><li>two weeks</li><li>one week</li><li>forty days</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>two weeks</strong></p><p>Fortnight on brittienglantia ja tarkoittaa kahta viikkoa. Sana tulee ilmauksesta fourteen nights.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Food and drink</h2>
+<div class="q"><h3>&quot;I'd like a cup of ___, please.&quot;</h3>
+<ol><li>tea</li><li>bread</li><li>apple</li><li>cheese</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tea</strong></p><p>A cup of tea = kuppi teetä. Kupillinen voi olla juomaa, kuten teetä tai kahvia, mutta ei leipää tai juustoa.</p></details></div>
+<div class="q"><h3>&quot;I always have a snack after school.&quot; What does the speaker eat?</h3>
+<ol><li>a small amount of food</li><li>a big warm dinner</li><li>only sweets and cakes</li><li>the first meal of the day</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>a small amount of food</strong></p><p>Snack on välipala, esimerkiksi hedelmä tai voileipä. Päivän ensimmäinen ateria on breakfast.</p></details></div>
+<div class="q"><h3>Which one is a drink?</h3>
+<ol><li>juice</li><li>potato</li><li>rice</li><li>egg</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>juice</strong></p><p>Juice = mehu on juoma. Potato (peruna), rice (riisi) ja egg (kananmuna) ovat ruokia.</p></details></div>
+<div class="q"><h3>&quot;Mansikka&quot; in English is</h3>
+<ol><li>raspberry, a small red berry that grows on bushes</li><li>blueberry</li><li>cherry</li><li>strawberry</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>strawberry</strong></p><p>Strawberry = mansikka, raspberry = vadelma, blueberry = mustikka, cherry = kirsikka.</p></details></div>
+<div class="q"><h3>What does &quot;strawberry&quot; mean?</h3>
+<ol><li>mansikka</li><li>vesi</li><li>porkkana</li><li>suola</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mansikka</strong></p><p>Strawberry tarkoittaa suomeksi: mansikka. Esimerkki: This strawberry is very sweet.</p></details></div>
+<div class="q"><h3>&quot;These bananas aren't ripe yet.&quot; What does it mean?</h3>
+<ol><li>Ne ovat jo pilaantuneita.</li><li>Ne ovat vielä raakoja.</li><li>Niitä ei ole vielä pesty.</li><li>Niitä ei ole vielä maksettu.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne ovat vielä raakoja.</strong></p><p>Ripe tarkoittaa kypsää hedelmää tai marjaa. Not ripe yet on siis vielä raaka, ja mätä on rotten.</p></details></div>
+<div class="q"><h3>&quot;There are leftovers in the fridge.&quot; What is in the fridge?</h3>
+<ol><li>food for a special diet</li><li>vegetables from the garden</li><li>food from an earlier meal</li><li>food that has gone bad</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>food from an earlier meal</strong></p><p>Leftovers ovat ruoantähteitä, jotka voi syödä myöhemmin. Sana tulee verbistä leave, jättää.</p></details></div>
+<div class="q"><h3>&quot;We've run out of milk.&quot; What does the speaker mean?</h3>
+<ol><li>The milk is too old.</li><li>There is no milk left.</li><li>The milk is on the floor.</li><li>There is too much milk.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>There is no milk left.</strong></p><p>Run out of something tarkoittaa, että jokin on loppunut. Maitoa pitää siis ostaa lisää.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Present simple</h2>
+<div class="q"><h3>My dad ___ coffee every morning.</h3>
+<ol><li>drinks</li><li>drink</li><li>drinking</li><li>are drinking</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>drinks</strong></p><p>Isä on yksikön kolmas persoona, joten verbiin tulee -s. Every morning kertoo tottumuksesta, joten käytetään present simplea; are drinking olisi lisäksi monikon muoto.</p></details></div>
+<div class="q"><h3>My sister ___ biology at university.</h3>
+<ol><li>studys</li><li>study</li><li>studies</li><li>studyes</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>studies</strong></p><p>Kun verbi päättyy konsonantti + y, y muuttuu i:ksi ja perään tulee -es: study → studies. Sama sääntö pätee esimerkiksi verbiin try → tries.</p></details></div>
+<div class="q"><h3>The sun ___ in the east.</h3>
+<ol><li>rise</li><li>rising</li><li>rises</li><li>rised</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>rises</strong></p><p>Yleinen tosiasia ilmaistaan present simplella, ja yksikön kolmannessa persoonassa verbiin tulee -s. Rised ei ole englannin verbimuoto.</p></details></div>
+<div class="q"><h3>Choose the correct short answer: &quot;Does Tom eat fish?&quot; – &quot;No, he ___.&quot;</h3>
+<ol><li>isn't</li><li>don't</li><li>hasn't</li><li>doesn't</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>doesn't</strong></p><p>Lyhyessä vastauksessa toistetaan kysymyksen apuverbi: Does he…? – No, he doesn't. Don't ei sovi yhteen sanan he kanssa.</p></details></div>
+<div class="q"><h3>Ella ___ the piano every day, but she doesn't play the guitar.</h3>
+<ol><li>play</li><li>plays</li><li>are playing</li><li>is play</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>plays</strong></p><p>Ella on yksikkö, joten verbiin tulee -s. Every day viittaa säännölliseen toimintaan, joten käytetään present simplea. Are playing on lisäksi monikon muoto.</p></details></div>
+<div class="q"><h3>Which sentence uses the present simple correctly?</h3>
+<ol><li>They are play football on Saturdays.</li><li>They play football on Saturdays.</li><li>They plays football on Saturdays.</li><li>They do playing football on Saturdays.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>They play football on Saturdays.</strong></p><p>They-sanan kanssa present simplessa käytetään verbin perusmuotoa ilman päätettä. Are play ja do playing ovat rakenteeltaan vääriä.</p></details></div>
+<div class="q"><h3>In which sentence is &quot;always&quot; in its usual position?</h3>
+<ol><li>I always eat breakfast at home.</li><li>I eat always breakfast at home.</li><li>Always I eat breakfast at home.</li><li>I eat breakfast at home always.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>I always eat breakfast at home.</strong></p><p>Tiheyden adverbit kuten always, usually ja never tulevat yleensä pääverbin eteen. Be-verbin kanssa ne tulevat verbin perään: She is always late.</p></details></div>
+<div class="q"><h3>Which form completes the question? &quot;Who ___ in that yellow house?&quot;</h3>
+<ol><li>lives</li><li>does live</li><li>live</li><li>do live</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lives</strong></p><p>Kun who on lauseen tekijä, apuverbiä do ei tarvita: Who lives here? Verbi on yksikön kolmannessa persoonassa.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Shopping and prices</h2>
+<div class="q"><h3>Which form completes the question? &quot;How much ___ these shoes?&quot;</h3>
+<ol><li>is</li><li>cost</li><li>are</li><li>does</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>are</strong></p><p>These shoes on monikko, joten verbi on are. Cost-verbin kanssa kysymys olisi How much do these shoes cost?</p></details></div>
+<div class="q"><h3>A sign at a market says: &quot;Tomatoes £3 a kilo.&quot; You buy half a kilo. How much do you pay?</h3>
+<ol><li>£3.00</li><li>£1.50</li><li>£3.50</li><li>£6.00</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>£1.50</strong></p><p>A kilo tarkoittaa tässä &quot;kilolta&quot;, ja half a kilo on puoli kiloa. Hinta on siis puolet kolmesta punnasta.</p></details></div>
+<div class="q"><h3>In a shoe shop you ask: &quot;Do you have these in black?&quot; What do you want?</h3>
+<ol><li>the same shoes in another size</li><li>black polish for the shoes</li><li>different shoes at a lower price</li><li>the same shoes in another colour</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>the same shoes in another colour</strong></p><p>Väriä kysytään sanalla in: in black, in red. Kokoa kysyttäisiin näin: Do you have these in size 40?</p></details></div>
+<div class="q"><h3>What does &quot;sale&quot; mean?</h3>
+<ol><li>ale</li><li>vaihtoraha</li><li>kauppa</li><li>hinta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ale</strong></p><p>Sale tarkoittaa suomeksi: ale. Esimerkki: These jeans were cheap because they were on sale.</p></details></div>
+<div class="q"><h3>&quot;I'd like a refund, please.&quot; What does the customer want?</h3>
+<ol><li>a lower price</li><li>a new receipt</li><li>their money back</li><li>a bigger size</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>their money back</strong></p><p>Refund on hyvitys eli rahojen palautus. Jos haluaa vaihtaa tuotteen toiseen, sanotaan I'd like to exchange this.</p></details></div>
+<div class="q"><h3>At the checkout the shop assistant says: &quot;That comes to twelve fifty.&quot; What does this mean?</h3>
+<ol><li>You have to pay £1,250.</li><li>The shop closes at 12.50.</li><li>There are 12 items in your bag.</li><li>You have to pay £12.50.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>You have to pay £12.50.</strong></p><p>That comes to... = yhteensä tekee... Hinnat luetaan usein ilman sanaa pounds: twelve fifty = 12,50 puntaa.</p></details></div>
+<div class="q"><h3>&quot;We went window-shopping in Helsinki.&quot; What did they do?</h3>
+<ol><li>bought new windows</li><li>ordered things on the internet</li><li>worked in a big shop</li><li>looked at things in shops</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>looked at things in shops</strong></p><p>Window-shopping on ikkunaostosten tekemistä: tavaroita katsellaan, mutta niitä ei ole tarkoitus ostaa.</p></details></div>
+<div class="q"><h3>&quot;This jacket is too tight.&quot; What does the customer need?</h3>
+<ol><li>a smaller size</li><li>a cheaper one</li><li>a bigger size</li><li>a lighter colour</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>a bigger size</strong></p><p>Tight on tiukka ja loose löysä. Too tight tarkoittaa liian tiukkaa, joten tarvitaan isompi koko.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Have and have got</h2>
+<div class="q"><h3>What does &quot;Have fun!&quot; mean?</h3>
+<ol><li>Ole varovainen!</li><li>Ota rauhallisesti!</li><li>Pidä hauskaa!</li><li>Tule pian takaisin!</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pidä hauskaa!</strong></p><p>Fun tarkoittaa hauskanpitoa, ja Have fun! toivotetaan esimerkiksi juhliin lähtevälle. Ole varovainen olisi englanniksi Be careful!</p></details></div>
+<div class="q"><h3>Which form completes the sentence? &quot;My parents ___ a car, so they travel by bus.&quot;</h3>
+<ol><li>doesn't have</li><li>don't have</li><li>hasn't got</li><li>aren't have</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>don't have</strong></p><p>My parents on monikko (they), joten kielto on don't have. Doesn't have ja hasn't got sopivat vain yksikön kolmanteen persoonaan.</p></details></div>
+<div class="q"><h3>A friend asks: &quot;Can I have a look at your photos?&quot; What does your friend want to do?</h3>
+<ol><li>keep your photos</li><li>delete your photos</li><li>see your photos</li><li>take a photo of you</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>see your photos</strong></p><p>Have a look at tarkoittaa vilkaista tai katsoa jotakin. Have esiintyy monissa tällaisissa ilmauksissa, esimerkiksi have a rest.</p></details></div>
+<div class="q"><h3>What does &quot;I have a headache&quot; mean?</h3>
+<ol><li>Minulla on kiire.</li><li>Minulla on päänsärkyä.</li><li>Minulla on nälkä.</li><li>Minulla on uusi kello.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Minulla on päänsärkyä.</strong></p><p>Headache tarkoittaa päänsärkyä, ja have a -rakenteella kerrotaan usein vaivasta tai sairaudesta, esimerkiksi have a cold.</p></details></div>
+<div class="q"><h3>Which sentence means the same as &quot;We have got a dog&quot;?</h3>
+<ol><li>We got a dog yesterday.</li><li>We are a dog.</li><li>We have a dog.</li><li>We have dogs got.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>We have a dog.</strong></p><p>Have got ja have tarkoittavat nykyhetkessä samaa: jokin on omistuksessa. We got a dog yesterday kertoo menneestä hankinnasta, ei omistamisesta nyt.</p></details></div>
+<div class="q"><h3>What does &quot;I've got to go&quot; mean?</h3>
+<ol><li>Minulla on uusi lahja.</li><li>Minulla on vielä aikaa jäädä.</li><li>Minun on pakko lähteä.</li><li>Haluaisin jäädä pidempään.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Minun on pakko lähteä.</strong></p><p>Have got to on arkinen tapa sanoa, että jokin on pakko tehdä, ja se vastaa have to -rakennetta. I've on lyhennys sanoista I have.</p></details></div>
+<div class="q"><h3>Which sentence about eating breakfast is correct?</h3>
+<ol><li>I have got breakfast at seven.</li><li>I has breakfast at seven.</li><li>I have breakfast at seven.</li><li>I having breakfast at seven.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>I have breakfast at seven.</strong></p><p>Have got ilmaisee omistamista tai esimerkiksi sairautta (I've got a cold), mutta ei tekemistä. Kun have tarkoittaa aterian syömistä, käytetään pelkkää have-verbiä.</p></details></div>
+<div class="q"><h3>A stranger asks: &quot;Have you got the time, please?&quot; What does the stranger want to know?</h3>
+<ol><li>if you are busy</li><li>if you can wait</li><li>when you are free</li><li>what time it is</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>what time it is</strong></p><p>Have you got the time? tarkoittaa: Paljonko kello on? Ilman the-sanaa kysymys Have you got time? tarkoittaa: Onko sinulla aikaa?</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 247 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/enb31/">← ENB31 Perustason alkeet 1</a><a href="/aineet/enb33/">ENB33 Perustason alkeet 3 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

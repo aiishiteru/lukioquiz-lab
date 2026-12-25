@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FI1 Johdatus filosofiseen ajatteluun: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fi">Filosofia</a></p>
+<h1>FI1 Johdatus filosofiseen ajatteluun</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Tutustut filosofian luonteeseen ja menetelmiin: argumentaation ja päättelyn perusteisiin, käsitteiden määrittelyyn, ajatuskokeisiin ja vastaesimerkkeihin, filosofisiin peruserotteluihin sekä tiedon, tieteen ja pseudotieteen eroihin ja tietämiseen eri tiedonaloilla.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Muodostat käsityksen filosofian luonteesta ja menetelmistä</li><li>Arvioit väitteiden totuutta ja perustelujen pätevyyttä</li><li>Sovellat filosofian työtapoja, kuten käsitteiden määrittelyä, ajatuskokeita ja vastaesimerkkejä</li><li>Perehdyt keskeisiin filosofisiin kysymyksiin ja erotteluihin</li><li>Erittelet ja arvioit tiedollisia uskomuksia ja tietämistä eri tiedonaloilla</li></ul>
+<p>Arvioinnissa painottuvat filosofisten käsitteiden ja erottelujen täsmällinen käyttö, johdonmukainen ja perusteltu argumentaatio, eri näkemysten vertailu ja kriittinen arviointi sekä filosofisen ajattelun soveltaminen ajankohtaisiin kysymyksiin.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Filosofian luonne</a></li><li><a href="#luku-2">Argumentaatio ja päättely</a></li><li><a href="#luku-3">Virhepäätelmät ja käsitteiden käyttö</a></li><li><a href="#luku-4">Filosofiset peruserottelut</a></li><li><a href="#luku-5">Tieto, tiede ja pseudotiede</a></li><li><a href="#luku-6">Tieto eri tiedonaloilla</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Filosofian luonne</h2>
+<div class="q"><h3>Mikä seuraavista kysymyksistä kuuluu tietoteoriaan?</h3>
+<ol><li>Saako lupauksen joskus rikkoa?</li><li>Onko taideteoksen kauneus makuasia?</li><li>Voiko omaan muistiin luottaa?</li><li>Miten valtio saa käyttää valtaa?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Voiko omaan muistiin luottaa?</strong></p><p>Tietoteoria tutkii tiedon lähteitä ja luotettavuutta, ja muisti on yksi näistä lähteistä. Lupaukset kuuluvat etiikkaan, kauneus estetiikkaan ja valtion valta yhteiskuntafilosofiaan.</p></details></div>
+<div class="q"><h3>Keitä sofistit olivat antiikin Kreikassa?</h3>
+<ol><li>Puhetaitoa maksusta opettavia kiertäviä opettajia</li><li>Luonnon alkuainetta etsineitä tähtitieteilijöitä</li><li>Platonin perustaman Akatemian ensimmäisiä oppilaita</li><li>Temppeleissä jumalten tahtoa tulkinneita pappeja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Puhetaitoa maksusta opettavia kiertäviä opettajia</strong></p><p>Sofistit, kuten Protagoras ja Gorgias, opettivat muun muassa väittelyä ja vakuuttamista. Platon arvosteli heitä siitä, että vakuuttavuus oli heille totuutta tärkeämpää.</p></details></div>
+<div class="q"><h3>Kenen paradoksissa Akhilleuksen on ensin juostava kohtaan, josta kilpikonna lähti?</h3>
+<ol><li>Sokrateen</li><li>Zenonin</li><li>Pythagoraan</li><li>Demokritoksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Zenonin</strong></p><p>Elealainen Zenon kuvaa takaa-ajon sarjana etappeja. Kun Akhilleus saavuttaa kilpikonnan edellisen paikan, kilpikonna on jo ehtinyt edemmäs.</p></details></div>
+<div class="q"><h3>Miten Parmenides suhtautui aistein havaittavaan muutokseen?</h3>
+<ol><li>Hän piti sitä kaiken olevaisen peruspiirteenä</li><li>Hän selitti sen atomien liikkeellä tyhjässä</li><li>Hän piti sitä näennäisenä, koska oleva ei muutu</li><li>Hän selitti sen neljän alkuaineen sekoituksella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän piti sitä näennäisenä, koska oleva ei muutu</strong></p><p>Parmenideen mukaan järki osoittaa olevan yhdeksi ja muuttumattomaksi, joten aistien todistus muutoksesta johtaa harhaan. Hänet asetetaan usein muutosta korostaneen Herakleitoksen vastakohdaksi.</p></details></div>
+<div class="q"><h3>Platonin Theaitetoksessa Sokrates vertaa itseään kätilöön. Mitä vertaus kuvaa?</h3>
+<ol><li>Hän auttaa muita synnyttämään omia ajatuksiaan</li><li>Hän opettaa oppilailleen valmiin opin kokonaan</li><li>Hän pitää lääketiedettä filosofian perustana</li><li>Hän suojelee nuoria vääriltä mielipiteiltä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän auttaa muita synnyttämään omia ajatuksiaan</strong></p><p>Sokrates sanoo, ettei hän itse synnytä viisautta, vaan kysyy niin, että toinen tuo ajatuksensa esiin ja ne voidaan koetella. Menetelmää kutsutaan kätilöntaidoksi eli maieutiikaksi.</p></details></div>
+<div class="q"><h3>Mistä todellisuus Demokritoksen mukaan pohjimmiltaan koostuu?</h3>
+<ol><li>Muuttumattomista ideoista</li><li>Lämpimästä ja kylmästä ilmasta</li><li>Luvuista ja niiden suhteista</li><li>Atomeista ja tyhjästä tilasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Atomeista ja tyhjästä tilasta</strong></p><p>Demokritoksen mukaan kaikki syntyy jakamattomien hiukkasten liikkeestä ja yhdistymisestä tyhjiössä. Ajatus perustui päättelyyn eikä kokeisiin, toisin kuin nykyinen atomiteoria.</p></details></div>
+<div class="q"><h3>Mitä Descartesin vahapalaesimerkin vahalle tapahtuu?</h3>
+<ol><li>Siitä tulee vähitellen näkymätöntä ainetta.</li><li>Sen aistittavat ominaisuudet muuttuvat.</li><li>Se korvataan huomaamatta toisella vahapalalla.</li><li>Sen ulkomuoto säilyy mutta aine vaihtuu.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sen aistittavat ominaisuudet muuttuvat.</strong></p><p>Vahan sulaessa esimerkiksi muoto ja tuoksu muuttuvat, vaikka pidämme vahaa samana aineena. Descartes korostaa arvostelman osuutta sen tunnistamisessa.</p></details></div>
+<div class="q"><h3>Mitä aporia tarkoittaa Platonin varhaisissa dialogeissa?</h3>
+<ol><li>Sokrateen lopullista vastausta, jonka hän paljastaa dialogin lopussa ja jonka kaikki osallistujat hyväksyvät</li><li>dialogin alussa esitettyä tervehdystä</li><li>keskustelun päätymistä umpikujaan, kun yksikään ehdotettu määritelmä ei kestä tarkastelua</li><li>Ateenan kansankokouksen päätöstä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>keskustelun päätymistä umpikujaan, kun yksikään ehdotettu määritelmä ei kestä tarkastelua</strong></p><p>Esimerkiksi Lakhes-dialogissa rohkeutta yritetään määritellä, mutta keskustelu päättyy ilman ratkaisua. Umpikuja paljastaa, ettei asiaa vielä ymmärretä, ja herättää jatkamaan tutkimista.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Argumentaatio ja päättely</h2>
+<div class="q"><h3>Mikä vahvistaa eniten yleistystä, joka tehdään yksittäisistä havainnoista?</h3>
+<ol><li>Havaintojen suuri määrä ja monipuolisuus</li><li>Havaitsijan vahva luottamus yleistykseen</li><li>Yleistyksen muotoilu ehdottomaksi säännöksi</li><li>Havaintojen kerääminen samasta tutusta paikasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Havaintojen suuri määrä ja monipuolisuus</strong></p><p>Laaja ja vaihtelevissa oloissa koottu aineisto tekee yleistyksestä todennäköisemmän. Induktiivinen johtopäätös ei silti muutu varmaksi, vaan uusi havainto voi yhä kumota sen.</p></details></div>
+<div class="q"><h3>&quot;Kaikki kuoron jäsenet osaavat lukea nuotteja. Elli ei osaa lukea nuotteja.&quot; Mitä näistä seuraa välttämättä?</h3>
+<ol><li>Elli ei ole kuoron jäsen</li><li>Elli ei osaa laulaa</li><li>Elli ei halua liittyä kuoroon</li><li>Muut kuin Elli ovat kuorossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elli ei ole kuoron jäsen</strong></p><p>Jos Elli olisi kuorossa, hän osaisi lukea nuotteja, mikä on ristiriidassa toisen premissin kanssa. Premissit eivät kerro mitään hänen laulutaidostaan tai haluistaan.</p></details></div>
+<div class="q"><h3>Miten päättelyn voi osoittaa pätemättömäksi vastaesimerkin avulla?</h3>
+<ol><li>Keksitään tilanne, jossa premissit ovat epätosia ja johtopäätös tosi</li><li>Näytetään, että ainakin yksi premisseistä on todellisuudessa epätosi</li><li>Keksitään tilanne, jossa premissit ovat tosia ja johtopäätös epätosi</li><li>Näytetään, että johtopäätöksestä ollaan yleisesti eri mieltä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Keksitään tilanne, jossa premissit ovat tosia ja johtopäätös epätosi</strong></p><p>Pätevässä päättelyssä tosista premisseistä ei voi seurata epätotta johtopäätöstä, joten yksikin tällainen mahdollinen tilanne riittää. Epätosi premissi puolestaan ei kerro mitään päättelyn muodosta.</p></details></div>
+<div class="q"><h3>&quot;Vain jäsenet saavat äänestää kokouksessa. Aino saa äänestää kokouksessa.&quot; Mitä näistä seuraa välttämättä?</h3>
+<ol><li>Kaikki jäsenet äänestävät</li><li>Aino on jäsen</li><li>Aino ei ole jäsen</li><li>Jokainen jäsen saa äänestää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aino on jäsen</strong></p><p>Sana &quot;vain&quot; tekee jäsenyydestä äänestämisen välttämättömän ehdon: jokainen, joka saa äänestää, on jäsen. Se ei kerro, saavatko kaikki jäsenet äänestää, sillä muitakin ehtoja voi olla.</p></details></div>
+<div class="q"><h3>Mikä väite on loogisesti yhtäpitävä väitteen &quot;Jos akku on tyhjä, puhelin ei käynnisty&quot; kanssa?</h3>
+<ol><li>Jos puhelin ei käynnisty, akku on tyhjä</li><li>Jos akku ei ole tyhjä, puhelin käynnistyy</li><li>Jos puhelin käynnistyy, akku ei ole tyhjä</li><li>Jos puhelin käynnistyy, akku on tyhjä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jos puhelin käynnistyy, akku ei ole tyhjä</strong></p><p>Ehtolause &quot;jos A, niin B&quot; on yhtäpitävä kontrapositionsa &quot;jos ei B, niin ei A&quot; kanssa. Muissa muodoissa sivuutetaan se, että puhelin voi jäädä käynnistymättä muustakin syystä.</p></details></div>
+<div class="q"><h3>Mikä erottaa induktiivisen päättelyn deduktiivisesta?</h3>
+<ol><li>induktiossa johtopäätös seuraa premisseistä aina välttämättä, deduktiossa vain todennäköisesti</li><li>induktiota käytetään vain matematiikassa ja deduktiota vain luonnontieteissä</li><li>induktiivinen päättely ei voi koskaan tuottaa mitään uutta tietoa</li><li>induktiossa johtopäätös seuraa tosista premisseistä vain todennäköisesti, ei välttämättä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>induktiossa johtopäätös seuraa tosista premisseistä vain todennäköisesti, ei välttämättä</strong></p><p>Esimerkiksi ”kaikki tähän asti nähdyt joutsenet ovat valkoisia” ei takaa, että seuraavakin on. Induktio laajentaa tietoa, mutta ei varmasti.</p></details></div>
+<div class="q"><h3>&quot;Jotkut opiskelijat ovat urheilijoita. Jotkut urheilijat ovat laulajia. Siis jotkut opiskelijat ovat laulajia.&quot; Onko päättely pätevä?</h3>
+<ol><li>on, koska molemmat premissit ovat tosia ja johtopäätös on todennäköinen, joten päättely on deduktiivisesti pätevä</li><li>on, koska siinä on kaksi premissiä</li><li>ei, koska premissit ovat epätosia</li><li>ei, koska opiskelijaurheilijat ja laulavat urheilijat voivat olla eri ihmisiä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei, koska opiskelijaurheilijat ja laulavat urheilijat voivat olla eri ihmisiä</strong></p><p>Pätevässä päättelyssä johtopäätös ei voi olla epätosi, jos premissit ovat tosia. Tässä premissit voivat olla tosia ja johtopäätös silti epätosi.</p></details></div>
+<div class="q"><h3>”Kaikki linnut osaavat lentää. Pingviini on lintu. Siis pingviini osaa lentää.” Miten päättelyä arvioidaan?</h3>
+<ol><li>se on epäpätevä, koska johtopäätös on väärä, vaikka kaikki premissit ovat täysin tosia</li><li>se on sekä pätevä että eheä, koska päättelyn muoto on oikea</li><li>se on induktiivinen, joten sen pätevyyttä ei voi arvioida lainkaan</li><li>se on pätevä, mutta johtopäätös on väärä, koska ensimmäinen premissi on epätosi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on pätevä, mutta johtopäätös on väärä, koska ensimmäinen premissi on epätosi</strong></p><p>Pätevyys koskee muotoa: jos premissit olisivat tosia, johtopäätös olisi välttämättä tosi. Eheä päättely on pätevä ja sen premissit ovat tosia.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Virhepäätelmät ja käsitteiden käyttö</h2>
+<div class="q"><h3>&quot;Rohkeus on ominaisuus, joka rohkealla ihmisellä on.&quot; Mikä määritelmässä on vikana?</h3>
+<ol><li>Se on liian suppea</li><li>Se on arvottava</li><li>Se on ristiriitainen</li><li>Se kiertää kehää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kiertää kehää</strong></p><p>Määriteltävä käsite esiintyy määritelmässä, joten rohkeutta tuntematon ei opi siitä mitään. Hyvä määritelmä selittää käsitteen sellaisilla ilmauksilla, jotka voi ymmärtää ilman sitä.</p></details></div>
+<div class="q"><h3>Kolikonheitossa on tullut viisi klaavaa peräkkäin. Pelaaja päättelee, että kruuna on nyt todennäköisempi. Mikä virhe on kyseessä?</h3>
+<ol><li>Hätäinen yleistys</li><li>Kehäpäätelmä</li><li>Uhkapelurin virhepäätelmä</li><li>Väärä dilemma</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Uhkapelurin virhepäätelmä</strong></p><p>Reilun kolikon heitot ovat toisistaan riippumattomia, joten kruunan todennäköisyys on yhä puolet. Aiemmat tulokset eivät &quot;tasoitu&quot; seuraavassa heitossa.</p></details></div>
+<div class="q"><h3>Puhuja esittelee kolme väitettään tukevaa tutkimusta mutta jättää mainitsematta kymmenen, jotka päätyivät päinvastaiseen tulokseen. Mikä argumentoinnissa on vikana?</h3>
+<ol><li>Näytön tekijöitä loukataan</li><li>Näyttöä valikoidaan</li><li>Väite perustellaan itsellään</li><li>Vaihtoehtoja annetaan vain kaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Näyttöä valikoidaan</strong></p><p>Tällaista valikointia kutsutaan kirsikanpoiminnaksi. Jokainen mainittu tutkimus voi olla aito, mutta kuulija saa silti väärän kuvan kokonaisnäytöstä.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa käsitteen &quot;kolmio&quot; intensio eli sisältö?</h3>
+<ol><li>Kaikkien olemassa olevien kolmioiden joukkoa</li><li>Kuvaa, jonka sana kolmio tuo lukijan mieleen</li><li>Ominaisuuksia, jotka tekevät kuviosta kolmion</li><li>Sanaa kolmio vastaavia ilmauksia eri kielissä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ominaisuuksia, jotka tekevät kuviosta kolmion</strong></p><p>Intensio on käsitteen sisältö, tässä kolmisivuisen monikulmion tunnusmerkit. Ekstensio eli ala on puolestaan niiden olioiden joukko, joihin käsite soveltuu.</p></details></div>
+<div class="q"><h3>Yksi sanoo lääkkeen olevan tehokas, toinen täysin tehoton. Kolmas päättelee, että totuuden täytyy olla puolivälissä. Mikä päättelyssä on vialla?</h3>
+<ol><li>Kompromissia pidetään totena vain siksi, että se on keskellä</li><li>Kummankin puhujan kanta vääristellään helpommaksi kumota</li><li>Puhujien henkilöä arvioidaan heidän perustelujensa sijaan</li><li>Lääkkeen teho oletetaan todeksi jo päättelyn omassa premississä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kompromissia pidetään totena vain siksi, että se on keskellä</strong></p><p>Kahden kannan keskikohta ei ole sijaintinsa vuoksi totta: toinen ääripää voi olla oikeassa. Virhettä kutsutaan keskitien virhepäätelmäksi.</p></details></div>
+<div class="q"><h3>”Tutkija X on väärässä ilmastoasioissa, koska hän on itse lentänyt lomalle.” Mikä virhe argumentissa on?</h3>
+<ol><li>se vetoaa siihen, että suuri joukko ihmisiä ajattelee samoin</li><li>se olettaa johtopäätöksen jo premisseissään valmiiksi</li><li>se arvostelee esittäjää eikä hänen perustelujaan</li><li>se esittää vain kaksi vaihtoehtoa, vaikka niitä on enemmän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se arvostelee esittäjää eikä hänen perustelujaan</strong></p><p>Kyse on henkilöön menevästä argumentista (ad hominem, tässä ”sinä itsekin”). Esittäjän teot eivät kumoa hänen esittämiään perusteluja.</p></details></div>
+<div class="q"><h3>Kirjaimellista sääntöä ”ajoneuvot eivät saa ajaa puistoon” sovelletaan hälytystehtävällä olevaan ambulanssiin. Mikä on paras peruste kyseenalaistaa juuri tämä sovellus?</h3>
+<ol><li>Ambulanssi lakkaa kuulumasta ajoneuvoihin hälytysvalojen syttyessä.</li><li>Yhden poikkeuksen hyväksyminen tekisi säännöstä pätemättömän kaikissa oloissa.</li><li>Säännön soveltuvuus ratkeaa yksin sillä, kuinka moni puiston kävijä tuntee sen.</li><li>Säännön tarkoitus voi puoltaa poikkeusta hätätilanteessa.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Säännön tarkoitus voi puoltaa poikkeusta hätätilanteessa.</strong></p><p>Yleisen säännön mekaaninen soveltaminen voi sivuuttaa olennaisen poikkeuksen. Esimerkiksi puiston turvallisuutta suojaava tarkoitus voi puoltaa ambulanssin päästämistä paikalle.</p></details></div>
+<div class="q"><h3>&quot;Joukkueen jokainen pelaaja on erinomainen, joten joukkue on varmasti erinomainen.&quot; Mikä virhepäätelmä tässä on?</h3>
+<ol><li>ad hominem, koska päättelyssä hyökätään pelaajien henkilöön eikä heidän peliinsä, mikä vie huomion pois asiasta</li><li>kehäpäätelmä</li><li>olkiukko</li><li>kompositiovirhe: osien ominaisuuden oletetaan siirtyvän kokonaisuudelle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kompositiovirhe: osien ominaisuuden oletetaan siirtyvän kokonaisuudelle</strong></p><p>Erinomaiset yksilöt eivät välttämättä pelaa hyvin yhdessä. Käänteinen virhe on jakovirhe: kokonaisuuden ominaisuuden oletetaan koskevan jokaista osaa.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Filosofiset peruserottelut</h2>
+<div class="q"><h3>Mikä on kolmion olennainen ominaisuus, jota ilman se ei olisi lainkaan kolmio?</h3>
+<ol><li>Punainen väri</li><li>Suora kulma</li><li>Kolme sivua</li><li>Yhtä pitkät sivut</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kolme sivua</strong></p><p>Olennainen ominaisuus kuuluu oliolle välttämättä, satunnainen voi vaihdella olion lakkaamatta olemasta sitä, mitä se on. Kolmio voi olla minkä värinen tahansa, eikä sen tarvitse olla suorakulmainen.</p></details></div>
+<div class="q"><h3>Mitä mielen ja aivojen identiteettiteoria väittää esimerkiksi kivusta?</h3>
+<ol><li>Kipu on aineettoman sielun tila</li><li>Kipu on pelkkää käyttäytymistä</li><li>Kipu on kielellinen sopimus</li><li>Kipu on tietty aivojen tila</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kipu on tietty aivojen tila</strong></p><p>Identiteettiteorian mukaan mielentila ja aivotila ovat yksi ja sama asia samaan tapaan kuin vesi on H₂O. Teoria on fysikalismin muoto, joten se torjuu erillisen aineettoman mielen.</p></details></div>
+<div class="q"><h3>Suora keppi näyttää veteen upotettuna taittuneelta. Mitä filosofista peruserottelua esimerkki havainnollistaa?</h3>
+<ol><li>Käsitteellisen ja empiirisen eroa</li><li>Vapauden ja välttämättömyyden eroa</li><li>Mielen ja ruumiin välistä eroa</li><li>Näennäisyyden ja todellisuuden eroa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Näennäisyyden ja todellisuuden eroa</strong></p><p>Se, miltä asiat näyttävät, voi poiketa siitä, millaisia ne ovat. Aistiharhat ovat siksi klassinen lähtökohta pohdittaessa, voiko havaintoihin luottaa.</p></details></div>
+<div class="q"><h3>Miksi on loogisesti mahdollista, että ihminen lentäisi heiluttamalla käsiään, vaikka luonnonlait estävät sen?</h3>
+<ol><li>Luonnonlait voivat pian muuttua</li><li>Kuvaus ei sisällä ristiriitaa</li><li>Moni on nähnyt siitä unta</li><li>Sitä ei ole vielä kokeiltu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuvaus ei sisällä ristiriitaa</strong></p><p>Loogisesti mahdotonta on vain se, mikä on ristiriitaista, kuten naimisissa oleva poikamies. Luonnonlakien vastainen asia on fysikaalisesti mahdoton, mutta sen voi silti kuvata ristiriidattomasti.</p></details></div>
+<div class="q"><h3>Mikä lause kertoo perusteen uskoa johonkin eikä sen syytä?</h3>
+<ol><li>&quot;Katu on märkä, koska yöllä on satanut.&quot;</li><li>&quot;Lasi meni rikki, koska se putosi lattialle.&quot;</li><li>&quot;Kukka kuihtui, koska sitä ei ole kasteltu.&quot;</li><li>&quot;Yöllä on satanut, koska katu on märkä.&quot;</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>&quot;Yöllä on satanut, koska katu on märkä.&quot;</strong></p><p>Kadun märkyys ei aiheuttanut sadetta, vaan antaa aiheen uskoa sateeseen. Muissa lauseissa koska-sana ilmaisee tapahtuman syyn, joten sama sana voi viitata kahteen eri suhteeseen.</p></details></div>
+<div class="q"><h3>Tammenterho ei vielä ole puu, mutta siitä voi kasvaa tammi. Mitä Aristoteleen erottelua esimerkki kuvaa?</h3>
+<ol><li>Näennäisyyden ja todellisuuden</li><li>Mahdollisuuden ja toteutuneisuuden</li><li>Välttämättömyyden ja vapauden</li><li>Subjektiivisuuden ja objektiivisuuden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mahdollisuuden ja toteutuneisuuden</strong></p><p>Tammenterho on mahdollisuutena eli potentiaalisesti tammi, kasvanut puu taas toteutuneena eli aktuaalisesti. Aristoteles selitti muutoksen mahdollisuuden toteutumisena.</p></details></div>
+<div class="q"><h3>Miten vapaan tahdon libertaristi eroaa kovasta determinististä, kun kumpikin pitää vapaata tahtoa ja determinismiä yhteensopimattomina?</h3>
+<ol><li>Libertaristi pitää vapaata tahtoa todellisena.</li><li>Libertaristi pitää jokaista tekoa ennalta määräytyneenä.</li><li>Libertaristi pitää vapautta determinismin väistämättömänä seurauksena.</li><li>Libertaristi pitää syistä määräytymistä vapaan tahdon riittävänä ehtona.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Libertaristi pitää vapaata tahtoa todellisena.</strong></p><p>Vapaan tahdon libertaristin mukaan ainakin jotkin valintamme ovat vapaita. Kova deterministi hyväksyy determinismin ja kiistää tällaisen vapaan tahdon.</p></details></div>
+<div class="q"><h3>Mitä epifenomenalismi väittää mielestä?</h3>
+<ol><li>mieli ja aivot ovat kaksi täysin erillistä substanssia, jotka vaikuttavat toisiinsa käpyrauhasessa</li><li>vain mieli on todellinen, ja aineellinen maailma on mielen tuotetta</li><li>mielentilat ovat käyttäytymistä eikä mitään muuta</li><li>mielentilat syntyvät aivoista, mutta eivät itse vaikuta mihinkään fyysiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mielentilat syntyvät aivoista, mutta eivät itse vaikuta mihinkään fyysiseen</strong></p><p>Epifenomenalismin mukaan tietoisuus on kuin koneen tuottama ääni: sivutuote, jolla ei ole vaikutusta. Descartes ajatteli mielen ja ruumiin vaikuttavan toisiinsa.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Tieto, tiede ja pseudotiede</h2>
+<div class="q"><h3>Kaisa laskee tehtävän oikein perustellen, mutta epäilee itseään eikä usko tulokseensa. Mikä tiedon klassisen määritelmän ehto jää täyttymättä?</h3>
+<ol><li>Totuus</li><li>Perustelu</li><li>Uskomus</li><li>Havainto</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Uskomus</strong></p><p>Klassisen määritelmän mukaan tieto on hyvin perusteltu tosi uskomus. Tulos on tosi ja perusteltu, mutta Kaisa ei usko siihen. Havainto ei ole määritelmän ehto lainkaan.</p></details></div>
+<div class="q"><h3>Mikä erottaa disinformaation misinformaatiosta?</h3>
+<ol><li>Disinformaatio levitetään tahallaan harhauttamaan</li><li>Disinformaatio on vahingossa syntynyt erehdys</li><li>Disinformaatio on tosi mutta salassa pidetty tieto</li><li>Disinformaatio leviää ainoastaan verkon kautta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Disinformaatio levitetään tahallaan harhauttamaan</strong></p><p>Kumpikin on virheellistä tietoa, mutta disinformaatiossa levittäjän tarkoitus on johtaa harhaan. Misinformaatiota voi jakaa myös vilpittömästi erehtynyt ihminen.</p></details></div>
+<div class="q"><h3>Mitä demarkaatio-ongelma tieteenfilosofiassa koskee?</h3>
+<ol><li>Miten tieteen rahoitus jaetaan eri aloille reilusti</li><li>Miten tutkimuksen tuloksista tiedotetaan</li><li>Miten mieli liittyy aivojen toimintaan</li><li>Miten tiede erotetaan muusta kuin tieteestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Miten tiede erotetaan muusta kuin tieteestä</strong></p><p>Demarkaatio tarkoittaa rajanvetoa. Esimerkiksi Popper ehdotti tieteen rajaksi falsifioitavuutta, mutta yhdestä riittävästä tuntomerkistä ei olla yksimielisiä.</p></details></div>
+<div class="q"><h3>Palamista selitettiin ennen flogistonilla, aineella jonka uskottiin vapautuvan palaessa. Miksi hylättyä teoriaa ei silti yleensä pidetä pseudotieteenä?</h3>
+<ol><li>Se osoittautui myöhemmin pääosin todeksi</li><li>Sitä koeteltiin ja se hylättiin näytön vuoksi</li><li>Sen kannattajat olivat aikansa tunnettuja oppineita</li><li>Sitä ei voinut verrata mihinkään havaintoihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sitä koeteltiin ja se hylättiin näytön vuoksi</strong></p><p>Tieteellinenkin teoria voi olla väärä. Pseudotieteelle on tyypillistä, että näyttö sivuutetaan. Flogistonteoriasta sen sijaan luovuttiin, kun happeen perustuva selitys vastasi mittauksia paremmin.</p></details></div>
+<div class="q"><h3>Naapuri kertoo nähneensä pihallaan avaruusolion. Miksi väite vaatii vahvempaa näyttöä kuin kertomus oravasta?</h3>
+<ol><li>Sitä ei voi edes periaatteessa tutkia</li><li>Silminnäkijän kertomus ei ole koskaan näyttöä</li><li>Se sopii huonosti aiempaan tietoon</li><li>Outo väite on aina varmasti epätosi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se sopii huonosti aiempaan tietoon</strong></p><p>Mitä epätodennäköisempi väite on aiemman tiedon valossa, sitä vahvempaa näyttöä sen uskominen vaatii. David Hume käytti samaa ajatusta arvioidessaan kertomuksia ihmeistä.</p></details></div>
+<div class="q"><h3>Uutinen antaa kahdelle kannalle yhtä paljon tilaa. Millä perusteella voi arvioida, kuvaako uutinen niiden tieteellistä painoarvoa oikein?</h3>
+<ol><li>Vertaamalla kantoja tukevien tutkimusten laatua ja tuloksia.</li><li>Vertaamalla kantojen näkyvyyttä mediassa.</li><li>Laskemalla, kuinka usein kumpikin kanta mainitaan jutussa.</li><li>Selvittämällä, kumpi kannoista on uutisen lukijoiden keskuudessa suositumpi.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vertaamalla kantoja tukevien tutkimusten laatua ja tuloksia.</strong></p><p>Tasapuoliselta näyttävä uutisointi voi antaa harhaanjohtavan kuvan näytön jakautumisesta. Kantojen tieteellistä painoarvoa arvioidaan tutkimusnäytön perusteella.</p></details></div>
+<div class="q"><h3>Valmistaja väittää mittarinsa erottavan psyykkisen stressin fyysisestä rasituksesta. Millä vertailulla väitettä voi koetella?</h3>
+<ol><li>Verrataan kahden samanlaisen mittarin lukemia samalla juoksulenkillä.</li><li>Verrataan mittarin lukemia samanpituisilla juoksulenkeillä eri päivinä.</li><li>Verrataan lukemia stressaavassa lepotilanteessa ja yhtä nopeasti sykettä nostavassa rasituksessa.</li><li>Verrataan laitteen nykyisen ja edellisen mallin käyttämiä asteikkoja.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Verrataan lukemia stressaavassa lepotilanteessa ja yhtä nopeasti sykettä nostavassa rasituksessa.</strong></p><p>Jos mittari reagoi vain sykkeen nousuun, se ei erota tilanteita, joissa syke nousee yhtä paljon eri syistä. Kahden mittarin keskinäinen yhtäpitävyys ei yksin osoita, että ne erottavat ilmiöt toisistaan.</p></details></div>
+<div class="q"><h3>Tutkimusartikkelin tulos osoittautuu virheelliseksi ja lehti peruu artikkelin. Miksi yksittäinen virhe ei riitä luokittelemaan koko alaa pseudotieteeksi?</h3>
+<ol><li>Yksittäinen epäonnistuminen eroaa järjestelmällisestä näytön sivuuttamisesta.</li><li>Artikkelin peruminen on varma todiste siitä, että alan muut tulokset ovat päteviä.</li><li>Pseudotiede voidaan tunnistaa aina pelkästään aiheen perusteella tutkimustavasta riippumatta.</li><li>Vertaisarvioitu tutkimus kuuluu tieteen piiriin vain, jos sen tulos pysyy pysyvästi muuttumattomana.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksittäinen epäonnistuminen eroaa järjestelmällisestä näytön sivuuttamisesta.</strong></p><p>Tieteen ja pseudotieteen rajaa arvioitaessa merkitsee myös se, miten virheisiin ja vastanäyttöön suhtaudutaan. Peruminen voi olla osa virheiden korjaamista.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Tieto eri tiedonaloilla</h2>
+<div class="q"><h3>Lajien kehitystä miljoonien vuosien aikana ei voi seurata suoraan. Miksi evoluutioteoria on silti hyvin perusteltu?</h3>
+<ol><li>Monta toisistaan riippumatonta aineistoa tukee sitä</li><li>Se on todistettu samalla tavalla kuin matematiikan lause</li><li>Se on sovittu biologian perusoletukseksi ilman näyttöä</li><li>Kukaan ei ole pystynyt keksimään sille vaihtoehtoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Monta toisistaan riippumatonta aineistoa tukee sitä</strong></p><p>Fossiilit, DNA-vertailut ja lajien levinneisyys viittaavat samaan suuntaan. Kun eri tavoin hankittu näyttö on yhtäpitävää, johtopäätös on vahvempi kuin minkään yksittäisen havainnon varassa.</p></details></div>
+<div class="q"><h3>Miten oikeustieteessä perustellaan tulkinta siitä, mitä voimassa oleva laki vaatii?</h3>
+<ol><li>Kontrolloiduilla kokeilla ja mittauksilla</li><li>Todistamalla se aksioomista</li><li>Kysymällä kansalaisten enemmistöltä</li><li>Säädöksillä ja oikeuden ratkaisuilla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Säädöksillä ja oikeuden ratkaisuilla</strong></p><p>Oikeustiede tulkitsee oikeuslähteitä, kuten lakitekstejä, lain esitöitä ja tuomioistuinten ratkaisuja. Kyselyllä voi tutkia ihmisten mielipiteitä laista, mutta se ei kerro lain sisältöä.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on formaali tiede, joka ei tutki havaittavaa maailmaa vaan abstrakteja rakenteita?</h3>
+<ol><li>Biologia</li><li>Historia</li><li>Sosiologia</li><li>Logiikka</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Logiikka</strong></p><p>Formaaleihin tieteisiin luetaan logiikka ja matematiikka, joiden tulokset johdetaan päättelemällä. Empiiriset tieteet, kuten biologia ja sosiologia, nojaavat havaintoihin.</p></details></div>
+<div class="q"><h3>Goldbachin väitettä parillisista luvuista on tarkistettu tietokoneella valtavan monella luvulla ilman yhtään poikkeusta. Miksi matemaatikot eivät pidä sitä todistettuna?</h3>
+<ol><li>Tietokoneen laskelmia ei koskaan hyväksytä matematiikassa</li><li>Yksikin tarkistamaton luku voisi olla vastaesimerkki</li><li>Matematiikan väitteitä ei voi koskaan todistaa</li><li>Väite koskee havaintoja eikä abstrakteja lukuja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yksikin tarkistamaton luku voisi olla vastaesimerkki</strong></p><p>Väite koskee äärettömän montaa lukua, joten mikään määrä yksittäistapauksia ei riitä. Matematiikassa vaaditaan yleinen todistus, kun taas empiirisessä tieteessä runsas havaintotuki voi riittää hyväksymiseen.</p></details></div>
+<div class="q"><h3>Eukleideen geometriassa kolmion kulmien summa on 180 astetta, mutta pallopinnan geometriassa se on suurempi. Miksi tulokset eivät kumoa toisiaan?</h3>
+<ol><li>Toinen niistä on vain likiarvo</li><li>Ne johdetaan eri aksioomista</li><li>Ne perustuvat eri mittalaitteisiin</li><li>Pallopinnan kolmioita ei voi tutkia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne johdetaan eri aksioomista</strong></p><p>Matematiikan lause on tosi suhteessa aksioomiinsa, joten eri lähtökohdista voi seurata eri tuloksia. Se, kumpi geometria kuvaa todellista avaruutta paremmin, on erillinen fysiikan kysymys.</p></details></div>
+<div class="q"><h3>Mikä on esimerkki historiantutkimuksessa vältettävästä anakronismista?</h3>
+<ol><li>Kahta saman ajan kirjettä verrataan toisiinsa kriittisesti</li><li>Asiakirjan syntyaika päätellään sen paperista ja käsialasta</li><li>Keskiajan ihmisen tekoja selitetään nykyajan käsityksillä</li><li>Tapahtumalle etsitään sekä taloudellisia että poliittisia syitä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Keskiajan ihmisen tekoja selitetään nykyajan käsityksillä</strong></p><p>Anakronismissa jokin asia sijoitetaan väärään aikaan, esimerkiksi menneisyyden ihmiselle oletetaan nykyiset arvot. Tutkija pyrkii ymmärtämään teot niiden oman ajan käsitteistä käsin.</p></details></div>
+<div class="q"><h3>Miten luonnollinen koe eroaa tutkijan järjestämästä kokeesta, kun vain osa kunnista ottaa uuden käytännön käyttöön?</h3>
+<ol><li>Tutkija päättää, mitkä kunnat saavat uuden käytännön, ja valitsee ne satunnaisesti.</li><li>Tutkija jakaa kunnat ryhmiin tulosten perusteella ja määrää sitten, missä käytäntö otetaan käyttöön.</li><li>Ryhmien välinen ero syntyy tutkijan ulkopuolisesta tapahtumasta tai päätöksestä.</li><li>Kuntien eroja tarkastellaan vain yleisellä tasolla, joten yksittäisten kuntien tietoja ei käytetä lainkaan.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ryhmien välinen ero syntyy tutkijan ulkopuolisesta tapahtumasta tai päätöksestä.</strong></p><p>Luonnollisessa kokeessa tutkija hyödyntää ulkopuolelta syntynyttä vaihtelua. Syyvaikutuksen arviointi edellyttää silti, että vertailuryhmät ovat olennaisilta osin vertailukelpoisia.</p></details></div>
+<div class="q"><h3>Mitä Kurt Gödelin epätäydellisyyslause osoitti matematiikasta?</h3>
+<ol><li>matematiikka on täynnä ristiriitoja, joten mikään matemaattinen tulos ei ole varmempi kuin arkinen havainto</li><li>kaikki matemaattiset lauseet voidaan todistaa</li><li>matematiikka on empiirinen tiede</li><li>riittävän vahvassa ristiriidattomassa järjestelmässä on tosia lauseita, joita ei voi todistaa sen sisällä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>riittävän vahvassa ristiriidattomassa järjestelmässä on tosia lauseita, joita ei voi todistaa sen sisällä</strong></p><p>Gödelin tulos (1931) osoitti, ettei matematiikkaa voi täydellisesti perustaa yhteen aksioomajärjestelmään. Matemaattinen tieto on silti varmaa siinä mielessä, että todistettu lause seuraa aksioomista.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 318 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><span></span><a href="/aineet/fi2/">FI2 Etiikka →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

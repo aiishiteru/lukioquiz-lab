@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB9 Tilastolliset ja todennäköisyysjakaumat: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB9 Tilastolliset ja todennäköisyysjakaumat</h1>
+<p class="mut">LOPS 2021 · 2 op · 3 lukua</p>
+<p>Normaalijakauma ja normittaminen (odotusarvo ja keskihajonta), toistokoe ja binomijakauma sekä luottamusvälin ja virhemarginaalin käsitteet.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Käyttää normaalijakaumaa ja normittamista.</li><li>Laskee toistokokeen todennäköisyyksiä binomijakaumalla.</li><li>Ymmärtää luottamusvälin ja virhemarginaalin merkityksen.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Normaalijakauma ja normittaminen</a></li><li><a href="#luku-2">Toistokoe ja binomijakauma</a></li><li><a href="#luku-3">Luottamusväli ja virhemarginaali</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Normaalijakauma ja normittaminen</h2>
+<div class="q"><h3>Kahdella normaalijakaumalla on sama odotusarvo, mutta keskihajonnat ovat 2 ja 5. Miten jälkimmäisen tiheyskäyrä eroaa ensimmäisestä?</h3>
+<ol><li>se on matalampi ja leveämpi</li><li>se on korkeampi ja kapeampi</li><li>se on siirtynyt oikealle</li><li>sen alle jäävä ala on suurempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on matalampi ja leveämpi</strong></p><p>Suurempi keskihajonta levittää jakaumaa. Käyrän ja x-akselin välinen ala on aina 1, joten leveämpi käyrä on matalampi.</p></details></div>
+<div class="q"><h3>Kuinka suuri osa normaalijakautuneista havainnoista on noin välillä μ ± 2σ?</h3>
+<ol><li>noin 95 %</li><li>noin 68 %</li><li>noin 50 %</li><li>noin 99,7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin 95 %</strong></p><p>Normaalijakaumassa noin 95 % arvoista on enintään kahden keskihajonnan päässä odotusarvosta.</p></details></div>
+<div class="q"><h3>Mitä normitettu arvo z = 1,5 tarkoittaa?</h3>
+<ol><li>havainto on 1,5 keskihajontaa odotusarvon yläpuolella</li><li>havainto on 1,5 % keskiarvoa suurempi</li><li>havaintoa vastaa todennäköisyys 1,5</li><li>havainto on 1,5 yksikköä keskiarvon alapuolella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>havainto on 1,5 keskihajontaa odotusarvon yläpuolella</strong></p><p>z = (x − μ)/σ ilmaisee etäisyyden keskiarvosta keskihajonnan yksiköissä.</p></details></div>
+<div class="q"><h3>Pituus noudattaa normaalijakaumaa, μ = 175 ja σ = 10. Noin kuinka suuri osa arvoista on välillä 155–195?</h3>
+<ol><li>noin 95 %</li><li>noin 68 %</li><li>noin 50 %</li><li>noin 99,7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin 95 %</strong></p><p>Väli on μ ± 2σ, jolle normaalijakaumassa osuus on noin 95 %.</p></details></div>
+<div class="q"><h3>Pituus noudattaa normaalijakaumaa, μ = 175 ja σ = 5. Noin kuinka suuri osa arvoista on välillä 170–180?</h3>
+<ol><li>noin 68 %</li><li>noin 95 %</li><li>noin 50 %</li><li>noin 99,7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin 68 %</strong></p><p>Väli on μ ± 1σ, jolle normaalijakaumassa osuus on noin 68 %.</p></details></div>
+<div class="q"><h3>Pituus noudattaa normaalijakaumaa, μ = 100 ja σ = 10. Noin kuinka suuri osa arvoista on välillä 80–120?</h3>
+<ol><li>noin 95 %</li><li>noin 68 %</li><li>noin 50 %</li><li>noin 99,7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin 95 %</strong></p><p>Väli on μ ± 2σ, jolle normaalijakaumassa osuus on noin 95 %.</p></details></div>
+<div class="q"><h3>Pituus noudattaa normaalijakaumaa, μ = 50 ja σ = 5. Noin kuinka suuri osa arvoista on välillä 45–55?</h3>
+<ol><li>noin 68 %</li><li>noin 95 %</li><li>noin 50 %</li><li>noin 99,7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin 68 %</strong></p><p>Väli on μ ± 1σ, jolle normaalijakaumassa osuus on noin 68 %.</p></details></div>
+<div class="q"><h3>Pituus noudattaa normaalijakaumaa, μ = 100 ja σ = 10. Noin kuinka suuri osa arvoista on välillä 90–110?</h3>
+<ol><li>noin 68 %</li><li>noin 95 %</li><li>noin 50 %</li><li>noin 99,7 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin 68 %</strong></p><p>Väli on μ ± 1σ, jolle normaalijakaumassa osuus on noin 68 %.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Toistokoe ja binomijakauma</h2>
+<div class="q"><h3>Mikä on toistokoe?</h3>
+<ol><li>sama koe toistetaan riippumattomasti useita kertoja ja tutkitaan onnistumisten määrää</li><li>koe, jonka tulos on aina sama</li><li>koe, jossa toistot riippuvat toisistaan</li><li>koe, joka tehdään vain kerran</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sama koe toistetaan riippumattomasti useita kertoja ja tutkitaan onnistumisten määrää</strong></p><p>Esimerkiksi kolikon heittäminen 10 kertaa ja kruunien laskeminen.</p></details></div>
+<div class="q"><h3>Missä tilanteessa laskettava määrä noudattaa binomijakaumaa?</h3>
+<ol><li>kuutosten määrä 10 nopanheitossa</li><li>silmälukujen summa 10 nopanheitossa</li><li>heittojen määrä ensimmäiseen kuutoseen</li><li>ässien määrä 10 kortissa ilman palautusta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kuutosten määrä 10 nopanheitossa</strong></p><p>Binomijakaumassa toistojen määrä on kiinteä, toistot ovat riippumattomia ja jokaisella on sama onnistumistodennäköisyys. Korteissa todennäköisyys muuttuu jokaisen noston jälkeen.</p></details></div>
+<div class="q"><h3>Kori syntyy joka heitolla todennäköisyydellä 0,3. Opiskelija laskee, että viidestä heitosta tasan kaksi onnistuu todennäköisyydellä 0,3² · 0,7³. Mitä laskusta puuttuu?</h3>
+<ol><li>kerroin 10</li><li>kerroin 2</li><li>kerroin 5</li><li>kerroin 20</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kerroin 10</strong></p><p>Lauseke antaa vain yhden järjestyksen todennäköisyyden. Kaksi onnistumista voi sijoittua viiteen heittoon 5 · 4/2 = 10 tavalla.</p></details></div>
+<div class="q"><h3>Koe onnistuu todennäköisyydellä 0,2. Koe toistetaan 6 kertaa. Millä todennäköisyydellä se onnistuu täsmälleen 1 kertaa? (3 desimaalia)</h3>
+<ol><li>0,393</li><li>0,066</li><li>0,167</li><li>1,200</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,393</strong></p><p>P = (6 yli 1) · (0,2)¹ · (1 − 0,2)⁵ ≈ 0,393.</p></details></div>
+<div class="q"><h3>Koe onnistuu todennäköisyydellä 0,3. Koe toistetaan 3 kertaa. Millä todennäköisyydellä se onnistuu täsmälleen 1 kertaa? (3 desimaalia)</h3>
+<ol><li>0,441</li><li>0,147</li><li>0,333</li><li>0,900</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,441</strong></p><p>P = (3 yli 1) · (0,3)¹ · (1 − 0,3)² ≈ 0,441.</p></details></div>
+<div class="q"><h3>Koe onnistuu todennäköisyydellä 1/6. Koe toistetaan 6 kertaa. Millä todennäköisyydellä se onnistuu täsmälleen 2 kertaa? (3 desimaalia)</h3>
+<ol><li>0,201</li><li>0,013</li><li>0,333</li><li>0,417</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,201</strong></p><p>P = (6 yli 2) · (1/6)² · (1 − 1/6)⁴ ≈ 0,201.</p></details></div>
+<div class="q"><h3>Koe onnistuu todennäköisyydellä 0,5. Koe toistetaan 5 kertaa. Millä todennäköisyydellä se onnistuu täsmälleen 3 kertaa? (3 desimaalia)</h3>
+<ol><li>0,313</li><li>0,031</li><li>0,600</li><li>1,250</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,313</strong></p><p>P = (5 yli 3) · (0,5)³ · (1 − 0,5)² ≈ 0,313.</p></details></div>
+<div class="q"><h3>Koe onnistuu todennäköisyydellä 0,3. Koe toistetaan 4 kertaa. Millä todennäköisyydellä se onnistuu täsmälleen 2 kertaa? (3 desimaalia)</h3>
+<ol><li>0,265</li><li>0,044</li><li>0,500</li><li>0,540</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,265</strong></p><p>P = (4 yli 2) · (0,3)² · (1 − 0,3)² ≈ 0,265.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Luottamusväli ja virhemarginaali</h2>
+<div class="q"><h3>Verkkolehti kysyy lukijoiltaan mielipidettä, ja 20 000 lukijaa vastaa. Miksi tulosta ei voi yleistää koko väestöön suuresta vastaajamäärästä huolimatta?</h3>
+<ol><li>vastaajat eivät ole satunnaisotos väestöstä</li><li>vastaajia on liian vähän väestöön nähden</li><li>suuri otos kasvattaa virhemarginaalia</li><li>luottamusväli vaatii täsmälleen 1 000 vastaajaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vastaajat eivät ole satunnaisotos väestöstä</strong></p><p>Vastaajat valikoituvat itse: mukana ovat lehden lukijat, joita aihe kiinnostaa. Virhemarginaali kuvaa vain satunnaisvaihtelua, ei vinoa otosta.</p></details></div>
+<div class="q"><h3>Samasta aineistosta lasketaan 95 %:n luottamusvälin lisäksi 99 %:n luottamusväli. Miten välit eroavat?</h3>
+<ol><li>99 %:n väli on leveämpi</li><li>99 %:n väli on kapeampi</li><li>99 %:n välin keskikohta on suurempi</li><li>välit ovat täsmälleen samat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>99 %:n väli on leveämpi</strong></p><p>Suurempi varmuus vaatii leveämmän välin: kerroin 1,96 vaihtuu noin arvoon 2,58. Keskikohta on kummassakin otoksesta saatu arvo.</p></details></div>
+<div class="q"><h3>Otoksen koko on 250. Kuinka suuri otos tarvitaan, jotta virhemarginaali pienenee puoleen?</h3>
+<ol><li>1000</li><li>500</li><li>2000</li><li>1250</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1000</strong></p><p>Virhemarginaali on verrannollinen 1/√n:ään: otos kasvatetaan 2² = 4-kertaiseksi eli 1000:ään.</p></details></div>
+<div class="q"><h3>Otoksen koko on 1000. Kuinka suuri otos tarvitaan, jotta virhemarginaali pienenee kolmasosaan?</h3>
+<ol><li>9000</li><li>3000</li><li>27 000</li><li>2000</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9000</strong></p><p>Virhemarginaali on verrannollinen 1/√n:ään: otos kasvatetaan 3² = 9-kertaiseksi eli 9000:ään.</p></details></div>
+<div class="q"><h3>Otoksen koko on 250. Kuinka suuri otos tarvitaan, jotta virhemarginaali pienenee kolmasosaan?</h3>
+<ol><li>2250</li><li>750</li><li>6750</li><li>1250</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2250</strong></p><p>Virhemarginaali on verrannollinen 1/√n:ään: otos kasvatetaan 3² = 9-kertaiseksi eli 2250:ään.</p></details></div>
+<div class="q"><h3>Otoksen koko on 400. Kuinka suuri otos tarvitaan, jotta virhemarginaali pienenee kolmasosaan?</h3>
+<ol><li>3600</li><li>1200</li><li>10 800</li><li>1400</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3600</strong></p><p>Virhemarginaali on verrannollinen 1/√n:ään: otos kasvatetaan 3² = 9-kertaiseksi eli 3600:ään.</p></details></div>
+<div class="q"><h3>Mitä 95 %:n luottamusväli kertoo?</h3>
+<ol><li>menetelmä tuottaa välin, joka sisältää todellisen arvon noin 95 %:ssa otoksista</li><li>todellinen arvo on 95 % varmasti otoksen keskiarvo</li><li>95 % havainnoista on välillä</li><li>otoksessa on 95 havaintoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>menetelmä tuottaa välin, joka sisältää todellisen arvon noin 95 %:ssa otoksista</strong></p><p>Luottamustaso kuvaa menetelmän luotettavuutta toistettaessa otantaa.</p></details></div>
+<div class="q"><h3>Kyselyyn vastasi 1500 henkilöä, ja 10 % kannatti ehdotusta. Laske 95 %:n luottamustason virhemarginaali (1,96 · √(p(1 − p)/n)) prosenttiyksikköinä yhden desimaalin tarkkuudella.</h3>
+<ol><li>1,5 %-yks.</li><li>0,8 %-yks.</li><li>3,0 %-yks.</li><li>0,5 %-yks.</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,5 %-yks.</strong></p><p>1,96 · √(0,1 · 0,9 / 1500) ≈ 0,015 ≈ 1,5 prosenttiyksikköä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 140 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab8/">← MAB8 Matemaattinen analyysi</a><a href="/aineet/mab10/">MAB10 Lyhyen matematiikan kertauskurssi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

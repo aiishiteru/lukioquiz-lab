@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY1 Fysiikka luonnontieteenä: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY1 Fysiikka luonnontieteenä</h1>
+<p class="mut">LOPS 2021 · 1 op · 3 lukua</p>
+<p>Tutustut fysiikkaan luonnontieteenä: suureisiin, yksiköihin ja SI-järjestelmään, mittaamiseen ja mittaustulosten luotettavuuteen sekä graafisiin ja lineaarisiin malleihin. Harjoittelet yksinkertaisen kokeellisen tutkimuksen suunnittelua esimerkiksi liikkeen, tiheyden ja putoamiskiihtyvyyden avulla.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Tunnet fysiikan luonnontieteenä ja sen tavan tuottaa tietoa</li><li>Käytät suureita, yksiköitä ja SI-järjestelmää</li><li>Mittaat, esität tulokset graafisesti ja arvioit niiden luotettavuutta</li><li>Laadit graafisia ja lineaarisia malleja ja tulkitset niitä</li><li>Suunnittelet ja toteutat yksinkertaisen kokeellisen tutkimuksen</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ja ilmiöiden ymmärtäminen, suureyhtälöiden käyttö ja yksiköiden hallinta, ratkaisun perusteleminen sekä mittaustulosten, kuvaajien ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Suureet, yksiköt ja SI-järjestelmä</a></li><li><a href="#luku-2">Mittaaminen ja tulosten luotettavuus</a></li><li><a href="#luku-3">Graafinen ja lineaarinen malli sekä kokeellinen tutkimus</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Suureet, yksiköt ja SI-järjestelmä</h2>
+<div class="q"><h3>Milloin kaksi suureen arvoa voi laskea suoraan yhteen?</h3>
+<ol><li>Kun niillä on sama yksikkö</li><li>Kun ne ovat perussuureita</li><li>Kun niillä on sama lukuarvo</li><li>Kun ne on mitattu samalla laitteella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kun niillä on sama yksikkö</strong></p><p>Vain samanlaisia suureita voi laskea yhteen, ja arvot on ensin muunnettava samaan yksikköön. Kertoa ja jakaa voi myös erilaisia suureita, jolloin syntyy uusi yksikkö.</p></details></div>
+<div class="q"><h3>Mikä yksikkö on sama kuin joule?</h3>
+<ol><li>N·m</li><li>N/m²</li><li>kg·m/s</li><li>W/s</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>N·m</strong></p><p>Työ on voiman ja matkan tulo, joten 1 J = 1 N·m. Yksikkö N/m² kuuluu paineelle ja kg·m/s liikemäärälle. Watin ja sekunnin tulo W·s olisi myös joule.</p></details></div>
+<div class="q"><h3>Voimalan sähköteho on 1,6 · 10⁹ W. Mikä merkintä tarkoittaa samaa tehoa?</h3>
+<ol><li>1,6 GW</li><li>1,6 MW</li><li>1,6 TW</li><li>16 MW</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,6 GW</strong></p><p>Etuliite giga (G) tarkoittaa kerrointa 10⁹, mega (M) kerrointa 10⁶ ja tera (T) kerrointa 10¹². Sama teho on megawatteina 1 600 MW.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on skalaarisuure eli suure, jolla ei ole suuntaa?</h3>
+<ol><li>energia</li><li>voima</li><li>nopeus</li><li>kiihtyvyys</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>energia</strong></p><p>Energialla on vain suuruus. Voimalla, nopeudella ja kiihtyvyydellä on suuruuden lisäksi suunta, joten ne ovat vektorisuureita.</p></details></div>
+<div class="q"><h3>Luokkahuoneen tilavuus on 200 m³ ja ilman tiheys noin 1,2 kg/m³. Mikä on huoneen ilman massan suuruusluokka?</h3>
+<ol><li>Satoja kilogrammoja</li><li>Satoja grammoja</li><li>Muutamia kilogrammoja</li><li>Tuhansia kilogrammoja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Satoja kilogrammoja</strong></p><p>Massa on tiheyden ja tilavuuden tulo eli noin 240 kg. Suuruusluokka-arvio paljastaa nopeasti, jos laskussa on yksikkövirhe.</p></details></div>
+<div class="q"><h3>Mihin SI-järjestelmän perusyksiköiden määritelmät nykyisin perustuvat?</h3>
+<ol><li>Luonnonvakioiden sovittuihin arvoihin</li><li>Pariisissa säilytettäviin mallikappaleisiin</li><li>Maapallon mittoihin ja pyörimiseen</li><li>Veden ominaisuuksiin huoneenlämmössä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Luonnonvakioiden sovittuihin arvoihin</strong></p><p>Vuodesta 2019 kaikki perusyksiköt on määritelty kiinnittämällä luonnonvakioiden, kuten valon nopeuden ja Planckin vakion, lukuarvot. Kilogramman mallikappaleesta luovuttiin samalla.</p></details></div>
+<div class="q"><h3>Miten yksikkö pascal ilmaistaan SI-perusyksiköillä?</h3>
+<ol><li>kg/(m·s²)</li><li>kg·m²/s²</li><li>kg·m²/s³</li><li>kg/m³</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kg/(m·s²)</strong></p><p>Paine on voima pinta-alaa kohti. Newton on kg·m/s², ja kun se jaetaan neliömetrillä, yksi metri supistuu pois. Yksikkö kg·m²/s² on joule ja kg·m²/s³ watti.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on SI-järjestelmän perussuure?</h3>
+<ol><li>sähkövirta</li><li>nopeus</li><li>voima</li><li>energia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sähkövirta</strong></p><p>Perussuureet ovat pituus, massa, aika, sähkövirta, lämpötila, ainemäärä ja valovoima. Muut ovat johdannaissuureita.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Mittaaminen ja tulosten luotettavuus</h2>
+<div class="q"><h3>Miksi heilurin jaksonaika kannattaa laskea kymmenen heilahduksen ajasta eikä mitata yhtä heilahdusta?</h3>
+<ol><li>Ajanoton virhe jakautuu kymmenelle jaksolle</li><li>Heilurin jaksonaika lyhenee mittauksen aikana</li><li>Ilmanvastus häviää pitkässä mittauksessa</li><li>Kellon näyttämä tarkentuu ajan kuluessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ajanoton virhe jakautuu kymmenelle jaksolle</strong></p><p>Käynnistyksen ja pysäytyksen virhe on suunnilleen yhtä suuri riippumatta mittauksen kestosta. Kun aika jaetaan kymmenellä, myös virhe jakautuu kymmenellä.</p></details></div>
+<div class="q"><h3>Miksi metrin matkalta putoavan kuulan putoamisaika mitataan mieluummin valoporteilla kuin käsikäyttöisellä sekuntikellolla?</h3>
+<ol><li>Reaktioaika on lähes putoamisajan luokkaa</li><li>Sekuntikello hidastaa kuulan putoamista</li><li>Valoportit poistavat ilmanvastuksen</li><li>Sekuntikello näyttää vain kokonaisia sekunteja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Reaktioaika on lähes putoamisajan luokkaa</strong></p><p>Metrin putoaminen kestää noin 0,45 s, ja ihmisen reaktioaika on noin 0,2 s. Käsin ajanotossa suhteellinen virhe olisi siis hyvin suuri.</p></details></div>
+<div class="q"><h3>Mitä kuvaajan mittauspisteeseen piirretty virhepalkki esittää?</h3>
+<ol><li>Mittauksen epätarkkuutta</li><li>Mittausten lukumäärää</li><li>Mittauksen kestoaikaa</li><li>Suoran kulmakerrointa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mittauksen epätarkkuutta</strong></p><p>Virhepalkki näyttää välin, jolla todellinen arvo todennäköisesti on. Hyvä sovite kulkee useimpien virhepalkkien läpi.</p></details></div>
+<div class="q"><h3>Vaaka näyttää 100,0 g:n punnukselle lukemat 102,1 g, 102,0 g ja 102,1 g. Mitä vaa’asta voi päätellä?</h3>
+<ol><li>Systemaattinen virhe on satunnaista suurempi</li><li>Satunnainen virhe on systemaattista suurempi</li><li>Kumpikin virhelaji on yhtä suuri</li><li>Keskiarvo poistaa vaa’an virheen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Systemaattinen virhe on satunnaista suurempi</strong></p><p>Lukemat ovat lähellä toisiaan, joten satunnaisvaihtelu on pientä. Kaikki poikkeavat kuitenkin samaan suuntaan noin 2 g, ja se korjataan kalibroimalla.</p></details></div>
+<div class="q"><h3>Jännitemittarin epätarkkuus on 1 % mittausalueen suurimmasta arvosta. Miksi 4 V:n jännitettä ei kannata mitata 200 V:n alueella?</h3>
+<ol><li>Suhteellinen epätarkkuus kasvaa suureksi</li><li>Mittari voi rikkoutua ylijännitteestä</li><li>Mitattava jännite nousee 200 volttiin</li><li>Satunnaiset virheet häviävät tuloksesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suhteellinen epätarkkuus kasvaa suureksi</strong></p><p>Alueella 200 V epätarkkuus on 2 V, mikä on puolet mitattavasta 4 V:n jännitteestä. Mittausalueeksi valitaan pienin alue, johon mitattava arvo mahtuu.</p></details></div>
+<div class="q"><h3>Putoamiskiihtyvyydeksi laskettiin 9,8137 m/s², ja tuloksen epätarkkuus on 0,05 m/s². Miten tulos ilmoitetaan?</h3>
+<ol><li>9,81 ± 0,05 m/s²</li><li>9,8137 ± 0,05 m/s²</li><li>9,8 ± 0,05 m/s²</li><li>10 ± 0,05 m/s²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9,81 ± 0,05 m/s²</strong></p><p>Tuloksen viimeinen numero merkitään samaan desimaaliin kuin epätarkkuus, tässä sadasosiin. Sitä tarkemmilla numeroilla ei ole merkitystä.</p></details></div>
+<div class="q"><h3>Matka 4 500 m on tunnettu kahden merkitsevän numeron tarkkuudella. Mikä merkintä kertoo tarkkuuden yksiselitteisesti?</h3>
+<ol><li>4,5 · 10³ m</li><li>4,50 · 10³ m</li><li>4 500 m</li><li>4,500 · 10³ m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4,5 · 10³ m</strong></p><p>Kymmenpotenssimuodossa kaikki kertoimen numerot ovat merkitseviä. Merkinnästä 4 500 m ei näe, ovatko lopun nollat merkitseviä.</p></details></div>
+<div class="q"><h3>Kuution särmän pituuden suhteellinen epätarkkuus on 2 %. Kuinka suuri on särmästä lasketun tilavuuden suhteellinen epätarkkuus enintään?</h3>
+<ol><li>Noin 6 %</li><li>Noin 2 %</li><li>Noin 4 %</li><li>Noin 8 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Noin 6 %</strong></p><p>Tilavuus on särmän kolmas potenssi, joten suhteellinen epätarkkuus noin kolminkertaistuu: 1,02³ ≈ 1,06. Siksi särmä on mitattava huolellisesti.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Graafinen ja lineaarinen malli sekä kokeellinen tutkimus</h2>
+<div class="q"><h3>Mikä antaa vahvimman syyn korjata fysiikan mallia tai rajata sen käyttöaluetta?</h3>
+<ol><li>Ennusteet poikkeavat toistuvasti mittauksista</li><li>Malli jättää jonkin yksityiskohdan pois</li><li>Malli on ollut käytössä satoja vuosia</li><li>Mallin voi esittää vain matemaattisesti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ennusteet poikkeavat toistuvasti mittauksista</strong></p><p>Mallin arvo mitataan sillä, miten hyvin se ennustaa havaintoja. Jokainen malli yksinkertaistaa todellisuutta, joten pelkkä yksinkertaistus ei tee siitä huonoa.</p></details></div>
+<div class="q"><h3>Oppilas tutkii, miten langan pituus vaikuttaa heilurin jaksonaikaan. Mikä on kokeen riippuva muuttuja?</h3>
+<ol><li>Jaksonaika</li><li>Langan pituus</li><li>Punnuksen massa</li><li>Heilahduksen laajuus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jaksonaika</strong></p><p>Riippuva muuttuja on suure, jonka muuttumista mitataan. Langan pituus on riippumaton muuttuja, ja punnuksen massa ja heilahduksen laajuus vakioidaan.</p></details></div>
+<div class="q"><h3>Kuvaajan pystyakselilla on haihtuneen veden massa grammoina ja vaaka-akselilla aika minuutteina. Mikä on kulmakertoimen yksikkö?</h3>
+<ol><li>g/min</li><li>min/g</li><li>g²/min</li><li>g/min²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>g/min</strong></p><p>Kulmakerroin on pystyakselin suureen muutos jaettuna vaaka-akselin suureen muutoksella. Tässä se kertoo, kuinka nopeasti vettä haihtuu.</p></details></div>
+<div class="q"><h3>Suoran sovitteen selitysaste R² on 0,99. Mitä se kertoo?</h3>
+<ol><li>Suora kuvaa mittauspisteitä hyvin</li><li>Suoran kulmakerroin on lähes yksi</li><li>Mittausten virhe on 0,99 yksikköä</li><li>Suora kulkee origon kautta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suora kuvaa mittauspisteitä hyvin</strong></p><p>Selitysaste lähellä ykköstä tarkoittaa, että pisteet ovat lähellä sovitetta. Se ei kerro kulmakertoimen suuruudesta eikä todista syy-yhteyttä.</p></details></div>
+<div class="q"><h3>Ympyrän pinta-ala on A = πr². Mikä suure valitaan vaaka-akselille, jotta A:n kuvaajasta tulee suora?</h3>
+<ol><li>Säteen neliö</li><li>Säteen neliöjuuri</li><li>Säteen käänteisarvo</li><li>Pelkkä säde</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Säteen neliö</strong></p><p>Kun vaaka-akselilla on r², kuvaaja on origon kautta kulkeva suora, jonka kulmakerroin on π. Tätä kutsutaan kuvaajan linearisoinniksi.</p></details></div>
+<div class="q"><h3>Taksimatkan hinta on 6 € aloitusmaksu ja lisäksi 1,20 € kilometriltä. Miten hinta riippuu matkan pituudesta?</h3>
+<ol><li>Lineaarisesti muttei verrannollisesti</li><li>Suoraan verrannollisesti</li><li>Kääntäen verrannollisesti</li><li>Matkan neliöön verrannollisesti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lineaarisesti muttei verrannollisesti</strong></p><p>Kuvaaja on suora, mutta se leikkaa pystyakselin kohdassa 6 €. Suora verrannollisuus vaatisi, että kuvaaja kulkee origon kautta.</p></details></div>
+<div class="q"><h3>Mitä ekstrapolointi tarkoittaa?</h3>
+<ol><li>mallin käyttämistä mittausalueen ulkopuolella, mikä on epävarmempaa</li><li>arvon arvioimista mittauspisteiden välillä</li><li>arvon arvioimista mittauspisteiden välillä tai virheiden poistamista mittausaineistosta</li><li>virheiden poistamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mallin käyttämistä mittausalueen ulkopuolella, mikä on epävarmempaa</strong></p><p>Esimerkiksi absoluuttinen nollapiste voidaan arvioida ekstrapoloimalla kaasun paineen kuvaajaa.</p></details></div>
+<div class="q"><h3>Mitä vakiointi tarkoittaa kokeessa?</h3>
+<ol><li>muut tekijät pidetään samoina, jotta tutkittavan tekijän vaikutus erottuu</li><li>kaikkien tekijöiden muuttamista</li><li>mittauksen lopettamista</li><li>kaikkien tekijöiden muuttamista yhtä aikaa, jotta koe valmistuu nopeammin ja tuloksia saadaan enemmän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>muut tekijät pidetään samoina, jotta tutkittavan tekijän vaikutus erottuu</strong></p><p>Esimerkiksi heilurikokeessa pidetään massa ja heilahduskulma vakioina, kun pituutta muutetaan.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 138 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><span></span><a href="/aineet/fy2/">FY2 Fysiikka, ympäristö ja yhteiskunta →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

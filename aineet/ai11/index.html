@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI11 Tekstien tulkinta 2: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI11 Tekstien tulkinta 2</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Analysoit ja tulkitset monimuotoisia asia- ja mediatekstejä sekä fiktiivisiä tekstejä ja rakennat perusteltuja tulkintoja käsitteitä käyttäen. Tutustut erilaisiin tapoihin tulkita tekstejä, sijoitat tekstejä tilanne- ja kulttuurikontekstiinsa ja tarkastelet, miten monimuotoiset tekstit rakentavat merkityksiä ilmaisutapojen, muotojen ja rakenteiden avulla.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Analysoit ja tulkitset monimuotoisia asia-, media- ja fiktiivisiä tekstejä</li><li>Käytät tulkinnassa täsmällisiä käsitteitä ja perustelet tulkintasi</li><li>Sijoitat tekstejä tilanne- ja kulttuurikontekstiinsa</li><li>Tunnistat, miten ilmaisutavat, muodot ja rakenteet rakentavat merkityksiä</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Asiatekstien analyysi</a></li><li><a href="#luku-2">Mediatekstien analyysi</a></li><li><a href="#luku-3">Fiktiivisten tekstien analyysi</a></li><li><a href="#luku-4">Tulkinnan tavat</a></li><li><a href="#luku-5">Teksti tilanne- ja kulttuurikontekstissa</a></li><li><a href="#luku-6">Merkitysten rakentuminen</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Asiatekstien analyysi</h2>
+<div class="q"><h3>Mikä piirre on tyypillinen lakitekstille?</h3>
+<ol><li>Kirjoittajan henkilökohtaiset esimerkit</li><li>Lukijaa viihdyttävät kielikuvat</li><li>Yleispätevät ja täsmälliset määräykset</li><li>Avoimeksi jätetyt kysymykset</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yleispätevät ja täsmälliset määräykset</strong></p><p>Laki koskee kaikkia tietyssä tilanteessa olevia, joten sen kieli on yleistävää ja sen termit on usein määritelty. Tulkinnanvaraisuutta pyritään välttämään, koska tekstillä on oikeudellisia seurauksia.</p></details></div>
+<div class="q"><h3>Yhdistyksen historiikki etenee perustamisvuodesta 1920 vuosikymmen kerrallaan nykypäivään. Mikä jäsennystapa tekstissä on?</h3>
+<ol><li>Temaattinen</li><li>Vertaileva</li><li>Argumentoiva</li><li>Kronologinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kronologinen</strong></p><p>Kronologinen teksti noudattaa tapahtumien aikajärjestystä. Temaattinen historiikki ryhmittelisi asiat aiheittain, esimerkiksi jäsenet, talous ja toiminta omissa luvuissaan.</p></details></div>
+<div class="q"><h3>Työturvallisuusohjeessa lukee: &quot;Kypärää on käytettävä. Suojalaseja suositellaan. Käsineet voi jättää pois.&quot; Mitä sanavalinnat erottavat toisistaan?</h3>
+<ol><li>Ohjeiden kohderyhmien koot</li><li>Varusteiden hankintahinnat</li><li>Työvaiheiden aikajärjestyksen</li><li>Ohjeiden velvoittavuuden asteet</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ohjeiden velvoittavuuden asteet</strong></p><p>Ilmaukset muodostavat asteikon pakollisesta sallittuun. Tekstin tutkija kiinnittää huomiota siihen, kenellä on valta velvoittaa ja missä lukijalle jää valinnanvaraa.</p></details></div>
+<div class="q"><h3>Raportissa lukee: &quot;Hankkeessa kohdattiin haasteita. Ongelmat ratkaistiin aikataulussa.&quot; Miten virkkeet sitoutuvat toisiinsa?</h3>
+<ol><li>Sana ongelmat viittaa haasteisiin</li><li>Sana aikataulussa viittaa hankkeeseen</li><li>Verbit ovat samassa persoonassa kuin tekijä</li><li>Konjunktio yhdistää virkkeet toisiinsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sana ongelmat viittaa haasteisiin</strong></p><p>Sama asia nimetään uudelleen lähimerkityksisellä sanalla, jolloin lukija ymmärtää aiheen jatkuvan. Tällaista sanastollista sidosteisuutta syntyy myös toiston sekä ylä- ja alakäsitteiden avulla.</p></details></div>
+<div class="q"><h3>Vertaa: &quot;Vaikka hanke on kallis, se parantaa arkea&quot; ja &quot;Vaikka hanke parantaa arkea, se on kallis&quot;. Miten virkkeet eroavat?</h3>
+<ol><li>Päälauseen asia painottuu eri tavoin</li><li>Hankkeen hinta on niissä eri suuri</li><li>Vain toinen myöntää hankkeen hyödyt</li><li>Vain toinen sisältää sivulauseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Päälauseen asia painottuu eri tavoin</strong></p><p>Tiedot ovat samat, mutta vaikka-lauseen sisältö jää myönnytykseksi ja päälause esittää kirjoittajan painotuksen. Ensimmäinen virke puoltaa hanketta, toinen suhtautuu siihen epäillen.</p></details></div>
+<div class="q"><h3>Miksi monet viranomaiset ovat siirtyneet sinuttelemaan lukijaa ohjeteksteissä?</h3>
+<ol><li>koska teitittely on kielletty Suomen laissa, eikä sitä saa käyttää missään virallisessa tekstissä</li><li>koska sinuttelu on aina epäkohteliasta</li><li>suora puhuttelu tekee ohjeesta selkeämmän ja helpottaa ymmärtämään, mitä lukijan pitää tehdä</li><li>koska lukijat ovat lapsia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suora puhuttelu tekee ohjeesta selkeämmän ja helpottaa ymmärtämään, mitä lukijan pitää tehdä</strong></p><p>Selkeän virkakielen suosituksissa korostetaan lukijan näkökulmaa. Sinuttelu, passiivi ja teitittely ovat kaikki mahdollisia, mutta valinnan pitää olla johdonmukainen.</p></details></div>
+<div class="q"><h3>Tiedotteessa lukee: &quot;Valitettavasti kirjasto on suljettu maanantaina.&quot; Mitä sana valitettavasti tekee virkkeessä?</h3>
+<ol><li>Kertoo, kuinka varma tieto sulkemisesta on</li><li>Ilmaisee kirjoittajan suhtautumisen asiaan</li><li>Perustelee, miksi kirjasto on suljettu</li><li>Osoittaa, kuka sulkemisesta on päättänyt</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ilmaisee kirjoittajan suhtautumisen asiaan</strong></p><p>Sana ei muuta tietoa sulkemisesta, vaan kommentoi sitä pahoitellen. Samalla tavalla kirjoittajan asennetta ilmaisevat esimerkiksi onneksi, toivottavasti ja yllättäen.</p></details></div>
+<div class="q"><h3>Asiateksti käyttää toistuvasti ilmausta ”väitetään”. Mitä se kertoo?</h3>
+<ol><li>kirjoittaja on varma kaikesta, mitä kirjoittaa</li><li>kyse on fiktiivisestä tekstistä, jossa väitteet ovat kuvitteellisia</li><li>sana on pelkkä täyteaine, jolla ei ole merkitystä tekstin tulkinnalle tai luotettavuudelle</li><li>väitteen esittäjä jää nimeämättä, ja kirjoittaja etäännyttää itsensä väitteestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>väitteen esittäjä jää nimeämättä, ja kirjoittaja etäännyttää itsensä väitteestä</strong></p><p>Passiivimuoto ”väitetään” kertoo, että väite on jonkun muun esittämä, mutta ei kerro kenen. Lukijan kannattaa kysyä, kuka väitteen esittää ja millä perusteella.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Mediatekstien analyysi</h2>
+<div class="q"><h3>Mikä tehtävä aihetunnisteella eli hashtagilla on julkaisussa?</h3>
+<ol><li>Salata julkaisu ulkopuolisilta lukijoilta</li><li>Liittää julkaisu laajempaan keskusteluun</li><li>Osoittaa julkaisun tietojen oikeellisuus</li><li>Estää julkaisun jakaminen eteenpäin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Liittää julkaisu laajempaan keskusteluun</strong></p><p>Tunnisteen avulla muut löytävät samaa aihetta käsitteleviä julkaisuja. Tunniste voi myös ilmaista kantaa tai ironiaa, joten sitä kannattaa analysoida osana tekstiä.</p></details></div>
+<div class="q"><h3>Haastateltavan kasvoista toinen puoli on jätetty syvään varjoon. Mitä valaistus todennäköisimmin viestii?</h3>
+<ol><li>Iloisuutta tai leikkisyyttä</li><li>Arkisuutta tai avoimuutta</li><li>Salaperäisyyttä tai uhkaa</li><li>Virallisuutta tai puolueettomuutta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Salaperäisyyttä tai uhkaa</strong></p><p>Jyrkkä valon ja varjon raja luo jännitettä, ja sitä käytetään paljon rikosaiheissa. Tasainen, pehmeä valo saa saman ihmisen näyttämään helpommin lähestyttävältä.</p></details></div>
+<div class="q"><h3>Elokuva näyttää kahden minuutin kuvasarjana, miten nyrkkeilijä harjoittelee koko talven. Mitä kuvasarja tekee ajalle?</h3>
+<ol><li>Pysäyttää sen</li><li>Tiivistää sitä</li><li>Hidastaa sitä</li><li>Kääntää sen taaksepäin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tiivistää sitä</strong></p><p>Harjoittelujakso kerrotaan muutamalla lyhyellä otoksella, usein musiikin tahdissa. Katsoja ymmärtää kehityksen, vaikka suurin osa ajasta jätetään näyttämättä.</p></details></div>
+<div class="q"><h3>Miksi mediatekstin julkaisija kuuluu analyysiin?</h3>
+<ol><li>julkaisijan tavoitteet ja taustat vaikuttavat tekstin valintoihin ja luotettavuuteen</li><li>julkaisija on aina sama henkilö kuin tekstin kirjoittaja ja kuvaaja</li><li>julkaisija määrää, millä laitteella tekstiä saa katsoa tai kuunnella</li><li>julkaisija säilyttää tekstin arkistossa, mikä takaa sen totuudenmukaisuuden pysyvästi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>julkaisijan tavoitteet ja taustat vaikuttavat tekstin valintoihin ja luotettavuuteen</strong></p><p>Julkaisijan tavoite ja taustat näkyvät siinä, mitä tekstissä korostetaan. Esimerkiksi järjestön, yrityksen ja toimituksen julkaisut palvelevat eri päämääriä.</p></details></div>
+<div class="q"><h3>Kamera huojuu ja näyttää käytävän juuri sellaisena kuin huimauksesta kärsivä henkilö sen näkee. Mikä keino on käytössä?</h3>
+<ol><li>Kaikkitietävä kertoja</li><li>Subjektiivinen kamera</li><li>Lintuperspektiivi</li><li>Vastakuva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Subjektiivinen kamera</strong></p><p>Subjektiivinen kamera asettaa katsojan henkilön silmien taakse, jolloin hänen kokemuksensa välittyy suoraan. Keino vastaa kirjallisuudessa kerrontaa, joka etenee yhden henkilön havaintojen varassa.</p></details></div>
+<div class="q"><h3>Miten kolmasosien sääntöä noudattava kuvaaja sijoittaa henkilön maisemakuvaan?</h3>
+<ol><li>Tarkasti kuvan keskelle</li><li>Kuvan keskikohdan sivuun</li><li>Kokonaan kuvan ulkopuolelle</li><li>Kiinni kuvan alareunaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuvan keskikohdan sivuun</strong></p><p>Säännössä kuva jaetaan kahdella pysty- ja kahdella vaakaviivalla yhdeksään osaan, ja kohde sijoitetaan viivojen tuntumaan. Sommittelusta tulee jännitteisempi kuin keskelle asetetusta kohteesta.</p></details></div>
+<div class="q"><h3>Elokuva näyttää vuorotellen pakenevaa varasta ja häntä lähestyvää poliisiautoa. Miksi tällaista leikkausta kutsutaan?</h3>
+<ol><li>Hyppyleikkaukseksi</li><li>Ristileikkaukseksi</li><li>Takaumaksi</li><li>Panoroinniksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ristileikkaukseksi</strong></p><p>Ristileikkaus vuorottelee eri paikoissa yhtä aikaa etenevien tapahtumien välillä ja kasvattaa jännitystä. Panoroinnissa taas kamera kääntyy paikallaan ilman leikkausta.</p></details></div>
+<div class="q"><h3>Avustusjärjestön mainoksessa lapsi katsoo suoraan kameraan. Millaisen vaikutelman suora katse tyypillisesti luo?</h3>
+<ol><li>Katsoja seuraa tilannetta salaa</li><li>Katsojaa puhutellaan henkilökohtaisesti</li><li>Katsoja jää tapahtumien ulkopuolelle</li><li>Katsoja näkee tilanteen lapsen silmin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Katsojaa puhutellaan henkilökohtaisesti</strong></p><p>Suora katse muodostaa kuvitellun yhteyden ja voi tuntua pyynnöltä tai vaatimukselta. Jos kuvattu katsoo muualle, katsoja jää helpommin sivustatarkkailijaksi.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Fiktiivisten tekstien analyysi</h2>
+<div class="q"><h3>Mikä on proosan ja säemuotoisen tekstin ero?</h3>
+<ol><li>proosa on aina näytelmäkirjallisuutta, ja säemuoto kuuluu vain romaaneihin ja novelleihin</li><li>säemuotoinen teksti on aina pidempää kuin proosa</li><li>proosa on sitomatonta tekstiä ilman säkeitä, runo jakautuu yleensä säkeisiin</li><li>proosa kuuluu vain tietokirjallisuuteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>proosa on sitomatonta tekstiä ilman säkeitä, runo jakautuu yleensä säkeisiin</strong></p><p>Proosa on sitomatonta tekstiä, kun taas runo jäsentyy säkeisiin, joissa rytmi ja säkeenvaihdot kantavat merkitystä. Myös proosaruno voi olla lyriikkaa, joten muoto ja laji eivät ole sama asia.</p></details></div>
+<div class="q"><h3>Romaanissa varovainen Eero ja uhkarohkea Ilmari joutuvat samoihin tilanteisiin ja ratkaisevat ne päinvastoin. Mitä henkilöparin rinnastaminen tekee?</h3>
+<ol><li>Osoittaa kertojan suosivan toista henkilöistä</li><li>Tekee molemmista henkilöistä sivuhenkilöitä</li><li>Paljastaa, että henkilöt ovat sama ihminen</li><li>Terävöittää kummankin luonnetta vastakohdan avulla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Terävöittää kummankin luonnetta vastakohdan avulla</strong></p><p>Kun kaksi henkilöä kohtaa saman tilanteen, erot tulevat näkyviin ilman että kertojan tarvitsee selittää niitä. Rinnastus voi myös nostaa teeman esiin: tässä varovaisuuden ja rohkeuden hinnan.</p></details></div>
+<div class="q"><h3>Vanhus kattaa novellissa pöytään joka ilta viisi lautasta ja syö yksin. Mitä yksityiskohta antaa ymmärtää?</h3>
+<ol><li>Hän odottaa vieraita syntymäpäiväjuhliin</li><li>Hän kaipaa poissa olevaa perhettään</li><li>Hän on hyvin ruokahaluinen</li><li>Hän aikoo myydä astiastonsa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän kaipaa poissa olevaa perhettään</strong></p><p>Toistuva tapa ja tyhjät paikat kertovat menetyksestä ilman suoraa selitystä. Esineet ovat novellissa usein tärkeitä, koska niukassa muodossa jokainen yksityiskohta painaa.</p></details></div>
+<div class="q"><h3>Novellin päähenkilöstä käytetään koko ajan vain nimitystä &quot;mies&quot;. Mitä nimettömyys voi tehdä hahmolle?</h3>
+<ol><li>Osoittaa hänet todelliseksi henkilöksi</li><li>Muuttaa hänet tarinan kertojaksi</li><li>Todistaa hänet syylliseksi rikokseen</li><li>Tehdä hänestä yleisen ihmisen kuvan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tehdä hänestä yleisen ihmisen kuvan</strong></p><p>Nimi yksilöi henkilön, joten sen puuttuminen voi etäännyttää lukijaa tai tehdä hahmosta kenen tahansa edustajan. Tulkinta riippuu siitä, miten muu teksti sitä tukee.</p></details></div>
+<div class="q"><h3>Millainen on litteä henkilöhahmo?</h3>
+<ol><li>Yhden piirteen varaan rakennettu</li><li>Tarinan aikana suuresti muuttuva</li><li>Ristiriitainen ja monitulkintainen</li><li>Kertojana toimiva ja epäluotettava</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhden piirteen varaan rakennettu</strong></p><p>Litteä henkilö pysyy samanlaisena ja edustaa usein yhtä ominaisuutta, kuten saituutta. Käsiteparin litteä ja pyöreä henkilö teki tunnetuksi E. M. Forster.</p></details></div>
+<div class="q"><h3>Mitä niin sanottu Tšehovin ase -periaate neuvoo kertojaa tekemään?</h3>
+<ol><li>Käyttämään esiteltyä yksityiskohtaa myöhemmin</li><li>Päättämään jokaisen kertomuksen kuolemaan</li><li>Sijoittamaan tapahtumat sotaan tai rikokseen</li><li>Salaamaan tärkeät esineet lukijalta loppuun asti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käyttämään esiteltyä yksityiskohtaa myöhemmin</strong></p><p>Anton Tšehovin ohjeen mukaan alussa seinällä roikkuvan aseen pitää myös laueta. Ajatus on, että kertomuksessa ei ole turhia yksityiskohtia, joten lukijan kannattaa panna ne merkille.</p></details></div>
+<div class="q"><h3>Tragedian kuningas ymmärtää lopulta, että hänen etsimänsä syyllinen on hän itse. Mikä Aristoteleen käsite kuvaa tätä oivallusta?</h3>
+<ol><li>Katharsis</li><li>Anagnorisis</li><li>Mimesis</li><li>Hybris</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Anagnorisis</strong></p><p>Anagnorisis on tunnistamisen hetki, jolloin henkilö siirtyy tietämättömyydestä tietoon, kuten Kuningas Oidipuksessa. Katharsis koskee katsojan tunteita, ja hybris tarkoittaa ylimielisyyttä.</p></details></div>
+<div class="q"><h3>Romaanin henkilö lukee romaania, jonka tapahtumat peilaavat hänen omaa elämäänsä. Mikä rakennekeino on kyseessä?</h3>
+<ol><li>Mise en abyme</li><li>In medias res</li><li>Deus ex machina</li><li>Ennakointi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mise en abyme</strong></p><p>Ranskankielinen termi tarkoittaa teoksen sisään upotettua pienoiskuvaa teoksesta. Upotettu kertomus voi paljastaa teeman tai vihjata, mihin päätarina on menossa.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Tulkinnan tavat</h2>
+<div class="q"><h3>Ohjaaja sijoittaa vanhan kuningasnäytelmän nykyaikaiseen suuryritykseen. Miksi esitystä voi pitää tulkintana?</h3>
+<ol><li>Se toistaa ensiesityksen mahdollisimman tarkasti</li><li>Se poistaa näytelmästä vallan teeman</li><li>Se painottaa näytelmästä tiettyjä merkityksiä</li><li>Se todistaa, mitä kirjailija tarkoitti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se painottaa näytelmästä tiettyjä merkityksiä</strong></p><p>Siirto tuo esiin esimerkiksi vallanperimyksen ja juonittelun ajattomuuden. Näytelmäteksti elää esityksinä, ja jokainen ohjaus vastaa siihen omalla tavallaan.</p></details></div>
+<div class="q"><h3>Lukija perustelee tulkintaansa vain sillä, että kirjailija kertoi haastattelussa tarkoittaneensa teoksen kuvaavan sotaa. Mikä on tulkinnan heikkous?</h3>
+<ol><li>tulkinta on liian lyhyt ja yksinkertainen</li><li>kirjailijan haastatteluihin ei saa viitata missään tilanteessa</li><li>tulkinta ei käytä tarpeeksi vaikeita kirjallisuuden termejä</li><li>tulkinta ei nojaa itse tekstistä löytyviin havaintoihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tulkinta ei nojaa itse tekstistä löytyviin havaintoihin</strong></p><p>Kirjailijan kommentti voi tukea tulkintaa, mutta perusteltu tulkinta nojaa ensisijaisesti tekstiin. Teos voi myös merkitä enemmän kuin kirjailija tarkoitti.</p></details></div>
+<div class="q"><h3>Mihin 1900-luvun puolivälissä vaikuttanut uuskritiikki keskittyi runon tulkinnassa?</h3>
+<ol><li>Tekstiin itseensä</li><li>Runoilijan elämään</li><li>Lukijoiden tunteisiin</li><li>Kirjamarkkinoihin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tekstiin itseensä</strong></p><p>Uuskritiikki piti teosta itsenäisenä kokonaisuutena ja kehitti lähilukua sen kuvien, jännitteiden ja rakenteen erittelyyn. Kirjailijan elämä ja lukijan tuntemukset rajattiin tulkinnan ulkopuolelle.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa allegorinen tulkinta?</h3>
+<ol><li>tekstin lukemista vain sen sanojen kirjaimellisessa merkityksessä</li><li>tekstin arvioimista sen perusteella, miten paljon lukija siitä pitää</li><li>koko kertomuksen lukemista vertauskuvana jostakin muusta asiasta</li><li>kertomuksen tapahtumien järjestämistä aikajärjestykseen ennen tulkintaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>koko kertomuksen lukemista vertauskuvana jostakin muusta asiasta</strong></p><p>Allegoriassa tarina kokonaisuutena viittaa toiseen asiaan; esimerkiksi Orwellin Eläinten vallankumous kuvaa Neuvostoliiton historiaa. Symbolinen tulkinta koskee usein yksittäisiä kuvia.</p></details></div>
+<div class="q"><h3>Tulkitsija tutkii, miten elokuva esittää naiset ennen kaikkea katseltavina kohteina. Mitä käsitettä hän käyttää?</h3>
+<ol><li>Tyhjä paikka</li><li>Mallilukija</li><li>Miehinen katse</li><li>Neljäs seinä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Miehinen katse</strong></p><p>Miehisen katseen käsite on peräisin elokuvatutkija Laura Mulveyltä. Sillä kuvataan kerrontaa, jossa katsoja asetetaan heteroseksuaalisen miehen paikalle ja nainen katseen kohteeksi.</p></details></div>
+<div class="q"><h3>Tulkitsija tutkii espanjalaisen runon suomennosta ja kiittää runoilijan taitavaa alkusointua. Mikä päätelmässä on ongelmana?</h3>
+<ol><li>Alkusointu voi olla suomentajan ratkaisu</li><li>Alkusointu kuuluu vain kansanrunouteen</li><li>Käännetyistä runoista ei voi tehdä tulkintoja</li><li>Alkusoinnulla ei ole merkitystä runossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Alkusointu voi olla suomentajan ratkaisu</strong></p><p>Äänteelliset keinot syntyvät käännöksessä uudelleen suomen sanoista. Suomennosta voi analysoida, mutta äännekeinot pitää tarkistaa alkutekstistä, jos ne liittää runoilijaan.</p></details></div>
+<div class="q"><h3>Mitä strukturalistinen tulkitsija etsii esimerkiksi kansansadusta?</h3>
+<ol><li>Tarinoille yhteisiä perusrakenteita</li><li>Sadun kertojan lapsuudenkokemuksia</li><li>Oman aikansa ajankohtaisia uutisia</li><li>Lukijoiden henkilökohtaisia muistoja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tarinoille yhteisiä perusrakenteita</strong></p><p>Strukturalismi tarkastelee tekstiä järjestelmänä, esimerkiksi vastakohtapareina ja toistuvina toimintoina. Vladimir Proppin tutkimus venäläisistä ihmesaduista vaikutti suuntaukseen.</p></details></div>
+<div class="q"><h3>Millaista aineistoa tutkii geneettinen kritiikki, joka selvittää teoksen syntyvaiheita?</h3>
+<ol><li>Kirja-arvioita ja myyntilukuja</li><li>Luonnoksia ja käsikirjoituksia</li><li>Lukijoiden haastatteluja</li><li>Teoksen elokuvasovituksia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Luonnoksia ja käsikirjoituksia</strong></p><p>Geneettinen kritiikki vertaa muistiinpanoja, luonnoksia ja eri versioita ja kysyy, miten teos sai muotonsa. Nimi viittaa syntyyn eli geneesiin, ei perinnöllisyyteen.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Teksti tilanne- ja kulttuurikontekstissa</h2>
+<div class="q"><h3>Lasten animaatioelokuvassa on viittauksia vanhoihin elokuviin, joita lapset eivät tunne. Mitä tämä kertoo elokuvan oletetusta yleisöstä?</h3>
+<ol><li>Yleisöä on kaksi: lapset ja aikuiset</li><li>Elokuva on tarkoitettu vain aikuisille</li><li>Tekijät eivät tunne kohderyhmäänsä</li><li>Lasten oletetaan nähneen elokuvat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yleisöä on kaksi: lapset ja aikuiset</strong></p><p>Sama teksti voi puhutella eri katsojia eri tasoilla sen mukaan, mitä he entuudestaan tietävät. Lapsi seuraa tarinaa, ja mukana katsova aikuinen tunnistaa lisäksi viittaukset.</p></details></div>
+<div class="q"><h3>Lukija pitää 1800-luvun romaanin henkilöä huonona, koska tämä ei käytä puhelinta hätätilanteessa. Mikä tulkintavirhe on kyseessä?</h3>
+<ol><li>intertekstuaalisuus, jossa teksti viittaa toiseen teokseen ja lukija tunnistaa viittauksen tai lukijalle tuttu</li><li>anakronismi: tekstiä arvioidaan ajan tiedoilla ja välineillä, joita sen syntyaikana ei ollut</li><li>metafora</li><li>ironia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>anakronismi: tekstiä arvioidaan ajan tiedoilla ja välineillä, joita sen syntyaikana ei ollut</strong></p><p>Konteksti auttaa ymmärtämään tekstiä sen omassa ajassa. Nykylukija voi silti tarkastella vanhaa tekstiä myös omasta näkökulmastaan, kunhan erottaa nämä toisistaan.</p></details></div>
+<div class="q"><h3>Matkaopas kuvaa kaukaista maata sanoilla &quot;salaperäinen&quot;, &quot;ajaton&quot; ja &quot;alkukantainen&quot;. Mitä sanavalinnat tekevät?</h3>
+<ol><li>Kotouttavat vieraan kulttuurin</li><li>Eksotisoivat vieraan kulttuurin</li><li>Kuvaavat kulttuuria sen omin sanoin</li><li>Esittävät kulttuurin nopeasti muuttuvana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Eksotisoivat vieraan kulttuurin</strong></p><p>Eksotisoiva kuvaus korostaa erilaisuutta ja tekee vieraasta kulttuurista kiehtovan mutta pysähtyneen. Edward Said tarkasteli ilmiötä teoksessaan Orientalismi (1978), joka käsittelee länsimaiden kuvaa idästä.</p></details></div>
+<div class="q"><h3>Kääntäjä vaihtaa englantilaisen lastenkirjan pannukakkupäivän laskiaiseksi. Mitä hän tekee tekstille?</h3>
+<ol><li>Vieraannuttaa sen lukijoiden kulttuurista</li><li>Kotouttaa sen lukijoiden kulttuuriin</li><li>Tiivistää sen lyhyemmäksi referaatiksi</li><li>Muuttaa sen toiseksi tekstilajiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kotouttaa sen lukijoiden kulttuuriin</strong></p><p>Kotouttava käännös tekee vieraasta tuttua, vieraannuttava säilyttää alkuperäisen erikoisuuden. Molemmissa on puolensa: tuttuus helpottaa lukemista, vieraus opettaa toisesta kulttuurista.</p></details></div>
+<div class="q"><h3>Ovessa lukee lappu: &quot;Tulen takaisin tunnin kuluttua.&quot; Miksi lukija ei tiedä, milloin kirjoittaja palaa?</h3>
+<ol><li>Sana takaisin on lapussa turha</li><li>Lauseesta puuttuu näkyvä subjekti</li><li>Kirjoitushetki ei käy ilmi lapusta</li><li>Lappu on kirjoitettu puhekielellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirjoitushetki ei käy ilmi lapusta</strong></p><p>Ilmaus tunnin kuluttua saa merkityksensä vasta kirjoitushetkestä, siis tilannekontekstista. Samalla tavalla tilanteeseen sidottuja ovat esimerkiksi sanat täällä, eilen ja minä.</p></details></div>
+<div class="q"><h3>Suomalaisessa novellissa mainitaan juhannuskokko ilman selitystä. Mitä tämä kertoo tekstin oletetusta lukijasta?</h3>
+<ol><li>teksti on kirjoitettu ensisijaisesti ulkomaisille lukijoille</li><li>kirjoittaja ei tiennyt, mitä juhannuskokko tarkoittaa</li><li>teksti olettaa lukijan tuntevan suomalaisen juhlaperinteen</li><li>novelli on tarkoitettu vain lapsille, jotka eivät tarvitse selityksiä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>teksti olettaa lukijan tuntevan suomalaisen juhlaperinteen</strong></p><p>Selittämättömät kulttuuriset viittaukset paljastavat, kenelle teksti on suunnattu. Toisesta kulttuurista tuleva lukija voi tarvita taustatietoa ymmärtääkseen viittauksen.</p></details></div>
+<div class="q"><h3>Sama vitsi naurattaa kaveriporukassa mutta loukkaa työpaikan kokouksessa. Mitä esimerkki osoittaa?</h3>
+<ol><li>tilannekonteksti, kuten osallistujat ja tilanne, vaikuttaa tulkintaan</li><li>vitsin sanamuoto muuttuu aina, kun se kerrotaan toisessa paikassa toiselle yleisölle</li><li>huumori kuuluu vain vapaa-aikaan eikä koskaan työelämään</li><li>työpaikoilla käytetään aina eri kieltä kuin kaveriporukoissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tilannekonteksti, kuten osallistujat ja tilanne, vaikuttaa tulkintaan</strong></p><p>Merkitys syntyy tekstin ja tilanteen yhteydessä: samat sanat tulkitaan eri tavoin eri yleisön ja paikan mukaan. Siksi tilannekonteksti kuuluu tekstin analyysiin.</p></details></div>
+<div class="q"><h3>Suomentaja säilyttää japanilaisessa romaanissa sanat &quot;tatami&quot; ja &quot;engawa&quot; eikä korvaa niitä suomalaisilla vastineilla. Mikä käännösratkaisu on kyseessä?</h3>
+<ol><li>Kotouttava kääntäminen</li><li>Vieraannuttava kääntäminen</li><li>Lyhentävä mukaileminen</li><li>Sanasanainen kääntäminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vieraannuttava kääntäminen</strong></p><p>Vieraannuttava käännös antaa lähtökulttuurin näkyä, joten lukija tietää lukevansa toisesta kulttuurista tullutta tekstiä. Kotouttava käännös vaihtaisi vieraat piirteet lukijalle tuttuihin.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Merkitysten rakentuminen</h2>
+<div class="q"><h3>Runossa puhutaan &quot;huutavasta hiljaisuudesta&quot;. Miksi vastakohtien yhdistämistä samaan ilmaukseen kutsutaan?</h3>
+<ol><li>Personifikaatioksi</li><li>Oksymoroniksi</li><li>Eufemismiksi</li><li>Alkusoinnuksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Oksymoroniksi</strong></p><p>Oksymoron pakottaa lukijan etsimään merkityksen, jossa vastakohdat sopivat yhteen. Huutava hiljaisuus voi olla esimerkiksi tilanne, jossa sanomatta jättäminen on kaikkien huomattavissa.</p></details></div>
+<div class="q"><h3>Yhdessä jutussa ministeri &quot;poistui kokouksesta&quot;, toisessa hän &quot;livahti kokouksesta&quot;. Mitä jälkimmäinen verbi vihjaa?</h3>
+<ol><li>Ministeri oli myöhässä kokouksesta</li><li>Ministeri johti kokouksen loppuun</li><li>Ministeri loukkaantui kokouksessa</li><li>Ministeri halusi välttää huomiota</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ministeri halusi välttää huomiota</strong></p><p>Verbi kuvaa samalla sekä liikettä että sen motiivia. Tutkija kysyy, onko jutussa näyttöä salailusta vai syntyykö vaikutelma pelkästä sanavalinnasta.</p></details></div>
+<div class="q"><h3>&quot;Tulin, näin, voitin.&quot; Mitä sidesanojen puuttuminen tekee ilmaukselle?</h3>
+<ol><li>Tekee siitä epäröivän ja varovaisen</li><li>Tekee siitä nopean ja iskevän</li><li>Muuttaa sen ehdolliseksi väitteeksi</li><li>Pehmentää sen kohteliaaksi pyynnöksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tekee siitä nopean ja iskevän</strong></p><p>Sidesanojen jättämistä pois kutsutaan asyndetoniksi. Lyhyet, rinnakkaiset verbit saavat voiton kuulostamaan vaivattomalta ja vääjäämättömältä.</p></details></div>
+<div class="q"><h3>Mikä seuraavista merkeistä perustuu yhteiseen sopimukseen eikä muistuta kohdettaan?</h3>
+<ol><li>Valokuva henkilöstä ajokortissa</li><li>Kartta, johon on piirretty järvi</li><li>Muotokuva presidentistä seinällä</li><li>Plusmerkki yhteenlaskun merkkinä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Plusmerkki yhteenlaskun merkkinä</strong></p><p>Plusmerkin muodosta ei voi päätellä yhteenlaskua, vaan merkitys on opittu. Valokuva, kartta ja muotokuva sen sijaan muistuttavat sitä, mitä ne esittävät.</p></details></div>
+<div class="q"><h3>Sairaudesta puhutaan taisteluna, jonka potilas &quot;voittaa&quot; tai &quot;häviää&quot;. Mitä ongelmallista sotakuvastossa voi olla?</h3>
+<ol><li>Se tekee sairaudesta kuulijalle täysin yhdentekevän</li><li>Se antaa ymmärtää, että paraneminen on tahdosta kiinni</li><li>Se on niin harvinainen, ettei sitä ymmärretä</li><li>Se kertoo sairauden syyn liian tarkasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se antaa ymmärtää, että paraneminen on tahdosta kiinni</strong></p><p>Jos parantuminen on voitto, menehtynyt näyttää taistelleen liian vähän. Toisia potilaita kuvasto voi silti rohkaista, joten vaikutus riippuu kuulijasta.</p></details></div>
+<div class="q"><h3>Yritys kertoo &quot;sopeuttavansa toimintaansa&quot;, vaikka se irtisanoo työntekijöitä. Mikä kielellinen keino on kyseessä?</h3>
+<ol><li>hyperbola eli liioittelu, jolla asian merkitystä suurennetaan tahallaan huomattavasti</li><li>eufemismi eli kiertoilmaus, joka pehmentää ikävää asiaa</li><li>neologismi</li><li>alliteraatio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eufemismi eli kiertoilmaus, joka pehmentää ikävää asiaa</strong></p><p>Eufemismit voivat olla hienotunteisia, mutta ne voivat myös häivyttää vastuuta. Tekstin analyysissa kannattaa kysyä, mitä sanavalinta jättää sanomatta.</p></details></div>
+<div class="q"><h3>Ilmauksia &quot;pöydän jalka&quot; ja &quot;pullon kaula&quot; ei yleensä enää huomaa kielikuviksi. Miksi niitä kutsutaan?</h3>
+<ol><li>Uudissanoiksi</li><li>Oksymoroneiksi</li><li>Kuolleiksi metaforiksi</li><li>Retorisiksi kysymyksiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuolleiksi metaforiksi</strong></p><p>Kuollut metafora on vakiintunut sanan tavalliseksi merkitykseksi. Runoilija tai mainostaja voi herättää sen eloon ottamalla kuvan kirjaimellisesti.</p></details></div>
+<div class="q"><h3>Semiotiikassa savu voi olla tulen merkki, koska tuli aiheuttaa sen. Mikä merkkityyppi on kyseessä?</h3>
+<ol><li>Indeksi</li><li>Ikoni</li><li>Symboli</li><li>Metafora</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Indeksi</strong></p><p>Charles S. Peircen jaottelussa indeksi on todellisessa yhteydessä kohteeseensa, ikoni muistuttaa sitä ja symboli perustuu sopimukseen. Jalanjäljet lumessa ovat samalla tavalla kulkijan indeksi.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 288 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai10/">← ÄI10 Kirjoittaminen 2</a><a href="/aineet/ai12/">ÄI12 Äidinkielen ja kirjallisuuden kertauskurssi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

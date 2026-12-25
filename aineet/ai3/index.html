@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI3 Vuorovaikutus 1: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI3 Vuorovaikutus 1</h1>
+<p class="mut">LOPS 2021 · 1 op · 3 lukua</p>
+<p>Reflektoit omaa vuorovaikutusosaamistasi, harjoittelet palautteen antamista ja vastaanottamista, kuuntelemista sekä rakentavaa osallistumista ryhmän vuorovaikutukseen. Analysoit vuorovaikutustilanteita, keskustelun rakentumista, merkitysneuvottelua, nonverbaalista viestintää ja ryhmäviestinnän ilmiöitä sekä kielen ja identiteetin yhteyttä ja kielen tilanteista vaihtelua.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Reflektoit omaa vuorovaikutusosaamistasi ja annat ja vastaanotat palautetta</li><li>Osallistut tavoitteellisesti ja rakentavasti ryhmän vuorovaikutukseen</li><li>Analysoit vuorovaikutustilanteita, keskustelun rakentumista ja ryhmäviestinnän ilmiöitä</li><li>Tarkastelet kielen ja identiteetin yhteyttä ja kielen tilanteista vaihtelua</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Ryhmävuorovaikutus ja palaute</a></li><li><a href="#luku-2">Keskustelu ja nonverbaalinen viestintä</a></li><li><a href="#luku-3">Kieli, identiteetti ja tilanteinen vaihtelu</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Ryhmävuorovaikutus ja palaute</h2>
+<div class="q"><h3>Ryhmä keskustelee ehdotuksesta niin kauan, että jokainen voi hyväksyä ratkaisun. Mikä päätöksentekotapa on kyseessä?</h3>
+<ol><li>Enemmistöpäätös</li><li>Arvonta</li><li>Konsensus</li><li>Johtajan päätös</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Konsensus</strong></p><p>Konsensuksessa haetaan ratkaisua, jonka kaikki voivat hyväksyä. Se vie enemmän aikaa kuin äänestys mutta sitouttaa ryhmää.</p></details></div>
+<div class="q"><h3>Ryhmän vetäjä kerää kaikkien ehdotukset, ja päätökset tehdään yhdessä. Mitä johtamistyyliä hän edustaa?</h3>
+<ol><li>autoritaarista</li><li>byrokraattista</li><li>demokraattista</li><li>passiivista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>demokraattista</strong></p><p>Demokraattinen johtaja ottaa ryhmän mukaan päätöksentekoon. Autoritaarinen johtaja päättää yksin ja antaa ohjeet muille.</p></details></div>
+<div class="q"><h3>Ryhmän jäsen sanoo: &quot;En ehdi tehdä koko esitystä, mutta voin hoitaa kuvat.&quot; Millaista viestintää tämä on?</h3>
+<ol><li>Aggressiivista</li><li>Alistuvaa</li><li>Välttelevää</li><li>Jämäkkää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jämäkkää</strong></p><p>Jämäkkä eli assertiivinen puhuja ilmaisee rajansa selvästi ja kunnioittaa samalla muita. Alistuva suostuisi vastoin tahtoaan, ja välttelevä jättäisi asian sanomatta.</p></details></div>
+<div class="q"><h3>Milloin annetaan formatiivista palautetta?</h3>
+<ol><li>arvosanan jälkeen</li><li>työskentelyn aikana</li><li>ennen tehtävänantoa</li><li>kurssin päätyttyä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>työskentelyn aikana</strong></p><p>Formatiivinen palaute ohjaa oppimista, kun työtä voi vielä parantaa. Summatiivinen arviointi kokoaa lopputuloksen, esimerkiksi arvosanaksi.</p></details></div>
+<div class="q"><h3>Mikä tekee bussipysäkillä seisovasta ihmisjoukosta viestinnällisesti ryhmän?</h3>
+<ol><li>sama paikka ja samanaikainen odottaminen</li><li>samanlainen ikä ja samankaltainen pukeutuminen</li><li>yhteinen tavoite ja keskinäinen vuorovaikutus</li><li>riittävän suuri koko ja pitkä yhdessäoloaika</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yhteinen tavoite ja keskinäinen vuorovaikutus</strong></p><p>Ryhmän jäsenet ovat vuorovaikutuksessa ja tuntevat kuuluvansa yhteen jonkin tavoitteen vuoksi. Pelkkä samassa paikassa oleminen ei riitä.</p></details></div>
+<div class="q"><h3>Meredith Belbinin mukaan tiimissä voi olla esimerkiksi ideoijan, koordinoijan ja viimeistelijän rooli. Mitä teoria korostaa?</h3>
+<ol><li>tiimi toimii hyvin, kun siinä on erilaisia toisiaan täydentäviä rooleja</li><li>tiimin jokaisen jäsenen pitäisi toimia samassa roolissa, jotta ryhmässä ei synny erimielisyyksiä</li><li>tiimissä ei tarvita johtajaa</li><li>roolit määräytyvät iän mukaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tiimi toimii hyvin, kun siinä on erilaisia toisiaan täydentäviä rooleja</strong></p><p>Belbinin teoria syntyi johtamiskoulutuksen tutkimuksista. Ihmisellä voi olla useita rooleja, ja ne voivat vaihdella tilanteen mukaan.</p></details></div>
+<div class="q"><h3>Joharin ikkunassa &quot;sokea alue&quot; tarkoittaa piirteitä, jotka muut näkevät mutta ihminen itse ei. Mikä pienentää aluetta?</h3>
+<ol><li>omien asioiden salaaminen</li><li>ryhmän koon kasvattaminen</li><li>puheajan rajoittaminen</li><li>muilta saatu palaute</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>muilta saatu palaute</strong></p><p>Palaute tuo tietoon asioita, joita ei itse ole huomannut. Omista asioista kertominen taas pienentää mallin piilotettua aluetta.</p></details></div>
+<div class="q"><h3>Kun köydenvetojoukkueeseen lisätään vetäjiä, yksittäinen jäsen saattaa huomaamattaan vetää vähemmän kuin yksin. Mikä on yleinen selitys?</h3>
+<ol><li>Ryhmällä ei ole normeja</li><li>Vastuu jakautuu usealle</li><li>Ryhmän koheesio kasvaa</li><li>Ryhmällä on liikaa johtajia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vastuu jakautuu usealle</strong></p><p>Ilmiötä kutsutaan sosiaaliseksi laiskotteluksi. Sitä voi vähentää antamalla jokaiselle oman, näkyvän vastuualueen.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Keskustelu ja nonverbaalinen viestintä</h2>
+<div class="q"><h3>Jotkin eleet voivat korvata sanan kokonaan. Mikä seuraavista on tällainen ele?</h3>
+<ol><li>käsien heilutus puheen tahdissa</li><li>peukalon nosto hyväksynnän merkkinä</li><li>hiusten sormeilu jännittävällä hetkellä</li><li>kynän naputus pöytään odottaessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>peukalon nosto hyväksynnän merkkinä</strong></p><p>Tällaisella eleellä eli embleemillä on yhteisössä sovittu merkitys. Merkitys voi vaihdella: peukalon nosto on joissakin kulttuureissa loukkaava.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on avoin kysymys?</h3>
+<ol><li>Millaisena koit uuden koulun?</li><li>Pidätkö uudesta koulustasi?</li><li>Onko koulu lähellä kotiasi?</li><li>Vaihdoitko koulua syksyllä?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Millaisena koit uuden koulun?</strong></p><p>Avoimeen kysymykseen ei voi vastata vain kyllä tai ei, joten se kutsuu kertomaan omin sanoin. Suljetut kysymykset sopivat tiedon varmistamiseen.</p></details></div>
+<div class="q"><h3>&quot;Kokous alkaa kahdelta, eikö niin?&quot; Mikä on lopussa olevan liitekysymyksen tehtävä?</h3>
+<ol><li>vaihtaa keskustelun aihetta</li><li>kieltää edellä sanottu tieto</li><li>päättää keskustelu kohteliaasti</li><li>pyytää kuulijalta vahvistusta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pyytää kuulijalta vahvistusta</strong></p><p>Liitekysymys kutsuu kuulijan vahvistamaan tai korjaamaan väitteen. Samalla se tarjoaa hänelle seuraavan puheenvuoron.</p></details></div>
+<div class="q"><h3>&quot;Osaatko sanoa, paljonko kello on?&quot; – &quot;Osaan.&quot; Miksi vastaus tuntuu hassulta?</h3>
+<ol><li>Se vastaa vain sanojen kirjaimelliseen sisältöön</li><li>Se on keskustelussa liian kohtelias</li><li>Se keskeyttää kysyjän puheenvuoron</li><li>Se osoittaa, ettei vastaaja kuullut kysymystä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se vastaa vain sanojen kirjaimelliseen sisältöön</strong></p><p>Kysymys on muodoltaan kysymys taidosta mutta tehtävältään pyyntö kertoa kellonaika. Yhteistyöhaluinen keskustelija vastaa siihen, mitä toinen tarkoittaa.</p></details></div>
+<div class="q"><h3>Kutsusta kieltäytyvä sanoo usein: &quot;Voi, olisi ihanaa, mutta minulla on silloin töitä.&quot; Miksi pelkkä &quot;en tule&quot; on harvinaisempi?</h3>
+<ol><li>torjuntaa halutaan pehmentää</li><li>kielto olisi kieliopillisesti väärä</li><li>kutsuja ei ymmärtäisi vastausta</li><li>lyhyt vastaus jättäisi vuoron itselle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>torjuntaa halutaan pehmentää</strong></p><p>Kieltävä vastaus uhkaa kutsujan kasvoja, joten sitä lievennetään myönteisellä aloituksella ja selityksellä. Myöntävä vastaus annetaan yleensä suoraan.</p></details></div>
+<div class="q"><h3>Mitä kinesiikka tutkii?</h3>
+<ol><li>äänenkäyttöä puheessa</li><li>ajankäytön merkityksiä</li><li>keskustelijoiden etäisyyttä</li><li>kehon liikkeitä viestinnässä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kehon liikkeitä viestinnässä</strong></p><p>Kinesiikka tarkastelee eleitä, ilmeitä, asentoja ja muita kehon liikkeitä. Etäisyyksiä tutkii proksemiikka ja kosketusta haptiikka.</p></details></div>
+<div class="q"><h3>Mikä on small talkin eli kevyen keskustelun tehtävä vuorovaikutuksessa?</h3>
+<ol><li>välittää mahdollisimman paljon uutta ja tärkeää tietoa lyhyessä ajassa</li><li>luoda ja ylläpitää yhteyttä ihmisten välillä</li><li>ratkaista ryhmän ristiriidat</li><li>osoittaa oma asiantuntemus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>luoda ja ylläpitää yhteyttä ihmisten välillä</strong></p><p>Esimerkiksi säästä puhuminen ei välitä paljon tietoa, mutta se rakentaa suhdetta ja helpottaa siirtymistä varsinaiseen asiaan.</p></details></div>
+<div class="q"><h3>Mitä haptiikka tarkoittaa nonverbaalisessa viestinnässä?</h3>
+<ol><li>puheen nopeutta, sävelkorkeutta ja äänenvoimakkuutta, joilla tunnetila välittyy kuulijalle</li><li>kasvojen ilmeitä</li><li>kosketuksen käyttöä viestinnässä, kuten kättelyä, halausta tai olalle taputtamista</li><li>pukeutumista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kosketuksen käyttöä viestinnässä, kuten kättelyä, halausta tai olalle taputtamista</strong></p><p>Kosketuksen sopivuus vaihtelee kulttuurin, tilanteen ja suhteen mukaan. Väärään aikaan tullut kosketus voi tuntua tunkeilevalta.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kieli, identiteetti ja tilanteinen vaihtelu</h2>
+<div class="q"><h3>Opettaja opettelee lausumaan uuden oppilaan vieraskielisen nimen oikein. Mitä se viestii oppilaalle?</h3>
+<ol><li>Hänen kannattaisi vaihtaa nimensä</li><li>Hänen identiteettiään arvostetaan</li><li>Hänen kielitaitoaan arvioidaan</li><li>Hänen nimensä on kirjoitettu väärin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hänen identiteettiään arvostetaan</strong></p><p>Nimi on monelle tärkeä osa identiteettiä. Jos nimi lausutaan toistuvasti väärin tai sitä lyhennetään luvatta, se voi tuntua vähättelyltä.</p></details></div>
+<div class="q"><h3>Miksi sana &quot;saamelainen&quot; on syrjäyttänyt nimityksen &quot;lappalainen&quot;?</h3>
+<ol><li>se on lyhyempi ja helpompi taivuttaa</li><li>se tarkoittaa kaikkia Lapin asukkaita</li><li>se on lainattu ruotsin yleiskielestä</li><li>se perustuu kansan omaan nimitykseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se perustuu kansan omaan nimitykseen</strong></p><p>Saamelaiset kutsuvat itseään saamelaisiksi, kun taas &quot;lappalainen&quot; on ulkopuolisten antama ja usein halventavaksi koettu nimitys.</p></details></div>
+<div class="q"><h3>Yrityksen verkkosivuilla asiakasta puhutellaan &quot;Mitä sulle kuuluu?&quot; eikä &quot;Kuinka voimme palvella teitä?&quot; Millaisen kuvan yritys haluaa antaa itsestään?</h3>
+<ol><li>Tuttavallisen</li><li>Arvovaltaisen</li><li>Perinteikkään</li><li>Etäisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tuttavallisen</strong></p><p>Sinuttelu ja puhekielinen muoto &quot;sulle&quot; pienentävät etäisyyttä. Myös yritykset ja järjestöt rakentavat identiteettiään kielellä.</p></details></div>
+<div class="q"><h3>Mitä yleispuhekieli tarkoittaa?</h3>
+<ol><li>Ääneen luettua kirjakieltä uutisissa ja juhlapuheissa</li><li>Yhden pitäjän vanhimpien asukkaiden puhetapaa</li><li>Laajalle levinnyttä puhekieltä ilman selvää murreleimaa</li><li>Yhden ammattiryhmän keskenään käyttämää puhekieltä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laajalle levinnyttä puhekieltä ilman selvää murreleimaa</strong></p><p>Yleispuhekieleen kuuluvat esimerkiksi muodot &quot;mä&quot; ja &quot;me mennään&quot;, joita kuulee eri puolilla maata. Niistä ei voi päätellä puhujan kotipaikkaa tarkasti.</p></details></div>
+<div class="q"><h3>Puhuja sanoo &quot;meirän lehren&quot; eikä &quot;meidän lehden&quot;. Mihin murreryhmään d:n korvaava r viittaa?</h3>
+<ol><li>itämurteisiin</li><li>savolaismurteisiin</li><li>kaakkoismurteisiin</li><li>länsimurteisiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>länsimurteisiin</strong></p><p>Yleiskielen d:tä vastaa länsimurteissa usein r tai l. Itämurteissa, joihin savolais- ja kaakkoismurteet kuuluvat, äänne usein katoaa: &quot;meijän lehen&quot;.</p></details></div>
+<div class="q"><h3>Mitä murteiden tasoittuminen tarkoittaa?</h3>
+<ol><li>murteiden muuttuminen virallisiksi kieliksi, joilla on oma kirjakieli ja kielioppi</li><li>murteiden äänteiden muuttuminen pidemmiksi</li><li>murteiden käytön kieltäminen kouluissa</li><li>paikallisten murrepiirteiden väheneminen ja puhekielen yhtenäistyminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>paikallisten murrepiirteiden väheneminen ja puhekielen yhtenäistyminen</strong></p><p>Tasoittumiseen ovat vaikuttaneet esimerkiksi muuttoliike, koulutus ja media. Toisaalta murteita käytetään tietoisesti identiteetin ilmaisuun.</p></details></div>
+<div class="q"><h3>Vähemmistö alkaa käyttää itsestään ylpeästi sanaa, jolla sitä on aiemmin haukuttu. Mihin tällä pyritään?</h3>
+<ol><li>osoittamaan haukkujien olleen oikeassa</li><li>palauttamaan sanan alkuperäinen kirjoitusasu</li><li>riisumaan sanalta sen loukkaava voima</li><li>estämään ryhmästä puhuminen julkisuudessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>riisumaan sanalta sen loukkaava voima</strong></p><p>Kun ryhmä ottaa haukkumasanan haltuunsa, se määrittelee itse sanan merkityksen. Ulkopuolisen käyttämänä sama sana voi silti loukata.</p></details></div>
+<div class="q"><h3>Nuori puhuu isovanhemmalleen hitaammin ja yleiskielisemmin kuin kavereilleen. Mitä ilmiötä tämä kuvaa?</h3>
+<ol><li>akkommodaatiota eli puhetavan mukauttamista keskustelukumppanin mukaan</li><li>diglossiaa, jossa yhteisö käyttää virallisesti kahta eri kieltä ja jossa yksilö ei voi valita</li><li>kielen kuolemista</li><li>murteen katoamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>akkommodaatiota eli puhetavan mukauttamista keskustelukumppanin mukaan</strong></p><p>Puhetapaa voi lähentää (konvergenssi) tai erottaa (divergenssi) toisen puhetavasta. Valinnat kertovat suhteesta ja identiteetistä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 153 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai2/">← ÄI2 Kieli- ja tekstitietoisuus</a><a href="/aineet/ai4/">ÄI4 Kirjallisuus 1 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

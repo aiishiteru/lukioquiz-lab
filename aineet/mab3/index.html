@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB3 Geometria: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB3 Geometria</h1>
+<p class="mut">LOPS 2021 · 2 op · 4 lukua</p>
+<p>Kuvioiden yhdenmuotoisuus, suorakulmaisen kolmion trigonometria, Pythagoraan lause ja sen käänteislause, pinta-alojen ja tilavuuksien laskeminen sekä geometria koordinaatistossa.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Käyttää yhdenmuotoisuutta ja mittakaavaa.</li><li>Ratkaisee suorakulmaisia kolmioita trigonometrian ja Pythagoraan lauseen avulla.</li><li>Laskee kuvioiden pinta-aloja ja kappaleiden tilavuuksia.</li><li>Käyttää geometrian menetelmiä koordinaatistossa.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Yhdenmuotoisuus ja mittakaava</a></li><li><a href="#luku-2">Suorakulmainen kolmio ja Pythagoraan lause</a></li><li><a href="#luku-3">Pinta-alat ja tilavuudet</a></li><li><a href="#luku-4">Geometria koordinaatistossa</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Yhdenmuotoisuus ja mittakaava</h2>
+<div class="q"><h3>Kuva on 4 cm × 6 cm, ja kehysaukko on 6 cm × 8 cm. Voiko kuvan suurentaa niin, että se täyttää aukon tarkasti ilman rajausta?</h3>
+<ol><li>ei, koska sivujen suhteet eroavat</li><li>ei, koska pinta-alat eroavat</li><li>kyllä, koska kumpikin sivu kasvaa 2 cm</li><li>kyllä, koska kaikki kulmat ovat suoria</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei, koska sivujen suhteet eroavat</strong></p><p>Sivut kasvaisivat eri suhteissa: 6/4 = 1,5 mutta 8/6 ≈ 1,33. Yhdenmuotoisuudessa sivut kerrotaan samalla luvulla, saman luvun lisääminen ei riitä.</p></details></div>
+<div class="q"><h3>Kopiokone pienentää kuvan pituudet 71 prosenttiin alkuperäisestä. Kuinka suuri kuvan pinta-ala on alkuperäiseen verrattuna?</h3>
+<ol><li>noin puolet</li><li>noin kolmasosa</li><li>noin 71 %</li><li>noin 84 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin puolet</strong></p><p>Pinta-alojen suhde on mittakaavan neliö: 0,71² ≈ 0,50. Näin A4-arkki pienennetään A5-kokoon.</p></details></div>
+<div class="q"><h3>Keppi, jonka pituus on 1,8 m, luo 2,5 m varjon. Lipputangon varjo on samaan aikaan 23 m. Kuinka korkea lipputanko on?</h3>
+<ol><li>16,6 m</li><li>31,9 m</li><li>24,8 m</li><li>41,4 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>16,6 m</strong></p><p>Yhdenmuotoiset kolmiot: korkeus/varjo on sama, joten 1,8 · 23/2,5 ≈ 16,6 m.</p></details></div>
+<div class="q"><h3>Keppi, jonka pituus on 1,5 m, luo 2,5 m varjon. Lipputangon varjo on samaan aikaan 6 m. Kuinka korkea lipputanko on?</h3>
+<ol><li>3,6 m</li><li>10,0 m</li><li>7,5 m</li><li>9,0 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3,6 m</strong></p><p>Yhdenmuotoiset kolmiot: korkeus/varjo on sama, joten 1,5 · 6/2,5 ≈ 3,6 m.</p></details></div>
+<div class="q"><h3>Keppi, jonka pituus on 1,5 m, luo 3 m varjon. Lipputangon varjo on samaan aikaan 27 m. Kuinka korkea lipputanko on?</h3>
+<ol><li>13,5 m</li><li>54,0 m</li><li>28,5 m</li><li>40,5 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13,5 m</strong></p><p>Yhdenmuotoiset kolmiot: korkeus/varjo on sama, joten 1,5 · 27/3 ≈ 13,5 m.</p></details></div>
+<div class="q"><h3>Pienoismalli on tehty mittakaavassa 1 : 10. Mallin lattian ala on 25 dm². Mikä on todellisen lattian ala?</h3>
+<ol><li>2500 dm²</li><li>250 dm²</li><li>25 000 dm²</li><li>35 dm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2500 dm²</strong></p><p>Ala muuttuu mittakaavan neliössä: 25 · 10² = 2500 dm².</p></details></div>
+<div class="q"><h3>Pienoismalli on tehty mittakaavassa 1 : 2. Mallin lattian ala on 31 dm². Mikä on todellisen lattian ala?</h3>
+<ol><li>124 dm²</li><li>62 dm²</li><li>248 dm²</li><li>33 dm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>124 dm²</strong></p><p>Ala muuttuu mittakaavan neliössä: 31 · 2² = 124 dm².</p></details></div>
+<div class="q"><h3>Pienoismalli on tehty mittakaavassa 1 : 2. Mallin lattian ala on 22 dm². Mikä on todellisen lattian ala?</h3>
+<ol><li>88 dm²</li><li>44 dm²</li><li>176 dm²</li><li>24 dm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>88 dm²</strong></p><p>Ala muuttuu mittakaavan neliössä: 22 · 2² = 88 dm².</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Suorakulmainen kolmio ja Pythagoraan lause</h2>
+<div class="q"><h3>Suorakulmaisen kolmion hypotenuusa on 13 cm ja kateetti 5 cm. Opiskelija saa toisen kateetin pituudeksi 13,9 cm. Mistä virheen huomaa ilman laskemista?</h3>
+<ol><li>kateetti on aina hypotenuusaa lyhyempi</li><li>kateetit ovat aina yhtä pitkät</li><li>kateetin pituus on aina kokonaisluku</li><li>kateetti on aina puolet hypotenuusasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kateetti on aina hypotenuusaa lyhyempi</strong></p><p>Hypotenuusa on suorakulmaisen kolmion pisin sivu. Opiskelija laski neliöt yhteen, vaikka piti vähentää: 13² − 5² = 144, joten kateetti on 12 cm.</p></details></div>
+<div class="q"><h3>Onko kolmio, jonka sivut ovat 8, 15 ja 17, suorakulmainen?</h3>
+<ol><li>on</li><li>ei ole</li><li>vain jos sivut ovat kokonaislukuja</li><li>ei voida päätellä sivujen perusteella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>on</strong></p><p>8² + 15² = 289 ja 17² = 289. Yhtä suuret, joten kolmio on suorakulmainen.</p></details></div>
+<div class="q"><h3>Onko kolmio, jonka sivut ovat 4, 5 ja 6, suorakulmainen?</h3>
+<ol><li>ei ole</li><li>on</li><li>vain jos sivut ovat kokonaislukuja</li><li>ei voida päätellä sivujen perusteella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei ole</strong></p><p>4² + 5² = 41 ja 6² = 36. Eri suuret, joten kolmio ei ole suorakulmainen.</p></details></div>
+<div class="q"><h3>Onko kolmio, jonka sivut ovat 5, 6 ja 8, suorakulmainen?</h3>
+<ol><li>ei ole</li><li>on</li><li>vain jos sivut ovat kokonaislukuja</li><li>ei voida päätellä sivujen perusteella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei ole</strong></p><p>5² + 6² = 61 ja 8² = 64. Eri suuret, joten kolmio ei ole suorakulmainen.</p></details></div>
+<div class="q"><h3>Suorakulmaisen kolmion hypotenuusa on 12 cm ja terävä kulma 35°. Kuinka pitkä on kulman vastainen kateetti?</h3>
+<ol><li>6,9 cm</li><li>9,8 cm</li><li>8,4 cm</li><li>20,9 cm</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6,9 cm</strong></p><p>Vastainen kateetti = hypotenuusa · sin 35° = 12 · sin 35° ≈ 6,9 cm.</p></details></div>
+<div class="q"><h3>Suorakulmaisen kolmion hypotenuusa on 6 cm ja terävä kulma 50°. Kuinka pitkä on kulman vastainen kateetti?</h3>
+<ol><li>4,6 cm</li><li>3,9 cm</li><li>7,2 cm</li><li>7,8 cm</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4,6 cm</strong></p><p>Vastainen kateetti = hypotenuusa · sin 50° = 6 · sin 50° ≈ 4,6 cm.</p></details></div>
+<div class="q"><h3>Suorakulmaisen kolmion hypotenuusa on 6 cm ja terävä kulma 35°. Kuinka pitkä on kulman viereinen kateetti?</h3>
+<ol><li>4,9 cm</li><li>3,4 cm</li><li>4,2 cm</li><li>7,3 cm</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4,9 cm</strong></p><p>Viereinen kateetti = hypotenuusa · cos 35° = 6 · cos 35° ≈ 4,9 cm.</p></details></div>
+<div class="q"><h3>Suorakulmaisen kolmion hypotenuusa on 4 cm ja terävä kulma 25°. Kuinka pitkä on kulman vastainen kateetti?</h3>
+<ol><li>1,7 cm</li><li>3,6 cm</li><li>1,9 cm</li><li>9,5 cm</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,7 cm</strong></p><p>Vastainen kateetti = hypotenuusa · sin 25° = 4 · sin 25° ≈ 1,7 cm.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Pinta-alat ja tilavuudet</h2>
+<div class="q"><h3>Kolmion kanta on 15 cm ja korkeus 13 cm. Mikä on sen pinta-ala?</h3>
+<ol><li>97,5 cm²</li><li>195 cm²</li><li>28 cm²</li><li>65 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>97,5 cm²</strong></p><p>A = kanta · korkeus / 2 = 15 · 13/2 = 97,5 cm².</p></details></div>
+<div class="q"><h3>Kolmion kanta on 5 cm ja korkeus 5 cm. Mikä on sen pinta-ala?</h3>
+<ol><li>12,5 cm²</li><li>25 cm²</li><li>10 cm²</li><li>8,33 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>12,5 cm²</strong></p><p>A = kanta · korkeus / 2 = 5 · 5/2 = 12,5 cm².</p></details></div>
+<div class="q"><h3>Kolmion kanta on 2 cm ja korkeus 10 cm. Mikä on sen pinta-ala?</h3>
+<ol><li>10 cm²</li><li>20 cm²</li><li>12 cm²</li><li>6,67 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>10 cm²</strong></p><p>A = kanta · korkeus / 2 = 2 · 10/2 = 10 cm².</p></details></div>
+<div class="q"><h3>Mikä on ympyrän pinta-alan kaava?</h3>
+<ol><li>A = πr²</li><li>A = 2πr</li><li>A = πd²</li><li>A = πr</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>A = πr²</strong></p><p>Ympyrän ala on π kertaa säteen neliö.</p></details></div>
+<div class="q"><h3>Lieriön A pohjan säde on kaksi kertaa lieriön B säde, mutta A:n korkeus on vain puolet B:n korkeudesta. Mitä tilavuuksista voi sanoa?</h3>
+<ol><li>A on kaksi kertaa B:n suuruinen</li><li>tilavuudet ovat yhtä suuret</li><li>A on neljä kertaa B:n suuruinen</li><li>B on kaksi kertaa A:n suuruinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>A on kaksi kertaa B:n suuruinen</strong></p><p>Säde on kaavassa V = πr²h toisessa potenssissa. Tilavuus kerrotaan siis luvulla 2² · ½ = 2.</p></details></div>
+<div class="q"><h3>Lieriön muotoisen purkin pohjan säde on 9 cm ja korkeus 18 cm. Kuinka monta litraa purkkiin mahtuu?</h3>
+<ol><li>4,58 l</li><li>45,80 l</li><li>1,02 l</li><li>0,51 l</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4,58 l</strong></p><p>V = π · 9² · 18 ≈ 4580 cm³ ≈ 4,58 dm³ = l.</p></details></div>
+<div class="q"><h3>Lieriön muotoisen purkin pohjan säde on 4 cm ja korkeus 24 cm. Kuinka monta litraa purkkiin mahtuu?</h3>
+<ol><li>1,21 l</li><li>12,06 l</li><li>0,60 l</li><li>0,30 l</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,21 l</strong></p><p>V = π · 4² · 24 ≈ 1206 cm³ ≈ 1,21 dm³ = l.</p></details></div>
+<div class="q"><h3>Lieriön muotoisen purkin pohjan säde on 7 cm ja korkeus 21 cm. Kuinka monta litraa purkkiin mahtuu?</h3>
+<ol><li>3,23 l</li><li>32,33 l</li><li>0,92 l</li><li>0,46 l</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3,23 l</strong></p><p>V = π · 7² · 21 ≈ 3233 cm³ ≈ 3,23 dm³ = l.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Geometria koordinaatistossa</h2>
+<div class="q"><h3>Miten selvität laskemalla, ovatko pisteet A, B ja C samalla suoralla?</h3>
+<ol><li>vertaamalla kulmakertoimia AB ja BC</li><li>vertaamalla etäisyyksiä AB ja BC</li><li>laskemalla koordinaattien keskiarvot</li><li>vertaamalla etäisyyksiä origosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vertaamalla kulmakertoimia AB ja BC</strong></p><p>Jos suorien AB ja BC kulmakertoimet ovat samat, suorat ovat sama suora, koska niillä on yhteinen piste B. Pystysuoralla suoralla vertaillaan x-koordinaatteja.</p></details></div>
+<div class="q"><h3>Mikä on pisteiden (x₁, y₁) ja (x₂, y₂) välisen janan keskipiste?</h3>
+<ol><li>((x₁ + x₂)/2, (y₁ + y₂)/2)</li><li>(x₂ − x₁, y₂ − y₁)</li><li>(x₁ + x₂, y₁ + y₂)</li><li>(x₁x₂, y₁y₂)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>((x₁ + x₂)/2, (y₁ + y₂)/2)</strong></p><p>Keskipisteen koordinaatit ovat päätepisteiden koordinaattien keskiarvot.</p></details></div>
+<div class="q"><h3>Mikä on pisteiden (−2, −7) ja (−2, −3) välisen janan keskipiste?</h3>
+<ol><li>(−2, −5)</li><li>(0, 4)</li><li>(−4, −10)</li><li>(−5, −2)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−2, −5)</strong></p><p>Keskipiste: ((−2 + (−2))/2, (−7 + (−3))/2) = (−2, −5).</p></details></div>
+<div class="q"><h3>Janan keskipiste on (2, 1) ja toinen päätepiste A(−1, 5). Mikä on toinen päätepiste B?</h3>
+<ol><li>(5, −3)</li><li>(0,5; 3)</li><li>(3, −4)</li><li>(1, 6)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(5, −3)</strong></p><p>Keskipisteestä jatketaan yhtä pitkälle kuin A:sta keskipisteeseen. Siirtymä on (3, −4), joten B = (2 + 3, 1 − 4).</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (−2, 0), (5, 0) ja (0, 3). Mikä on kolmion pinta-ala?</h3>
+<ol><li>10,5</li><li>21</li><li>10</li><li>5,25</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>10,5</strong></p><p>Kanta x-akselilla on 7 ja korkeus 3: A = 7 · 3/2 = 10,5.</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (−5, 0), (−2, 0) ja (0, 1). Mikä on kolmion pinta-ala?</h3>
+<ol><li>1,5</li><li>3</li><li>4</li><li>0,75</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,5</strong></p><p>Kanta x-akselilla on 3 ja korkeus 1: A = 3 · 1/2 = 1,5.</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (−3, 0), (−1, 0) ja (0, 7). Mikä on kolmion pinta-ala?</h3>
+<ol><li>7</li><li>14</li><li>9</li><li>3,5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>7</strong></p><p>Kanta x-akselilla on 2 ja korkeus 7: A = 2 · 7/2 = 7.</p></details></div>
+<div class="q"><h3>Kolmion kärjet ovat (−2, 0), (0, 0) ja (0, 3). Mikä on kolmion pinta-ala?</h3>
+<ol><li>3</li><li>6</li><li>5</li><li>1,5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3</strong></p><p>Kanta x-akselilla on 2 ja korkeus 3: A = 2 · 3/2 = 3.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 192 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab2/">← MAB2 Lausekkeet ja yhtälöt</a><a href="/aineet/mab4/">MAB4 Matemaattisia malleja →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

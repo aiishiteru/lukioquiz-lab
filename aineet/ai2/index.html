@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI2 Kieli- ja tekstitietoisuus: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI2 Kieli- ja tekstitietoisuus</h1>
+<p class="mut">LOPS 2021 · 1 op · 3 lukua</p>
+<p>Tarkastelet erilaisia käsityksiä kielestä: kieltä rakenteena, merkitysten muodostajana, sosiaalisena ilmiönä ja vallan välineenä. Opit monilukutaidon käsitteen, laajan tekstikäsityksen ja tekstilajin käsitteen sekä tutustut kielipolitiikkaan, yksi- ja monikielisyyteen, kieli-ideologioihin ja kielenohjailun periaatteisiin.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Syvennät käsitystäsi kielestä rakenteena, merkitysten muodostajana, sosiaalisena ilmiönä ja vallan välineenä</li><li>Tunnet monilukutaidon ja laajan tekstikäsityksen käsitteet</li><li>Tarkastelet kielipolitiikkaa, monikielisyyttä, kieli-ideologioita ja kielenohjailua</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Käsityksiä kielestä</a></li><li><a href="#luku-2">Monilukutaito ja laaja tekstikäsitys</a></li><li><a href="#luku-3">Kielipolitiikka ja monikielisyys</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Käsityksiä kielestä</h2>
+<div class="q"><h3>Miksi sanat &quot;halpa&quot; ja &quot;edullinen&quot; eivät ole sävyltään samanlaisia?</h3>
+<ol><li>&quot;Edullinen&quot; tarkoittaa aina ilmaista</li><li>&quot;Halpa&quot; on lainattu sana englannista</li><li>&quot;Halpa&quot; voi vihjata huonoon laatuun</li><li>&quot;Edullinen&quot; ei voi kuvata hintaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>&quot;Halpa&quot; voi vihjata huonoon laatuun</strong></p><p>Molemmat kertovat matalasta hinnasta, mutta sanoihin liittyy erilaisia mielleyhtymiä eli konnotaatioita. Siksi mainoksissa käytetään usein sanaa edullinen.</p></details></div>
+<div class="q"><h3>Mikä on sanan &quot;huonekalu&quot; merkityssuhde sanaan &quot;tuoli&quot;?</h3>
+<ol><li>alakäsite</li><li>yläkäsite</li><li>synonyymi</li><li>vastakohta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yläkäsite</strong></p><p>Tuoli on yksi huonekalujen laji, joten &quot;huonekalu&quot; on yläkäsite ja &quot;tuoli&quot; sen alakäsite. Synonyymit tarkoittaisivat samaa.</p></details></div>
+<div class="q"><h3>Mikä seuraavista kielistä on suomen etäinen sukukieli?</h3>
+<ol><li>latvia</li><li>unkari</li><li>ruotsi</li><li>venäjä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>unkari</strong></p><p>Unkari kuuluu suomen tavoin uralilaiseen kielikuntaan. Latvia, ruotsi ja venäjä ovat indoeurooppalaisia kieliä.</p></details></div>
+<div class="q"><h3>Sana &quot;talo-i-ssa-mme-kin&quot; vastaa suomessa kokonaista englannin ilmausta &quot;in our houses, too&quot;. Mitä suomen piirrettä sana havainnollistaa?</h3>
+<ol><li>Uusien yhdyssanojen muodostamista</li><li>Sanojen lainaamista muista kielistä</li><li>Sanajärjestyksen vapautta lauseessa</li><li>Päätteiden liittämistä sanan loppuun</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Päätteiden liittämistä sanan loppuun</strong></p><p>Suomessa taivutuspäätteitä, omistusliitteitä ja liitepartikkeleita ketjutetaan sanan loppuun. Englannissa samat merkitykset ilmaistaan usein erillisillä sanoilla.</p></details></div>
+<div class="q"><h3>Mikä on morfeemi?</h3>
+<ol><li>kielen pienin merkitystä kantava yksikkö</li><li>kielen pienin merkityksiä erottava äänne</li><li>sanan perusmuoto, joka löytyy sanakirjasta</li><li>lauseen osa, joka ilmaisee toiminnan tekijän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kielen pienin merkitystä kantava yksikkö</strong></p><p>Esimerkiksi sanassa &quot;talo-i-ssa&quot; on kolme morfeemia: vartalo, monikon tunnus ja sijapääte. Merkityksiä erottava äänne on foneemi.</p></details></div>
+<div class="q"><h3>Mitä niin sanottu Sapir–Whorfin hypoteesi väittää kielestä?</h3>
+<ol><li>kaikilla kielillä on täsmälleen samat sanat ja kieliopit, joten kääntäminen on aina täysin mekaanista</li><li>kieli on synnynnäinen vain ihmisillä</li><li>kieli ei muutu</li><li>kieli vaikuttaa siihen, miten sen puhujat havaitsevat ja jäsentävät maailmaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kieli vaikuttaa siihen, miten sen puhujat havaitsevat ja jäsentävät maailmaa</strong></p><p>Vahva versio, jonka mukaan kieli määrää ajattelun, on hylätty. Heikompaa versiota, jonka mukaan kieli ohjaa huomiota, tutkitaan esimerkiksi värisanojen ja suuntien avulla.</p></details></div>
+<div class="q"><h3>Sana &quot;kieli&quot; voi tarkoittaa suussa olevaa elintä, viestinnän välinettä tai soittimen osaa. Mitä sanan toisiinsa liittyvät merkitykset havainnollistavat?</h3>
+<ol><li>Polysemiaa</li><li>Synonymiaa</li><li>Antonymiaa</li><li>Onomatopoeettisuutta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Polysemiaa</strong></p><p>Polyseeminen sana on monimerkityksinen, ja sen merkitykset liittyvät toisiinsa. Synonyymit taas ovat eri sanoja, joilla on sama tai lähes sama merkitys.</p></details></div>
+<div class="q"><h3>Ruotsin sanoista &quot;skola&quot; ja &quot;glas&quot; on tullut suomeen &quot;koulu&quot; ja &quot;lasi&quot;. Miksi sanojen alku on muuttunut?</h3>
+<ol><li>suomen vokaalisointu estää s-äänteen sanan alussa</li><li>suomen astevaihtelu poistaa sanan ensimmäisen konsonantin</li><li>suomen sanoissa voi olla vain yksi konsonantti</li><li>suomen vanhoissa sanoissa ei ollut alussa konsonanttiyhtymää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suomen vanhoissa sanoissa ei ollut alussa konsonanttiyhtymää</strong></p><p>Lainasanat mukautuvat vastaanottavan kielen äännejärjestelmään. Uudemmissa lainoissa, kuten &quot;stressi&quot; ja &quot;traktori&quot;, yhtymä on säilynyt.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Monilukutaito ja laaja tekstikäsitys</h2>
+<div class="q"><h3>Lehtikuvassa tori näyttää olevan täynnä väkeä, mutta alkuperäisessä kuvassa väkeä on vain yhdessä nurkassa. Millä keinolla vaikutelma on luotu?</h3>
+<ol><li>tiukalla rajauksella</li><li>voimakkaalla vastavalolla</li><li>mustavalkoisuudella</li><li>pitkällä valotusajalla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tiukalla rajauksella</strong></p><p>Rajaus päättää, mitä katsoja näkee ja mitä jää pois. Siksi kuva voi antaa väärän käsityksen, vaikka sitä ei olisi muuten käsitelty.</p></details></div>
+<div class="q"><h3>Lukija käy pitkän ohjeen läpi löytääkseen vain palautuspäivän. Mitä lukustrategiaa hän käyttää?</h3>
+<ol><li>syvälukemista</li><li>etsivää lukemista</li><li>eläytyvää lukemista</li><li>kertaavaa lukemista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>etsivää lukemista</strong></p><p>Etsivässä lukemisessa haetaan yhtä tiettyä tietoa ja muu teksti ohitetaan. Syvälukemisessa paneudutaan koko tekstin merkityksiin.</p></details></div>
+<div class="q"><h3>Opiskelija pysähtyy jokaisen luvun jälkeen ja kertoo sisällön omin sanoin. Mitä hyötyä tavasta on?</h3>
+<ol><li>Hän huomaa, mitä ei ymmärtänyt</li><li>Hän lukee tekstin nopeammin</li><li>Hän välttää tekstin vaikeat kohdat</li><li>Hän saa valmiin tulkinnan tekijältä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hän huomaa, mitä ei ymmärtänyt</strong></p><p>Jos sisältöä ei osaa kertoa, kohta kannattaa lukea uudelleen. Oman ymmärtämisen tarkkailu on hyvän lukijan tärkeimpiä taitoja.</p></details></div>
+<div class="q"><h3>Uutiskuvasta on rajattu pois lähtevä bussi, ja kuvassa näkyy vain juokseva nuori. Miten rajaus voi muuttaa kuvan merkitystä?</h3>
+<ol><li>Nuoren ilme muuttuu iloisemmaksi</li><li>Kuvasta tulee piirroksen kaltainen</li><li>Kuvausaika käy selvemmin ilmi</li><li>Juoksemisen syy jää arvailtavaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Juoksemisen syy jää arvailtavaksi</strong></p><p>Rajaus päättää, mitä katsoja tietää tilanteesta. Ilman bussia nuoren voi tulkita vaikkapa pakenevan jotakin.</p></details></div>
+<div class="q"><h3>Mainoskuvassa nainen ei katso kameraan vaan kohti kuvan reunassa olevaa hajuvesipulloa. Mitä katseen suunta tekee?</h3>
+<ol><li>osoittaa kuvan olevan lavastamaton</li><li>ohjaa katsojan huomion tuotteeseen</li><li>puhuttelee katsojaa henkilökohtaisesti</li><li>siirtää kuvan tapahtumat menneisyyteen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ohjaa katsojan huomion tuotteeseen</strong></p><p>Katsoja seuraa helposti kuvan henkilön katsetta, joten sillä voi rakentaa kuvaan lukusuunnan. Suora katse kameraan puhuttelisi katsojaa itseään.</p></details></div>
+<div class="q"><h3>Kännykän käyttöohjeessa kuva näyttää painikkeen paikan ja teksti kertoo, kuinka kauan sitä painetaan. Mitä esimerkki osoittaa?</h3>
+<ol><li>Kuva ja teksti toistavat aina saman tiedon</li><li>Eri ilmaisumuodoilla on omat vahvuutensa</li><li>Kuva on tekstiä luotettavampi tietolähde</li><li>Teksti on ohjeessa pelkkä kuvan koriste</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Eri ilmaisumuodoilla on omat vahvuutensa</strong></p><p>Kuva näyttää sijainnin yhdellä silmäyksellä, kun taas kesto on helpompi ilmaista sanoin. Monimuotoisessa tekstissä muodot täydentävät toisiaan.</p></details></div>
+<div class="q"><h3>Mikä on verkkosivun kuvaan liitetyn vaihtoehtoisen tekstin (alt-tekstin) tehtävä?</h3>
+<ol><li>suojata kuva tekijänoikeudella niin, ettei kukaan voi tallentaa tai jakaa sitä verkossa tai sivulla</li><li>kuvata kuvan sisältö niille, jotka eivät näe kuvaa, esimerkiksi ruudunlukijan käyttäjille</li><li>kertoa kuvan tiedostokoko</li><li>toimia kuvan mainoksena</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kuvata kuvan sisältö niille, jotka eivät näe kuvaa, esimerkiksi ruudunlukijan käyttäjille</strong></p><p>Alt-teksti on osa saavutettavuutta. Hyvä alt-teksti kertoo sen, mikä kuvassa on olennaista juuri kyseisessä yhteydessä.</p></details></div>
+<div class="q"><h3>Miksi videoiden tekstitys on hyödyllinen myös kuulevalle katsojalle?</h3>
+<ol><li>tekstitys parantaa videon kuvanlaatua ja nopeuttaa videon latautumista hitaalla yhteydellä</li><li>tekstitetyt videot eivät kuulu tekijänoikeuksien piiriin</li><li>videota voi seurata ilman ääntä, ja tekstitys tukee ymmärtämistä ja kielen oppimista</li><li>tekstitys lyhentää videon kestoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>videota voi seurata ilman ääntä, ja tekstitys tukee ymmärtämistä ja kielen oppimista</strong></p><p>Tekstitys on tärkeä saavutettavuuden kannalta, mutta siitä hyötyvät monet muutkin, esimerkiksi julkisissa tiloissa ja vieraskielisiä videoita katsottaessa.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kielipolitiikka ja monikielisyys</h2>
+<div class="q"><h3>Isä puhuu lapselle johdonmukaisesti suomea ja äiti espanjaa. Mitä vanhemmat tavalla tukevat?</h3>
+<ol><li>Lapsen murteen säilymistä</li><li>Kielten sekoittumista yhdeksi</li><li>Lapsen kaksikielisyyttä</li><li>Yhden kielen valta-asemaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lapsen kaksikielisyyttä</strong></p><p>Kun lapsi kuulee molempia kieliä säännöllisesti, hän voi omaksua ne yhtä aikaa. Kielten vaihtelu samassa keskustelussa on kaksikieliselle tavallista eikä merkki sekaannuksesta.</p></details></div>
+<div class="q"><h3>Mitä kieltä kansalainen saa käyttää, kun hän kirjoittaa Euroopan komissiolle?</h3>
+<ol><li>Ainoastaan englantia tai ranskaa</li><li>Mitä tahansa EU:n virallista kieltä</li><li>Vain oman kotimaansa enemmistökieltä</li><li>Vain sen maan kieltä, josta komissaari tulee</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mitä tahansa EU:n virallista kieltä</strong></p><p>EU:lla on 24 virallista kieltä, ja niihin kuuluvat myös suomi ja ruotsi. Kansalaisella on oikeus saada vastaus samalla kielellä, jolla hän kirjoitti.</p></details></div>
+<div class="q"><h3>Japanilainen ja brasilialainen tutkija puhuvat keskenään englantia, joka ei ole kummankaan äidinkieli. Mikä englannin tehtävä tässä on?</h3>
+<ol><li>vähemmistökieli</li><li>kansalliskieli</li><li>lingua franca</li><li>perintökieli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lingua franca</strong></p><p>Lingua franca on yhteinen apukieli ihmisille, joilla on eri äidinkieli. Aiemmin samassa tehtävässä on ollut esimerkiksi latina.</p></details></div>
+<div class="q"><h3>Mikä on Ahvenanmaan maakunnan virkakieli?</h3>
+<ol><li>suomi</li><li>ruotsi</li><li>suomi ja ruotsi</li><li>ruotsi ja tanska</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ruotsi</strong></p><p>Ahvenanmaa on itsehallintolain mukaan yksikielisesti ruotsinkielinen maakunta, vaikka se kuuluu Suomeen.</p></details></div>
+<div class="q"><h3>Millä perusteella kunta säädetään Suomessa kaksikieliseksi?</h3>
+<ol><li>kunnan pinta-alan ja sijainnin</li><li>kielivähemmistön määrän tai osuuden</li><li>kunnan koulujen kielitarjonnan</li><li>kuntalaisten äänestystuloksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kielivähemmistön määrän tai osuuden</strong></p><p>Kielilain mukaan kunta on kaksikielinen, kun suomen- tai ruotsinkielinen vähemmistö on vähintään 8 prosenttia asukkaista tai vähintään 3 000 asukasta.</p></details></div>
+<div class="q"><h3>Mikä Sveitsin neljästä kansalliskielestä on puhujamäärältään pienin?</h3>
+<ol><li>Ranska</li><li>Retoromaani</li><li>Italia</li><li>Saksa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Retoromaani</strong></p><p>Retoromaania puhuu pääkielenään alle prosentti sveitsiläisistä. Esimerkki osoittaa, että myös pieni kieli voi saada kansallisen aseman.</p></details></div>
+<div class="q"><h3>Mitä vuoden 1863 kieliasetus merkitsi suomen kielelle?</h3>
+<ol><li>suomi korvasi ruotsin ainoana virkakielenä</li><li>suomi kiellettiin virastoissa ja kouluissa</li><li>suomi sai vähitellen aseman ruotsin rinnalla</li><li>suomi sai aseman koko Venäjän hallinnossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suomi sai vähitellen aseman ruotsin rinnalla</strong></p><p>Keisari Aleksanteri II:n asetuksen mukaan suomen tuli 20 vuoden siirtymäajan kuluessa päästä viranomaisissa ruotsin rinnalle.</p></details></div>
+<div class="q"><h3>Mitä diglossia tarkoittaa?</h3>
+<ol><li>kahden kielen täydellistä sekoittumista yhdeksi uudeksi kieleksi, jota kaikki puhuvat samalla tavalla tai kirjoittaa samoin kaikissa tilanteissa ja tehtävissä</li><li>sanakirjaa</li><li>kielen kuolemista</li><li>tilannetta, jossa yhteisössä käytetään kahta kielimuotoa eri tehtävissä, esimerkiksi kirjakieltä virallisesti ja murretta arjessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tilannetta, jossa yhteisössä käytetään kahta kielimuotoa eri tehtävissä, esimerkiksi kirjakieltä virallisesti ja murretta arjessa</strong></p><p>Esimerkiksi arabiassa kirjakieli ja puhutut murteet eroavat paljon. Sveitsinsaksa ja yleissaksa ovat toinen tunnettu esimerkki.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 153 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai1/">← ÄI1 Tekstien tulkinta ja kirjoittaminen</a><a href="/aineet/ai3/">ÄI3 Vuorovaikutus 1 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

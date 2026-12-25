@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA7 Integraalilaskenta: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA7 Integraalilaskenta</h1>
+<p class="mut">LOPS 2021 · 2 op · 4 lukua</p>
+<p>Integraalifunktio ja alkeisfunktioiden integrointi, määrätty integraali ja sen numeerinen arviointi suorakaidesäännöllä sekä pinta-alojen ja tilavuuksien laskeminen.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Ymmärtää integraalifunktion käsitteen ja integroi alkeisfunktioita.</li><li>Laskee määrättyjä integraaleja ja arvioi niitä numeerisesti.</li><li>Laskee pinta-aloja määrätyn integraalin avulla.</li><li>Laskee pyörähdyskappaleiden tilavuuksia.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Integraalifunktio</a></li><li><a href="#luku-2">Määrätty integraali</a></li><li><a href="#luku-3">Pinta-ala</a></li><li><a href="#luku-4">Tilavuus</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Integraalifunktio</h2>
+<div class="q"><h3>Opiskelija väittää: ∫ x · cos x dx = (1/2)x² · sin x + C. Mikä väitteessä on vikana?</h3>
+<ol><li>tulon integraali ei ole integraalien tulo</li><li>kosinin integraalifunktio on −sin x + C</li><li>muuttujan x integraalifunktio on 2x² + C</li><li>vakiota C ei saa lisätä tulon perään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tulon integraali ei ole integraalien tulo</strong></p><p>Tuloa ei voi integroida tekijä kerrallaan. Virhe paljastuu derivoimalla: oikean puolen derivaatta on x sin x + (1/2)x² cos x.</p></details></div>
+<div class="q"><h3>Funktion f kuvaaja on välillä ]1, 4[ kokonaan x-akselin yläpuolella. Mitä f:n integraalifunktiosta F tiedetään tällä välillä?</h3>
+<ol><li>F on aidosti kasvava</li><li>F saa vain positiivisia arvoja</li><li>F on aidosti vähenevä</li><li>F on vakiofunktio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>F on aidosti kasvava</strong></p><p>Koska F′(x) = f(x) &gt; 0, F kasvaa. Funktion F arvot voivat silti olla negatiivisia, koska vakion C saa valita vapaasti.</p></details></div>
+<div class="q"><h3>Mikä on ∫ 2x/(x² + 5) dx?</h3>
+<ol><li>ln(x² + 5) + C</li><li>2 ln(x² + 5) + C</li><li>x²/(x² + 5) + C</li><li>−1/(x² + 5)² + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ln(x² + 5) + C</strong></p><p>Osoittaja on nimittäjän derivaatta, joten integraalifunktio on ln |g(x)|. Itseisarvoa ei tarvita, koska x² + 5 &gt; 0.</p></details></div>
+<div class="q"><h3>Mikä on ∫ (2x + 1)⁴ dx?</h3>
+<ol><li>(1/10)(2x + 1)⁵ + C</li><li>(1/5)(2x + 1)⁵ + C</li><li>(2/5)(2x + 1)⁵ + C</li><li>8(2x + 1)³ + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(1/10)(2x + 1)⁵ + C</strong></p><p>Tuloksen derivaatta on (5/10)(2x + 1)⁴ · 2 = (2x + 1)⁴. Sisäfunktion derivaatta 2 on otettava huomioon.</p></details></div>
+<div class="q"><h3>Funktioilla F ja G on sama derivaatta koko reaalilukujen joukossa. Mitä niistä tiedetään?</h3>
+<ol><li>niiden erotus on vakio</li><li>ne ovat aina sama funktio</li><li>niiden summa on vakio</li><li>niillä on samat nollakohdat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>niiden erotus on vakio</strong></p><p>Jos F′ = G′, erotuksen derivaatta on nolla. Kuvaajat ovat toistensa pystysuuntaisia siirtoja.</p></details></div>
+<div class="q"><h3>Mikä on ∫ 2x · e^(x²) dx?</h3>
+<ol><li>e^(x²) + C</li><li>x² · e^(x²) + C</li><li>2e^(x²) + C</li><li>e^(2x) + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>e^(x²) + C</strong></p><p>Integroitava on muotoa g′(x)e^(g(x)), kun g(x) = x². Tarkista derivoimalla ketjusäännöllä.</p></details></div>
+<div class="q"><h3>Mikä on ∫ e^(−3x) dx?</h3>
+<ol><li>(−1/3)e^(−3x) + C</li><li>−3e^(−3x) + C</li><li>e^(−3x) + C</li><li>(−1/2)e^(−2x) + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(−1/3)e^(−3x) + C</strong></p><p>D e^(kx) = k e^(kx), joten integraalifunktiossa jaetaan k:lla: (−1/3)e^(−3x) + C.</p></details></div>
+<div class="q"><h3>Mikä on ∫ e^(4x) dx?</h3>
+<ol><li>(1/4)e^(4x) + C</li><li>4e^(4x) + C</li><li>e^(4x) + C</li><li>(1/5)e^(5x) + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(1/4)e^(4x) + C</strong></p><p>D e^(kx) = k e^(kx), joten integraalifunktiossa jaetaan k:lla: (1/4)e^(4x) + C.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Määrätty integraali</h2>
+<div class="q"><h3>Aidosti kasvavan funktion integraalia arvioidaan suorakaidesäännöllä, jossa korkeus on funktion arvo osavälin oikeassa päätepisteessä. Millainen arvio on?</h3>
+<ol><li>aina todellista arvoa suurempi</li><li>aina todellista arvoa pienempi</li><li>aina täsmälleen todellinen arvo</li><li>välillä liian suuri, välillä liian pieni</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>aina todellista arvoa suurempi</strong></p><p>Kasvavan funktion suurin arvo osavälillä on oikeassa päätepisteessä. Vasemman päätepisteen käyttö antaisi vastaavasti liian pienen arvion.</p></details></div>
+<div class="q"><h3>Mitä suorakaidesääntö tekee?</h3>
+<ol><li>arvioi integraalia suorakulmioiden pinta-alojen summalla</li><li>laskee integraalin tarkan arvon</li><li>derivoi funktion numeerisesti</li><li>ratkaisee yhtälön</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>arvioi integraalia suorakulmioiden pinta-alojen summalla</strong></p><p>Väli jaetaan osaväleihin ja kunkin päälle piirretään suorakulmio, jonka korkeus on funktion arvo osavälin pisteessä.</p></details></div>
+<div class="q"><h3>Mikä on ∫ₐᵃ f(x) dx?</h3>
+<ol><li>0</li><li>f(a)</li><li>a</li><li>ei määritelty</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0</strong></p><p>Kun integroimisväli on yhden pisteen mittainen, integraali on F(a) − F(a) = 0.</p></details></div>
+<div class="q"><h3>Arvioi integraalia ∫₀^4 x² dx suorakaidesäännöllä, kun väli jaetaan 3 yhtä leveään osaväliin ja suorakulmioiden korkeutena käytetään funktion arvoa osavälin vasemmassa päätepisteessä.</h3>
+<ol><li>11,85</li><li>21,33</li><li>33,19</li><li>5,93</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>11,85</strong></p><p>Osavälin leveys on 1,333333. Summa: 1,333333 · 0² + 1,333333 · 1,333333² + 1,333333 · 2,666667² ≈ 11,85. Tarkka arvo on 21,33, joten vasemman pään arvio jää alle.</p></details></div>
+<div class="q"><h3>Arvioi integraalia ∫₀^2 x² dx suorakaidesäännöllä, kun väli jaetaan 3 yhtä leveään osaväliin ja suorakulmioiden korkeutena käytetään funktion arvoa osavälin vasemmassa päätepisteessä.</h3>
+<ol><li>1,48</li><li>2,67</li><li>4,15</li><li>0,74</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1,48</strong></p><p>Osavälin leveys on 0,666667. Summa: 0,666667 · 0² + 0,666667 · 0,666667² + 0,666667 · 1,333333² ≈ 1,48. Tarkka arvo on 2,67, joten vasemman pään arvio jää alle.</p></details></div>
+<div class="q"><h3>Arvioi integraalia ∫₀^4 x² dx suorakaidesäännöllä, kun väli jaetaan 2 yhtä leveään osaväliin ja suorakulmioiden korkeutena käytetään funktion arvoa osavälin vasemmassa päätepisteessä.</h3>
+<ol><li>8,00</li><li>21,33</li><li>40,00</li><li>4,00</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>8,00</strong></p><p>Osavälin leveys on 2. Summa: 2 · 0² + 2 · 2² ≈ 8,00. Tarkka arvo on 21,33, joten vasemman pään arvio jää alle.</p></details></div>
+<div class="q"><h3>Laske ∫ (−3x − 4) dx välillä [2, 6].</h3>
+<ol><li>−64</li><li>−12</li><li>−112</li><li>64</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−64</strong></p><p>Integraalifunktio on −1,5x² − 4x. Sijoitus: F(6) − F(2) = −64.</p></details></div>
+<div class="q"><h3>Laske ∫ (x + 2) dx välillä [2, 6].</h3>
+<ol><li>24</li><li>4</li><li>40</li><li>−24</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>24</strong></p><p>Integraalifunktio on ½x² + 2x. Sijoitus: F(6) − F(2) = 24.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Pinta-ala</h2>
+<div class="q"><h3>Integraali ∫ₐᵇ f(x) dx on nolla, mutta f ei ole nollafunktio. Miten tämä on mahdollista?</h3>
+<ol><li>akselin ylä- ja alapuoliset alat kumoavat toisensa</li><li>kuvaaja on koko välillä x-akselin yläpuolella</li><li>integraali on laskettu väärin, koska ala ei voi olla nolla</li><li>funktio on koko välillä kasvava ja positiivinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>akselin ylä- ja alapuoliset alat kumoavat toisensa</strong></p><p>Määrätty integraali laskee x-akselin alapuoliset alat negatiivisina. Pinta-alaa varten väli jaetaan osiin nollakohdissa.</p></details></div>
+<div class="q"><h3>Kuvaajassa on auton nopeus ajan funktiona. Mitä kuvaajan ja aika-akselin väliin jäävä ala kertoo?</h3>
+<ol><li>auton kulkeman matkan</li><li>auton kiihtyvyyden</li><li>auton keskinopeuden</li><li>auton huippunopeuden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>auton kulkeman matkan</strong></p><p>Kuljettu matka saadaan integroimalla vauhti eli nopeuden itseisarvo ajan suhteen. Kiihtyvyys on nopeuden derivaatta.</p></details></div>
+<div class="q"><h3>Parillisen funktion f integraali välillä [0, 3] on 5. Mikä on sen integraali välillä [−3, 3]?</h3>
+<ol><li>10</li><li>0</li><li>5</li><li>−10</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>10</strong></p><p>Parillisen funktion kuvaaja on symmetrinen y-akselin suhteen, joten kummankin puoliskon integraali on 5. Parittomalla funktiolla tulos olisi 0.</p></details></div>
+<div class="q"><h3>Miten lasketaan käyrän y = sin x ja x-akselin rajaama kokonaispinta-ala välillä [0, 2π]?</h3>
+<ol><li>2 · ∫₀^π sin x dx</li><li>∫₀^(2π) sin x dx</li><li>½ · ∫₀^π sin x dx</li><li>2 · ∫₀^(2π) sin x dx</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2 · ∫₀^π sin x dx</strong></p><p>Sini on negatiivinen välillä ]π, 2π[, joten suora integraali olisi 0. Alueet ovat yhtä suuret, ja kokonaisala on 4.</p></details></div>
+<div class="q"><h3>Laske käyrien y = x² ja y = 5x rajaaman alueen pinta-ala.</h3>
+<ol><li>125/6</li><li>125/3</li><li>125/2</li><li>25/6</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>125/6</strong></p><p>Leikkauskohdat: x² = 5x → x = 0 tai x = 5. Välillä suora on ylempänä: A = ∫₀^5 (5x − x²) dx = 125/2 − 125/3 = 125/6.</p></details></div>
+<div class="q"><h3>Laske käyrien y = x² ja y = 4x rajaaman alueen pinta-ala.</h3>
+<ol><li>32/3</li><li>64/3</li><li>32</li><li>8/3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>32/3</strong></p><p>Leikkauskohdat: x² = 4x → x = 0 tai x = 4. Välillä suora on ylempänä: A = ∫₀^4 (4x − x²) dx = 32 − 64/3 = 32/3.</p></details></div>
+<div class="q"><h3>Laske käyrien y = x² ja y = 3x rajaaman alueen pinta-ala.</h3>
+<ol><li>9/2</li><li>9</li><li>27/2</li><li>3/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9/2</strong></p><p>Leikkauskohdat: x² = 3x → x = 0 tai x = 3. Välillä suora on ylempänä: A = ∫₀^3 (3x − x²) dx = 27/2 − 9 = 9/2.</p></details></div>
+<div class="q"><h3>Laske käyrien y = x² ja y = 2x rajaaman alueen pinta-ala.</h3>
+<ol><li>4/3</li><li>8/3</li><li>4</li><li>2/3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4/3</strong></p><p>Leikkauskohdat: x² = 2x → x = 0 tai x = 2. Välillä suora on ylempänä: A = ∫₀^2 (2x − x²) dx = 4 − 8/3 = 4/3.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Tilavuus</h2>
+<div class="q"><h3>Opiskelija laski pyörähdyskappaleen tilavuuden kaavalla V = π(∫ₐᵇ f(x) dx)². Mikä meni vikaan?</h3>
+<ol><li>funktio korotetaan neliöön ennen integrointia</li><li>funktio derivoidaan ennen kuin se integroidaan</li><li>integraalin eteen kuuluu kerroin 2π eikä π</li><li>integroimisrajat a ja b korotetaan neliöön</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>funktio korotetaan neliöön ennen integrointia</strong></p><p>Kohdassa x poikkileikkaus on ympyrä, jonka ala on πf(x)². Nämä alat integroidaan, joten V = π∫ₐᵇ f(x)² dx.</p></details></div>
+<div class="q"><h3>Käyrä y = f(x), a ≤ x ≤ b, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
+<ol><li>V = π∫ₐᵇ f(x)² dx</li><li>V = ∫ₐᵇ f(x) dx</li><li>V = 2π∫ₐᵇ f(x) dx</li><li>V = π∫ₐᵇ f(x) dx</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>V = π∫ₐᵇ f(x)² dx</strong></p><p>Kappale koostuu ohuista kiekoista, joiden ala on πf(x)², ja ne lasketaan yhteen integroimalla.</p></details></div>
+<div class="q"><h3>Mikä kappale syntyy, kun suora y = x välillä 0 ≤ x ≤ h pyörähtää x-akselin ympäri?</h3>
+<ol><li>kartio</li><li>lieriö</li><li>pallo</li><li>katkaistu kartio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kartio</strong></p><p>Säde kasvaa lineaarisesti nollasta, joten syntyy kartio, jonka korkeus ja pohjan säde ovat h.</p></details></div>
+<div class="q"><h3>Käyrien y = f(x) ja y = g(x) välinen alue pyörähtää x-akselin ympäri, kun f(x) ≥ g(x) ≥ 0 välillä [a, b]. Mikä on syntyvän reiällisen kappaleen tilavuus?</h3>
+<ol><li>π∫ₐᵇ (f(x)² − g(x)²) dx</li><li>π∫ₐᵇ (f(x) − g(x))² dx</li><li>π∫ₐᵇ (f(x) − g(x)) dx</li><li>2π∫ₐᵇ (f(x) − g(x)) dx</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>π∫ₐᵇ (f(x)² − g(x)²) dx</strong></p><p>Poikkileikkaus on ympyrärengas, jonka ala on πf(x)² − πg(x)². Erotuksen neliö olisi eri asia kuin neliöiden erotus.</p></details></div>
+<div class="q"><h3>Käyrä y = √x, 0 ≤ x ≤ 5, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
+<ol><li>25π/2</li><li>250π/3</li><li>5π/2</li><li>25π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>25π/2</strong></p><p>V = π∫₀^5 (√x)² dx = π∫₀^5 x dx = π · 5²/2 = 25π/2.</p></details></div>
+<div class="q"><h3>Käyrä y = √x, 0 ≤ x ≤ 7, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
+<ol><li>49π/2</li><li>686π/3</li><li>7π/2</li><li>49π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>49π/2</strong></p><p>V = π∫₀^7 (√x)² dx = π∫₀^7 x dx = π · 7²/2 = 49π/2.</p></details></div>
+<div class="q"><h3>Käyrä y = √x, 0 ≤ x ≤ 3, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
+<ol><li>9π/2</li><li>18π</li><li>3π/2</li><li>9π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9π/2</strong></p><p>V = π∫₀^3 (√x)² dx = π∫₀^3 x dx = π · 3²/2 = 9π/2.</p></details></div>
+<div class="q"><h3>Käyrä y = √x, 0 ≤ x ≤ 6, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
+<ol><li>18π</li><li>144π</li><li>3π</li><li>36π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>18π</strong></p><p>V = π∫₀^6 (√x)² dx = π∫₀^6 x dx = π · 6²/2 = 18π.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 181 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa6/">← MAA6 Derivaatta</a><a href="/aineet/maa8/">MAA8 Tilastot ja todennäköisyys →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

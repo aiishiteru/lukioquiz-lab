@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÄI9 Vuorovaikutus 3: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ai">Äidinkieli ja kirjallisuus</a></p>
+<h1>ÄI9 Vuorovaikutus 3</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Kehität opiskelussa ja työelämässä tarvittavia vuorovaikutustaitoja, kuten kokous-, neuvottelu- ja työhaastattelutaitoja. Harjoittelet oman idean ja näkemyksen vakuuttavaa esittämistä, argumentointia ja retorisia keinoja, analysoit vuorovaikutustilanteita ja -suhteita, käsittelet konflikteja ja ongelmanratkaisua ryhmässä sekä dialogista ja eettistä vuorovaikutusta. Moduulissa voi suorittaa puheviestintätaitojen päättökokeen (PUHVI).</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Kehität opiskelu- ja työelämän vuorovaikutustaitoja</li><li>Esität oman idean tai näkemyksen vakuuttavasti ja argumentoit perustellusti</li><li>Analysoit vuorovaikutustilanteita ja -suhteita sekä ratkaiset ristiriitoja rakentavasti</li><li>Toimit dialogisesti ja eettisesti erilaisissa vuorovaikutustilanteissa</li></ul>
+<p>Arvioinnissa painottuvat tekstien erittely ja tulkinta, tilanteeseen sopiva ja perusteltu kirjoittaminen ja puhuminen, käsitteiden täsmällinen käyttö, lähteiden ja aineistojen kriittinen käyttö, vuorovaikutustaidot sekä kielen- ja tekstinhuolto. Tehtävät mukailevat ylioppilaskokeen äidinkielen ja kirjallisuuden tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Vuorovaikutus opiskelussa ja työelämässä</a></li><li><a href="#luku-2">Kokoukset ja neuvottelut</a></li><li><a href="#luku-3">Työhaastattelu ja itsensä esittely</a></li><li><a href="#luku-4">Vakuuttava esittäminen ja argumentointi</a></li><li><a href="#luku-5">Konfliktit ja ongelmanratkaisu ryhmässä</a></li><li><a href="#luku-6">Dialogisuus, etiikka ja puheviestinnän päättökoe</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Vuorovaikutus opiskelussa ja työelämässä</h2>
+<div class="q"><h3>Mikä seuraavista on yrityksen sisäistä viestintää?</h3>
+<ol><li>Tiedote sanomalehtien toimituksille</li><li>Intranetin ohje henkilöstölle</li><li>Mainos paikallisradiossa</li><li>Vastaus asiakkaan palautteeseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Intranetin ohje henkilöstölle</strong></p><p>Sisäinen viestintä on suunnattu organisaation omalle väelle, ulkoinen esimerkiksi asiakkaille ja medialle. Yleisö vaikuttaa siihen, mitä voi olettaa tunnetuksi ja mitä pitää selittää.</p></details></div>
+<div class="q"><h3>Mikä on mentorin tehtävä työelämässä?</h3>
+<ol><li>Valvoa työaikojen noudattamista</li><li>Sovitella työpaikan palkkariitoja</li><li>Tukea kokemuksellaan toisen kehittymistä</li><li>Valita uudet työntekijät haastatteluista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tukea kokemuksellaan toisen kehittymistä</strong></p><p>Mentori on kokeneempi ammattilainen, joka jakaa osaamistaan ja auttaa toista pohtimaan omaa kehittymistään. Mentorointi perustuu luottamukselliseen keskusteluun, ei valvontaan.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on eriaikaista viestintää?</h3>
+<ol><li>Puhelu asiakkaalle</li><li>Sähköposti kollegalle</li><li>Palaveri videoyhteydellä</li><li>Keskustelu kahvihuoneessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sähköposti kollegalle</strong></p><p>Eriaikaisessa viestinnässä vastaanottaja lukee viestin ja vastaa siihen itselleen sopivana aikana. Puhelussa, videopalaverissa ja kasvokkain osapuolet ovat läsnä yhtä aikaa.</p></details></div>
+<div class="q"><h3>Mikä sähköpostin otsikko auttaa opettajaa eniten?</h3>
+<ol><li>Äidinkielen esseen palautus myöhässä</li><li>Tärkeää asiaa, lue tämä heti ensimmäisenä!</li><li>Hei, minulla olisi yksi kysymys</li><li>Vastaus edelliseen viestiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Äidinkielen esseen palautus myöhässä</strong></p><p>Hyvä otsikko nimeää asian, jolloin vastaanottaja voi arvioida viestin kiireellisyyden ja löytää sen myöhemmin. Yleiset tai hälyttävät otsikot eivät kerro sisällöstä mitään.</p></details></div>
+<div class="q"><h3>Mikä on kehityskeskustelun tarkoitus työpaikalla?</h3>
+<ol><li>Valita uusi työntekijä hakijoiden joukosta</li><li>Sovitella kahden työntekijän välistä riitaa</li><li>Tiedottaa henkilöstölle johdon päätöksistä</li><li>Pohtia työntekijän työtä ja tavoitteita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pohtia työntekijän työtä ja tavoitteita</strong></p><p>Kehityskeskustelun käyvät yleensä työntekijä ja esihenkilö säännöllisin väliajoin. Molemmat valmistautuvat siihen, ja siinä sovitaan esimerkiksi osaamisen kehittämisestä.</p></details></div>
+<div class="q"><h3>Yritys aikoo muuttaa toimitiloja. Miksi muutoksesta kannattaa kertoa henkilöstölle ennen kuin asiasta tiedotetaan lehdistölle?</h3>
+<ol><li>Henkilöstö voi vielä estää uutisen julkaisemisen</li><li>Lehdistö ei saa kertoa yrityksistä ilman lupaa</li><li>Työntekijät eivät joudu kuulemaan asiaa ulkopuolisilta</li><li>Sisäinen viestintä korvaa ulkoisen viestinnän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Työntekijät eivät joudu kuulemaan asiaa ulkopuolisilta</strong></p><p>Sisäinen viestintä suunnataan omalle väelle ja ulkoinen viestintä muille sidosryhmille. Jos työntekijä lukee häntä koskevasta muutoksesta ensin lehdestä, luottamus johtoon kärsii.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa viestinnän kahdensuuntaisuus?</h3>
+<ol><li>lähettäjä päättää yksin, miten viesti ymmärretään, eikä vastaanottajan tulkinnalla ole merkitystä viestinnän onnistumiselle</li><li>viesti on valmis heti lähetyshetkellä, eikä vastaanottajalla ole siihen vaikutusta</li><li>vastaanottaja tulkitsee viestin, ja hänen palautteensa vaikuttaa lähettäjän seuraaviin viesteihin</li><li>vain suullinen viestintä on vuorovaikutusta, kirjallinen viestintä ei ole</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vastaanottaja tulkitsee viestin, ja hänen palautteensa vaikuttaa lähettäjän seuraaviin viesteihin</strong></p><p>Vuorovaikutuksessa vastaanottaja tulkitsee viestin ja palauttaa siitä reaktion, joka muokkaa seuraavaa viestiä. Yksisuuntainen käsitys viestinnästä unohtaa tämän.</p></details></div>
+<div class="q"><h3>Lentoemäntä hymyilee ystävällisesti myös väsyneenä ja töykeän matkustajan edessä, koska rooli vaatii sitä. Mikä käsite kuvaa tällaista tunteiden säätelyä työssä?</h3>
+<ol><li>Tunnetyö</li><li>Tunnetartunta</li><li>Vertaistuki</li><li>Hiljainen tieto</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tunnetyö</strong></p><p>Tunnetyössä työntekijä säätelee tunteidensa ilmaisua ammattiroolin mukaan. Käsitteen toi tutkimukseen sosiologi Arlie Hochschild, joka tutki juuri lentoemäntiä.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Kokoukset ja neuvottelut</h2>
+<div class="q"><h3>Vastapuolen tarjous on selvästi omien neuvottelurajojen ulkopuolella. Mikä on rakentavin tapa jatkaa?</h3>
+<ol><li>hyväksyä tarjous, jotta neuvottelu ei pitkity ja suhde pysyy hyvänä</li><li>lopettaa neuvottelu heti ja ilmoittaa, ettei yhteistyöhön enää palata</li><li>olla vastaamatta mitään ja odottaa, että vastapuoli parantaa tarjoustaan itse</li><li>kertoa perustellen, miksi tarjous ei käy, ja tehdä oma vastaehdotus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kertoa perustellen, miksi tarjous ei käy, ja tehdä oma vastaehdotus</strong></p><p>Perusteltu kieltäytyminen ja vastaehdotus pitävät neuvottelun käynnissä ja kertovat omista rajoista. Rajojen ylittävän tarjouksen hyväksyminen tuottaa sopimuksen, johon ei voi sitoutua.</p></details></div>
+<div class="q"><h3>Mitä tapahtuu, kun kokous järjestäytyy?</h3>
+<ol><li>Luetaan ja hyväksytään edellinen pöytäkirja</li><li>Valitaan puheenjohtaja ja muut toimihenkilöt</li><li>Jaetaan tehdyt päätökset jäsenten hoidettaviksi</li><li>Äänestetään esityslistan tärkeimmästä asiasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Valitaan puheenjohtaja ja muut toimihenkilöt</strong></p><p>Järjestäytymisessä kokoukselle valitaan puheenjohtaja, sihteeri ja tavallisesti myös pöytäkirjan tarkastajat ja ääntenlaskijat. Vasta sen jälkeen siirrytään varsinaisiin asioihin.</p></details></div>
+<div class="q"><h3>Yhdistyksen säännöissä vaaditaan sääntömuutokseen kolmen neljäsosan enemmistö annetuista äänistä. Miksi tällaista vaatimusta kutsutaan?</h3>
+<ol><li>Määräenemmistöksi</li><li>Yksinkertaiseksi enemmistöksi</li><li>Suhteelliseksi enemmistöksi</li><li>Yksimielisyydeksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Määräenemmistöksi</strong></p><p>Määräenemmistö tarkoittaa ennalta määrättyä osuutta, joka on suurempi kuin tavallinen yli puolen enemmistö. Sillä varmistetaan, että merkittävällä muutoksella on laaja kannatus.</p></details></div>
+<div class="q"><h3>Neuvottelija sanoo: &quot;Voimme joustaa aikataulusta, jos saamme maksun etukäteen.&quot; Mitä neuvottelutaktiikkaa hän käyttää?</h3>
+<ol><li>Luopuu omasta tärkeimmästä tavoitteestaan</li><li>Esittää lopullisen ota tai jätä -tarjouksen</li><li>Sitoo myönnytyksen vastapalvelukseen</li><li>Siirtää päätöksen ulkopuoliselle sovittelijalle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sitoo myönnytyksen vastapalvelukseen</strong></p><p>Ehdollinen &quot;jos–niin&quot;-ehdotus vie neuvottelua eteenpäin ilman yksipuolista periksi antamista. Usein osapuolet arvostavat eri asioita, joten vaihtokauppa voi hyödyttää molempia.</p></details></div>
+<div class="q"><h3>Kokous päättää avustuksesta yritykselle, jonka omistaa hallituksen jäsenen puoliso. Miten jäsenen pitää menetellä?</h3>
+<ol><li>Pidättäytyä vain äänestämästä</li><li>Toimia asian esittelijänä</li><li>Vetäytyä asian käsittelystä</li><li>Siirtää äänensä puheenjohtajalle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vetäytyä asian käsittelystä</strong></p><p>Jäsen on esteellinen eli jäävi, koska päätös voi hyödyttää hänen lähipiiriään. Esteellisyys kirjataan pöytäkirjaan, jotta päätöksen puolueettomuuden voi myöhemmin todeta.</p></details></div>
+<div class="q"><h3>Mitä varten kokouksessa käytetään työjärjestyspuheenvuoroa?</h3>
+<ol><li>Päätösehdotuksen perusteelliseen esittelyyn</li><li>Edellisen puhujan mielipiteen kumoamiseen</li><li>Kokouksen kulkua koskevaan huomautukseen</li><li>Seuraavan kokouksen aiheiden luettelemiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kokouksen kulkua koskevaan huomautukseen</strong></p><p>Työjärjestyspuheenvuoro koskee menettelyä, esimerkiksi äänestystapaa tai taukoa, ei itse asiaa. Siksi se annetaan yleensä muiden pyydettyjen puheenvuorojen edelle.</p></details></div>
+<div class="q"><h3>Myyjä ja ostaja tinkivät vain käytetyn polkupyörän hinnasta: toisen voittama euro on toiselta pois. Millaisesta neuvottelusta on kyse?</h3>
+<ol><li>Distributiivisesta</li><li>Integratiivisesta</li><li>Sovittelevasta</li><li>Dialogisesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Distributiivisesta</strong></p><p>Distributiivisessa neuvottelussa jaetaan yhtä rajallista hyötyä, jolloin toisen voitto on toisen tappio. Integratiivisessa neuvottelussa etsitään ratkaisuja, joista kumpikin hyötyy.</p></details></div>
+<div class="q"><h3>Jäsen ehdottaa yhdistyksen kokouksen lopussa sääntöjen muuttamista. Asiaa ei ole mainittu kokouskutsussa. Miksi siitä ei voi vielä päättää?</h3>
+<ol><li>Säännöistä päättää aina hallitus</li><li>Poissa olevat eivät ole saaneet tietää asiasta</li><li>Muutokseen tarvitaan jokaisen jäsenen ääni</li><li>Ehdotuksia saa tehdä vain puheenjohtaja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Poissa olevat eivät ole saaneet tietää asiasta</strong></p><p>Yhdistyslain mukaan sääntöjen muuttamisen kaltainen merkittävä asia pitää mainita kokouskutsussa. Näin jokainen jäsen voi harkita, haluaako hän osallistua päätökseen.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Työhaastattelu ja itsensä esittely</h2>
+<div class="q"><h3>Ravintola edellyttää työntekijöiltä muodollista pätevyyttä elintarvikkeiden käsittelyyn. Mikä hakemuksen tieto osoittaa sen?</h3>
+<ol><li>Innostus ruoanlaittoon</li><li>Suoritettu hygieniapassi</li><li>Hyvä paineensietokyky</li><li>Harrastuksena leipominen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suoritettu hygieniapassi</strong></p><p>Muodollinen pätevyys osoitetaan todistuksella, tutkinnolla tai luvalla. Innostus ja luonteenpiirteet voivat vahvistaa hakemusta, mutta ne eivät korvaa vaadittua todistusta.</p></details></div>
+<div class="q"><h3>Hakija ei ymmärrä haastattelijan kysymystä. Mikä on paras tapa toimia?</h3>
+<ol><li>vastata johonkin muuhun aiheeseen, jonka hallitsee varmasti hyvin</li><li>arvata kysymyksen tarkoitus ja vastata nopeasti, ettei epävarmuus näy</li><li>olla hiljaa ja odottaa, että haastattelija siirtyy seuraavaan kysymykseen</li><li>pyytää tarkennusta tai toistaa kysymyksen omin sanoin ennen vastaamista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pyytää tarkennusta tai toistaa kysymyksen omin sanoin ennen vastaamista</strong></p><p>Tarkennuksen pyytäminen on haastattelussa luontevaa ja osoittaa, että hakija haluaa vastata juuri kysyttyyn. Arvaaminen johtaa helposti ohi menevään vastaukseen.</p></details></div>
+<div class="q"><h3>Hakija esiintyy sujuvasti, ja haastattelija olettaa hänen siksi olevan myös huolellinen ja ahkera. Mikä arviointivirhe on kyseessä?</h3>
+<ol><li>Sädekehävaikutus</li><li>Ryhmäajattelu</li><li>Kaikukammio</li><li>Ankkurointivaikutus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sädekehävaikutus</strong></p><p>Sädekehä- eli halovaikutuksessa yksi myönteinen piirre värittää käsitystä koko ihmisestä. Haastattelija voi vähentää sitä kysymällä kaikilta samat kysymykset ja arvioimalla taidot erikseen.</p></details></div>
+<div class="q"><h3>Mihin anonyymilla rekrytoinnilla pyritään?</h3>
+<ol><li>Salaamaan työnantajan nimi hakijoilta</li><li>Vähentämään ennakkoluulojen vaikutusta</li><li>Nopeuttamaan haastattelujen pitämistä</li><li>Korvaamaan haastattelu soveltuvuustestillä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vähentämään ennakkoluulojen vaikutusta</strong></p><p>Anonyymissa rekrytoinnissa hakemuksista poistetaan esimerkiksi nimi, ikä ja sukupuoli ennen haastatteluun kutsumista. Näin valinta perustuu osaamiseen eikä oletuksiin hakijan taustasta.</p></details></div>
+<div class="q"><h3>Mitä tietoja työtodistukseen merkitään vain, jos työntekijä itse pyytää sitä?</h3>
+<ol><li>Työsuhteen alkamis- ja päättymispäivä</li><li>Työtehtävien laatu</li><li>Arvio työtaidosta ja käytöksestä</li><li>Työnantajan nimi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Arvio työtaidosta ja käytöksestä</strong></p><p>Tavallisesta työtodistuksesta käyvät ilmi työsuhteen kesto ja työtehtävät. Arvio työtaidosta ja käytöksestä sekä työsuhteen päättymisen syy lisätään vain työntekijän pyynnöstä.</p></details></div>
+<div class="q"><h3>Haastattelija pyytää: &quot;Kerro tilanteesta, jossa olit eri mieltä työtoverisi kanssa.&quot; Miksi hän kysyy mennyttä tapausta?</h3>
+<ol><li>Aiempi toiminta ennakoi tulevaa toimintaa</li><li>Hakijan muistin tarkkuutta halutaan mitata</li><li>Entisen työtoverin henkilöllisyys kiinnostaa</li><li>Riitoihin joutuneet hakijat halutaan karsia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Aiempi toiminta ennakoi tulevaa toimintaa</strong></p><p>Todellinen tapaus kertoo enemmän kuin yleinen vakuutus &quot;tulen kaikkien kanssa toimeen&quot;. Vastauksessa kannattaa keskittyä siihen, mitä itse teki ja miten asia ratkesi.</p></details></div>
+<div class="q"><h3>Haastattelija kysyy asiasta, jota hakija ei osaa. Mikä vastaus on paras?</h3>
+<ol><li>väittää osaavansa asian hyvin, koska epävarmuus heikentää vaikutelmaa</li><li>vaihtaa puheenaihetta omiin vahvuuksiin vastaamatta itse kysymykseen</li><li>myöntää rehellisesti, ettei osaa, ja kertoa, miten opettelisi asian</li><li>kertoa, ettei asia kuulu tehtävään eikä siksi ole haastattelussa olennainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>myöntää rehellisesti, ettei osaa, ja kertoa, miten opettelisi asian</strong></p><p>Rehellisyys ja oppimishalu tekevät hyvän vaikutelman, kun taas osaamisen liioittelu paljastuu viimeistään työssä. Kiertäminen jättää kysymyksen vastaamatta.</p></details></div>
+<div class="q"><h3>Ilmoituksessa pyydetään palkkatoivetta. Miten hakija perustelee summan uskottavimmin?</h3>
+<ol><li>Omilla kuukausittaisilla menoillaan</li><li>Alan palkkatasolla ja osaamisellaan</li><li>Kaverinsa saamalla palkalla</li><li>Yrityksen edellisen vuoden voitolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Alan palkkatasolla ja osaamisellaan</strong></p><p>Työehtosopimukset ja liittojen palkkatiedot auttavat arvioimaan, mikä on tehtävässä tavallista. Omat menot eivät kerro työnantajalle, minkä arvoista työ on.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Vakuuttava esittäminen ja argumentointi</h2>
+<div class="q"><h3>Mikä ilmaus auttaa kuulijaa seuraamaan puheen rakennetta?</h3>
+<ol><li>&quot;Siirryn nyt syistä seurauksiin.&quot;</li><li>&quot;Tämä on todella tärkeä aihe.&quot;</li><li>&quot;Kiitos, että pääsitte paikalle.&quot;</li><li>&quot;Moni on varmasti samaa mieltä.&quot;</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>&quot;Siirryn nyt syistä seurauksiin.&quot;</strong></p><p>Puheen kulkua kommentoiva ilmaus toimii kuulijalle tienviittana, koska hän ei voi selata puhetta taaksepäin. Muut ilmaukset arvottavat aihetta tai luovat yhteyttä yleisöön, mutta eivät jäsennä puhetta.</p></details></div>
+<div class="q"><h3>Miksi diaan kannattaa kirjoittaa vain avainsanat eikä koko puhetta?</h3>
+<ol><li>Puhuja ei saa katsoa dioja esityksensä aikana</li><li>Yleisö ei pysty lukemaan ja kuuntelemaan yhtä aikaa</li><li>Kokonaiset virkkeet kuuluvat vain kirjallisuuteen</li><li>Avainsanat riittävät myös lähteiden merkitsemiseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yleisö ei pysty lukemaan ja kuuntelemaan yhtä aikaa</strong></p><p>Pitkä teksti vie huomion puheesta, koska molemmat kuormittavat kielellistä tarkkaavaisuutta. Avainsana tai kuva tukee puhetta, ja itse selitys jää puhujalle.</p></details></div>
+<div class="q"><h3>Miksi iskulause &quot;Lue, luo, loista&quot; jää helposti mieleen?</h3>
+<ol><li>Se on lyhyt ja alkusointuinen</li><li>Se sisältää täsmällisen perustelun</li><li>Se esittää kuulijalle kysymyksen</li><li>Se liioittelee lukemisen vaikutusta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on lyhyt ja alkusointuinen</strong></p><p>Toistuva l-äänne ja kolmen lyhyen sanan rytmi tekevät lauseesta soivan. Muistettavuus ei kuitenkaan todista, että iskulauseen väite pitää paikkansa.</p></details></div>
+<div class="q"><h3>Puhuja sanoo: ”Kaikki tietävät, että tämä on oikein.” Mikä on ongelma?</h3>
+<ol><li>väite on liian lyhyt, jotta se voisi vakuuttaa kuulijat</li><li>puhuja ei käytä lainkaan kuvia tai esimerkkejä</li><li>väite nojaa itsestäänselvyyteen eikä perusteluun</li><li>väite ei liity esityksen aiheeseen lainkaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>väite nojaa itsestäänselvyyteen eikä perusteluun</strong></p><p>Lause esittää väitteen yleisesti hyväksyttynä mutta ei kerro, miksi se pitää paikkansa. Vakuuttavassa puheessa väitteen tueksi tarvitaan perustelu.</p></details></div>
+<div class="q"><h3>Miksi väittelyn loppupuheenvuorossa ei yleensä saa esittää uusia argumentteja?</h3>
+<ol><li>Yleisö on jo ehtinyt päättää voittajan</li><li>Vastapuoli ei pääsisi enää vastaamaan niihin</li><li>Uudet argumentit ovat vanhoja heikompia</li><li>Loppupuheenvuoro on varattu yleisön kysymyksille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vastapuoli ei pääsisi enää vastaamaan niihin</strong></p><p>Väittelyssä kummallakin puolella pitää olla mahdollisuus kumota toisen perustelut. Loppupuheenvuorossa kootaan siksi keskustelun tärkeimmät kohdat ja perustellaan, miksi oma puoli oli vakuuttavampi.</p></details></div>
+<div class="q"><h3>Puhuja tietää, että yleisö vastustaa hänen ehdotustaan. Mikä aloitus rakentaa parhaiten yhteyttä kuulijoihin?</h3>
+<ol><li>Vastustajien virheiden luetteleminen</li><li>Päätöksen esittäminen jo tehtynä</li><li>Yhteisen tavoitteen nimeäminen</li><li>Erimielisyyden kieltäminen kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhteisen tavoitteen nimeäminen</strong></p><p>Kun lähdetään asiasta, josta ollaan samaa mieltä, kuulijat jaksavat kuunnella myös vaikeamman osan. Esimerkiksi &quot;me kaikki haluamme turvallisen koulutien&quot; avaa keskustelun paremmin kuin moite.</p></details></div>
+<div class="q"><h3>Puhuja sanoo: &quot;Valtion pitää elää kuten perheen, joka ei kuluta yli tulojensa.&quot; Millä kysymyksellä vertauksen kestävyyttä arvioidaan?</h3>
+<ol><li>Ovatko valtion ja perheen taloudet riittävän samanlaisia?</li><li>Onko puhujalla itsellään perhettä ja säännölliset tulot?</li><li>Kuinka moni kuulijoista on kuullut vertauksen aiemmin?</li><li>Voisiko saman ajatuksen sanoa vielä lyhyemmin?</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ovatko valtion ja perheen taloudet riittävän samanlaisia?</strong></p><p>Analogiaan perustuva päättely kestää vain, jos verrattavat asiat ovat samanlaisia väitteen kannalta olennaisissa kohdissa. Valtio voi esimerkiksi kerätä veroja, perhe ei.</p></details></div>
+<div class="q"><h3>Puhuja kertoo ensin kolmesta yksittäisestä koulusta, joissa kokeilu onnistui, ja tekee niistä sitten yleisen johtopäätöksen. Miten hänen päättelynsä etenee?</h3>
+<ol><li>Deduktiivisesti</li><li>Analogisesti</li><li>Induktiivisesti</li><li>Kronologisesti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Induktiivisesti</strong></p><p>Induktiivinen päättely etenee yksittäistapauksista yleistykseen, joten sen vahvuus riippuu esimerkkien määrästä ja edustavuudesta. Deduktiivinen päättely etenee yleisestä säännöstä yksittäistapaukseen.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Konfliktit ja ongelmanratkaisu ryhmässä</h2>
+<div class="q"><h3>Miksi ristiriita kannattaa usein käsitellä kasvokkain eikä pelkillä viesteillä?</h3>
+<ol><li>kirjalliset viestit ovat aina epäkohteliaita, joten niitä ei saa käyttää</li><li>ilmeet ja äänensävy auttavat tulkinnassa, ja väärinkäsitykset voi korjata heti</li><li>kasvokkain toinen osapuoli ei pysty esittämään vastaväitteitä yhtä helposti kuin kirjallisessa viestissä</li><li>viesteistä jää jälki, jota voi myöhemmin käyttää toista osapuolta vastaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ilmeet ja äänensävy auttavat tulkinnassa, ja väärinkäsitykset voi korjata heti</strong></p><p>Sanaton viestintä ja mahdollisuus tarkentaa heti vähentävät väärinkäsityksiä, joita kirjoitetut viestit helposti synnyttävät. Viestit sopivat paremmin sovittujen asioiden kirjaamiseen.</p></details></div>
+<div class="q"><h3>Kaksi sovitteluun koulutettua oppilasta auttaa riidelleitä koulutovereitaan löytämään sovun. Mikä on heidän tehtävänsä?</h3>
+<ol><li>Päättää, kumpi osapuoli on oikeassa</li><li>Määrätä riidan aloittajalle seuraamus</li><li>Kerätä todisteita rehtorin päätöstä varten</li><li>Auttaa osapuolia keksimään ratkaisu itse</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Auttaa osapuolia keksimään ratkaisu itse</strong></p><p>Vertaissovittelija on puolueeton: hän johtaa keskustelua, mutta ei tuomitse eikä päätä ratkaisua. Itse keksittyyn sopimukseen riidan osapuolet sitoutuvat helpommin.</p></details></div>
+<div class="q"><h3>Mitkä neljä osaa kuuluvat Marshall Rosenbergin rakentavan vuorovaikutuksen malliin?</h3>
+<ol><li>Väite, perustelu, esimerkki ja päätelmä</li><li>Havainto, tunne, tarve ja pyyntö</li><li>Tilanne, tehtävä, toiminta ja tulos</li><li>Ongelma, syy, ratkaisu ja seuranta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Havainto, tunne, tarve ja pyyntö</strong></p><p>Rosenbergin mallissa kerrotaan ensin havainto ilman arvostelua, sitten oma tunne, sen taustalla oleva tarve ja lopuksi konkreettinen pyyntö. Tilanne, tehtävä, toiminta ja tulos kuuluvat työhaastattelun STAR-malliin.</p></details></div>
+<div class="q"><h3>Tiimi kysyy viivästyksestä: &quot;Miksi näin kävi?&quot; ja kysyy jokaisesta vastauksesta uudelleen &quot;miksi?&quot; Mihin tapa tähtää?</h3>
+<ol><li>Ongelman syyllisen nimeämiseen</li><li>Ongelman perussyyn löytämiseen</li><li>Ongelman vähättelemiseen</li><li>Ongelman siirtämiseen toisille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ongelman perussyyn löytämiseen</strong></p><p>Viiden miksi-kysymyksen menetelmässä edetään näkyvästä oireesta kohti sen taustalla olevaa syytä. Näin korjaus kohdistuu toimintatapaan eikä vain yksittäiseen tapaukseen.</p></details></div>
+<div class="q"><h3>Ryhmä tekee päätöksen äänestämällä, ja vähemmistöön jääneet kokevat tulleensa sivuutetuiksi. Mikä auttaa ryhmää jatkamaan yhdessä?</h3>
+<ol><li>todeta, että enemmistö päätti, eikä asiaan palata enää missään tilanteessa</li><li>perua päätös ja äänestää uudelleen niin kauan, että kaikki ovat tyytyväisiä</li><li>antaa vähemmistön jäsenille ryhmätyön helpoimmat tehtävät hyvitykseksi</li><li>kuunnella vähemmistön huolet ja huomioida ne päätöksen toteutuksessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kuunnella vähemmistön huolet ja huomioida ne päätöksen toteutuksessa</strong></p><p>Kun eri mieltä olleita kuunnellaan ja heidän huolensa otetaan huomioon, sitoutuminen yhteiseen päätökseen kasvaa. Päätöksen jatkuva kumoaminen estäisi ryhmää etenemästä.</p></details></div>
+<div class="q"><h3>Ryhmän kokouksessa kaksi jäsentä kärjistää riidan henkilökohtaisiksi syytöksiksi. Mikä puheenjohtajan keino sopii parhaiten?</h3>
+<ol><li>antaa toisen osapuolen puhua viimeisenä ja julistaa hänet keskustelun voittajaksi, jotta asia ratkeaa</li><li>kieltää molempia osallistumasta kokoukseen ilman keskustelua</li><li>pyytää jäseniä palauttamaan keskustelun asiaan ja ehdottaa taukoa</li><li>jatkaa esityslistan mukaan, ikään kuin mitään ei olisi tapahtunut</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pyytää jäseniä palauttamaan keskustelun asiaan ja ehdottaa taukoa</strong></p><p>Tauko ja palautus asiaan rauhoittavat tilanteen, kun henkilökohtaisuudet on ensin pysäytetty. Ohittaminen tai voittajan julistaminen jättää ristiriidan ratkaisematta.</p></details></div>
+<div class="q"><h3>Ryhmä nimeää yhden jäsenen paholaisen asianajajaksi. Mikä hänen tehtävänsä on?</h3>
+<ol><li>Puolustaa aina enemmistön kantaa</li><li>Esittää tarkoituksella vastaväitteitä</li><li>Etsiä syyllinen ryhmän tekemiin virheisiin</li><li>Tehdä päätökset muiden puolesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Esittää tarkoituksella vastaväitteitä</strong></p><p>Roolin ansiosta vastaväitteitä voi esittää ilman, että niitä pidetään henkilökohtaisena hyökkäyksenä. Menetelmä paljastaa suunnitelman heikkoudet ennen toteutusta.</p></details></div>
+<div class="q"><h3>Edward de Bonon kuuden ajatteluhatun menetelmässä koko ryhmä pukee vuorollaan mustan hatun. Mihin silloin keskitytään?</h3>
+<ol><li>Tunteisiin ja aavistuksiin</li><li>Uusiin ja villeihin ideoihin</li><li>Tosiasioihin ja lukuihin</li><li>Riskeihin ja heikkouksiin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Riskeihin ja heikkouksiin</strong></p><p>Kun kaikki tarkastelevat asiaa yhtä aikaa samasta suunnasta, kukaan ei jää yksin vastustajan rooliin. Tunteet kuuluvat punaiseen, ideat vihreään ja tiedot valkoiseen hattuun.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Dialogisuus, etiikka ja puheviestinnän päättökoe</h2>
+<div class="q"><h3>Keskustelija puhuu pitkään omista ajatuksistaan eikä reagoi siihen, mitä muut sanovat. Millaista hänen vuorovaikutuksensa on?</h3>
+<ol><li>Monologista</li><li>Dialogista</li><li>Vastavuoroista</li><li>Sovittelevaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Monologista</strong></p><p>Monologisessa vuorovaikutuksessa toinen on vain vastaanottaja, jonka puhe ei vaikuta puhujaan. Dialogisessa vuorovaikutuksessa osapuolet rakentavat puhettaan toistensa ajatusten varaan.</p></details></div>
+<div class="q"><h3>Mikä ero on kuulemisella ja kuuntelemisella?</h3>
+<ol><li>Kuunteleminen vaatii tarkkaavaisuutta</li><li>Kuuleminen vaatii katsekontaktia</li><li>Kuunteleminen on tahdosta riippumatonta</li><li>Kuuleminen edellyttää viestin tulkintaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuunteleminen vaatii tarkkaavaisuutta</strong></p><p>Kuuleminen on äänen aistimista, joka tapahtuu itsestään. Kuunteleminen on tavoitteellista toimintaa: siinä suunnataan huomio puhujaan ja tulkitaan, mitä hän tarkoittaa.</p></details></div>
+<div class="q"><h3>Mitä vastavuoroisuus tarkoittaa keskustelussa?</h3>
+<ol><li>kaikki osapuolet saavat puhua ja tulla kuulluiksi, ja puheenvuorot vaihtelevat</li><li>jokainen puhuu yhtä monta sanaa, ja puheaikaa mitataan kellolla tarkasti</li><li>keskustelija vastaa aina samalla äänensävyllä kuin edellinen puhuja</li><li>keskustelija toistaa edellisen puhujan sanat ennen jokaista omaa puheenvuoroaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaikki osapuolet saavat puhua ja tulla kuulluiksi, ja puheenvuorot vaihtelevat</strong></p><p>Vastavuoroisessa keskustelussa kukaan ei hallitse puheaikaa, ja jokaisen sanomaan reagoidaan. Puheajan tarkka mittaaminen ei ole vastavuoroisuuden ydin.</p></details></div>
+<div class="q"><h3>Potilaan ja lääkärin keskustelua kutsutaan epäsymmetriseksi vuorovaikutukseksi. Miksi?</h3>
+<ol><li>Osapuolet puhuvat eri kieltä tai murretta</li><li>Osapuolet ovat aina toisilleen tuntemattomia</li><li>Osapuolten puheenvuorot ovat yhtä pitkiä</li><li>Osapuolten tiedot ja oikeudet tilanteessa eroavat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Osapuolten tiedot ja oikeudet tilanteessa eroavat</strong></p><p>Epäsymmetria johtuu institutionaalisista rooleista: lääkärillä on ammattitieto ja oikeus ohjata tilannetta kysymyksillään. Eettisesti toimiva ammattilainen antaa silti tilaa potilaan kokemukselle.</p></details></div>
+<div class="q"><h3>Kunnan työryhmä päättää liikuntavammaisten palveluista, mutta ketään palvelujen käyttäjää ei ole kuultu. Mikä on keskeinen eettinen ongelma?</h3>
+<ol><li>Työryhmän jäsenet ovat asiasta eri mieltä</li><li>Ryhmästä puhutaan ilman sen omaa ääntä</li><li>Palveluista keskustellaan liian julkisesti</li><li>Päätöstä valmistellaan kirjallisesti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ryhmästä puhutaan ilman sen omaa ääntä</strong></p><p>Oikeudenmukaisessa vuorovaikutuksessa ne, joita päätös koskee, pääsevät itse kertomaan kokemuksistaan. Vammaisliike on tiivistänyt tämän iskulauseeseen &quot;Ei mitään meistä ilman meitä&quot;.</p></details></div>
+<div class="q"><h3>Miten filosofi Sokrates ohjasi keskustelukumppaniaan ajattelemaan?</h3>
+<ol><li>Esittämällä tälle kysymyksiä</li><li>Luennoimalla valmiita vastauksia</li><li>Vetoamalla vanhoihin teksteihin</li><li>Järjestämällä asiasta äänestyksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Esittämällä tälle kysymyksiä</strong></p><p>Sokraattisessa keskustelussa kysymykset saavat toisen tutkimaan omia käsityksiään ja huomaamaan niiden ristiriidat. Menetelmä tunnetaan Platonin dialogeista.</p></details></div>
+<div class="q"><h3>Opiskelija kuulee ryhmäkeskustelussa kaksi ristiriitaista väitettä. Mikä on dialogisin tapa jatkaa?</h3>
+<ol><li>tunnistaa ristiriita ja tutkia yhdessä, mistä eri näkemykset johtuvat</li><li>valita suositumman näkemyksen kanta, koska enemmistön mielipide ratkaisee ryhmäkeskustelun</li><li>vaieta, koska ristiriita ei kuulu omaan puheenvuoroon</li><li>väittää, että toinen on väärässä, ja toistaa oma kanta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tunnistaa ristiriita ja tutkia yhdessä, mistä eri näkemykset johtuvat</strong></p><p>Ristiriidan syiden tutkiminen yhdessä voi avata uuden ymmärryksen molemmille. Suosion mukaan valitseminen tai omaan kantaan jumittuminen ei ole dialogia.</p></details></div>
+<div class="q"><h3>Jürgen Habermasin mukaan ihanteellisessa keskustelussa ratkaisee vain yksi asia. Mikä?</h3>
+<ol><li>Paremman perustelun voima</li><li>Puhujien enemmistön tahto</li><li>Kokeneimman puhujan arvovalta</li><li>Nopeimman puhujan aloite</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paremman perustelun voima</strong></p><p>Habermasin ihanteessa kaikki saavat osallistua vapaasti eikä kukaan voi turvautua asemaansa tai pakkoon. Todelliset keskustelut eivät täysin yllä ihanteeseen, mutta sen avulla niitä voi arvioida.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 288 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ai8/">← ÄI8 Kirjallisuus 2</a><a href="/aineet/ai10/">ÄI10 Kirjoittaminen 2 →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

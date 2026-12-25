@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY8 Aine, säteily ja kvantittuminen: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY8 Aine, säteily ja kvantittuminen</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli energian kvantittumisesta, fotonista, atomin rakenteesta ja spektreistä, laserista, atomiytimen rakenteesta ja radioaktiivisesta hajoamisesta, hajoamislaista, ydinreaktioista ja massan ja energian ekvivalenssista, fissiosta ja fuusiosta, ionisoivan säteilyn vaikutuksista ja sovelluksista sekä hiukkasfysiikan standardimallista ja maailmankaikkeuden kehityksestä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Selität energian kvantittumista aineen ja säteilyn vuorovaikutuksessa</li><li>Käytät fotonimallia ja selität atomin elektronien energiatiloja ja spektrejä</li><li>Kuvaat kvantittumiseen perustuvaa teknologiaa, kuten laseria</li><li>Selität atomiytimen rakennetta, radioaktiivista hajoamista ja hajoamislakia</li><li>Selität ydinreaktioita, massan ja energian ekvivalenssia, fissiota ja fuusiota</li><li>Tunnet ionisoivan säteilyn lajit, biologiset vaikutukset, säteilysuojelun ja sovellukset</li><li>Kuvaat hiukkasfysiikan standardimallia ja maailmankaikkeuden kehitystä</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ja ilmiöiden ymmärtäminen, suureyhtälöiden käyttö ja yksiköiden hallinta, ratkaisun perusteleminen sekä mittaustulosten, kuvaajien ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Kvantittuminen ja fotoni</a></li><li><a href="#luku-2">Atomin rakenne, spektrit ja laser</a></li><li><a href="#luku-3">Atomiydin ja radioaktiivinen hajoaminen</a></li><li><a href="#luku-4">Ydinreaktiot, fissio ja fuusio</a></li><li><a href="#luku-5">Ionisoiva säteily ja säteilysuojelu</a></li><li><a href="#luku-6">Hiukkasfysiikka ja maailmankaikkeus</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Kvantittuminen ja fotoni</h2>
+<div class="q"><h3>Metallilevyyn osuu valoa, jonka taajuus on rajataajuutta pienempi, eikä elektroneja irtoa. Miten niitä saadaan irtoamaan?</h3>
+<ol><li>Käyttämällä lyhytaaltoisempaa valoa</li><li>Lisäämällä saman valon voimakkuutta</li><li>Pidentämällä saman valon valaisuaikaa</li><li>Suurentamalla valaistavaa pinta-alaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käyttämällä lyhytaaltoisempaa valoa</strong></p><p>Yhden fotonin energian on oltava vähintään irrotustyön suuruinen, ja lyhytaaltoisen valon fotoneilla on enemmän energiaa. Voimakkuuden lisääminen kasvattaa vain fotonien määrää.</p></details></div>
+<div class="q"><h3>Elektronisuihkun kiihdytysjännitettä kasvatetaan. Miten elektronien de Broglien aallonpituus muuttuu?</h3>
+<ol><li>Se lyhenee</li><li>Se pitenee</li><li>Se pysyy ennallaan</li><li>Se kasvaa äärettömäksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se lyhenee</strong></p><p>Suurempi jännite antaa elektroneille suuremman liikemäärän, ja λ = h/p. Lyhyt aallonpituus parantaa elektronimikroskoopin erotuskykyä.</p></details></div>
+<div class="q"><h3>Miksi lentävän jalkapallon aaltoluonnetta ei havaita?</h3>
+<ol><li>Pallon aallonpituus on liian lyhyt</li><li>Pallon nopeus on liian pieni</li><li>Pallo ei ole sähköisesti varattu</li><li>Pallon liikemäärä on nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pallon aallonpituus on liian lyhyt</strong></p><p>Pallon liikemäärä on niin suuri, että λ = h/p on paljon atomiydintäkin pienempi. Diffraktio vaatisi samaa suuruusluokkaa olevan raon.</p></details></div>
+<div class="q"><h3>Miksi valo voi työntää aurinkopurjetta, vaikka fotonin lepomassa on nolla?</h3>
+<ol><li>Fotonilla on liikemäärä</li><li>Fotonilla on sähkövaraus</li><li>Purjeen massa pienenee</li><li>Valo kuumentaa avaruuden kaasua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Fotonilla on liikemäärä</strong></p><p>Fotonin liikemäärä on p = h/λ. Heijastuessaan fotoni vaihtaa suuntaa, jolloin purje saa liikemäärän säilymisen vuoksi työnnön.</p></details></div>
+<div class="q"><h3>Röntgenfotoni siroaa lähes vapaasta elektronista (Comptonin ilmiö). Mitä fotonin aallonpituudelle tapahtuu?</h3>
+<ol><li>Se kasvaa</li><li>Se lyhenee</li><li>Se pysyy samana</li><li>Se häviää kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kasvaa</strong></p><p>Fotoni luovuttaa elektronille energiaa ja liikemäärää, joten sironneen fotonin energia on pienempi ja aallonpituus suurempi. Ilmiö tukee käsitystä valosta hiukkasina.</p></details></div>
+<div class="q"><h3>Valosähköisessä kokeessa piirretään irtoavien elektronien suurin liike-energia valon taajuuden funktiona. Mitä suoran kulmakerroin kertoo?</h3>
+<ol><li>Planckin vakion</li><li>Metallin irrotustyön</li><li>Valon nopeuden</li><li>Alkeisvarauksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Planckin vakion</strong></p><p>Yhtälöstä Eₖ = hf − W nähdään, että kulmakerroin on h ja irrotustyö näkyy leikkauspisteessä energia-akselilla. Kulmakerroin on siis sama kaikille metalleille.</p></details></div>
+<div class="q"><h3>Heikkokin valo irrottaa metallista elektroneja käytännössä viiveettä, kun taajuus on riittävä. Miten fotonimalli selittää tämän?</h3>
+<ol><li>Elektroni saa fotonin energian kerralla</li><li>Elektroni kerää energiaa monesta aallosta</li><li>Fotonit kulkevat heikossa valossa nopeammin</li><li>Irrotustyö pienenee heikossa valossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elektroni saa fotonin energian kerralla</strong></p><p>Yksi fotoni luovuttaa koko energiansa yhdelle elektronille. Aaltomallin mukaan elektronin pitäisi heikossa valossa kerätä energiaa pitkään ennen irtoamista.</p></details></div>
+<div class="q"><h3>Mitä Heisenbergin epätarkkuusperiaate sanoo hiukkasen paikasta ja liikemäärästä?</h3>
+<ol><li>Niitä ei voi tuntea yhtä aikaa mielivaltaisen tarkasti</li><li>Niitä ei voi mitata edes yksitellen tarkasti</li><li>Niiden tulo on kaikilla hiukkasilla vakio</li><li>Niiden virheet johtuvat vain huonoista mittareista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Niitä ei voi tuntea yhtä aikaa mielivaltaisen tarkasti</strong></p><p>Mitä tarkemmin paikka on määrätty, sitä epätarkempi liikemäärä on. Raja on luonnon ominaisuus eikä poistu mittalaitteita parantamalla.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Atomin rakenne, spektrit ja laser</h2>
+<div class="q"><h3>Miten saman kaasun emissio- ja absorptioviivat suhtautuvat toisiinsa?</h3>
+<ol><li>Absorptioviivat osuvat emissioviivojen kohdalle</li><li>Absorptioviivat ovat emissioviivojen puolivälissä</li><li>Absorptioviivoilla on aina suurempi aallonpituus</li><li>Absorptioviivat ovat vain ultraviolettialueella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Absorptioviivat osuvat emissioviivojen kohdalle</strong></p><p>Molemmat johtuvat samoista energiatasojen erotuksista. Atomi absorboi fotoneja, joiden energia vastaa siirtymää, ja voi emittoida samanlaisia fotoneja.</p></details></div>
+<div class="q"><h3>Rutherfordin kokeessa useimmat alfahiukkaset kulkivat kultakalvon läpi lähes suoraan. Mitä se kertoi atomista?</h3>
+<ol><li>Atomi on enimmäkseen tyhjää tilaa</li><li>Atomin varaus on jakautunut tasaisesti</li><li>Atomin ytimessä on neutroneja</li><li>Elektronit ovat raskaampia kuin ydin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Atomi on enimmäkseen tyhjää tilaa</strong></p><p>Vain harva hiukkanen osui lähelle pientä ydintä ja sirosi suureen kulmaan. Ytimen halkaisija on vain noin sadastuhannesosa atomin halkaisijasta.</p></details></div>
+<div class="q"><h3>Mikä seuraavista lähettää jatkuvan spektrin?</h3>
+<ol><li>Hehkuva metallilanka</li><li>Neonkaasun purkausputki</li><li>Natriumhöyrylamppu</li><li>Helium-neonlaser</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hehkuva metallilanka</strong></p><p>Kiinteässä aineessa atomit ovat tiiviisti vierekkäin, eikä säteily koostu yksittäisistä viivoista. Harva hehkuva kaasu lähettää viivaspektrin.</p></details></div>
+<div class="q"><h3>Miten röntgenputken anodiaineelle ominaiset spektripiikit syntyvät?</h3>
+<ol><li>Elektroni siirtyy sisäkuoren aukkoon</li><li>Anodin atomiytimet hajoavat</li><li>Elektroni hidastuu tasaisesti</li><li>Anodin atomit yhtyvät ytimiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elektroni siirtyy sisäkuoren aukkoon</strong></p><p>Suihkun elektroni irrottaa atomista sisäkuoren elektronin, ja ylempää siirtyvä elektroni täyttää aukon. Fotonin energia riippuu alkuaineen energiatasoista. Jarrutussäteily muodostaa puolestaan jatkuvan spektrin.</p></details></div>
+<div class="q"><h3>Miten spontaani emissio eroaa stimuloidusta emissiosta?</h3>
+<ol><li>Se tapahtuu ilman ulkoista fotonia</li><li>Se tuottaa aina kaksi samanlaista fotonia</li><li>Se vaatii elektronin siirtymisen ylemmälle tasolle</li><li>Se tapahtuu ainoastaan laserin sisällä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se tapahtuu ilman ulkoista fotonia</strong></p><p>Spontaanissa emissiossa viritystila purkautuu itsestään, ja fotonin suunta on satunnainen. Stimuloidussa emissiossa ohi kulkeva fotoni laukaisee purkautumisen, ja uusi fotoni on sen kopio.</p></details></div>
+<div class="q"><h3>Miksi klassinen fysiikka ei pystynyt selittämään, että elektroni kiertää ydintä planeetan tavoin?</h3>
+<ol><li>Elektroni säteilisi energiaa ja putoaisi ytimeen</li><li>Elektroni hylkisi ydintä ja karkaisi atomista</li><li>Elektroni kiertäisi ydintä valoa nopeammin</li><li>Elektronin massa olisi ydintä suurempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elektroni säteilisi energiaa ja putoaisi ytimeen</strong></p><p>Klassisen teorian mukaan kiihtyvässä liikkeessä oleva varaus säteilee jatkuvasti. Bohr oletti siksi, että elektronilla on pysyviä tiloja, joissa se ei säteile.</p></details></div>
+<div class="q"><h3>Mille energiatasolle elektroni päätyy siirtymissä, joissa syntyvät vedyn näkyvän valon spektriviivat?</h3>
+<ol><li>Tasolle n = 2</li><li>Tasolle n = 1</li><li>Tasolle n = 3</li><li>Tasolle n = 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tasolle n = 2</strong></p><p>Näkyvät viivat kuuluvat Balmerin sarjaan. Tasolle n = 1 päättyvissä siirtymissä syntyy ultraviolettisäteilyä ja tasolle n = 3 päättyvissä infrapunasäteilyä.</p></details></div>
+<div class="q"><h3>Kvanttipisteiden kokoa pienennetään. Miten niiden lähettämän valon väri muuttuu?</h3>
+<ol><li>Kohti sinistä</li><li>Kohti punaista</li><li>Väri ei muutu</li><li>Valo muuttuu valkoiseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kohti sinistä</strong></p><p>Pienemmässä pisteessä elektroni on ahtaammalla ja energiatasojen erot kasvavat. Fotonien energia on silloin suurempi ja aallonpituus lyhyempi.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Atomiydin ja radioaktiivinen hajoaminen</h2>
+<div class="q"><h3>Näytteissä A ja B on yhtä monta radioaktiivista ydintä. A:n puoliintumisaika on 1 tunti ja B:n 1 vuosi. Kumman aktiivisuus on aluksi suurempi?</h3>
+<ol><li>Näytteen A</li><li>Näytteen B</li><li>Aktiivisuudet ovat samat</li><li>Riippuu näytteiden massasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Näytteen A</strong></p><p>Lyhyt puoliintumisaika tarkoittaa, että ytimet hajoavat nopeasti. Aktiivisuus on A = λN, ja hajoamisvakio λ on kääntäen verrannollinen puoliintumisaikaan.</p></details></div>
+<div class="q"><h3>Millainen on radioaktiivisen näytteen aktiivisuuden kuvaaja ajan funktiona?</h3>
+<ol><li>Eksponentiaalisesti vähenevä</li><li>Eksponentiaalisesti kasvava</li><li>Tasaisesti laskeva suora</li><li>Alaspäin aukeavan paraabelin osa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Eksponentiaalisesti vähenevä</strong></p><p>Yhtä pitkässä ajassa aktiivisuus pienenee aina samassa suhteessa, ei yhtä monta becquereliä. Kuvaaja lähestyy nollaa.</p></details></div>
+<div class="q"><h3>Miksi dinosaurusten luiden ikää ei voi määrittää hiili-14:n avulla?</h3>
+<ol><li>Hiili-14 on ehtinyt hajota lähes kokonaan</li><li>Dinosaurusten elimistössä ei ollut hiiltä</li><li>Hiili-14:n puoliintumisaika on liian pitkä</li><li>Hiili-14 muuttuu luissa hiili-12:ksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hiili-14 on ehtinyt hajota lähes kokonaan</strong></p><p>Hiili-14:n puoliintumisaika on 5 730 vuotta, joten menetelmä sopii enintään noin 50 000 vuoden ikäisiin näytteisiin. Vanhempia kivilajeja ajoitetaan esimerkiksi uraanin ja lyijyn avulla.</p></details></div>
+<div class="q"><h3>Millaiset ytimet hajoavat tyypillisesti beeta-plus-hajoamisella?</h3>
+<ol><li>Ytimet, joissa on liikaa protoneja</li><li>Ytimet, joissa on liikaa neutroneja</li><li>Ytimet, joissa ei ole neutroneja</li><li>Kaikkein vakaimmat ytimet</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ytimet, joissa on liikaa protoneja</strong></p><p>Beeta-plus-hajoamisessa protoni muuttuu neutroniksi, jolloin ydin siirtyy kohti vakaata protonien ja neutronien suhdetta. Neutroniylijäämäiset ytimet hajoavat beeta-miinuksella.</p></details></div>
+<div class="q"><h3>Miksi raskaissa pysyvissä ytimissä on enemmän neutroneja kuin protoneja?</h3>
+<ol><li>Neutronit lisäävät vetovoimaa ilman sähköistä hylkimistä</li><li>Neutronit kumoavat protonien sähkövarauksen kokonaan</li><li>Neutronit ovat huomattavasti protoneja kevyempiä hiukkasia</li><li>Neutronit sitovat elektronit tiukemmin ytimen ympärille</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Neutronit lisäävät vetovoimaa ilman sähköistä hylkimistä</strong></p><p>Vahva vuorovaikutus ulottuu vain lähimpiin nukleoneihin, mutta protonien sähköinen hylkiminen vaikuttaa koko ytimessä. Ylimääräiset neutronit pitävät raskaan ytimen koossa.</p></details></div>
+<div class="q"><h3>Ydin hajoaa ensin kerran alfahajoamisella ja sitten kaksi kertaa beeta-miinus-hajoamisella. Mitä lopputuloksesta voidaan sanoa?</h3>
+<ol><li>Se on alkuperäisen alkuaineen isotooppi</li><li>Se on täsmälleen alkuperäinen ydin</li><li>Sen massaluku on kasvanut neljällä</li><li>Sen järjestysluku on pienentynyt kahdella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on alkuperäisen alkuaineen isotooppi</strong></p><p>Alfahajoaminen pienentää järjestyslukua kahdella, ja kaksi beeta-miinus-hajoamista palauttavat sen ennalleen. Massaluku jää neljä pienemmäksi.</p></details></div>
+<div class="q"><h3>Elektronisieppauksessa ydin kaappaa elektronin omasta elektroniverhostaan. Miten ytimen järjestysluku ja massaluku muuttuvat?</h3>
+<ol><li>Järjestysluku pienenee yhdellä, massaluku säilyy</li><li>Järjestysluku kasvaa yhdellä, massaluku säilyy</li><li>Järjestysluku säilyy, massaluku pienenee yhdellä</li><li>Järjestysluku säilyy, massaluku kasvaa yhdellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Järjestysluku pienenee yhdellä, massaluku säilyy</strong></p><p>Protoni ja elektroni muuttuvat neutroniksi ja neutriinoksi. Nukleonien määrä ei muutu, mutta protoneja on yksi vähemmän.</p></details></div>
+<div class="q"><h3>Miksi saman aineen beeta-miinus-hajoamisissa elektronit saavat erisuuria liike-energioita?</h3>
+<ol><li>Antineutriino vie osan energiasta</li><li>Ytimien puoliintumisajat vaihtelevat</li><li>Elektronien lepomassat vaihtelevat</li><li>Osa energiasta häviää kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Antineutriino vie osan energiasta</strong></p><p>Vapautuva energia jakautuu elektronin ja antineutriinon kesken satunnaisessa suhteessa. Tämä havainto johti aikanaan neutriinon olemassaolon ennustamiseen.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Ydinreaktiot, fissio ja fuusio</h2>
+<div class="q"><h3>Miksi useimpien ydinreaktorien polttoaineeksi käytettävää uraania väkevöidään?</h3>
+<ol><li>Uraani-235:n osuus on luonnossa pieni</li><li>Uraani-238 on luonnossa harvinainen</li><li>Luonnonuraani ei ole radioaktiivista</li><li>Väkevöinti poistaa uraanin säteilyn</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Uraani-235:n osuus on luonnossa pieni</strong></p><p>Luonnonuraanista vain noin 0,7 % on uraani-235:tä, joka halkeaa helposti hitailla neutroneilla. Kevytvesireaktoreissa osuus nostetaan yleensä muutamaan prosenttiin.</p></details></div>
+<div class="q"><h3>Mitä kriittinen massa tarkoittaa?</h3>
+<ol><li>Pienintä ainemäärää, jossa ketjureaktio pysyy yllä</li><li>Suurinta ainemäärää, joka ei säteile lainkaan</li><li>Fissiossa energiaksi muuttuvan aineen massaa</li><li>Raskaimman mahdollisen atomiytimen massaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pienintä ainemäärää, jossa ketjureaktio pysyy yllä</strong></p><p>Pienestä kappaleesta liian moni neutroni karkaa pinnan läpi ulos. Kriittisen massan suuruus riippuu muun muassa aineesta, muodosta ja ympäröivästä heijastimesta.</p></details></div>
+<div class="q"><h3>Miten kuuma plasma pidetään irti tokamak-fuusiolaitteen seinämistä?</h3>
+<ol><li>Magneettikenttien avulla</li><li>Paksujen lyijyseinien avulla</li><li>Virtaavan jäähdytysveden avulla</li><li>Säätösauvojen avulla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Magneettikenttien avulla</strong></p><p>Plasman hiukkaset ovat varattuja, joten ne kiertävät magneettikentän viivojen ympäri. Yli sadan miljoonan asteen lämpötilaa ei kestäisi mikään aine.</p></details></div>
+<div class="q"><h3>Mistä fuusiovoimalan polttoaineeksi tarvittavaa deuteriumia saadaan?</h3>
+<ol><li>Vedestä</li><li>Uraanimalmista</li><li>Ilman typestä</li><li>Maaöljystä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vedestä</strong></p><p>Pieni osa veden vedystä, noin yksi atomi 6 400:sta, on luonnostaan deuteriumia. Toista polttoainetta, tritiumia, on tarkoitus tuottaa litiumista.</p></details></div>
+<div class="q"><h3>Mitkä kaksi tehtävää vedellä on kevytvesireaktorin sydämessä?</h3>
+<ol><li>Jäähdytys ja neutronien hidastaminen</li><li>Jäähdytys ja neutronien tuottaminen</li><li>Polttoaineen väkevöinti ja jäähdytys</li><li>Fuusion käynnistys ja hidastaminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jäähdytys ja neutronien hidastaminen</strong></p><p>Vesi siirtää lämmön pois polttoaineesta ja hidastaa samalla fissiossa syntyviä nopeita neutroneja. Jos vesi häviää, myös ketjureaktio heikkenee.</p></details></div>
+<div class="q"><h3>Miksi ydinreaktioissa vapautuu ainekiloa kohti paljon enemmän energiaa kuin palamisessa?</h3>
+<ol><li>Nukleonien sidokset ovat elektronien sidoksia vahvempia</li><li>Ydinreaktiot tapahtuvat palamista korkeammassa paineessa</li><li>Ydinpolttoaineen atomit liikkuvat valon nopeudella</li><li>Ydinreaktioissa kaikki aine muuttuu energiaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nukleonien sidokset ovat elektronien sidoksia vahvempia</strong></p><p>Ytimessä vaikuttaa vahva vuorovaikutus, ja reaktioiden energiat ovat megaelektronivoltteja. Kemiallisissa reaktioissa muuttuvat vain uloimpien elektronien sidokset, ja energiat ovat elektronivoltteja.</p></details></div>
+<div class="q"><h3>Miksi fissiossa syntyvät keskiraskaat ytimet ovat yleensä beeta-miinus-aktiivisia?</h3>
+<ol><li>Niissä on liikaa neutroneja</li><li>Niissä on liikaa protoneja</li><li>Niiden elektronit ovat virittyneet</li><li>Niistä puuttuu vahva vuorovaikutus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Niissä on liikaa neutroneja</strong></p><p>Uraaniytimessä on suhteessa enemmän neutroneja kuin pysyvissä keskiraskaissa ytimissä, ja sirpaleet perivät ylimäärän. Beeta-miinus-hajoamisessa neutroni muuttuu protoniksi.</p></details></div>
+<div class="q"><h3>Kevytvesireaktorin sydämestä katoaa vesi. Miksi ketjureaktio hiipuu, vaikka säätösauvat eivät liiku?</h3>
+<ol><li>Neutronit eivät enää hidastu riittävästi</li><li>Neutroneja ei enää synny fissioissa</li><li>Uraani jäähtyy ja muuttuu vakaaksi</li><li>Vesi ei enää tuota uusia neutroneja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Neutronit eivät enää hidastu riittävästi</strong></p><p>Vesi toimii hidastimena, ja uraani-235 halkeaa todennäköisimmin hitaista neutroneista. Jälkilämpöä syntyy silti, joten jäähdytyksestä on huolehdittava.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Ionisoiva säteily ja säteilysuojelu</h2>
+<div class="q"><h3>Mihin geigermittarin toiminta perustuu?</h3>
+<ol><li>Säteily ionisoi putken kaasua</li><li>Säteily lämmittää putken seinää</li><li>Säteily magnetoi putken langan</li><li>Säteily jäähdyttää putken kaasun</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Säteily ionisoi putken kaasua</strong></p><p>Ionisaatiossa syntyneet elektronit aiheuttavat putken jännitteessä sähköpurkauksen, joka lasketaan pulssina. Pulssimäärä ei suoraan kerro säteilyn energiaa.</p></details></div>
+<div class="q"><h3>Missä kuvausmenetelmässä potilas ei altistu ionisoivalle säteilylle?</h3>
+<ol><li>Magneettikuvauksessa</li><li>Tietokonetomografiassa</li><li>Hammasröntgenissä</li><li>Isotooppikuvauksessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Magneettikuvauksessa</strong></p><p>Magneettikuvaus perustuu voimakkaaseen magneettikenttään ja radioaaltoihin. Radiotaajuisten fotonien energia ei riitä ionisoimaan atomeja.</p></details></div>
+<div class="q"><h3>Miksi kasvainta säteilytetään sädehoidossa usein monesta eri suunnasta?</h3>
+<ol><li>Terve kudos saa pienemmän annoksen</li><li>Säteilyn energia kasvaa kasvaimessa</li><li>Kasvain muuttuisi muuten radioaktiiviseksi</li><li>Säteily ei läpäise ihoa muuten</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Terve kudos saa pienemmän annoksen</strong></p><p>Säteet kohtaavat kasvaimessa, johon annos keskittyy. Ympäröivässä kudoksessa kunkin säteen reitille jää vain osa kokonaisannoksesta.</p></details></div>
+<div class="q"><h3>Miksi säteilymittarin taustalukema mitataan myös ilman tutkittavaa näytettä?</h3>
+<ol><li>Näytteen osuuden erottamiseksi</li><li>Näytteen puoliintumisajan pidentämiseksi</li><li>Ilmaisimen pinta-alan määrittämiseksi</li><li>Luonnonsäteilyn pysäyttämiseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Näytteen osuuden erottamiseksi</strong></p><p>Mittari havaitsee myös ympäristöstä tulevaa säteilyä. Tausta vähennetään samalla aikavälillä mitatusta kokonaismäärästä.</p></details></div>
+<div class="q"><h3>Mikä seuraavista säteilylajeista ei ole ionisoivaa?</h3>
+<ol><li>Mikroaallot</li><li>Röntgensäteily</li><li>Neutronisäteily</li><li>Beetasäteily</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mikroaallot</strong></p><p>Mikroaaltofotonien energia on liian pieni irrottamaan elektroneja atomeista. Suuri teho voi kuitenkin lämmittää kudosta.</p></details></div>
+<div class="q"><h3>Miksi alfasäteilyn painotuskerroin on paljon suurempi kuin gammasäteilyn?</h3>
+<ol><li>Alfahiukkanen ionisoi kudosta hyvin tiheästi</li><li>Alfahiukkanen tunkeutuu kudokseen syvemmälle</li><li>Alfahiukkanen liikkuu kudoksessa valon nopeudella</li><li>Alfahiukkanen on sähköisesti täysin neutraali</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Alfahiukkanen ionisoi kudosta hyvin tiheästi</strong></p><p>Alfahiukkanen luovuttaa energiansa lyhyellä matkalla, joten DNA:han syntyy lähekkäisiä vaurioita, joita solun on vaikea korjata. Painotuskerroin on alfasäteilylle 20 ja gammasäteilylle 1.</p></details></div>
+<div class="q"><h3>Sairaalan välineitä steriloidaan gammasäteilyllä. Miksi välineet eivät ala itse säteillä käsittelyn jälkeen?</h3>
+<ol><li>Säteily ei muuta niiden ytimiä</li><li>Säteily heijastuu niiden pinnasta</li><li>Ne luovuttavat säteilyn ilmaan</li><li>Niiden säteily puoliintuu heti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Säteily ei muuta niiden ytimiä</strong></p><p>Sterilointiin käytettävä gammasäteily ionisoi atomeja, mutta ei tee ytimistä radioaktiivisia. Eri asia on saastuminen, jossa pinnalle jää radioaktiivista ainetta.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa, että säteilyn aiheuttama syöpä on satunnainen haitta?</h3>
+<ol><li>Annos vaikuttaa haitan todennäköisyyteen</li><li>Annos ei vaikuta haittaan lainkaan</li><li>Haitta syntyy aina tietyn annoksen jälkeen</li><li>Haitta ilmenee heti altistuksen aikana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Annos vaikuttaa haitan todennäköisyyteen</strong></p><p>Suurempi annos lisää syövän riskiä, mutta ei määrää sen vakavuutta. Suora haitta, kuten säteilypalovamma, syntyy vasta kynnysannoksen ylityttyä.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Hiukkasfysiikka ja maailmankaikkeus</h2>
+<div class="q"><h3>Mitä alkuainetta syntyi vedyn lisäksi runsaasti alkuräjähdyksen jälkeisinä minuutteina?</h3>
+<ol><li>Heliumia</li><li>Hiiltä</li><li>Happea</li><li>Rautaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Heliumia</strong></p><p>Maailmankaikkeus laajeni ja jäähtyi niin nopeasti, että fuusio pysähtyi keveisiin ytimiin. Noin neljäsosa tavallisen aineen massasta muuttui heliumiksi.</p></details></div>
+<div class="q"><h3>Miksi uusien raskaiden hiukkasten löytämiseen tarvitaan hyvin suuri törmäysenergia?</h3>
+<ol><li>Törmäysenergia muuttuu hiukkasten massaksi</li><li>Raskaat hiukkaset liikkuvat valoa nopeammin</li><li>Suuri energia pidentää hiukkasten elinikää</li><li>Energia pienentää hiukkasten sähkövarausta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Törmäysenergia muuttuu hiukkasten massaksi</strong></p><p>Yhtälön E = mc² mukaan uuden hiukkasen lepoenergia on saatava törmäyksestä. Mitä raskaampi hiukkanen on, sitä enemmän energiaa sen syntyyn tarvitaan.</p></details></div>
+<div class="q"><h3>Mistä mesonit koostuvat?</h3>
+<ol><li>Kvarkista ja antikvarkista</li><li>Kolmesta kvarkista</li><li>Kahdesta leptonista</li><li>Protonista ja neutronista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kvarkista ja antikvarkista</strong></p><p>Mesoneja ovat esimerkiksi pionit. Kolmen kvarkin hiukkasia, kuten protonia, sanotaan baryoneiksi, ja molemmat ryhmät kuuluvat hadroneihin.</p></details></div>
+<div class="q"><h3>Mitkä hiukkaset välittävät heikkoa vuorovaikutusta?</h3>
+<ol><li>W- ja Z-bosonit</li><li>Fotonit ja gluonit</li><li>Elektronit ja myonit</li><li>Neutriinot ja kvarkit</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>W- ja Z-bosonit</strong></p><p>W- ja Z-bosonit ovat raskaita, minkä vuoksi heikon vuorovaikutuksen kantama on hyvin lyhyt. Ne löydettiin CERNissä vuonna 1983.</p></details></div>
+<div class="q"><h3>Miksi maailmankaikkeus muuttui läpinäkyväksi noin 380 000 vuotta alkuräjähdyksen jälkeen?</h3>
+<ol><li>Elektronit sitoutuivat ytimiin atomeiksi</li><li>Ensimmäiset tähdet alkoivat loistaa</li><li>Kvarkit sitoutuivat protoneiksi</li><li>Pimeä aine lakkasi vaikuttamasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elektronit sitoutuivat ytimiin atomeiksi</strong></p><p>Vapaat elektronit olivat sitä ennen sirottaneet fotoneja jatkuvasti. Atomien synnyttyä valo pääsi kulkemaan vapaasti, ja se havaitaan nyt kosmisena taustasäteilynä.</p></details></div>
+<div class="q"><h3>Mitä ilmiötä pimeällä energialla selitetään?</h3>
+<ol><li>Laajenemisen kiihtymistä</li><li>Galaksien nopeaa pyörimistä</li><li>Mustien aukkojen syntyä</li><li>Tähtien fuusioreaktioita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laajenemisen kiihtymistä</strong></p><p>Kaukaisten supernovien havainnot osoittavat, että maailmankaikkeuden laajeneminen kiihtyy. Galaksien pyörimistä selitetään pimeällä aineella, joka on eri asia.</p></details></div>
+<div class="q"><h3>Mihin vuorovaikutukseen elektroni ei osallistu?</h3>
+<ol><li>Vahvaan</li><li>Heikkoon</li><li>Sähkömagneettiseen</li><li>Gravitaatioon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vahvaan</strong></p><p>Elektroni on leptoni, ja vahva vuorovaikutus koskee kvarkkeja ja niistä koostuvia hiukkasia. Siksi elektronit sitoutuvat atomiin sähköisellä voimalla.</p></details></div>
+<div class="q"><h3>Mikä galakseista tehty havainto viittaa pimeään aineeseen?</h3>
+<ol><li>Ulko-osien tähdet kiertävät odotettua nopeammin</li><li>Ulko-osien tähdet ovat odotettua kuumempia</li><li>Keskustan tähdet pysyvät paikoillaan vuosimiljardeja</li><li>Kaikki galaksit ovat yhtä kirkkaita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ulko-osien tähdet kiertävät odotettua nopeammin</strong></p><p>Näkyvän aineen gravitaatio ei riittäisi pitämään näin nopeita tähtiä radoillaan. Galaksissa täytyy siis olla massaa, jota ei nähdä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 271 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/fy7/">← FY7 Sähkömagnetismi ja valo</a><a href="/aineet/fy9/">FY9 Fysiikan kertauskurssi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

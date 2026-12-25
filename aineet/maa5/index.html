@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA5 Funktiot ja yhtälöt 2: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA5 Funktiot ja yhtälöt 2</h1>
+<p class="mut">LOPS 2021 · 2 op · 4 lukua</p>
+<p>Radiaani ja yksikköympyrä, sini- ja kosinifunktiot ja -yhtälöt, murtopotenssi sekä eksponentti- ja logaritmifunktiot ja -yhtälöt.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Käyttää radiaania ja yksikköympyrää trigonometristen funktioiden määrittelyssä.</li><li>Tuntee sini- ja kosinifunktioiden ominaisuudet ja ratkaisee trigonometrisia yhtälöitä.</li><li>Laskee murtopotensseilla ja ratkaisee eksponenttiyhtälöitä.</li><li>Käyttää logaritmin laskusääntöjä ja ratkaisee logaritmiyhtälöitä.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Radiaani ja yksikköympyrä</a></li><li><a href="#luku-2">Trigonometriset funktiot ja yhtälöt</a></li><li><a href="#luku-3">Murtopotenssit ja eksponenttifunktio</a></li><li><a href="#luku-4">Logaritmi</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Radiaani ja yksikköympyrä</h2>
+<div class="q"><h3>Opiskelija laskee laskimella kulman 30° sinin ja saa noin −0,988. Mikä on todennäköisin syy?</h3>
+<ol><li>laskin tulkitsee kulman radiaaneiksi</li><li>laskin tulkitsee kulman asteiksi</li><li>laskin laskee sinin käänteisfunktion</li><li>laskin laskee sinin käänteisluvun</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>laskin tulkitsee kulman radiaaneiksi</strong></p><p>Laskin laski arvon sin(30 rad). Oikea arvo on sin 30° = 0,5, joten kulmayksikkö kannattaa tarkistaa ennen laskemista.</p></details></div>
+<div class="q"><h3>Mikä on sin² x + cos² x?</h3>
+<ol><li>1</li><li>0</li><li>tan x</li><li>2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1</strong></p><p>Yksikköympyrän pisteelle (cos x, sin x) pätee Pythagoraan lauseen mukaan cos² x + sin² x = 1.</p></details></div>
+<div class="q"><h3>Missä neljänneksessä sekä sini että kosini ovat negatiivisia?</h3>
+<ol><li>kolmannessa</li><li>ensimmäisessä</li><li>toisessa</li><li>neljännessä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kolmannessa</strong></p><p>Kolmannessa neljänneksessä yksikköympyrän pisteen kumpikin koordinaatti on negatiivinen.</p></details></div>
+<div class="q"><h3>Mikä on sin 4π/3?</h3>
+<ol><li>−√3/2</li><li>−1/2</li><li>0</li><li>√3/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−√3/2</strong></p><p>4π/3 = 240°. Yksikköympyrällä vastaava piste on (−1/2, −√3/2), joten sin 4π/3 = −√3/2.</p></details></div>
+<div class="q"><h3>Mikä on cos 5π/6?</h3>
+<ol><li>−√3/2</li><li>1/2</li><li>1</li><li>√3/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−√3/2</strong></p><p>5π/6 = 150°. Yksikköympyrällä vastaava piste on (−√3/2, 1/2), joten cos 5π/6 = −√3/2.</p></details></div>
+<div class="q"><h3>Mikä on sin 3π/4?</h3>
+<ol><li>√2/2</li><li>−√2/2</li><li>−√3/2</li><li>1/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>√2/2</strong></p><p>3π/4 = 135°. Yksikköympyrällä vastaava piste on (−√2/2, √2/2), joten sin 3π/4 = √2/2.</p></details></div>
+<div class="q"><h3>Mikä on cos 2π/3?</h3>
+<ol><li>−1/2</li><li>√3/2</li><li>√2/2</li><li>1/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−1/2</strong></p><p>2π/3 = 120°. Yksikköympyrällä vastaava piste on (−1/2, √3/2), joten cos 2π/3 = −1/2.</p></details></div>
+<div class="q"><h3>Mikä on cos 5π/3?</h3>
+<ol><li>1/2</li><li>−√3/2</li><li>−1/2</li><li>√3/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/2</strong></p><p>5π/3 = 300°. Yksikköympyrällä vastaava piste on (1/2, −√3/2), joten cos 5π/3 = 1/2.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Trigonometriset funktiot ja yhtälöt</h2>
+<div class="q"><h3>Ratkaise sin x = −1/2, n ∈ ℤ.</h3>
+<ol><li>x = −π/6 + n · 2π tai x = 7π/6 + n · 2π</li><li>x = π/6 + n · 2π tai x = 5π/6 + n · 2π</li><li>x = ±π/6 + n · 2π</li><li>x = −π/6 + n · 2π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −π/6 + n · 2π tai x = 7π/6 + n · 2π</strong></p><p>Etsitään yksikköympyrältä kulmat, joiden y-koordinaatti on −1/2, ja lisätään jaksollisuus: x = −π/6 + n · 2π tai x = 7π/6 + n · 2π.</p></details></div>
+<div class="q"><h3>Ratkaise sin x = √2/2, n ∈ ℤ.</h3>
+<ol><li>x = π/4 + n · 2π tai x = 3π/4 + n · 2π</li><li>x = ±π/4 + n · 2π</li><li>x = π/4 + n · π</li><li>x = π/4 + n · 2π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = π/4 + n · 2π tai x = 3π/4 + n · 2π</strong></p><p>Etsitään yksikköympyrältä kulmat, joiden y-koordinaatti on √2/2, ja lisätään jaksollisuus: x = π/4 + n · 2π tai x = 3π/4 + n · 2π.</p></details></div>
+<div class="q"><h3>Opiskelija ratkaisi yhtälön sin x = 0,3 ja ilmoitti vain ratkaisut x ≈ 0,305 + n · 2π, n ∈ ℤ. Mitkä ratkaisut puuttuvat?</h3>
+<ol><li>x ≈ 2,837 + n · 2π</li><li>x ≈ 3,446 + n · 2π</li><li>x ≈ 5,978 + n · 2π</li><li>mitään ei puutu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x ≈ 2,837 + n · 2π</strong></p><p>Koska sin(π − x) = sin x, toinen ratkaisujoukko alkaa kulmasta π − 0,305 ≈ 2,837. Laskin antaa vain yhden kulman.</p></details></div>
+<div class="q"><h3>Sinifunktion y = sin x kuvaajaa siirretään π/2 vasemmalle. Minkä funktion kuvaaja saadaan?</h3>
+<ol><li>y = cos x</li><li>y = cos(x + π)</li><li>y = sin(x + π)</li><li>y = tan x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = cos x</strong></p><p>Siirto vasemmalle antaa y = sin(x + π/2) = cos x. Sini ja kosini ovat siis sama aalto eri kohdista aloitettuna.</p></details></div>
+<div class="q"><h3>Ratkaise cos x = −1/2, n ∈ ℤ.</h3>
+<ol><li>x = ±2π/3 + n · 2π</li><li>x = ±π/3 + n · 2π</li><li>x = 2π/3 + n · 2π</li><li>x = ±π/6 + n · 2π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = ±2π/3 + n · 2π</strong></p><p>Etsitään yksikköympyrältä kulmat, joiden x-koordinaatti on −1/2, ja lisätään jaksollisuus: x = ±2π/3 + n · 2π.</p></details></div>
+<div class="q"><h3>Ratkaise cos x = √2/2, n ∈ ℤ.</h3>
+<ol><li>x = ±π/4 + n · 2π</li><li>x = π/4 + n · 2π tai x = 3π/4 + n · 2π</li><li>x = ±π/4 + n · π</li><li>x = π/4 + n · 2π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = ±π/4 + n · 2π</strong></p><p>Etsitään yksikköympyrältä kulmat, joiden x-koordinaatti on √2/2, ja lisätään jaksollisuus: x = ±π/4 + n · 2π.</p></details></div>
+<div class="q"><h3>Ratkaise cos x = −1, n ∈ ℤ.</h3>
+<ol><li>x = π + n · 2π</li><li>x = n · π</li><li>x = ±π + n · π</li><li>x = π/2 + n · 2π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = π + n · 2π</strong></p><p>Etsitään yksikköympyrältä kulmat, joiden x-koordinaatti on −1, ja lisätään jaksollisuus: x = π + n · 2π.</p></details></div>
+<div class="q"><h3>Mikä on sin(π − x)?</h3>
+<ol><li>sin x</li><li>−sin x</li><li>cos x</li><li>−cos x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sin x</strong></p><p>Kulmat x ja π − x ovat symmetriset y-akselin suhteen, joten niiden sinit ovat yhtä suuret.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Murtopotenssit ja eksponenttifunktio</h2>
+<div class="q"><h3>Opiskelija väittää: 4^(−1/2) = −2. Mikä meni vikaan?</h3>
+<ol><li>miinus eksponentissa tarkoittaa käänteislukua</li><li>eksponentti 1/2 tarkoittaa jakamista kahdella</li><li>negatiivista eksponenttia ei ole määritelty</li><li>mitään virhettä ei ole</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>miinus eksponentissa tarkoittaa käänteislukua</strong></p><p>Oikein laskettuna 4^(−1/2) = 1/√4 = 1/2. Positiivisen kantaluvun potenssi ei ole koskaan negatiivinen.</p></details></div>
+<div class="q"><h3>Verrataan funktioita f(x) = 1,1ˣ ja g(x) = x¹⁰⁰, kun x kasvaa rajatta. Mikä pitää paikkansa?</h3>
+<ol><li>f on lopulta pysyvästi suurempi</li><li>g on lopulta pysyvästi suurempi</li><li>funktioiden suhde lähestyy lukua 1</li><li>funktioiden erotus lähestyy nollaa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>f on lopulta pysyvästi suurempi</strong></p><p>Kasvava eksponenttifunktio ohittaa lopulta jokaisen potenssifunktion, vaikka kantaluku olisi vain vähän yli 1. Tässä se tapahtuu vasta hyvin suurilla x:n arvoilla.</p></details></div>
+<div class="q"><h3>Milloin eksponenttifunktio f(x) = aˣ on vähenevä?</h3>
+<ol><li>kun 0 &lt; a &lt; 1</li><li>kun a &gt; 1</li><li>kun a &lt; 0</li><li>ei koskaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun 0 &lt; a &lt; 1</strong></p><p>Kun kantaluku on välillä ]0, 1[, esimerkiksi (1/2)ˣ, arvot pienenevät x:n kasvaessa.</p></details></div>
+<div class="q"><h3>Ratkaise 25ˣ = 125.</h3>
+<ol><li>x = 3/2</li><li>x = 2/3</li><li>x = 5</li><li>x = 100</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 3/2</strong></p><p>Kirjoitetaan samaan kantaan: 25 = 5² ja 125 = 5³, joten 2x = 3 ja x = 3/2.</p></details></div>
+<div class="q"><h3>Ratkaise 9ˣ = 27.</h3>
+<ol><li>x = 3/2</li><li>x = 2/3</li><li>x = 3</li><li>x = 18</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 3/2</strong></p><p>Kirjoitetaan samaan kantaan: 9 = 3² ja 27 = 3³, joten 2x = 3 ja x = 3/2.</p></details></div>
+<div class="q"><h3>Ratkaise 8ˣ = 4.</h3>
+<ol><li>x = 2/3</li><li>x = 3/2</li><li>x = 1/2</li><li>x = −4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 2/3</strong></p><p>Kirjoitetaan samaan kantaan: 8 = 2³ ja 4 = 2², joten 3x = 2 ja x = 2/3.</p></details></div>
+<div class="q"><h3>Laske 125^(2/3).</h3>
+<ol><li>25</li><li>250/3</li><li>5</li><li>15 625</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>25</strong></p><p>125^(2/3) = (3. juuri luvusta 125)^2 = 5^2 = 25, koska 5^3 = 125.</p></details></div>
+<div class="q"><h3>Laske 16^(1/4).</h3>
+<ol><li>2</li><li>4</li><li>16</li><li>3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2</strong></p><p>16^(1/4) = (4. juuri luvusta 16)^1 = 2^1 = 2, koska 2^4 = 16.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Logaritmi</h2>
+<div class="q"><h3>Päteekö lg(x + 100) = lg x + 2 kaikilla x &gt; 0?</h3>
+<ol><li>ei, koska sääntö koskee tuloa</li><li>ei, koska lg 100 ei ole 2</li><li>kyllä, koska lg 100 = 2</li><li>kyllä, koska logaritmi jakautuu summassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei, koska sääntö koskee tuloa</strong></p><p>Logaritmin laskusääntö koskee tuloa: lg(100x) = lg x + 2. Summan logaritmille ei ole vastaavaa sääntöä.</p></details></div>
+<div class="q"><h3>Millä x:n arvoilla lg x on määritelty?</h3>
+<ol><li>x &gt; 0</li><li>x ≥ 0</li><li>x ≠ 0</li><li>kaikilla reaaliluvuilla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x &gt; 0</strong></p><p>Logaritmi on määritelty vain positiivisille luvuille, koska 10ˣ &gt; 0 kaikilla x.</p></details></div>
+<div class="q"><h3>Mikä on luonnollisen logaritmin ln x käänteisfunktio?</h3>
+<ol><li>eˣ</li><li>10ˣ</li><li>1/x</li><li>x²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eˣ</strong></p><p>ln x on e-kantainen logaritmi, joten se on funktion eˣ käänteisfunktio.</p></details></div>
+<div class="q"><h3>Mikä on logₐ(xⁿ)?</h3>
+<ol><li>n logₐ x</li><li>(logₐ x)ⁿ</li><li>logₐ x + n</li><li>logₐ n · x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>n logₐ x</strong></p><p>Potenssin logaritmi: eksponentti siirtyy kertoimeksi.</p></details></div>
+<div class="q"><h3>Laske ln(e⁹).</h3>
+<ol><li>9</li><li>e⁹</li><li>24</li><li>1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9</strong></p><p>ln ja e-potenssi kumoavat toisensa: ln(e⁹) = 9.</p></details></div>
+<div class="q"><h3>Laske ln(e⁷).</h3>
+<ol><li>7</li><li>e⁷</li><li>19</li><li>1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>7</strong></p><p>ln ja e-potenssi kumoavat toisensa: ln(e⁷) = 7.</p></details></div>
+<div class="q"><h3>Ratkaise 1,05ˣ = 15 kahden desimaalin tarkkuudella.</h3>
+<ol><li>x ≈ 55,50</li><li>x ≈ 14,29</li><li>x ≈ 0,02</li><li>x ≈ 1,18</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x ≈ 55,50</strong></p><p>Otetaan logaritmi: x = ln 15 / ln 1,05 ≈ 55,50.</p></details></div>
+<div class="q"><h3>Ratkaise 5ˣ = 7 kahden desimaalin tarkkuudella.</h3>
+<ol><li>x ≈ 1,21</li><li>x ≈ 1,40</li><li>x ≈ 0,83</li><li>x ≈ 0,85</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x ≈ 1,21</strong></p><p>Otetaan logaritmi: x = ln 7 / ln 5 ≈ 1,21.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 198 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa4/">← MAA4 Analyyttinen geometria ja vektorit</a><a href="/aineet/maa6/">MAA6 Derivaatta →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

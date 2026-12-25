@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA2 Funktiot ja yhtälöt 1: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA2 Funktiot ja yhtälöt 1</h1>
+<p class="mut">LOPS 2021 · 3 op · 4 lukua</p>
+<p>Polynomifunktiot, toisen asteen yhtälö ja epäyhtälöt sekä rationaali- ja juurifunktiot. Moduulissa vahvistetaan algebrallisia taitoja, joita tarvitaan kaikissa myöhemmissä pitkän matematiikan moduuleissa.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Laskee polynomien tuloja ja käyttää binomikaavoja sekä jakaa polynomeja tekijöihin.</li><li>Ratkaisee toisen asteen yhtälöitä ratkaisukaavalla ja tulkitsee diskriminantin.</li><li>Tutkii polynomifunktioita, ratkaisee polynomiepäyhtälöitä ja potenssiyhtälöitä.</li><li>Ratkaisee rationaali- ja juuriyhtälöitä ja huomioi määrittelyehdot.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Polynomit ja binomikaavat</a></li><li><a href="#luku-2">Toisen asteen yhtälö</a></li><li><a href="#luku-3">Polynomifunktiot ja epäyhtälöt</a></li><li><a href="#luku-4">Rationaali- ja juurifunktiot</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Polynomit ja binomikaavat</h2>
+<div class="q"><h3>Miksi polynomia x² + 9 ei voi jakaa reaalikertoimisiin ensimmäisen asteen tekijöihin?</h3>
+<ol><li>sillä ei ole reaalisia nollakohtia</li><li>siitä puuttuu ensimmäisen asteen termi</li><li>sen vakiotermi on neliöluku</li><li>sen korkeimman asteen kerroin on 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sillä ei ole reaalisia nollakohtia</strong></p><p>Jokainen ensimmäisen asteen tekijä toisi polynomille reaalisen nollakohdan, mutta x² + 9 ≥ 9 kaikilla x. Polynomi x² − 9 sen sijaan jakautuu tekijöihin.</p></details></div>
+<div class="q"><h3>Jaa polynomi x³ − 4x² + 3x − 12 tekijöihin ryhmittelemällä.</h3>
+<ol><li>(x² + 3)(x − 4)</li><li>(x² + 4)(x − 3)</li><li>(x² + 1)(x − 12)</li><li>(x² + 12)(x − 1)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(x² + 3)(x − 4)</strong></p><p>Ryhmitellään x²(x − 4) + 3(x − 4) ja otetaan yhteinen tekijä x − 4. Tuloksen voi tarkistaa kertomalla sulkeet auki.</p></details></div>
+<div class="q"><h3>Mikä luku täydentää lausekkeen x² + 14x + ▢ binomin neliöksi?</h3>
+<ol><li>49</li><li>14</li><li>28</li><li>196</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>49</strong></p><p>Binomin neliössä vakiotermi on x:n kertoimen puolikkaan neliö: (14/2)² = 49, joten lauseke on (x + 7)².</p></details></div>
+<div class="q"><h3>Jaa tekijöihin: x² + 11x + 24.</h3>
+<ol><li>(x + 3)(x + 8)</li><li>(x − 3)(x − 8)</li><li>(x + 3)(x − 8)</li><li>(x − 3)(x + 8)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(x + 3)(x + 8)</strong></p><p>Etsitään luvut, joiden tulo on 24 ja summa +11: ne ovat 3 ja 8. Siis x² + 11x + 24 = (x + 3)(x + 8).</p></details></div>
+<div class="q"><h3>Jaa tekijöihin: x² − 8x + 15.</h3>
+<ol><li>(x − 5)(x − 3)</li><li>(x + 5)(x + 3)</li><li>(x − 5)(x + 3)</li><li>(x + 5)(x − 3)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(x − 5)(x − 3)</strong></p><p>Etsitään luvut, joiden tulo on 15 ja summa −8: ne ovat −5 ja −3. Siis x² − 8x + 15 = (x − 5)(x − 3).</p></details></div>
+<div class="q"><h3>Jaa tekijöihin: x² + x − 42.</h3>
+<ol><li>(x + 7)(x − 6)</li><li>(x − 7)(x + 6)</li><li>(x + 7)(x + 6)</li><li>(x − 7)(x − 6)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(x + 7)(x − 6)</strong></p><p>Etsitään luvut, joiden tulo on −42 ja summa +1: ne ovat 7 ja −6. Siis x² + x − 42 = (x + 7)(x − 6).</p></details></div>
+<div class="q"><h3>Jaa tekijöihin: x² + 5x + 6.</h3>
+<ol><li>(x + 2)(x + 3)</li><li>(x − 2)(x − 3)</li><li>(x + 2)(x − 3)</li><li>(x − 2)(x + 3)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(x + 2)(x + 3)</strong></p><p>Etsitään luvut, joiden tulo on 6 ja summa +5: ne ovat 2 ja 3. Siis x² + 5x + 6 = (x + 2)(x + 3).</p></details></div>
+<div class="q"><h3>Kahden kolmannen asteen polynomin summa ei ole nollapolynomi. Mitä sen asteluvusta voi varmasti sanoa?</h3>
+<ol><li>se on enintään 3</li><li>se on aina tasan 3</li><li>se on aina tasan 6</li><li>se on vähintään 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on enintään 3</strong></p><p>Kolmannen asteen termit voivat kumota toisensa, esimerkiksi (x³ + x) + (−x³ + 2) = x + 2.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Toisen asteen yhtälö</h2>
+<div class="q"><h3>Opiskelija jakoi yhtälön x² = 5x puolittain x:llä ja sai ratkaisuksi vain x = 5. Mikä meni vikaan?</h3>
+<ol><li>ratkaisu x = 0 hävisi jakolaskussa</li><li>ratkaisu x = −5 jäi löytymättä</li><li>yhtälö olisi pitänyt jakaa luvulla 5</li><li>mitään virhettä ei ole</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ratkaisu x = 0 hävisi jakolaskussa</strong></p><p>Muuttujalla saa jakaa vain, kun se ei ole nolla. Turvallisempi tapa on siirtää termit samalle puolelle ja ottaa yhteinen tekijä: x(x − 5) = 0.</p></details></div>
+<div class="q"><h3>Ratkaise −2x² − 2x = 0.</h3>
+<ol><li>x = −1 tai x = 0</li><li>x = −1</li><li>x = 0 tai x = 1</li><li>x = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −1 tai x = 0</strong></p><p>Otetaan x yhteiseksi tekijäksi: x(−2x − 2) = 0. Tulon nollasäännön mukaan x = 0 tai x = −1. Jakaminen x:llä hävittäisi ratkaisun x = 0.</p></details></div>
+<div class="q"><h3>Ratkaise −x² + 6x = 0.</h3>
+<ol><li>x = 0 tai x = 6</li><li>x = 6</li><li>x = −6 tai x = 0</li><li>x = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 0 tai x = 6</strong></p><p>Otetaan x yhteiseksi tekijäksi: x(−x + 6) = 0. Tulon nollasäännön mukaan x = 0 tai x = 6. Jakaminen x:llä hävittäisi ratkaisun x = 0.</p></details></div>
+<div class="q"><h3>Ratkaise x² − 9x = 0.</h3>
+<ol><li>x = 0 tai x = 9</li><li>x = 9</li><li>x = −9 tai x = 0</li><li>x = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 0 tai x = 9</strong></p><p>Otetaan x yhteiseksi tekijäksi: x(x − 9) = 0. Tulon nollasäännön mukaan x = 0 tai x = 9. Jakaminen x:llä hävittäisi ratkaisun x = 0.</p></details></div>
+<div class="q"><h3>Ratkaise x² + 11x + 24 = 0.</h3>
+<ol><li>x = −8 tai x = −3</li><li>x = 3 tai x = 8</li><li>x = −8 tai x = 3</li><li>x = −11 tai x = 24</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −8 tai x = −3</strong></p><p>Jaetaan tekijöihin: (x + 8)(x + 3) = 0, joten x = −8 tai x = −3. Ratkaisukaava antaa saman tuloksen.</p></details></div>
+<div class="q"><h3>Ratkaise x² − 3x − 4 = 0.</h3>
+<ol><li>x = −1 tai x = 4</li><li>x = −4 tai x = 1</li><li>x = 1 tai x = 4</li><li>x = −4 tai x = 3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −1 tai x = 4</strong></p><p>Jaetaan tekijöihin: (x − 4)(x + 1) = 0, joten x = −1 tai x = 4. Ratkaisukaava antaa saman tuloksen.</p></details></div>
+<div class="q"><h3>Ratkaise x² + 3x − 18 = 0.</h3>
+<ol><li>x = −6 tai x = 3</li><li>x = −3 tai x = 6</li><li>x = −6 tai x = −3</li><li>x = −18 tai x = −3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −6 tai x = 3</strong></p><p>Jaetaan tekijöihin: (x + 6)(x − 3) = 0, joten x = −6 tai x = 3. Ratkaisukaava antaa saman tuloksen.</p></details></div>
+<div class="q"><h3>Ratkaise x² + 7x − 18 = 0.</h3>
+<ol><li>x = −9 tai x = 2</li><li>x = −2 tai x = 9</li><li>x = 2 tai x = 9</li><li>x = −18 tai x = −7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −9 tai x = 2</strong></p><p>Jaetaan tekijöihin: (x − 2)(x + 9) = 0, joten x = −9 tai x = 2. Ratkaisukaava antaa saman tuloksen.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Polynomifunktiot ja epäyhtälöt</h2>
+<div class="q"><h3>Opiskelija päätteli: &quot;Koska x² &gt; 9, niin x &gt; 3.&quot; Mikä meni vikaan?</h3>
+<ol><li>myös luvut x &lt; −3 kelpaavat</li><li>oikea ratkaisu on −3 &lt; x &lt; 3</li><li>oikea ratkaisu on x &lt; 3</li><li>mitään virhettä ei ole</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>myös luvut x &lt; −3 kelpaavat</strong></p><p>Esimerkiksi (−4)² = 16 &gt; 9. Paraabeli y = x² − 9 on x-akselin yläpuolella nollakohtien −3 ja 3 ulkopuolella.</p></details></div>
+<div class="q"><h3>Mihin suuntaan paraabeli y = −2x² + 3x aukeaa?</h3>
+<ol><li>alaspäin</li><li>ylöspäin</li><li>oikealle</li><li>vasemmalle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>alaspäin</strong></p><p>Toisen asteen termin kerroin on negatiivinen (−2), joten paraabeli aukeaa alaspäin.</p></details></div>
+<div class="q"><h3>Neljännen asteen polynomin korkeimman asteen termin kerroin on negatiivinen. Mitä polynomin arvoille tapahtuu kaukana origosta?</h3>
+<ol><li>ne vähenevät rajatta molemmissa suunnissa</li><li>ne kasvavat rajatta molemmissa suunnissa</li><li>ne vähenevät rajatta vain positiivisilla x</li><li>ne lähestyvät nollaa molemmissa suunnissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne vähenevät rajatta molemmissa suunnissa</strong></p><p>Kaukana origosta korkeimman asteen termi määrää arvojen kehityksen. Koska x⁴ on positiivinen molemmissa suunnissa, negatiivinen kerroin tekee termistä negatiivisen.</p></details></div>
+<div class="q"><h3>Ratkaise epäyhtälö x² + 12x + 32 &gt; 0.</h3>
+<ol><li>x &lt; −8 tai x &gt; −4</li><li>−8 &lt; x &lt; −4</li><li>4 &lt; x &lt; 8</li><li>x &gt; −4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x &lt; −8 tai x &gt; −4</strong></p><p>Nollakohdat ovat x = −8 ja x = −4. Ylöspäin aukeava paraabeli on positiivinen nollakohtien ulkopuolella, joten x &lt; −8 tai x &gt; −4.</p></details></div>
+<div class="q"><h3>Ratkaise epäyhtälö x² − 4x &gt; 0.</h3>
+<ol><li>x &lt; 0 tai x &gt; 4</li><li>0 &lt; x &lt; 4</li><li>−4 &lt; x &lt; 0</li><li>x &gt; 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x &lt; 0 tai x &gt; 4</strong></p><p>Nollakohdat ovat x = 0 ja x = 4. Ylöspäin aukeava paraabeli on positiivinen nollakohtien ulkopuolella, joten x &lt; 0 tai x &gt; 4.</p></details></div>
+<div class="q"><h3>Ratkaise epäyhtälö x² + 8x + 12 &lt; 0.</h3>
+<ol><li>−6 &lt; x &lt; −2</li><li>x &lt; −6 tai x &gt; −2</li><li>2 &lt; x &lt; 6</li><li>x &gt; −2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−6 &lt; x &lt; −2</strong></p><p>Nollakohdat ovat x = −6 ja x = −2. Ylöspäin aukeava paraabeli on negatiivinen nollakohtien välissä, joten −6 &lt; x &lt; −2.</p></details></div>
+<div class="q"><h3>Ratkaise epäyhtälö x² + 3x − 10 &lt; 0.</h3>
+<ol><li>−5 &lt; x &lt; 2</li><li>x &lt; −5 tai x &gt; 2</li><li>−2 &lt; x &lt; 5</li><li>x &gt; 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−5 &lt; x &lt; 2</strong></p><p>Nollakohdat ovat x = −5 ja x = 2. Ylöspäin aukeava paraabeli on negatiivinen nollakohtien välissä, joten −5 &lt; x &lt; 2.</p></details></div>
+<div class="q"><h3>Ratkaise x⁴ = −16.</h3>
+<ol><li>ei ratkaisua</li><li>x = −2</li><li>x = ±2</li><li>x = 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei ratkaisua</strong></p><p>Parillinen potenssi ei ole koskaan negatiivinen, joten reaalista ratkaisua ei ole.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Rationaali- ja juurifunktiot</h2>
+<div class="q"><h3>Lausekkeesta (x + 8)/(x + 2) supistettiin x:t pois, ja tulokseksi saatiin 8/2 = 4. Miksi supistaminen oli väärin?</h3>
+<ol><li>x on yhteenlaskettava eikä tekijä</li><li>x voi olla myös negatiivinen luku</li><li>x:n arvoa ei ole annettu tehtävässä</li><li>osoittaja on suurempi kuin nimittäjä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x on yhteenlaskettava eikä tekijä</strong></p><p>Vain koko osoittajan ja koko nimittäjän yhteisen tekijän saa supistaa. Lauseke (x + 8)/(x + 2) on jo sievimmässä muodossaan.</p></details></div>
+<div class="q"><h3>Mitä voidaan sanoa yhtälön √(x + 1) = −3 reaalisista ratkaisuista?</h3>
+<ol><li>yhtälöllä ei ole ratkaisua</li><li>ainoa ratkaisu on x = 8</li><li>ainoa ratkaisu on x = −10</li><li>ratkaisuja on kaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yhtälöllä ei ole ratkaisua</strong></p><p>Neliöjuuri ei ole koskaan negatiivinen. Neliöön korottamalla saataisiin x = 8, mutta √9 = 3 eikä −3.</p></details></div>
+<div class="q"><h3>Miksi juuriyhtälön ratkaisut on aina tarkistettava?</h3>
+<ol><li>neliöön korottaminen voi tuottaa vääriä ratkaisuja</li><li>juuri on aina negatiivinen</li><li>ratkaisukaava ei toimi</li><li>juuriyhtälöllä on aina kaksi ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>neliöön korottaminen voi tuottaa vääriä ratkaisuja</strong></p><p>Esimerkiksi √x = −2 → x = 4, mutta √4 = 2 ≠ −2. Korottaminen toiseen potenssiin ei ole ekvivalentti muunnos.</p></details></div>
+<div class="q"><h3>Ratkaise √(x + 19) = x − 1.</h3>
+<ol><li>x = 6</li><li>x = 6 tai x = −3</li><li>x = −3</li><li>ei ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 6</strong></p><p>Korottamalla toiseen saadaan x + 19 = x² − 2x + 1, jonka ratkaisut ovat x = 6 ja x = −3. Tarkistus: x = −3 antaa oikealle puolelle negatiivisen luvun −4, joten se on väärä juuri.</p></details></div>
+<div class="q"><h3>Ratkaise √(x + 4) = x − 2.</h3>
+<ol><li>x = 5</li><li>x = 5 tai x = 0</li><li>x = 0</li><li>ei ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 5</strong></p><p>Korottamalla toiseen saadaan x + 4 = x² − 4x + 4, jonka ratkaisut ovat x = 5 ja x = 0. Tarkistus: x = 0 antaa oikealle puolelle negatiivisen luvun −2, joten se on väärä juuri.</p></details></div>
+<div class="q"><h3>Ratkaise √(x + 12) = x.</h3>
+<ol><li>x = 4</li><li>x = 4 tai x = −3</li><li>x = −3</li><li>ei ratkaisua</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 4</strong></p><p>Korottamalla toiseen saadaan x + 12 = x², jonka ratkaisut ovat x = 4 ja x = −3. Tarkistus: x = −3 antaa oikealle puolelle negatiivisen luvun −3, joten se on väärä juuri.</p></details></div>
+<div class="q"><h3>Funktion f(x) = (x² − 1)/(x − 1) nollakohta on</h3>
+<ol><li>x = −1</li><li>x = ±1</li><li>x = 1</li><li>ei nollakohtia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −1</strong></p><p>Osoittaja on nolla, kun x = ±1, mutta x = 1 ei kuulu määrittelyjoukkoon. Ainoa nollakohta on x = −1.</p></details></div>
+<div class="q"><h3>Ratkaise (x − 8)/(x + 2) = 3.</h3>
+<ol><li>x = −7</li><li>x = 7</li><li>x = −6</li><li>x = −2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −7</strong></p><p>Kerrotaan nimittäjällä (x ≠ −2): x − 8 = 3(x + 2), josta −2x = 14 ja x = −7.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 195 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/may1/">← MAY1 Luvut ja yhtälöt</a><a href="/aineet/maa3/">MAA3 Geometria →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

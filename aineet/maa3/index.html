@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA3 Geometria: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA3 Geometria</h1>
+<p class="mut">LOPS 2021 · 2 op · 4 lukua</p>
+<p>Yhdenmuotoisuus, sini- ja kosinilause, monikulmioiden ja ympyrän geometria sekä lieriön, kartion ja pallon mittaaminen. Tehtävissä harjoitellaan myös piirroksen hyödyntämistä ja tulosten järkevyyden arviointia.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Käyttää yhdenmuotoisuutta sekä pituuksien, pinta-alojen ja tilavuuksien suhteita.</li><li>Ratkaisee kolmioita trigonometrian sekä sini- ja kosinilauseen avulla.</li><li>Laskee monikulmioihin ja ympyrään liittyviä pituuksia, kulmia ja pinta-aloja.</li><li>Laskee lieriön, kartion ja pallon pinta-aloja ja tilavuuksia.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Yhdenmuotoisuus</a></li><li><a href="#luku-2">Trigonometria sekä sini- ja kosinilause</a></li><li><a href="#luku-3">Monikulmiot ja ympyrä</a></li><li><a href="#luku-4">Lieriö, kartio ja pallo</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Yhdenmuotoisuus</h2>
+<div class="q"><h3>Mitkä kuviot ovat aina keskenään yhdenmuotoiset?</h3>
+<ol><li>kaksi säännöllistä kuusikulmiota</li><li>kaksi erikokoista tasakylkistä kolmiota</li><li>kaksi erikokoista suorakulmiota</li><li>kaksi erikokoista neljäkästä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaksi säännöllistä kuusikulmiota</strong></p><p>Säännöllisissä kuusikulmioissa kaikki kulmat ovat 120° ja sivujen suhteet ovat samat. Suorakulmioissa sivujen suhde ja neljäkkäissä kulmat voivat vaihdella.</p></details></div>
+<div class="q"><h3>Yhden kolmion kaksi kulmaa ovat 50° ja 60°. Toisen kolmion kaksi kulmaa ovat 60° ja 70°. Mitä kolmioista tiedetään?</h3>
+<ol><li>ne ovat yhdenmuotoiset</li><li>ne ovat aina yhtenevät</li><li>ne eivät voi olla yhdenmuotoiset</li><li>niiden sivut ovat yhtä pitkät</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat yhdenmuotoiset</strong></p><p>Kulmien summa on 180°, joten molempien kolmioiden kulmat ovat 50°, 60° ja 70°. Koko voi silti olla eri, joten yhtenevyyttä ei voida päätellä.</p></details></div>
+<div class="q"><h3>Milloin kaksi kolmiota ovat yhdenmuotoiset?</h3>
+<ol><li>kun niiden vastinkulmat ovat yhtä suuret</li><li>kun niillä on sama pinta-ala</li><li>kun niiden piirit ovat yhtä suuret</li><li>kun yksi sivu on yhtä pitkä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun niiden vastinkulmat ovat yhtä suuret</strong></p><p>Kolmiot ovat yhdenmuotoiset, jos kaksi (ja siten kaikki) vastinkulmat ovat yhtä suuret. Silloin vastinsivujen suhde on vakio.</p></details></div>
+<div class="q"><h3>1,7 m pitkän ihmisen varjo on 1,5 m ja puun varjo samaan aikaan 14 m. Kuinka korkea puu on?</h3>
+<ol><li>15,9 m</li><li>12,4 m</li><li>14,2 m</li><li>23,8 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>15,9 m</strong></p><p>Auringon säteet muodostavat yhdenmuotoiset kolmiot: korkeus/varjo on sama, joten puu = 1,7 · 14/1,5 ≈ 15,9 m.</p></details></div>
+<div class="q"><h3>1,7 m pitkän ihmisen varjo on 1,2 m ja puun varjo samaan aikaan 16 m. Kuinka korkea puu on?</h3>
+<ol><li>22,7 m</li><li>11,3 m</li><li>16,5 m</li><li>27,2 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>22,7 m</strong></p><p>Auringon säteet muodostavat yhdenmuotoiset kolmiot: korkeus/varjo on sama, joten puu = 1,7 · 16/1,2 ≈ 22,7 m.</p></details></div>
+<div class="q"><h3>1,6 m pitkän ihmisen varjo on 1,2 m ja puun varjo samaan aikaan 23 m. Kuinka korkea puu on?</h3>
+<ol><li>30,7 m</li><li>17,2 m</li><li>23,4 m</li><li>36,8 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>30,7 m</strong></p><p>Auringon säteet muodostavat yhdenmuotoiset kolmiot: korkeus/varjo on sama, joten puu = 1,6 · 23/1,2 ≈ 30,7 m.</p></details></div>
+<div class="q"><h3>Kartan mittakaava on 1 : 50 000. Kartalla kahden paikan etäisyys on 7,5 cm. Mikä on todellinen etäisyys?</h3>
+<ol><li>3,75 km</li><li>37,5 km</li><li>0,375 km</li><li>375 km</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3,75 km</strong></p><p>Todellinen etäisyys on 7,5 cm · 50 000 = 375 000 cm = 3,75 km (1 km = 100 000 cm).</p></details></div>
+<div class="q"><h3>Kartan mittakaava on 1 : 200 000. Kartalla kahden paikan etäisyys on 7 cm. Mikä on todellinen etäisyys?</h3>
+<ol><li>14 km</li><li>140 km</li><li>1,4 km</li><li>1400 km</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>14 km</strong></p><p>Todellinen etäisyys on 7 cm · 200 000 = 1 400 000 cm = 14 km (1 km = 100 000 cm).</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Trigonometria sekä sini- ja kosinilause</h2>
+<div class="q"><h3>Mihin tulokseen kosinilause c² = a² + b² − 2ab cos γ johtaa, kun γ = 90°?</h3>
+<ol><li>Pythagoraan lauseeseen</li><li>sinilauseeseen</li><li>kolmion pinta-alan kaavaan</li><li>kolmion kulmien summaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pythagoraan lauseeseen</strong></p><p>Koska cos 90° = 0, viimeinen termi häviää ja jää c² = a² + b². Kosinilause on siis Pythagoraan lauseen yleistys.</p></details></div>
+<div class="q"><h3>Mikä on sin 30°?</h3>
+<ol><li>1/2</li><li>√3/2</li><li>√2/2</li><li>1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/2</strong></p><p>Puolikkaasta tasasivuisesta kolmiosta: 30°:n kulman vastainen kateetti on puolet hypotenuusasta.</p></details></div>
+<div class="q"><h3>Mikä on tan 45°?</h3>
+<ol><li>1</li><li>√2/2</li><li>0</li><li>√3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1</strong></p><p>Tasakylkisessä suorakulmaisessa kolmiossa kateetit ovat yhtä pitkät, joten tan 45° = 1.</p></details></div>
+<div class="q"><h3>Mitä sinilause sanoo kolmiosta, jonka sivut a, b, c ovat kulmia α, β, γ vastapäätä?</h3>
+<ol><li>a/sin α = b/sin β = c/sin γ</li><li>a² = b² + c² − 2bc cos α</li><li>a · sin α = b · sin β</li><li>a + b + c = 180°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>a/sin α = b/sin β = c/sin γ</strong></p><p>Sinilause: sivun ja vastaisen kulman sinin suhde on kolmiossa vakio.</p></details></div>
+<div class="q"><h3>Kolmion sivut ovat 4, 5 ja 7. Minkälainen on kolmion suurin kulma?</h3>
+<ol><li>tylppä, koska 4² + 5² &lt; 7²</li><li>terävä, koska 4 + 5 &gt; 7</li><li>suora, koska 4² + 5² = 7²</li><li>terävä, koska 7² &lt; 4² + 5²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tylppä, koska 4² + 5² &lt; 7²</strong></p><p>Neliöiden summa 16 + 25 = 41 on pienempi kuin 49. Kosinilauseen mukaan pisimmän sivun vastaisen kulman kosini on silloin negatiivinen.</p></details></div>
+<div class="q"><h3>Suorakulmaisen kolmion kateetit ovat 12 cm ja 10 cm. Kuinka suuri on 12 cm:n kateetin vastainen kulma?</h3>
+<ol><li>50,2°</li><li>39,8°</li><li>40,8°</li><li>33,1°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>50,2°</strong></p><p>tan α = vastainen / viereinen = 12/10, joten α = tan⁻¹(12/10) ≈ 50,2°.</p></details></div>
+<div class="q"><h3>Missä tilanteessa sinilauseella voi saada kaksi erilaista kolmiota?</h3>
+<ol><li>kun tunnetaan kaksi sivua ja toisen vastainen kulma</li><li>kun tunnetaan kolme sivua</li><li>kun tunnetaan kaksi kulmaa ja sivu</li><li>kun kolmio on suorakulmainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun tunnetaan kaksi sivua ja toisen vastainen kulma</strong></p><p>Koska sin β = sin(180° − β), kulmalle voi tulla kaksi arvoa (terävä ja tylppä), jos tunnetaan kaksi sivua ja toisen vastainen kulma.</p></details></div>
+<div class="q"><h3>Kolmion sivut ovat 5 cm ja 12 cm, ja niiden välinen kulma on 100°. Kuinka pitkä on kolmas sivu?</h3>
+<ol><li>13,8 cm</li><li>13,0 cm</li><li>12,2 cm</li><li>3,2 cm</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13,8 cm</strong></p><p>Kosinilause: c² = 5² + 12² − 2 · 5 · 12 · cos 100°, joten c ≈ 13,8 cm.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Monikulmiot ja ympyrä</h2>
+<div class="q"><h3>Mikä on 10-kulmion kulmien summa?</h3>
+<ol><li>1440,0°</li><li>1800,0°</li><li>1620,0°</li><li>360,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1440,0°</strong></p><p>Monikulmio voidaan jakaa 10 − 2 = 8 kolmioon, joten kulmasumma on 8 · 180° = 1440°.</p></details></div>
+<div class="q"><h3>Mikä on 9-kulmion kulmien summa?</h3>
+<ol><li>1260,0°</li><li>1620,0°</li><li>1440,0°</li><li>360,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1260,0°</strong></p><p>Monikulmio voidaan jakaa 9 − 2 = 7 kolmioon, joten kulmasumma on 7 · 180° = 1260°.</p></details></div>
+<div class="q"><h3>Mikä on 8-kulmion kulmien summa?</h3>
+<ol><li>1080,0°</li><li>1440,0°</li><li>1260,0°</li><li>360,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1080,0°</strong></p><p>Monikulmio voidaan jakaa 8 − 2 = 6 kolmioon, joten kulmasumma on 6 · 180° = 1080°.</p></details></div>
+<div class="q"><h3>Mikä on ympyrän tangentin ja sivuamispisteeseen piirretyn säteen välinen kulma?</h3>
+<ol><li>90°</li><li>45°</li><li>180°</li><li>60°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>90°</strong></p><p>Tangentti on aina kohtisuorassa sivuamispisteeseen piirrettyä sädettä vastaan.</p></details></div>
+<div class="q"><h3>Kehäkulma on 25°. Kuinka suuri on samaa kaarta vastaava keskuskulma?</h3>
+<ol><li>50,0°</li><li>12,5°</li><li>155,0°</li><li>25,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>50,0°</strong></p><p>Keskuskulma on kaksi kertaa samaa kaarta vastaava kehäkulma: 2 · 25° = 50°.</p></details></div>
+<div class="q"><h3>Kehäkulma on 30°. Kuinka suuri on samaa kaarta vastaava keskuskulma?</h3>
+<ol><li>60,0°</li><li>15,0°</li><li>150,0°</li><li>30,0°</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>60,0°</strong></p><p>Keskuskulma on kaksi kertaa samaa kaarta vastaava kehäkulma: 2 · 30° = 60°.</p></details></div>
+<div class="q"><h3>Nelikulmion kaikki kärjet ovat saman ympyrän kehällä. Mitä sen vastakkaisista kulmista tiedetään?</h3>
+<ol><li>niiden summa on 180°</li><li>ne ovat yhtä suuret</li><li>niiden summa on 90°</li><li>toinen on puolet toisesta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>niiden summa on 180°</strong></p><p>Vastakkaiset kulmat ovat kehäkulmia, joiden kaaret muodostavat yhdessä koko ympyrän. Vastaavien keskuskulmien summa on 360°, joten kehäkulmien summa on siitä puolet.</p></details></div>
+<div class="q"><h3>Ympyrän säde on 9 cm. Mikä on 135°:n sektorin pinta-ala?</h3>
+<ol><li>95,4 cm²</li><li>21,2 cm²</li><li>254,5 cm²</li><li>190,9 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>95,4 cm²</strong></p><p>Sektorin ala on kulman osuus koko ympyrästä: 135/360 · π · 9² ≈ 95,4 cm².</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Lieriö, kartio ja pallo</h2>
+<div class="q"><h3>Suoran ympyrälieriön vaippa leikataan auki ja levitetään tasoon. Mitkä ovat syntyvän suorakulmion sivut, kun pohjan säde on r ja korkeus h?</h3>
+<ol><li>2πr ja h</li><li>πr² ja h</li><li>2r ja h</li><li>πr ja 2h</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2πr ja h</strong></p><p>Toinen sivu on pohjaympyrän kehän pituus ja toinen lieriön korkeus. Siksi vaipan ala on 2πrh.</p></details></div>
+<div class="q"><h3>Mikä on kartion tilavuuden kaava (pohjan säde r, korkeus h)?</h3>
+<ol><li>V = πr²h/3</li><li>V = πr²h</li><li>V = 4πr³/3</li><li>V = 2πrh</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>V = πr²h/3</strong></p><p>Kartion tilavuus on kolmasosa samanpohjaisen ja -korkuisen lieriön tilavuudesta.</p></details></div>
+<div class="q"><h3>Lieriön pohjan säde kaksinkertaistetaan ja korkeus puolitetaan. Miten lieriön tilavuus muuttuu?</h3>
+<ol><li>se kaksinkertaistuu</li><li>se pysyy samana</li><li>se nelinkertaistuu</li><li>se puolittuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se kaksinkertaistuu</strong></p><p>Tilavuudessa πr²h säde on toisessa potenssissa, joten säteen muutos antaa kertoimen 4. Korkeuden puolittaminen antaa kertoimen 1/2, ja 4 · 1/2 = 2.</p></details></div>
+<div class="q"><h3>Lieriön pohjan säde on 10 cm ja korkeus 16 cm. Mikä on sen vaipan pinta-ala?</h3>
+<ol><li>1005,3 cm²</li><li>5026,5 cm²</li><li>502,7 cm²</li><li>1633,6 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1005,3 cm²</strong></p><p>Vaippa on suorakulmio, jonka sivut ovat pohjan piiri 2πr ja korkeus h: 2π · 10 · 16 ≈ 1005,3 cm².</p></details></div>
+<div class="q"><h3>Lieriön pohjan säde on 3 cm ja korkeus 12 cm. Mikä on sen vaipan pinta-ala?</h3>
+<ol><li>226,2 cm²</li><li>339,3 cm²</li><li>113,1 cm²</li><li>282,7 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>226,2 cm²</strong></p><p>Vaippa on suorakulmio, jonka sivut ovat pohjan piiri 2πr ja korkeus h: 2π · 3 · 12 ≈ 226,2 cm².</p></details></div>
+<div class="q"><h3>Lieriön pohjan säde on 8 cm ja korkeus 12 cm. Mikä on sen vaipan pinta-ala?</h3>
+<ol><li>603,2 cm²</li><li>2412,7 cm²</li><li>301,6 cm²</li><li>1005,3 cm²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>603,2 cm²</strong></p><p>Vaippa on suorakulmio, jonka sivut ovat pohjan piiri 2πr ja korkeus h: 2π · 8 · 12 ≈ 603,2 cm².</p></details></div>
+<div class="q"><h3>Lieriön muotoisen astian sisähalkaisija on 60 cm ja korkeus 110 cm. Kuinka monta litraa siihen mahtuu?</h3>
+<ol><li>311,0 l</li><li>1244,1 l</li><li>3110,2 l</li><li>31,1 l</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>311,0 l</strong></p><p>Säde on 30 cm, joten V = π · 30² · 110 cm³ ≈ 311 018 cm³ = 311,0 dm³ = 311,0 l.</p></details></div>
+<div class="q"><h3>Lieriön muotoisen astian sisähalkaisija on 80 cm ja korkeus 60 cm. Kuinka monta litraa siihen mahtuu?</h3>
+<ol><li>301,6 l</li><li>1206,4 l</li><li>3015,9 l</li><li>30,2 l</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>301,6 l</strong></p><p>Säde on 40 cm, joten V = π · 40² · 60 cm³ ≈ 301 593 cm³ = 301,6 dm³ = 301,6 l.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 206 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa2/">← MAA2 Funktiot ja yhtälöt 1</a><a href="/aineet/maa4/">MAA4 Analyyttinen geometria ja vektorit →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

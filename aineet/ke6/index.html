@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KE6 Kemiallinen tasapaino: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#ke">Kemia</a></p>
+<h1>KE6 Kemiallinen tasapaino</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Tutkit reaktionopeutta ja siihen vaikuttavia tekijöitä sekä homogeenista kemiallista tasapainoa, tasapainovakiota ja Le Chatelier’n periaatetta. Opit happojen ja emästen vahvuuden, pH-laskut, palamistuotteiden reaktiot veden kanssa sekä puskuriliuokset, ja mallinnat tasapainoja graafisesti.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Selität reaktionopeuteen vaikuttavia tekijöitä törmäysteorian avulla</li><li>Kirjoitat tasapainovakion lausekkeen ja lasket tasapainokonsentraatioita</li><li>Ennustat tasapainon siirtymistä Le Chatelier’n periaatteen avulla</li><li>Selität happojen ja emästen vahvuutta ja palamistuotteiden vaikutusta veden happamuuteen</li><li>Lasket vahvojen ja heikkojen happojen ja emästen liuosten pH:n</li><li>Selität puskuriliuosten toiminnan ja tulkitset titrauskäyriä ja muita kuvaajia</li></ul>
+<p>Arvioinnissa painottuvat kemian käsitteiden ja ilmiöiden ymmärtäminen, aineen rakenteen ja ominaisuuksien yhteyden selittäminen, reaktioyhtälöiden ja suureyhtälöiden käyttö, yksiköiden hallinta, ratkaisun perusteleminen sekä kokeellisen tiedon ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen kemian tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Reaktionopeus</a></li><li><a href="#luku-2">Kemiallinen tasapaino</a></li><li><a href="#luku-3">Le Chatelier’n periaate</a></li><li><a href="#luku-4">Hapot, emäkset ja palamistuotteet</a></li><li><a href="#luku-5">pH-laskut</a></li><li><a href="#luku-6">Puskuriliuokset ja graafinen mallintaminen</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Reaktionopeus</h2>
+<div class="q"><h3>Magnesium kuplii voimakkaasti 1 mol/l suolahapossa mutta vain hitaasti 1 mol/l etikkahapossa. Mistä ero johtuu?</h3>
+<ol><li>suolahapossa on enemmän oksoniumioneja</li><li>etikkahapossa on enemmän oksoniumioneja</li><li>magnesium ei reagoi heikkojen happojen kanssa</li><li>etikkahappo on suolahappoa väkevämpää</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suolahapossa on enemmän oksoniumioneja</strong></p><p>Suolahappo on vahva happo ja protolysoituu käytännössä kokonaan. Etikkahappo protolysoituu vain osittain, joten magnesiumin kanssa reagoivia ioneja on kerralla vähemmän.</p></details></div>
+<div class="q"><h3>Miksi yksi entsyymi katalysoi yleensä vain tietyn aineen reaktiota?</h3>
+<ol><li>vain sopivan muotoinen molekyyli kiinnittyy siihen</li><li>vain yksi aine voi liueta veteen kerrallaan</li><li>entsyymi kuluu loppuun ensimmäisessä reaktiossa</li><li>entsyymi muuttaa reaktion entalpiamuutosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vain sopivan muotoinen molekyyli kiinnittyy siihen</strong></p><p>Lähtöaine eli substraatti sitoutuu entsyymin aktiiviseen kohtaan, jonka muoto ja varaukset sopivat vain tietyille molekyyleille.</p></details></div>
+<div class="q"><h3>Miksi reaktion nopeuslaki määritetään usein mittaamalla alkunopeuksia?</h3>
+<ol><li>aineiden konsentraatiot tunnetaan silloin tarkasti</li><li>reaktio on alussa aina nollatta kertalukua</li><li>katalyytti ei ehdi vielä vaikuttaa reaktioon</li><li>nopeusvakio on alussa suurempi kuin lopussa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>aineiden konsentraatiot tunnetaan silloin tarkasti</strong></p><p>Alussa konsentraatiot ovat ne, jotka seokseen on mitattu, eikä tuotteita vielä ole häiritsemässä. Kokeita verrataan muuttamalla yhtä konsentraatiota kerrallaan.</p></details></div>
+<div class="q"><h3>Kaasun molekyylien energiajakauma piirretään kahdessa lämpötilassa. Miten käyrä muuttuu, kun lämpötila nousee?</h3>
+<ol><li>huippu madaltuu ja siirtyy oikealle</li><li>huippu kasvaa ja siirtyy oikealle</li><li>huippu madaltuu ja siirtyy vasemmalle</li><li>käyrä pysyy samana mutta kapenee</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>huippu madaltuu ja siirtyy oikealle</strong></p><p>Molekyylien määrä ei muutu, joten käyrän alle jäävä pinta-ala säilyy. Aktivoitumisenergian ylittäviä molekyylejä on korkeammassa lämpötilassa selvästi enemmän.</p></details></div>
+<div class="q"><h3>Katalyytti alentaa erään reaktion aktivoitumisenergiaa 30 kJ/mol. Miten käänteisen reaktion aktivoitumisenergia muuttuu?</h3>
+<ol><li>se alenee saman verran</li><li>se kasvaa saman verran</li><li>se pysyy ennallaan</li><li>se alenee nollaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se alenee saman verran</strong></p><p>Katalyytti madaltaa energiakaavion huippua, joka on yhteinen molemmille suunnille. Lähtöaineiden ja tuotteiden energiat eivät muutu, joten ΔH pysyy samana.</p></details></div>
+<div class="q"><h3>Kahdessa kokeessa syntyneen kaasun tilavuus piirretään ajan funktiona. Toinen käyrä nousee jyrkemmin, mutta molemmat päättyvät samaan tasoon. Mikä muutos selittää eron?</h3>
+<ol><li>katalyytin lisääminen</li><li>rajoittavan aineen lisääminen</li><li>lämpötilan laskeminen</li><li>rajoittavan aineen vähentäminen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>katalyytin lisääminen</strong></p><p>Jyrkkyys kertoo nopeuden ja lopputaso kaasun kokonaismäärän. Katalyytti nopeuttaa reaktiota, mutta kaasun määrän ratkaisee rajoittava tekijä.</p></details></div>
+<div class="q"><h3>Kaasumaisten lähtöaineiden paine kaksinkertaistetaan puristamalla seosta. Miksi reaktio nopeutuu?</h3>
+<ol><li>hiukkaset ovat tiheämmässä ja törmäävät useammin</li><li>hiukkasten aktivoitumisenergia pienenee</li><li>hiukkasten keskimääräinen nopeus kaksinkertaistuu</li><li>hiukkaset muuttuvat reaktiivisemmiksi ioneiksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hiukkaset ovat tiheämmässä ja törmäävät useammin</strong></p><p>Paineen kasvattaminen vakiolämpötilassa suurentaa konsentraatiota. Aktivoitumisenergia ja hiukkasten nopeusjakauma eivät muutu.</p></details></div>
+<div class="q"><h3>Miksi reaktion nopeuslakia ei voi yleensä päätellä suoraan kokonaisreaktion yhtälöstä?</h3>
+<ol><li>se riippuu reaktion vaiheista</li><li>se riippuu vain tuotteiden määrästä</li><li>yhtälön kertoimet muuttuvat ajan kuluessa</li><li>yhtälöstä puuttuvat aineiden olomuodot</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se riippuu reaktion vaiheista</strong></p><p>Kokonaisyhtälö ei kerro, missä vaiheissa reaktio tapahtuu ja mikä niistä on hitain. Siksi nopeuslaki määritetään kokeellisesti.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Kemiallinen tasapaino</h2>
+<div class="q"><h3>Tasapainoreaktio aloitetaan pelkistä lähtöaineista. Miten paluureaktion nopeus muuttuu ennen tasapainon saavuttamista?</h3>
+<ol><li>se kasvaa nollasta alkaen</li><li>se pienenee kohti nollaa</li><li>se pysyy koko ajan samana</li><li>se on aluksi suurimmillaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se kasvaa nollasta alkaen</strong></p><p>Alussa tuotteita ei ole, joten paluureaktiota ei tapahdu. Tuotteiden määrän kasvaessa paluureaktio nopeutuu, kunnes se on yhtä nopea kuin hidastuva menoreaktio.</p></details></div>
+<div class="q"><h3>Miksi suolahapon protolyysi HCl + H₂O → H₃O⁺ + Cl⁻ kirjoitetaan yhdellä nuolella eikä tasapainonuolella?</h3>
+<ol><li>reaktio etenee käytännössä loppuun</li><li>reaktio on erityisen hidas</li><li>reaktiossa ei synny ioneja</li><li>reaktio vaatii katalyytin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>reaktio etenee käytännössä loppuun</strong></p><p>Vahvan hapon protolyysissä tasapainovakio on hyvin suuri, eikä vetykloridimolekyylejä jää liuokseen juuri lainkaan. Heikolla hapolla käytetään kaksoisnuolta.</p></details></div>
+<div class="q"><h3>Suljetussa vesipullossa vedenpinta pysyy samalla korkeudella vuosia. Mikä kuvaa tilannetta molekyylien tasolla?</h3>
+<ol><li>vettä haihtuu ja tiivistyy yhtä nopeasti</li><li>vettä ei haihdu suljetussa pullossa lainkaan</li><li>vettä haihtuu nopeammin kuin tiivistyy</li><li>vesi hajoaa ja muodostuu yhtä nopeasti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vettä haihtuu ja tiivistyy yhtä nopeasti</strong></p><p>Nesteen ja höyryn välillä on dynaaminen tasapaino H₂O(l) ⇌ H₂O(g). Avoimesta pullosta höyry karkaa, joten tasapainoa ei synny ja vesi kuivuu pois.</p></details></div>
+<div class="q"><h3>Suljetussa ampullissa on ruskeaa typpidioksidia NO₂ ja väritöntä N₂O₄. Mistä näkee, että tasapaino on saavutettu vakiolämpötilassa?</h3>
+<ol><li>seoksen väri ei enää muutu</li><li>seos muuttuu täysin värittömäksi</li><li>seoksen väri tummenee tasaisesti</li><li>seoksen väri vaihtelee edestakaisin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>seoksen väri ei enää muutu</strong></p><p>Tasapainossa konsentraatiot pysyvät vakioina, joten myös väri pysyy samana. Molemmat reaktiot jatkuvat silti hiukkastasolla.</p></details></div>
+<div class="q"><h3>Reaktion tasapainovakio on hyvin suuri huoneenlämmössä, mutta reaktiota ei havaita. Mikä selittää tämän?</h3>
+<ol><li>reaktio on hyvin hidas</li><li>reaktio on jo tasapainossa</li><li>reaktio on aina palautumaton</li><li>reaktiolla ei ole tuotteita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>reaktio on hyvin hidas</strong></p><p>Tasapainovakio kertoo, mihin asti reaktio voi edetä, mutta ei mitään nopeudesta. Esimerkiksi vedyn ja hapen seos reagoi vasta kipinän tai katalyytin avulla.</p></details></div>
+<div class="q"><h3>Tasapainoseoksessa H₂ + I₂ ⇌ 2 HI osa jodista vaihdetaan radioaktiiviseen jodiin konsentraatioita muuttamatta. Pian radioaktiivista jodia on myös vetyjodidissa. Mitä koe osoittaa?</h3>
+<ol><li>molemmat reaktiot jatkuvat tasapainossa</li><li>reaktiot pysähtyvät tasapainossa</li><li>tasapainovakio kasvaa kokeen aikana</li><li>radioaktiivisuus siirtää tasapainoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>molemmat reaktiot jatkuvat tasapainossa</strong></p><p>Konsentraatiot pysyvät samoina, mutta atomit vaihtavat paikkaa. Isotoopit käyttäytyvät kemiallisesti lähes samalla tavalla, joten ne sopivat merkkiaineiksi.</p></details></div>
+<div class="q"><h3>Reaktion A ⇌ B tasapaino saavutetaan kerran pelkästä A:sta ja kerran pelkästä B:stä lähtien, samassa lämpötilassa. Miten tasapainovakiot eroavat?</h3>
+<ol><li>vakiot ovat yhtä suuret</li><li>A:sta lähtien vakio on suurempi</li><li>B:stä lähtien vakio on suurempi</li><li>vakiot ovat toistensa käänteislukuja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vakiot ovat yhtä suuret</strong></p><p>Tasapainovakio riippuu vain lämpötilasta, kun reaktioyhtälö on sama. Alkutilanne vaikuttaa konsentraatioihin mutta ei niistä laskettuun K:n arvoon.</p></details></div>
+<div class="q"><h3>Metanolia valmistetaan reaktiolla CO(g) + 2 H₂(g) ⇌ CH₃OH(g). Mikä on konsentraatioista lasketun tasapainovakion yksikkö?</h3>
+<ol><li>(l/mol)²</li><li>l/mol</li><li>mol/l</li><li>(mol/l)²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(l/mol)²</strong></p><p>Lausekkeessa osoittajassa on konsentraatio ensimmäisessä ja nimittäjässä yhteensä kolmannessa potenssissa. Yksiköksi jää 1/(mol/l)² eli (l/mol)².</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Le Chatelier’n periaate</h2>
+<div class="q"><h3>Indikaattorin tasapaino on HIn (punainen) + H₂O ⇌ In⁻ (keltainen) + H₃O⁺. Minkä värinen liuos on vahvasti happamana?</h3>
+<ol><li>punainen</li><li>keltainen</li><li>väritön</li><li>sininen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>punainen</strong></p><p>Oksoniumionien lisäys siirtää tasapainoa vasemmalle, jolloin indikaattori on lähes kokonaan happomuodossa HIn. Näin käyttäytyy esimerkiksi metyylipunainen.</p></details></div>
+<div class="q"><h3>Ammoniakkitehtaassa reaktoriseoksesta erotetaan ammoniakki, ja jäljelle jäänyt typpi ja vety johdetaan takaisin reaktoriin. Miksi näin tehdään?</h3>
+<ol><li>vain osa kaasuista reagoi yhdellä kerralla</li><li>typpi ja vety toimivat reaktion katalyytteinä</li><li>typpi ja vety ovat reaktion sivutuotteita</li><li>tasapainovakio kasvaa joka kierroksella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vain osa kaasuista reagoi yhdellä kerralla</strong></p><p>Tasapainoreaktio ei etene loppuun, joten seokseen jää aina lähtöaineita. Kierrättämällä ne saadaan lopulta lähes kokonaan ammoniakiksi.</p></details></div>
+<div class="q"><h3>Tasapainossa olevaan seokseen A ⇌ B lisätään ainetta B. Mitä reaktionopeuksille tapahtuu heti lisäyksen jälkeen?</h3>
+<ol><li>paluureaktio on menoreaktiota nopeampi</li><li>menoreaktio on paluureaktiota nopeampi</li><li>molemmat reaktiot pysähtyvät hetkeksi</li><li>molemmat nopeutuvat yhtä paljon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>paluureaktio on menoreaktiota nopeampi</strong></p><p>Aineen B konsentraation kasvu nopeuttaa vain sitä kuluttavaa paluureaktiota. Tasapaino siirtyy lähtöaineen suuntaan, kunnes nopeudet ovat jälleen yhtä suuret.</p></details></div>
+<div class="q"><h3>Luolassa tippuvasta vedestä haihtuu hiilidioksidia: Ca²⁺ + 2 HCO₃⁻ ⇌ CaCO₃ + CO₂ + H₂O. Mitä tästä seuraa?</h3>
+<ol><li>kalsiumkarbonaattia saostuu tippukiveksi</li><li>kalsiumkarbonaattia liukenee lisää veteen</li><li>vetykarbonaatti-ioneja syntyy lisää</li><li>veteen jää enemmän kalsiumioneja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kalsiumkarbonaattia saostuu tippukiveksi</strong></p><p>Tuotteen CO₂ poistuminen siirtää tasapainoa oikealle, ja kiinteää kalkkia kertyy vähitellen. Hiilidioksidipitoinen vesi taas liuottaa kalkkikiveä.</p></details></div>
+<div class="q"><h3>Rikkitrioksidia valmistetaan reaktiolla 2 SO₂ + O₂ ⇌ 2 SO₃. Miksi happea käytetään ylimäärin?</h3>
+<ol><li>suurempi osa rikkidioksidista reagoi</li><li>tasapainovakio kasvaa suuremmaksi</li><li>reaktio muuttuu endotermiseksi</li><li>katalyyttiä ei silloin tarvita</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suurempi osa rikkidioksidista reagoi</strong></p><p>Hapen lisääminen siirtää tasapainoa tuotteen suuntaan. Happi on ilmasta saatavana halpaa, mutta tasapainovakio riippuu vain lämpötilasta.</p></details></div>
+<div class="q"><h3>Tasapainossa oleva reaktio on 2 SO₂(g) + O₂(g) ⇌ 2 SO₃(g). Mitä tapahtuu, kun astian tilavuutta suurennetaan?</h3>
+<ol><li>tasapaino siirtyy lähtöaineiden suuntaan</li><li>tasapaino siirtyy tuotteiden suuntaan</li><li>tasapainovakio pienenee</li><li>tasapaino ei muutu lainkaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tasapaino siirtyy lähtöaineiden suuntaan</strong></p><p>Tilavuuden kasvaessa paine laskee, ja tasapaino siirtyy sinne, missä kaasumooleja on enemmän. Lämpötila ei muutu, joten K pysyy samana.</p></details></div>
+<div class="q"><h3>Hemoglobiinin tasapaino on Hb + O₂ ⇌ HbO₂. Miksi happi irtoaa hemoglobiinista kudoksissa?</h3>
+<ol><li>hapen pitoisuus on siellä pieni</li><li>hapen pitoisuus on siellä suuri</li><li>hemoglobiini hajoaa kudoksissa</li><li>tasapainovakio on siellä nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hapen pitoisuus on siellä pieni</strong></p><p>Solut kuluttavat happea, joten tasapaino siirtyy vapaan hapen suuntaan. Keuhkoissa happea on paljon ja tasapaino siirtyy toisin päin.</p></details></div>
+<div class="q"><h3>Ammoniakin valmistus N₂ + 3 H₂ ⇌ 2 NH₃ on eksoterminen. Millä muutoksella ammoniakin saanto tasapainossa kasvaa?</h3>
+<ol><li>paineen kasvattamisella</li><li>lämpötilan nostamisella</li><li>katalyytin lisäämisellä</li><li>ammoniakin lisäämisellä seokseen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>paineen kasvattamisella</strong></p><p>Paineen kasvaessa tasapaino siirtyy puolelle, jolla on vähemmän kaasumolekyylejä (4 → 2). Lämpötilan nosto siirtää eksotermistä tasapainoa vasemmalle, ja katalyytti vain nopeuttaa tasapainon saavuttamista.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Hapot, emäkset ja palamistuotteet</h2>
+<div class="q"><h3>Mitä haitallista kaasua syntyy alailmakehään, kun liikenteen typen oksidit ja hiilivedyt reagoivat auringonvalossa?</h3>
+<ol><li>otsonia</li><li>ammoniakkia</li><li>rikkidioksidia</li><li>metaania</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>otsonia</strong></p><p>Alailmakehän otsoni ärsyttää hengitysteitä ja vaurioittaa kasveja. Yläilmakehässä sama aine on hyödyllinen, koska se suodattaa ultraviolettisäteilyä.</p></details></div>
+<div class="q"><h3>Mitä tarkoittaa, että fosforihappo H₃PO₄ on kolmiarvoinen happo?</h3>
+<ol><li>se voi luovuttaa kolme protonia</li><li>sen pH on vesiliuoksessa kolme</li><li>siinä on kolme fosforiatomia</li><li>se on kolme kertaa suolahappoa vahvempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se voi luovuttaa kolme protonia</strong></p><p>Protonit irtoavat vaiheittain, ja jokainen vaihe on edellistä heikompi. Arvoisuus ei kerro hapon vahvuutta: fosforihappo on suolahappoa heikompi.</p></details></div>
+<div class="q"><h3>Mistä auton moottorissa syntyvien typen oksidien typpi on pääosin peräisin?</h3>
+<ol><li>moottoriin imetystä ilmasta</li><li>polttoaineen hiilivedyistä</li><li>katalysaattorin metalleista</li><li>moottorin voiteluöljystä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>moottoriin imetystä ilmasta</strong></p><p>Moottorin kuumuudessa ilman typpi ja happi reagoivat: N₂ + O₂ → 2 NO. Siksi typen oksideja syntyy myös rikittömästä ja puhtaasta polttoaineesta.</p></details></div>
+<div class="q"><h3>Minkä suolan vesiliuos on neutraali 25 °C:ssa?</h3>
+<ol><li>kaliumnitraatin KNO₃</li><li>ammoniumnitraatin NH₄NO₃</li><li>kaliumkarbonaatin K₂CO₃</li><li>natriumasetaatin CH₃COONa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaliumnitraatin KNO₃</strong></p><p>Kaliumnitraatti syntyy vahvasta haposta ja vahvasta emäksestä, joten sen ionit eivät juuri reagoi veden kanssa. Ammoniumioni on hapan, karbonaatti- ja asetaatti-ioni emäksisiä.</p></details></div>
+<div class="q"><h3>Etikkahappoliuosta laimennetaan vedellä. Miten protolysoituneiden happomolekyylien osuus muuttuu?</h3>
+<ol><li>se kasvaa</li><li>se pienenee</li><li>se ei muutu</li><li>se menee nollaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se kasvaa</strong></p><p>Laimeassa liuoksessa ionit kohtaavat toisensa harvemmin, joten tasapaino siirtyy ionien suuntaan. Oksoniumionien konsentraatio pienenee silti, ja pH nousee.</p></details></div>
+<div class="q"><h3>Hiilihapon ensimmäinen happovakio on paljon suurempi kuin toinen. Miksi toinen protoni irtoaa vaikeammin?</h3>
+<ol><li>se irtoaa jo negatiivisesta ionista</li><li>se on sitoutunut suoraan hiiliatomiin</li><li>se irtoaa jo positiivisesta ionista</li><li>se on ensimmäistä protonia raskaampi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se irtoaa jo negatiivisesta ionista</strong></p><p>Ensimmäisen protolyysin jälkeen jäljellä on HCO₃⁻, joka vetää positiivista protonia voimakkaammin puoleensa. Sama pätee muihinkin moniarvoisiin happoihin.</p></details></div>
+<div class="q"><h3>Vetysyanidi HCN on paljon heikompi happo kuin vetyfluoridi HF. Mitä niiden vastinemäksistä voi päätellä?</h3>
+<ol><li>CN⁻ on vahvempi emäs kuin F⁻</li><li>F⁻ on vahvempi emäs kuin CN⁻</li><li>CN⁻ ja F⁻ ovat yhtä vahvoja emäksiä</li><li>CN⁻ ja F⁻ eivät voi toimia emäksinä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>CN⁻ on vahvempi emäs kuin F⁻</strong></p><p>Mitä heikompi happo on, sitä vahvempi on sen vastinemäs, sillä Ka · Kb = Kw. Syanidi-ioni sitoo protonin tiukemmin kuin fluoridi-ioni.</p></details></div>
+<div class="q"><h3>Minkä suolan vesiliuos on hapan?</h3>
+<ol><li>ammoniumkloridin NH₄Cl</li><li>natriumkloridin NaCl</li><li>natriumkarbonaatin Na₂CO₃</li><li>kaliumnitraatin KNO₃</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ammoniumkloridin NH₄Cl</strong></p><p>Ammoniumioni on heikko happo, ja kloridi-ioni on hyvin heikko emäs. Karbonaattiliuos on emäksinen, ja muut kaksi ovat neutraaleja.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. pH-laskut</h2>
+<div class="q"><h3>Millä pH-mittari kalibroidaan ennen mittausta?</h3>
+<ol><li>puskuriliuoksilla, joiden pH tunnetaan</li><li>tislatulla vedellä, jonka pH on tasan 7</li><li>tutkittavalla näytteellä, joka laimennetaan</li><li>vahvalla hapolla, jonka pH on nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>puskuriliuoksilla, joiden pH tunnetaan</strong></p><p>Puskurin pH pysyy vakaana, vaikka siihen joutuisi hieman epäpuhtauksia. Tislatun veden pH taas muuttuu helposti, kun siihen liukenee ilman hiilidioksidia.</p></details></div>
+<div class="q"><h3>Natriumhydroksidiliuosta laimennetaan vedellä. Miten liuoksen pH muuttuu?</h3>
+<ol><li>se laskee kohti arvoa 7</li><li>se nousee kohti arvoa 14</li><li>se laskee kohti arvoa 0</li><li>se pysyy ennallaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se laskee kohti arvoa 7</strong></p><p>Hydroksidi-ionien konsentraatio pienenee, joten liuos muuttuu vähemmän emäksiseksi. Pelkällä vedellä laimentamalla siitä ei kuitenkaan tule hapanta.</p></details></div>
+<div class="q"><h3>Neljän liuoksen konsentraatio on 0,10 mol/l. Missä järjestyksessä niiden pH kasvaa pienimmästä suurimpaan?</h3>
+<ol><li>HCl, CH₃COOH, NaCl, NaOH</li><li>CH₃COOH, HCl, NaCl, NaOH</li><li>HCl, NaCl, CH₃COOH, NaOH</li><li>NaOH, NaCl, CH₃COOH, HCl</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>HCl, CH₃COOH, NaCl, NaOH</strong></p><p>Vahva happo tuottaa eniten oksoniumioneja ja heikko happo vähemmän. Natriumkloridiliuos on neutraali ja natriumhydroksidiliuos emäksinen.</p></details></div>
+<div class="q"><h3>Millaisen vesiliuoksen pH on negatiivinen?</h3>
+<ol><li>jossa oksoniumioneja on yli 1 mol/l</li><li>jossa oksoniumioneja on alle 1 mol/l</li><li>jossa hydroksidi-ioneja on yli 1 mol/l</li><li>jossa oksoniumioneja ei ole lainkaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jossa oksoniumioneja on yli 1 mol/l</strong></p><p>Luvun 1 logaritmi on nolla, joten konsentraatiolla 1 mol/l pH on 0 ja sitä suuremmilla konsentraatioilla negatiivinen. Näin on esimerkiksi väkevässä suolahapossa.</p></details></div>
+<div class="q"><h3>Suolahapon ja etikkahapon liuosten pH on sama, 3,0. Kumman hapon kokonaiskonsentraatio on suurempi?</h3>
+<ol><li>etikkahapon</li><li>suolahapon</li><li>molempien yhtä suuri</li><li>sitä ei voi päätellä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>etikkahapon</strong></p><p>Suolahappo protolysoituu kokonaan mutta etikkahappo vain pieneltä osin. Samaan oksoniumionikonsentraatioon tarvitaan siksi enemmän etikkahappoa.</p></details></div>
+<div class="q"><h3>Heikon hapon pH-laskussa merkitään [H₃O⁺] = x, ja hapon konsentraatio c − x korvataan usein arvolla c. Milloin näin voi tehdä?</h3>
+<ol><li>kun x on hyvin pieni verrattuna arvoon c</li><li>kun x on lähes yhtä suuri kuin c</li><li>kun happo protolysoituu täydellisesti</li><li>kun liuoksen pH on tasan 7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun x on hyvin pieni verrattuna arvoon c</strong></p><p>Jos vain muutama prosentti haposta protolysoituu, sen konsentraatio pysyy lähes ennallaan. Muussa tapauksessa ratkaistaan toisen asteen yhtälö.</p></details></div>
+<div class="q"><h3>Veden ionitulo Kw kasvaa lämpötilan noustessa. Millaista puhdas vesi on 60 °C:ssa?</h3>
+<ol><li>neutraalia, ja sen pH on alle 7</li><li>neutraalia, ja sen pH on tasan 7</li><li>hapanta, ja sen pH on alle 7</li><li>emäksistä, ja sen pH on yli 7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>neutraalia, ja sen pH on alle 7</strong></p><p>Oksonium- ja hydroksidi-ioneja on edelleen yhtä paljon, joten vesi on neutraalia. Molempia on kuitenkin enemmän kuin 25 °C:ssa, joten pH on pienempi.</p></details></div>
+<div class="q"><h3>Liuoksen oksoniumionikonsentraatio on 0,0050 mol/l eli kahden merkitsevän numeron tarkkuudella. Montako desimaalia pH-arvoon merkitään?</h3>
+<ol><li>kaksi</li><li>yksi</li><li>kolme</li><li>ei yhtään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaksi</strong></p><p>pH on 2,30, sillä desimaalien määrä vastaa konsentraation merkitsevien numeroiden määrää. Kokonaisosa kertoo vain kymmenen potenssin suuruusluokan.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Puskuriliuokset ja graafinen mallintaminen</h2>
+<div class="q"><h3>Miten heikon hapon titrauskäyrä alkaa verrattuna yhtä väkevän vahvan hapon käyrään, kun titrataan vahvalla emäksellä?</h3>
+<ol><li>korkeammasta pH-arvosta</li><li>matalammasta pH-arvosta</li><li>täsmälleen samasta pH-arvosta</li><li>aina pH-arvosta 7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>korkeammasta pH-arvosta</strong></p><p>Heikko happo protolysoituu vain osittain, joten oksoniumioneja on alussa vähemmän. Emästä kuluu ekvivalenttikohtaan kuitenkin yhtä paljon.</p></details></div>
+<div class="q"><h3>Miksi suoneen annettaviin lääkeliuoksiin lisätään usein puskuria?</h3>
+<ol><li>pH pysyy elimistölle sopivana</li><li>liuos pysyy mikrobittomana</li><li>lääkeaine imeytyy hitaammin</li><li>liuoksen tiheys pienenee</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pH pysyy elimistölle sopivana</strong></p><p>Liian hapan tai emäksinen liuos ärsyttäisi kudoksia. Puskuri voi myös hidastaa lääkeaineen hajoamista pitämällä pH:n sopivalla alueella.</p></details></div>
+<div class="q"><h3>Titrauksen mittauspisteisiin sovitetaan käyrä. Mistä ekvivalenttikohta löytyy?</h3>
+<ol><li>kohdasta, jossa käyrä on jyrkin</li><li>kohdasta, jossa käyrä on loivin</li><li>kohdasta, jossa pH on suurin</li><li>kohdasta, jossa pH on aina 7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kohdasta, jossa käyrä on jyrkin</strong></p><p>Kohta on helppo etsiä laskemalla ohjelmalla käyrän derivaatta, jonka huippu osuu ekvivalenttikohtaan. pH on siinä 7 vain vahvan hapon ja vahvan emäksen titrauksessa.</p></details></div>
+<div class="q"><h3>Ammoniakkiliuosta titrataan suolahapolla. Millainen liuos on ekvivalenttikohdassa 25 °C:ssa?</h3>
+<ol><li>hapan, koska NH₄⁺ on heikko happo</li><li>neutraali, koska happo ja emäs kumoutuvat</li><li>emäksinen, koska ammoniakkia jää yli</li><li>hapan, koska suolahappoa jää yli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>hapan, koska NH₄⁺ on heikko happo</strong></p><p>Ekvivalenttikohdassa ammoniakki on muuttunut ammoniumioneiksi, jotka luovuttavat vähän protoneja vedelle. Indikaattorin värin pitää vaihtua happamalla alueella.</p></details></div>
+<div class="q"><h3>Etikkahappoa titrataan natriumhydroksidilla. Miksi pH nousee vain loivasti titrauksen puolivälin lähellä?</h3>
+<ol><li>liuos toimii silloin puskurina</li><li>liuos on silloin täysin neutraali</li><li>etikkahappo on silloin loppunut</li><li>natriumhydroksidi ei silloin reagoi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>liuos toimii silloin puskurina</strong></p><p>Puolivälissä liuoksessa on suunnilleen yhtä paljon etikkahappoa ja asetaatti-ioneja. Lisätty emäs kuluu reaktioon hapon kanssa, joten pH muuttuu vähän.</p></details></div>
+<div class="q"><h3>Puskurissa on 0,10 mol etikkahappoa ja 0,10 mol asetaatti-ioneja. Siihen lisätään 0,15 mol suolahappoa. Mitä tapahtuu?</h3>
+<ol><li>asetaatti loppuu ja pH laskee jyrkästi</li><li>pH laskee vain hieman puskurin ansiosta</li><li>etikkahappo loppuu ja pH nousee jyrkästi</li><li>pH pysyy samana, koska happo on heikko</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>asetaatti loppuu ja pH laskee jyrkästi</strong></p><p>Asetaatti-ionit voivat sitoa enintään 0,10 mol oksoniumioneja. Loput 0,05 mol vahvaa happoa jää liuokseen, joten puskurin kapasiteetti on ylittynyt.</p></details></div>
+<div class="q"><h3>Lähtöaineen konsentraation luonnollinen logaritmi ln[A] piirretään ajan funktiona, ja pisteet osuvat laskevalle suoralle. Mitä reaktiosta voi päätellä?</h3>
+<ol><li>se on ensimmäistä kertalukua</li><li>se on nollatta kertalukua</li><li>se on toista kertalukua</li><li>se on jo tasapainossa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on ensimmäistä kertalukua</strong></p><p>Ensimmäisen kertaluvun reaktiossa ln[A] = ln[A]₀ − kt, joten suoran kulmakerroin on −k. Nollannen kertaluvun reaktiossa itse [A] pienenisi suoraviivaisesti.</p></details></div>
+<div class="q"><h3>Puskuriliuosta laimennetaan vedellä kaksinkertaiseen tilavuuteen. Mitä tapahtuu?</h3>
+<ol><li>pH pysyy lähes samana, kapasiteetti pienenee</li><li>pH pysyy lähes samana, kapasiteetti kasvaa</li><li>pH nousee kahdella, kapasiteetti pienenee</li><li>pH laskee kahdella, kapasiteetti pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pH pysyy lähes samana, kapasiteetti pienenee</strong></p><p>pH riippuu hapon ja vastinemäksen suhteesta, joka ei muutu. Tilavuusyksikössä on kuitenkin vähemmän ainetta sitomaan lisättyä happoa tai emästä.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 270 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/ke5/">← KE5 Kemiallinen energia ja kiertotalous</a><a href="/aineet/ke7/">KE7 Kemian kertauskurssi →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

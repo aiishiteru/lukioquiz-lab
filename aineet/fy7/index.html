@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY7 Sähkömagnetismi ja valo: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY7 Sähkömagnetismi ja valo</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli magnetismista ja magneettikentästä, varattujen hiukkasten liikkeestä sähkö- ja magneettikentässä, virtajohtimeen vaikuttavasta voimasta, sähkömagneettisesta induktiosta, generaattorista ja muuntajasta sekä sähkömagneettisesta säteilystä ja valon heijastumisesta, taittumisesta, interferenssistä, diffraktiosta ja polarisaatiosta.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Kuvaat magneettikenttää ja ferromagnetismia</li><li>Selität varattujen hiukkasten liikettä sähkö- ja magneettikentässä</li><li>Lasket virtajohtimeen vaikuttavia voimia ja johtimen magneettikenttiä</li><li>Selität induktion, Lenzin lain ja vaihtovirran tuotannon ja siirron</li><li>Kuvaat sähkömagneettisen säteilyn spektriä ja mustan kappaleen säteilyä</li><li>Selität valon heijastumista, taittumista, kokonaisheijastusta, interferenssiä, diffraktiota ja polarisaatiota</li><li>Teet mittauksia, kuten laserin aallonpituuden määrittämisen hilan avulla</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ja ilmiöiden ymmärtäminen, suureyhtälöiden käyttö ja yksiköiden hallinta, ratkaisun perusteleminen sekä mittaustulosten, kuvaajien ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Magnetismi ja magneettikenttä</a></li><li><a href="#luku-2">Varattu hiukkanen sähkö- ja magneettikentässä</a></li><li><a href="#luku-3">Virtajohdin magneettikentässä</a></li><li><a href="#luku-4">Induktio, generaattori ja muuntaja</a></li><li><a href="#luku-5">Sähkömagneettinen säteily ja valo</a></li><li><a href="#luku-6">Interferenssi, diffraktio ja polarisaatio</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Magnetismi ja magneettikenttä</h2>
+<div class="q"><h3>Miksi sähkömagneetin käämin sisään laitetaan rautasydän?</h3>
+<ol><li>Se vahvistaa magneettikenttää</li><li>Se pienentää käämin virtaa</li><li>Se estää käämin lämpenemisen</li><li>Se kääntää kentän suunnan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se vahvistaa magneettikenttää</strong></p><p>Raudan alkeisalueet järjestyvät käämin kentän suuntaisiksi, ja niiden oma kenttä lisääntyy käämin kenttään. Pehmeä rauta menettää magneettisuutensa lähes kokonaan, kun virta katkaistaan.</p></details></div>
+<div class="q"><h3>Rautanaula vetää puoleensa paperiliittimiä vain ollessaan lähellä magneettia. Mitä naulalle tapahtuu?</h3>
+<ol><li>Se magnetoituu tilapäisesti</li><li>Se saa pysyvän sähkövarauksen</li><li>Siitä tulee magneettinen yksinapa</li><li>Sen rauta muuttuu eristeeksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se magnetoituu tilapäisesti</strong></p><p>Ulkoinen kenttä suuntaa naulan magneettisia alueita. Pehmeä rauta menettää suuren osan magnetoitumastaan kentän poistuessa.</p></details></div>
+<div class="q"><h3>Miten magneettikentän kenttäviivat eroavat levossa olevien varausten sähkökentän viivoista?</h3>
+<ol><li>Ne ovat suljettuja käyriä</li><li>Ne ovat aina suoria</li><li>Ne alkavat varauksista</li><li>Ne leikkaavat toisensa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne ovat suljettuja käyriä</strong></p><p>Erillisiä magneettisia napoja ei ole havaittu, joten kenttäviivat jatkuvat magneetin sisällä. Sähkökentän viivat alkavat positiivisista ja päättyvät negatiivisiin varauksiin.</p></details></div>
+<div class="q"><h3>Mitä kompassin eranto tarkoittaa?</h3>
+<ol><li>Magneettisen ja maantieteellisen pohjoissuunnan välistä kulmaa</li><li>Kompassineulan ja vaakatason välistä kulmaa Maan pinnalla</li><li>Magneettisen navan etäisyyttä maantieteellisestä pohjoisnavasta</li><li>Kompassineulan hidasta magneettisuuden heikkenemistä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Magneettisen ja maantieteellisen pohjoissuunnan välistä kulmaa</strong></p><p>Maan magneettiset navat eivät ole samassa paikassa kuin maantieteelliset. Eranto riippuu paikasta ja muuttuu hitaasti, joten se on otettava huomioon tarkassa suunnistuksessa.</p></details></div>
+<div class="q"><h3>Vapaasti joka suuntaan kääntyvä kompassineula viedään Maan magneettiselle navalle. Mihin asentoon se kääntyy?</h3>
+<ol><li>Pystysuoraan</li><li>Vaakasuoraan itään</li><li>Vaakasuoraan länteen</li><li>45°:n kulmaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pystysuoraan</strong></p><p>Neula asettuu kentän suuntaiseksi, ja magneettisella navalla kenttäviivat ovat kohtisuorassa maan pintaa vastaan. Päiväntasaajan lähellä ne ovat lähes vaakasuorassa.</p></details></div>
+<div class="q"><h3>Suorassa johtimessa kulkee sähkövirta kohtisuoraan katsojaa kohti. Miten magneettikentän kenttäviivat kiertävät johdinta katsojan näkökulmasta?</h3>
+<ol><li>Vastapäivään</li><li>Myötäpäivään</li><li>Katsojaa kohti</li><li>Säteittäin poispäin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vastapäivään</strong></p><p>Oikean käden säännössä peukalo osoittaa virran suuntaan ja muut sormet kiertyvät kentän suuntaan. Kun peukalo osoittaa kohti katsojaa, sormet kiertyvät vastapäivään.</p></details></div>
+<div class="q"><h3>Miksi sähkömagneetin sydän tehdään magneettisesti pehmeästä raudasta eikä teräksestä, joka magnetoituu pysyvästi?</h3>
+<ol><li>Magneettisuus häviää virran katketessa</li><li>Magneettisuus säilyy virran katkettua</li><li>Pehmeä rauta ei magnetoidu lainkaan</li><li>Pehmeä rauta eristää käämin sähköisesti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Magneettisuus häviää virran katketessa</strong></p><p>Magneettisesti pehmeän aineen alkeisalueet kääntyvät helposti takaisin epäjärjestykseen. Näin esimerkiksi nosturi irrottaa rautaromun, kun virta katkaistaan.</p></details></div>
+<div class="q"><h3>Pitkän suoran virtajohtimen magneettivuon tiheys esitetään etäisyyden funktiona. Millainen kuvaaja on?</h3>
+<ol><li>Laskeva hyperbeli</li><li>Laskeva suora</li><li>Nouseva suora</li><li>Alaspäin aukeava paraabeli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laskeva hyperbeli</strong></p><p>Vuon tiheys on kääntäen verrannollinen etäisyyteen johtimesta, B = μ₀I/(2πr). Etäisyyden kaksinkertaistuessa kenttä puolittuu.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Varattu hiukkanen sähkö- ja magneettikentässä</h2>
+<div class="q"><h3>Magneettikentässä olevassa sumukammiossa näkyy kaareva hiukkasen jälki. Kentän suunta ja hiukkasen kulkusuunta tunnetaan. Mitä kaartumisen suunta kertoo?</h3>
+<ol><li>Varauksen etumerkin</li><li>Hiukkasen puoliintumisajan</li><li>Lepomassan suuruuden</li><li>Hiukkasen liike-energian</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Varauksen etumerkin</strong></p><p>Positiiviset ja negatiiviset hiukkaset kaartuvat samassa kentässä vastakkaisiin suuntiin. Näin tunnistettiin myös positroni, jonka jälki kaartui elektronin jälkeen nähden vastakkaiseen suuntaan.</p></details></div>
+<div class="q"><h3>Miksi neutronia ei voi kiihdyttää sähkökentällä?</h3>
+<ol><li>Sillä ei ole sähkövarausta</li><li>Sillä ei ole lainkaan massaa</li><li>Se on liian raskas kiihdytettäväksi</li><li>Se hajoaa aina sähkökentässä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Sillä ei ole sähkövarausta</strong></p><p>Sähköinen voima on F = qE, joten varauksettomaan hiukkaseen ei kohdistu voimaa. Siksi hiukkaskiihdyttimissä käytetään esimerkiksi protoneja, elektroneja ja ioneja.</p></details></div>
+<div class="q"><h3>Hiukkanen kiertää ympyrärataa homogeenisessa magneettikentässä. Miten radan säde muuttuu, jos samalla vauhdilla liikkuva hiukkanen on kaksi kertaa voimakkaammassa kentässä?</h3>
+<ol><li>Se puolittuu</li><li>Se kaksinkertaistuu</li><li>Se pienenee neljäsosaan</li><li>Se pysyy ennallaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se puolittuu</strong></p><p>Säde on r = mv/(qB), joten se on kääntäen verrannollinen magneettivuon tiheyteen. Voimakkaampi kenttä taivuttaa rataa jyrkemmin.</p></details></div>
+<div class="q"><h3>Miksi hiukkaskiihdyttimen suihkuputkessa pidetään lähes täydellinen tyhjiö?</h3>
+<ol><li>Hiukkaset eivät törmäile kaasumolekyyleihin</li><li>Magneettikenttä ei etene kaasun läpi</li><li>Hiukkasten sähkövaraus kasvaa tyhjiössä</li><li>Putken seinämät pysyvät tyhjiössä kylminä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Hiukkaset eivät törmäile kaasumolekyyleihin</strong></p><p>Törmäykset kaasuun hidastaisivat hiukkasia ja sirottaisivat ne pois suihkusta. Samasta syystä myös röntgenputkessa on tyhjiö.</p></details></div>
+<div class="q"><h3>Nopeusvalitsimessa sähköinen ja magneettinen voima kumoavat toisensa tietyllä nopeudella. Mitä tapahtuu tätä nopeammalle hiukkaselle?</h3>
+<ol><li>Se poikkeaa magneettisen voiman suuntaan</li><li>Se poikkeaa sähköisen voiman suuntaan</li><li>Se kulkee suoraan valitsimen läpi</li><li>Se pysähtyy kenttien väliin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se poikkeaa magneettisen voiman suuntaan</strong></p><p>Magneettinen voima qvB kasvaa nopeuden mukana, mutta sähköinen voima qE ei riipu nopeudesta. Liian nopealla hiukkasella magneettinen voima voittaa.</p></details></div>
+<div class="q"><h3>Elektronin rata kuplakammion magneettikentässä on sisäänpäin kiertyvä spiraali. Mitä tästä voi päätellä?</h3>
+<ol><li>Elektroni menettää liike-energiaansa</li><li>Elektroni saa magneettikentästä energiaa</li><li>Elektronin varaus pienenee matkalla</li><li>Elektronin vauhti on koko ajan vakio</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Elektroni menettää liike-energiaansa</strong></p><p>Radan säde on r = mv/(qB), joten se pienenee vauhdin hidastuessa. Elektroni luovuttaa energiaa törmätessään nesteen atomeihin.</p></details></div>
+<div class="q"><h3>Elektroni lentää varattujen levyjen väliin kohtisuoraan homogeenista sähkökenttää vastaan. Millainen sen rata on levyjen välissä?</h3>
+<ol><li>Paraabelin kaari</li><li>Ympyrän kaari</li><li>Suora viiva</li><li>Kierukkaviiva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Paraabelin kaari</strong></p><p>Sähköinen voima on vakio ja aina samansuuntainen. Liike muistuttaa siksi vaakasuoraa heittoliikettä painovoimakentässä.</p></details></div>
+<div class="q"><h3>Protoni liikkuu vaakasuoraan itään. Magneettikenttä osoittaa suoraan ylöspäin. Mihin suuntaan magneettinen voima osoittaa?</h3>
+<ol><li>Etelään</li><li>Pohjoiseen</li><li>Länteen</li><li>Alaspäin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Etelään</strong></p><p>Oikean käden säännöllä positiivisen varauksen voima on kohtisuorassa sekä nopeutta että kenttää vastaan, tässä etelään. Elektroniin vaikuttaisi voima pohjoiseen.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Virtajohdin magneettikentässä</h2>
+<div class="q"><h3>Miten kestomagneetteja käyttävän tasavirtamoottorin pyörimissuunta vaihdetaan?</h3>
+<ol><li>Käännetään virran suunta</li><li>Pienennetään virtaa</li><li>Kasvatetaan jännitettä</li><li>Lisätään käämiin kierroksia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käännetään virran suunta</strong></p><p>Virran suunnan vaihtuessa johtimiin kohdistuvat voimat kääntyvät vastakkaisiksi. Virran suuruus ja kierrosluku vaikuttavat vain voimien suuruuteen.</p></details></div>
+<div class="q"><h3>Miksi sähkömoottorin käämiin tehdään monta kierrosta?</h3>
+<ol><li>Kierroksiin vaikuttavat voimat summautuvat</li><li>Käämin resistanssi häviää kokonaan</li><li>Magneettikenttä kääntyy jokaisella kierroksella</li><li>Käämi kevenee ja pyörii nopeammin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kierroksiin vaikuttavat voimat summautuvat</strong></p><p>Sama virta kulkee jokaisen kierroksen läpi, ja jokaiseen vaikuttaa oma magneettinen voimansa. N kierrosta antaa N-kertaisen vääntömomentin.</p></details></div>
+<div class="q"><h3>Mikä kääntää viisaria perinteisessä analogisessa virtamittarissa?</h3>
+<ol><li>Kestomagneetin kentän virtasilmukkaan aiheuttama momentti</li><li>Virran lämmittämän jousen piteneminen mittarin sisällä</li><li>Mittarin kondensaattorin levyjen välinen sähköinen vetovoima</li><li>Maan magneettikentän vaikutus viisarin rautakärkeen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kestomagneetin kentän virtasilmukkaan aiheuttama momentti</strong></p><p>Mitattava virta kulkee kestomagneetin kentässä olevan käämin läpi. Magneettinen momentti kasvaa virran mukana, ja kierrejousi tasapainottaa sen, joten poikkeama kertoo virran.</p></details></div>
+<div class="q"><h3>Virtasilmukka on homogeenisessa magneettikentässä. Missä asennossa siihen kohdistuva vääntömomentti on suurin?</h3>
+<ol><li>Taso on kentän suuntainen</li><li>Taso on kohtisuorassa kenttää vastaan</li><li>Taso on 45°:n kulmassa kenttään</li><li>Momentti on sama kaikissa asennoissa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Taso on kentän suuntainen</strong></p><p>Tällöin voimien vaikutussuorat ovat mahdollisimman kaukana toisistaan. Kun taso on kohtisuorassa kenttää vastaan, voimilla ei ole vartta ja momentti on nolla.</p></details></div>
+<div class="q"><h3>Vaakasuorassa johtimessa kulkee virta pohjoiseen. Magneettikenttä osoittaa suoraan ylöspäin. Mihin suuntaan johtimeen kohdistuva magneettinen voima osoittaa?</h3>
+<ol><li>Itään</li><li>Länteen</li><li>Etelään</li><li>Alaspäin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Itään</strong></p><p>Oikean käden säännön mukaan voima on kohtisuorassa sekä virtaa että kenttää vastaan. Virran suunnasta kentän suuntaan kierrettäessä saadaan suunta itään.</p></details></div>
+<div class="q"><h3>Löysä kierrejousi riippuu pystyssä. Mitä sille tapahtuu, kun sen läpi johdetaan suuri tasavirta?</h3>
+<ol><li>Se lyhenee</li><li>Se pitenee</li><li>Se kiertyy auki</li><li>Se alkaa pyöriä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se lyhenee</strong></p><p>Vierekkäisissä kierroksissa virta kulkee samaan suuntaan, joten kierrokset vetävät toisiaan puoleensa. Virran suunnan vaihtaminen ei muuta tulosta.</p></details></div>
+<div class="q"><h3>Johdin on kohtisuorassa magneettikenttää vastaan, ja siihen vaikuttava voima piirretään virran funktiona. Mitä suoran kulmakerroin kertoo?</h3>
+<ol><li>Johtimen pituuden ja vuon tiheyden tulon</li><li>Johtimen resistanssin ja virran neliön tulon</li><li>Magneettivuon tiheyden käänteisarvon</li><li>Johtimen läpi kulkeneen varauksen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Johtimen pituuden ja vuon tiheyden tulon</strong></p><p>Voima on F = IlB, joten kulmakerroin F/I on lB. Kun johtimen pituus kentässä tunnetaan, kuvaajasta voi määrittää magneettivuon tiheyden.</p></details></div>
+<div class="q"><h3>Miksi sähkömoottorin virta on suurimmillaan juuri käynnistyshetkellä?</h3>
+<ol><li>Käämiin ei ole vielä indusoitunut vastajännitettä</li><li>Käämin resistanssi on käynnistyshetkellä suurin</li><li>Magneettikenttä syntyy vasta moottorin pyöriessä</li><li>Jännitelähteen jännite laskee nollaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käämiin ei ole vielä indusoitunut vastajännitettä</strong></p><p>Pyörivään käämiin indusoituu jännite, joka vastustaa lähteen jännitettä ja pienentää virtaa. Siksi jumiutunut moottori voi ylikuumentua.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Induktio, generaattori ja muuntaja</h2>
+<div class="q"><h3>Miten dynaaminen mikrofoni muuttaa äänen sähköiseksi signaaliksi?</h3>
+<ol><li>Ääni liikuttaa käämiä magneettikentässä</li><li>Ääni lämmittää vastusta ja muuttaa virtaa</li><li>Ääni irrottaa elektroneja metallikalvosta</li><li>Ääni muuttaa pariston lähdejännitettä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ääni liikuttaa käämiä magneettikentässä</strong></p><p>Käämi on kiinni kalvossa, joka värähtelee äänen tahdissa. Magneettivuon muutos indusoi käämiin jännitteen. Kaiutin on rakenteeltaan samanlainen mutta toimii toisin päin.</p></details></div>
+<div class="q"><h3>Miksi sähköverkossa käytetään yleisesti vaihtovirtaa?</h3>
+<ol><li>Jännitettä on helppo muuttaa muuntajilla</li><li>Vaihtovirta ei lämmitä siirtojohtoja</li><li>Vaihtovirta on tasavirtaa turvallisempaa</li><li>Vaihtovirta kulkee johdoissa nopeammin</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jännitettä on helppo muuttaa muuntajilla</strong></p><p>Muuntaja tarvitsee muuttuvan magneettivuon, jonka vaihtovirta antaa luonnostaan. Näin jännite voidaan nostaa siirtoa varten ja laskea kotitalouksille sopivaksi.</p></details></div>
+<div class="q"><h3>Käämin läpäisevän magneettivuon kuvaaja ajan funktiona on hetken aikaa vaakasuora. Kuinka suuri jännite käämiin silloin indusoituu?</h3>
+<ol><li>Nolla</li><li>Suurin mahdollinen</li><li>Vuon suuruinen</li><li>Kierrosluvun suuruinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nolla</strong></p><p>Induktiojännite on verrannollinen vuon muutosnopeuteen eli kuvaajan kulmakertoimeen. Suurikaan vuo ei indusoi jännitettä, jos se ei muutu.</p></details></div>
+<div class="q"><h3>Käämi kytketään tasajännitelähteeseen. Miksi virta kasvaa lopulliseen arvoonsa vähitellen eikä heti?</h3>
+<ol><li>Käämin itseinduktio vastustaa muutosta</li><li>Käämin resistanssi on aluksi ääretön</li><li>Käämin lanka jäähtyy virran kasvaessa</li><li>Käämiin varastoituu ensin sähkövarausta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Käämin itseinduktio vastustaa muutosta</strong></p><p>Kasvava virta kasvattaa käämin omaa magneettivuota, mikä indusoi vastakkaissuuntaisen jännitteen. Kun virta on vakio, itseinduktiota ei enää esiinny.</p></details></div>
+<div class="q"><h3>Junan pyörrevirtajarrussa sähkömagneetti on lähellä metallikiskoa. Miksi jarru ei yksin riitä pitämään junaa paikallaan mäessä?</h3>
+<ol><li>Pyörrevirtoja syntyy vain junan liikkuessa</li><li>Pyörrevirrat kumoavat junan painon</li><li>Kisko menettää varauksensa mäessä</li><li>Magneettikenttä häviää junan pysähtyessä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pyörrevirtoja syntyy vain junan liikkuessa</strong></p><p>Paikallaan olevassa junassa kiskon läpäisevä vuo ei muutu, joten virtoja ja jarruttavaa voimaa ei synny. Siksi junassa tarvitaan lisäksi kitkajarrut.</p></details></div>
+<div class="q"><h3>Sauvamagneetti putoaa lyhyen käämin läpi. Miksi käämin jännitteen etumerkki vaihtuu putoamisen aikana?</h3>
+<ol><li>Vuo ensin kasvaa ja sitten pienenee</li><li>Magneetin navat vaihtavat paikkaa</li><li>Magneetti pysähtyy käämin keskelle</li><li>Käämin kierrossuunta vaihtuu puolivälissä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vuo ensin kasvaa ja sitten pienenee</strong></p><p>Jännite riippuu vuon muutosnopeudesta. Magneetin lähestyessä vuo voimistuu ja sen loitotessa heikkenee, joten jännitteet ovat vastakkaismerkkiset.</p></details></div>
+<div class="q"><h3>Johdinsilmukka liikkuu vakionopeudella ja asentonsa säilyttäen kokonaan homogeenisen magneettikentän sisällä. Miksi siinä ei kulje induktiovirtaa?</h3>
+<ol><li>Silmukan läpäisevä vuo ei muutu</li><li>Silmukan läpäisevä vuo on aina nolla</li><li>Homogeeninen kenttä ei läpäise johdinta</li><li>Virta vaatii aina kiihtyvän liikkeen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Silmukan läpäisevä vuo ei muutu</strong></p><p>Induktio edellyttää magneettivuon muutosta. Virta syntyisi silmukan tullessa kenttään, poistuessa siitä tai kiertyessä.</p></details></div>
+<div class="q"><h3>Magneetin pohjoisnapa lähestyy johdinrengasta. Millainen napa renkaan magneettia kohti olevalle puolelle syntyy?</h3>
+<ol><li>Pohjoisnapa</li><li>Etelänapa</li><li>Napa vaihtuu jatkuvasti</li><li>Napaa ei synny</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pohjoisnapa</strong></p><p>Lenzin lain mukaan induktiovirta vastustaa vuon kasvua. Renkaan samanniminen napa hylkii lähestyvää magneettia.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Sähkömagneettinen säteily ja valo</h2>
+<div class="q"><h3>Miksi tähdet näyttävät tuikkivan yötaivaalla?</h3>
+<ol><li>Valo taittuu ilmakehän liikkuvissa kerroksissa</li><li>Tähtien säteilyteho vaihtelee nopeasti</li><li>Tähtien valo heijastuu Kuun pinnasta</li><li>Tähdet pyörivät nopeasti akselinsa ympäri</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Valo taittuu ilmakehän liikkuvissa kerroksissa</strong></p><p>Eri lämpötiloissa olevien ilmamassojen taitekertoimet eroavat hieman, joten valon suunta ja kirkkaus vaihtelevat koko ajan. Avaruusteleskooppi välttää tämän häiriön.</p></details></div>
+<div class="q"><h3>Mitkä ilmiöt synnyttävät sateenkaaren värit vesipisaroissa?</h3>
+<ol><li>Taittuminen, heijastuminen ja dispersio</li><li>Diffraktio, polarisaatio ja resonanssi</li><li>Absorptio, emissio ja fluoresenssi</li><li>Kokonaisheijastus, induktio ja sironta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Taittuminen, heijastuminen ja dispersio</strong></p><p>Auringonvalo taittuu pisaraan, heijastuu sen takapinnasta ja taittuu ulos. Eri aallonpituudet taittuvat hieman eri tavalla, joten värit erottuvat toisistaan.</p></details></div>
+<div class="q"><h3>Miksi päivätaivas näyttää siniseltä?</h3>
+<ol><li>Ilma sirottaa sinistä valoa eniten</li><li>Ilma absorboi kaiken sinisen valon</li><li>Meri heijastaa taivaalle sinistä valoa</li><li>Aurinko säteilee vain sinistä valoa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ilma sirottaa sinistä valoa eniten</strong></p><p>Ilman molekyylit sirottavat lyhytaaltoista valoa enemmän kuin pitkäaaltoista. Siksi sinistä valoa saapuu silmään joka puolelta taivasta.</p></details></div>
+<div class="q"><h3>Mitä sähkömagneettisen säteilyn lajia tavallinen television kaukosäädin lähettää?</h3>
+<ol><li>Infrapunaa</li><li>Ultraviolettia</li><li>Mikroaaltoja</li><li>Röntgensäteilyä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Infrapunaa</strong></p><p>Kaukosäätimen LED lähettää komennot infrapunavalon välähdyksinä. Silmä ei näe niitä, mutta monen puhelimen kamera havaitsee LEDin valon.</p></details></div>
+<div class="q"><h3>Miksi uima-altaan pohja näyttää olevan lähempänä pintaa kuin se todellisuudessa on?</h3>
+<ol><li>Valo taittuu vedestä ilmaan tullessaan</li><li>Valo heijastuu kokonaan veden pinnasta</li><li>Valo etenee vedessä nopeammin kuin ilmassa</li><li>Valon taajuus kasvaa veden pinnassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Valo taittuu vedestä ilmaan tullessaan</strong></p><p>Valonsäteet taittuvat pinnan normaalista poispäin. Silmä tulkitsee säteiden tulevan suoraan, joten pohja näkyy todellista ylempänä.</p></details></div>
+<div class="q"><h3>Millaista sähkömagneettista säteilyä huoneenlämpöinen esine lähettää eniten?</h3>
+<ol><li>Infrapunasäteilyä</li><li>Näkyvää valoa</li><li>Ultraviolettisäteilyä</li><li>Radioaaltoja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Infrapunasäteilyä</strong></p><p>Noin 300 kelvinin lämpötilassa säteilyn huippu on noin 10 mikrometrin aallonpituudella. Silmä ei näe sitä, mutta lämpökamera näkee.</p></details></div>
+<div class="q"><h3>Mikroaaltouunin luukussa on reikäinen metallilevy. Miksi valo pääsee reikien läpi mutta mikroaallot eivät?</h3>
+<ol><li>Mikroaaltojen aallonpituus on reikiä paljon suurempi</li><li>Mikroaaltojen aallonpituus on reikiä paljon pienempi</li><li>Mikroaallot kulkevat ilmassa valoa hitaammin</li><li>Mikroaallot ovat pitkittäistä aaltoliikettä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Mikroaaltojen aallonpituus on reikiä paljon suurempi</strong></p><p>Uunin mikroaaltojen aallonpituus on noin 12 cm, joten millimetrien reiät eivät päästä niitä läpi. Valon aallonpituus on alle tuhannesosa reiän koosta.</p></details></div>
+<div class="q"><h3>Mustan kappaleen lämpötila kaksinkertaistuu kelvineinä. Miten sen kokonaissäteilyteho muuttuu, kun pinta-ala pysyy samana?</h3>
+<ol><li>Se 16-kertaistuu</li><li>Se kaksinkertaistuu</li><li>Se nelinkertaistuu</li><li>Se 8-kertaistuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se 16-kertaistuu</strong></p><p>Stefanin–Boltzmannin lain mukaan säteilyteho on verrannollinen lämpötilan neljänteen potenssiin. Kerroin on siis 2⁴ = 16.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Interferenssi, diffraktio ja polarisaatio</h2>
+<div class="q"><h3>Kaksoisrakokokeessa rakojen väliä pienennetään, ja muu pidetään samana. Miten juovakuvio varjostimella muuttuu?</h3>
+<ol><li>Juovien väli kasvaa</li><li>Juovien väli pienenee</li><li>Juovien väri muuttuu</li><li>Juovat katoavat kokonaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Juovien väli kasvaa</strong></p><p>Pienillä kulmilla juovaväli on λL/d, joten se on kääntäen verrannollinen rakojen väliin d. Sama näkyy hilassa: tiheämpi hila levittää spektrin leveämmäksi.</p></details></div>
+<div class="q"><h3>Tietokoneen LCD-näyttö pimenee, kun sitä katsotaan polarisoivien lasien läpi ja päätä kallistetaan. Mitä se kertoo näytön valosta?</h3>
+<ol><li>Se on polarisoitunutta</li><li>Se on yksiväristä</li><li>Se on pitkittäistä</li><li>Se on ultraviolettia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se on polarisoitunutta</strong></p><p>Näytössä on polarisaattorit, joten valo värähtelee yhdessä tasossa. Kun lasien läpäisysuunta on kohtisuorassa tätä tasoa vastaan, valo ei pääse läpi.</p></details></div>
+<div class="q"><h3>Blu-ray-levylle mahtuu enemmän tietoa kuin samankokoiselle DVD-levylle. Mikä Blu-ray-laitteen laserin ominaisuus auttaa tässä?</h3>
+<ol><li>Lyhyempi aallonpituus</li><li>Pienempi taajuus</li><li>Suurempi valon nopeus</li><li>Pidempi aallonpituus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lyhyempi aallonpituus</strong></p><p>Diffraktio rajoittaa sitä, kuinka pieneen pisteeseen valo voidaan kohdistaa. Lyhytaaltoinen sinivioletti laser (405 nm) erottaa pienempiä kuoppia kuin DVD:n punainen laser (650 nm).</p></details></div>
+<div class="q"><h3>Kaksoisrakoa valaistaan valkoisella valolla. Minkä värinen on kuvion keskimmäinen kirkas juova?</h3>
+<ol><li>Valkoinen</li><li>Punainen</li><li>Sininen</li><li>Musta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Valkoinen</strong></p><p>Keskellä matkaero on nolla kaikille aallonpituuksille, joten kaikki värit vahvistuvat samassa kohdassa. Sivuilla värit erottuvat, koska maksimien paikat riippuvat aallonpituudesta.</p></details></div>
+<div class="q"><h3>Miten silmälasien heijastuksenestopinnoite vähentää heijastuksia?</h3>
+<ol><li>Kalvon eri pinnoista heijastuneet aallot kumoavat toisiaan</li><li>Kalvo absorboi kaiken linssiin osuvan valon</li><li>Kalvo kääntää heijastuneen valon polarisaation pystyyn</li><li>Kalvo hajottaa heijastuneen valon laajaksi spektriksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kalvon eri pinnoista heijastuneet aallot kumoavat toisiaan</strong></p><p>Ohuen kalvon paksuus valitaan niin, että sen ylä- ja alapinnasta heijastuneet aallot ovat vastakkaisissa vaiheissa. Vastaavasti linssin läpi pääsee enemmän valoa.</p></details></div>
+<div class="q"><h3>Miksi kahden erillisen hehkulampun valot eivät muodosta seinälle interferenssijuovia?</h3>
+<ol><li>Niiden valo ei ole koherenttia</li><li>Niiden valo ei ole aaltoliikettä</li><li>Niiden valo on täysin polarisoitunutta</li><li>Niiden valo etenee eri nopeuksilla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Niiden valo ei ole koherenttia</strong></p><p>Lamppujen atomit lähettävät valoa toisistaan riippumatta, joten aaltojen vaihe-ero vaihtelee jatkuvasti. Pysyvä kuvio vaatii vakiona pysyvän vaihe-eron.</p></details></div>
+<div class="q"><h3>Miksi pitkät radioaallot kuuluvat mäen takana, vaikka valo jättää sinne varjon?</h3>
+<ol><li>Pitkä aallonpituus taipuu voimakkaammin</li><li>Radioaallot kulkevat valoa nopeammin</li><li>Radioaaltojen fotonit ovat energisempiä</li><li>Radioaallot ovat pitkittäistä aaltoliikettä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Pitkä aallonpituus taipuu voimakkaammin</strong></p><p>Diffraktio on merkittävää, kun esteen koko on aallonpituuden suuruusluokkaa. Valon aallonpituus on mäkeen verrattuna häviävän pieni.</p></details></div>
+<div class="q"><h3>Kahden ristikkäisen ideaalipolarisaattorin väliin lisätään kolmas, jonka akseli on 45°:n kulmassa kumpaankin. Mitä tapahtuu polarisoimattomalle tulovalolle?</h3>
+<ol><li>Osa valosta pääsee läpi</li><li>Kaikki valo pysähtyy yhä</li><li>Kaikki valo pääsee läpi</li><li>Vain punainen valo pääsee läpi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Osa valosta pääsee läpi</strong></p><p>Keskimmäinen suodin läpäisee oman akselinsa suuntaisen komponentin. Tästä valosta osa on viimeisen suotimen akselin suuntaista.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 270 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/fy6/">← FY6 Sähkö</a><a href="/aineet/fy8/">FY8 Aine, säteily ja kvantittuminen →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

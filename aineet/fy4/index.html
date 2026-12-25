@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY4 Voima ja liike: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#fy">Fysiikka</a></p>
+<h1>FY4 Voima ja liike</h1>
+<p class="mut">LOPS 2021 · 2 op · 6 lukua</p>
+<p>Valinnainen moduuli suoraviivaisesta liikkeestä, Newtonin laeista, voimakuviosta ja liikeyhtälöstä, painosta ja kitkasta, liike- ja potentiaalienergiasta, mekaanisen energian säilymisestä sekä liikemäärästä, impulssista ja törmäyksistä esimerkiksi liikenteen ja urheilun tilanteissa.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Kuvaat tasaista ja tasaisesti kiihtyvää liikettä ja tulkitset liikkeen kuvaajia</li><li>Käytät Newtonin lakeja, voimakuviota ja liikeyhtälöä</li><li>Lasket painoon ja kitkaan liittyviä tehtäviä</li><li>Käytät mekaniikan energiaperiaatetta ja mekaanisen energian säilymistä</li><li>Käytät liikemäärän ja impulssin käsitteitä ja liikemäärän säilymislakia törmäyksissä</li><li>Suunnittelet ja toteutat mekaniikan kokeita, kuten kitkakertoimen määrittämisen</li></ul>
+<p>Arvioinnissa painottuvat fysiikan käsitteiden ja ilmiöiden ymmärtäminen, suureyhtälöiden käyttö ja yksiköiden hallinta, ratkaisun perusteleminen sekä mittaustulosten, kuvaajien ja mallien tulkinta. Tehtävät mukailevat ylioppilaskokeen fysiikan tehtäviä.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Tasainen ja tasaisesti kiihtyvä liike</a></li><li><a href="#luku-2">Newtonin lait ja voimakuvio</a></li><li><a href="#luku-3">Paino, kitka ja liikeyhtälö</a></li><li><a href="#luku-4">Työ, energia ja energiaperiaate</a></li><li><a href="#luku-5">Mekaanisen energian säilyminen</a></li><li><a href="#luku-6">Liikemäärä, impulssi ja törmäykset</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Tasainen ja tasaisesti kiihtyvä liike</h2>
+<div class="q"><h3>Junasi ajaa 100 km/h, ja viereisellä raiteella toinen juna ajaa samaan suuntaan 120 km/h. Millä nopeudella toinen juna liikkuu sinuun nähden?</h3>
+<ol><li>20 km/h</li><li>110 km/h</li><li>120 km/h</li><li>220 km/h</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>20 km/h</strong></p><p>Samaan suuntaan liikuttaessa suhteellinen nopeus on nopeuksien erotus. Vastakkain ajettaessa nopeudet laskettaisiin yhteen.</p></details></div>
+<div class="q"><h3>Mitä kiihtyvyys–aika-kuvaajan ja aika-akselin välinen pinta-ala ilmaisee?</h3>
+<ol><li>Nopeuden muutoksen</li><li>Kuljetun matkan</li><li>Keskikiihtyvyyden</li><li>Voiman tekemän työn</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nopeuden muutoksen</strong></p><p>Kiihtyvyyden ja ajan tulo on nopeuden muutos: Δv = aΔt. Vastaavasti nopeus–aika-kuvaajan pinta-ala antaa kuljetun matkan.</p></details></div>
+<div class="q"><h3>Auton kiihtyvyys on 3 m/s² suoralla tiellä. Mitä se tarkoittaa?</h3>
+<ol><li>Nopeus muuttuu 3 m/s sekunnissa</li><li>Nopeus muuttuu 3 m/s metrillä</li><li>Matka kasvaa 3 m sekunnissa</li><li>Nopeus pysyy arvossa 3 m/s</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nopeus muuttuu 3 m/s sekunnissa</strong></p><p>Kiihtyvyys on nopeuden muutos aikayksikössä. Yksikkö m/s² tarkoittaa siis metriä sekunnissa jokaista sekuntia kohti.</p></details></div>
+<div class="q"><h3>Pallo heitetään suoraan ylös, ja suunta ylös on positiivinen. Millainen on nopeus–aika-kuvaaja ilman ilmanvastusta, kun pallo nousee ja palaa heittäjälle?</h3>
+<ol><li>Laskeva suora, joka leikkaa aika-akselin</li><li>Ylöspäin kaareva ja alas palaava paraabeli</li><li>Laskeva suora, joka päättyy aika-akselille</li><li>Ensin laskeva ja sitten nouseva murtoviiva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laskeva suora, joka leikkaa aika-akselin</strong></p><p>Kiihtyvyys on koko ajan sama eli −9,81 m/s², joten kuvaaja on yksi suora. Aika-akselin leikkauskohdassa pallo on lakipisteessä, ja sen jälkeen nopeus on negatiivinen.</p></details></div>
+<div class="q"><h3>Kappaleen nopeus–aika-kuvaaja leikkaa aika-akselin ja jatkuu akselin alapuolella. Mitä leikkaushetkellä tapahtuu?</h3>
+<ol><li>Kappaleen liikesuunta vaihtuu</li><li>Kappale palaa lähtöpaikkaansa</li><li>Kappaleen kiihtyvyys häviää</li><li>Kappaleen vauhti on suurimmillaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kappaleen liikesuunta vaihtuu</strong></p><p>Nopeus on leikkaushetkellä nolla ja vaihtaa sen jälkeen merkkiään, joten kappale kääntyy takaisin. Kiihtyvyys on kuvaajan kulmakerroin, eikä sen tarvitse olla nolla.</p></details></div>
+<div class="q"><h3>Kivi putoaa levosta ilman ilmanvastusta 4,9 m ensimmäisen sekunnin aikana. Kuinka pitkän matkan se putoaa toisen sekunnin aikana?</h3>
+<ol><li>14,7 m</li><li>4,9 m</li><li>9,8 m</li><li>19,6 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>14,7 m</strong></p><p>Matka on verrannollinen ajan neliöön, joten kahdessa sekunnissa kivi putoaa 4 · 4,9 m = 19,6 m. Toisen sekunnin osuus on 19,6 m − 4,9 m = 14,7 m.</p></details></div>
+<div class="q"><h3>Auto ajaa puolet matka-ajasta nopeudella 60 km/h ja puolet ajasta nopeudella 100 km/h. Mikä on koko matkan keskinopeus?</h3>
+<ol><li>80 km/h</li><li>75 km/h</li><li>85 km/h</li><li>90 km/h</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>80 km/h</strong></p><p>Kun osuudet kestävät yhtä kauan, keskinopeus on nopeuksien keskiarvo. Jos osuudet olisivat yhtä pitkiä matkoina, tulos olisi 75 km/h.</p></details></div>
+<div class="q"><h3>Kuula ammutaan vaakasuoraan, ja toinen kuula pudotetaan samalla hetkellä samalta korkeudelta. Kumpi osuu ensin tasaiseen maahan, kun ilmanvastusta ei ole?</h3>
+<ol><li>Ne osuvat yhtä aikaa</li><li>Pudotettu kuula</li><li>Vaakasuoraan ammuttu kuula</li><li>Raskaampi kuula</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne osuvat yhtä aikaa</strong></p><p>Pystysuunnassa molemmat lähtevät levosta ja niillä on sama kiihtyvyys g. Vaakasuora nopeus ei vaikuta putoamisaikaan.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Newtonin lait ja voimakuvio</h2>
+<div class="q"><h3>Minkä suureen suunta on aina sama kuin kappaleeseen vaikuttavan kokonaisvoiman suunta?</h3>
+<ol><li>Kiihtyvyyden</li><li>Nopeuden</li><li>Siirtymän</li><li>Liikemäärän</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kiihtyvyyden</strong></p><p>Newtonin toisen lain mukaan ΣF = ma, joten voima ja kiihtyvyys ovat samansuuntaiset. Nopeus voi osoittaa muualle: jarruttavassa autossa se on voimaa vastaan.</p></details></div>
+<div class="q"><h3>Hissi nousee tasaisella nopeudella. Mitä hississä oleva henkilövaaka näyttää?</h3>
+<ol><li>Saman kuin hissin ollessa levossa</li><li>Enemmän kuin hissin ollessa levossa</li><li>Vähemmän kuin hissin ollessa levossa</li><li>Sitä enemmän, mitä nopeammin hissi nousee</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Saman kuin hissin ollessa levossa</strong></p><p>Kun nopeus on vakio, kiihtyvyys ja kokonaisvoima ovat nollia. Tukivoima on silloin yhtä suuri kuin paino, ja vain kiihtyvyys muuttaa lukemaa.</p></details></div>
+<div class="q"><h3>Pöytäliina nykäistään nopeasti astioiden alta, ja astiat jäävät lähes paikoilleen. Miksi?</h3>
+<ol><li>Kitka ehtii vaikuttaa vain hetken</li><li>Astioihin ei vaikuta lainkaan kitkaa</li><li>Astioiden paino häviää nykäisyssä</li><li>Kitka työntää astioita vastakkaiseen suuntaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kitka ehtii vaikuttaa vain hetken</strong></p><p>Liikekitka vetää astioita liinan mukaan, mutta lyhyessä ajassa niiden nopeus ehtii muuttua vain vähän. Astioiden hitaus näkyy siinä, että ne pyrkivät säilyttämään lepotilansa.</p></details></div>
+<div class="q"><h3>Minkä kappaleen autoon kohdistama vaakasuora voima kiihdyttää autoa eteenpäin?</h3>
+<ol><li>Tien pinnan</li><li>Moottorin</li><li>Vetoakselin</li><li>Ympäröivän ilman</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Tien pinnan</strong></p><p>Moottori pyörittää pyöriä, ja renkaat työntävät tietä taaksepäin. Tien renkaisiin kohdistama kitka on se ulkoinen voima, joka työntää autoa eteenpäin.</p></details></div>
+<div class="q"><h3>Kaksi oppilasta vetää jousivaa’an päistä vastakkaisiin suuntiin, kumpikin 50 N:n voimalla. Vaaka on levossa. Mitä se näyttää?</h3>
+<ol><li>50 N</li><li>0 N</li><li>25 N</li><li>100 N</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>50 N</strong></p><p>Vaaka näyttää jousta venyttävän voiman. Tilanne on sama kuin silloin, kun vaaka kiinnitetään seinään: seinä vetää yhtä suurella voimalla vastaan.</p></details></div>
+<div class="q"><h3>Kappaleeseen vaikuttavat 5 N:n ja 8 N:n voimat, joiden suuntia ei tunneta. Mikä voi olla niiden summan suuruus?</h3>
+<ol><li>10 N</li><li>2 N</li><li>14 N</li><li>40 N</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>10 N</strong></p><p>Summa on pienin, kun voimat ovat vastakkaiset (3 N), ja suurin, kun ne ovat samansuuntaiset (13 N). Kaikki arvot tältä väliltä ovat mahdollisia.</p></details></div>
+<div class="q"><h3>Seisot lattialla. Mikä on painovoimasi vastavoima Newtonin kolmannen lain mukaan?</h3>
+<ol><li>voima, jolla sinä vedät Maata puoleesi</li><li>lattian sinuun kohdistama tukivoima, joka on yhtä suuri kuin painosi</li><li>ilmanpaineen voima, joka painaa sinua alaspäin kaikkialta</li><li>lihasten voima, jolla pidät itsesi pystyssä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>voima, jolla sinä vedät Maata puoleesi</strong></p><p>Voima ja vastavoima vaikuttavat eri kappaleisiin: Maa vetää sinua ja sinä Maata. Tukivoima vaikuttaa sinuun, joten se ei ole painon vastavoima.</p></details></div>
+<div class="q"><h3>Kirja lepää pöydällä. Mikä on pöydän kirjaan kohdistaman tukivoiman vastavoima?</h3>
+<ol><li>Kirjan pöytään kohdistama voima</li><li>Maan kirjaan kohdistama voima</li><li>Kirjan Maahan kohdistama voima</li><li>Pöydän lattiaan kohdistama voima</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kirjan pöytään kohdistama voima</strong></p><p>Voima ja vastavoima syntyvät samassa vuorovaikutuksessa, tässä kirjan ja pöydän välillä. Paino on eri vuorovaikutus, vaikka se on yhtä suuri.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Paino, kitka ja liikeyhtälö</h2>
+<div class="q"><h3>Kevyt ja raskas kelkka laskevat samaa kitkatonta mäkeä ilman ilmanvastusta. Miten niiden kiihtyvyydet eroavat?</h3>
+<ol><li>Kiihtyvyydet ovat samat</li><li>Raskaan kiihtyvyys on suurempi</li><li>Kevyen kiihtyvyys on suurempi</li><li>Kummankin kiihtyvyys on nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kiihtyvyydet ovat samat</strong></p><p>Raskaampaan kelkkaan vaikuttaa suurempi voima, mutta sen kiihdyttämiseen tarvitaankin suurempi voima. Massa supistuu pois, ja kiihtyvyys on g sin α.</p></details></div>
+<div class="q"><h3>Kuussa samalta korkeudelta pudotetut vasara ja höyhen osuvat pintaan yhtä aikaa. Mikä sen selittää?</h3>
+<ol><li>Kuussa ei ole ilmanvastusta</li><li>Kuussa ei ole painovoimaa</li><li>Kuussa massat ovat yhtä suuret</li><li>Kuussa painot ovat yhtä suuret</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kuussa ei ole ilmanvastusta</strong></p><p>Ilman ilmanvastusta kaikki kappaleet putoavat samalla kiihtyvyydellä. Apollo 15:n astronautti näytti tämän kokeen Kuun pinnalla vuonna 1971.</p></details></div>
+<div class="q"><h3>Miksi raskasta kaappia on helpompi siirtää pyörien päällä kuin liu’uttamalla?</h3>
+<ol><li>Vierimisvastus on liukukitkaa pienempi</li><li>Kaapin paino pienenee pyörien päällä</li><li>Kaapin hitaus katoaa pyörien päällä</li><li>Pyörät poistavat lattian tukivoiman</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vierimisvastus on liukukitkaa pienempi</strong></p><p>Kaapin paino ja lattian tukivoima ovat samat, mutta vierimisvastuskerroin on yleensä paljon liukukitkakerrointa pienempi.</p></details></div>
+<div class="q"><h3>Auto on pysäköity mäkeen. Kuinka suuri lepokitka pitää sen paikallaan?</h3>
+<ol><li>Yhtä suuri kuin painon rinteen suuntainen osa</li><li>Yhtä suuri kuin auton koko paino</li><li>Yhtä suuri kuin rinteen tukivoima</li><li>Yhtä suuri kuin lepokitkan suurin arvo</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Yhtä suuri kuin painon rinteen suuntainen osa</strong></p><p>Paikallaan olevaan autoon vaikuttavien voimien summa on nolla myös rinteen suunnassa. Lepokitka asettuu tarvittavan suuruiseksi ja on suurimmillaan vasta luistamisen rajalla.</p></details></div>
+<div class="q"><h3>Samankokoiset teräs- ja muovipallo putoavat ilmassa korkealta. Miksi teräspallon rajanopeus on suurempi?</h3>
+<ol><li>Suuremman painon kumoaa vasta suurempi ilmanvastus</li><li>Teräspalloon ei vaikuta lainkaan ilmanvastusta</li><li>Teräspallon putoamiskiihtyvyys on tyhjiössäkin suurempi</li><li>Teräspallon ilmanvastus on samalla nopeudella pienempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Suuremman painon kumoaa vasta suurempi ilmanvastus</strong></p><p>Rajanopeudessa ilmanvastus on yhtä suuri kuin paino. Samankokoisilla palloilla ilmanvastus on samalla nopeudella sama, joten painavamman on pudottava nopeammin.</p></details></div>
+<div class="q"><h3>Kevyt ja raskas auto jarruttavat lukkiutuneilla pyörillä samasta nopeudesta samalla tiellä. Kitkakerroin on sama. Miten jarrutusmatkat eroavat?</h3>
+<ol><li>Ne ovat yhtä pitkät</li><li>Raskaan auton matka on pidempi</li><li>Kevyen auton matka on pidempi</li><li>Matkat ovat massojen suhteessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ne ovat yhtä pitkät</strong></p><p>Kitka on μmg, joten hidastuvuus on μg eikä riipu massasta. Raskaaseen autoon vaikuttaa suurempi kitka, mutta myös sen hitaus on suurempi.</p></details></div>
+<div class="q"><h3>Laskuvarjohyppääjä putoaa rajanopeudella ja avaa varjon. Mihin suuntaan hänen kiihtyvyytensä osoittaa heti varjon avauduttua?</h3>
+<ol><li>Ylöspäin</li><li>Alaspäin</li><li>Liikkeen suuntaan</li><li>Se on nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ylöspäin</strong></p><p>Ilmanvastus kasvaa painoa suuremmaksi, joten kokonaisvoima ja kiihtyvyys osoittavat ylös. Hyppääjä liikkuu silti alaspäin mutta hidastuu.</p></details></div>
+<div class="q"><h3>Laatikko lepää rampilla, jota jyrkennetään hitaasti. Miten rampin laatikkoon kohdistama tukivoima muuttuu?</h3>
+<ol><li>Se pienenee</li><li>Se kasvaa</li><li>Se pysyy samana</li><li>Se kääntyy pystysuoraksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se pienenee</strong></p><p>Tukivoima on N = mg cos α, ja kosini pienenee kulman kasvaessa. Samalla rinteen suuntainen painon komponentti mg sin α kasvaa.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Työ, energia ja energiaperiaate</h2>
+<div class="q"><h3>Miksi auton energiankulutus kilometriä kohti kasvaa selvästi moottoritienopeuksissa?</h3>
+<ol><li>Ilmanvastusta vastaan tehtävä työ kasvaa</li><li>Auton potentiaalienergia kasvaa</li><li>Renkaiden ja tien kitka häviää</li><li>Auton massa kasvaa nopeuden mukana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Ilmanvastusta vastaan tehtävä työ kasvaa</strong></p><p>Ilmanvastus kasvaa suunnilleen nopeuden neliössä, joten samalla matkalla tehdään enemmän työtä. Vierimisvastus muuttuu nopeuden mukana paljon vähemmän.</p></details></div>
+<div class="q"><h3>Auton keula painuu törmäyksessä kasaan, ja pysähtymismatka kaksinkertaistuu jäykkään keulaan verrattuna. Miten keskimääräinen pysäyttävä voima muuttuu, kun alkunopeus on sama?</h3>
+<ol><li>Se puolittuu</li><li>Se kaksinkertaistuu</li><li>Se pienenee neljäsosaan</li><li>Se pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se puolittuu</strong></p><p>Pysäyttävän voiman työn on kumottava sama liike-energia. Koska työ on voiman ja matkan tulo, kaksinkertaisella matkalla riittää puolet voimasta.</p></details></div>
+<div class="q"><h3>Laatikko liukuu mäkeä alas. Kuinka suuren työn mäen pinnan tukivoima tekee laatikkoon?</h3>
+<ol><li>Nollan suuruisen</li><li>Painovoiman työn suuruisen</li><li>Kitkan työn suuruisen</li><li>Liike-energian suuruisen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nollan suuruisen</strong></p><p>Tukivoima on kohtisuorassa pintaa ja siten myös liikettä vastaan. Kohtisuora voima ei tee työtä, koska cos 90° = 0.</p></details></div>
+<div class="q"><h3>Nosturi nostaa kuormaa tasaisella nopeudella ja tekee siihen positiivista työtä. Miksi kuorman liike-energia ei kasva?</h3>
+<ol><li>Painovoima tekee yhtä suuren negatiivisen työn</li><li>Nosturin työ muuttuu kokonaan lämmöksi</li><li>Nostovoima on suurempi kuin kuorman paino</li><li>Painovoima tekee yhtä suuren positiivisen työn</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Painovoima tekee yhtä suuren negatiivisen työn</strong></p><p>Liike-energian muutos riippuu kaikkien voimien yhteensä tekemästä työstä, joka on tässä nolla. Nosturin työ näkyy kuorman potentiaalienergian kasvuna.</p></details></div>
+<div class="q"><h3>Jousta venytetään, ja voima piirretään venymän funktiona. Mitä kuvaajan ja venymäakselin välinen pinta-ala kertoo?</h3>
+<ol><li>Jouseen varastoituneen energian</li><li>Jousen jousivakion suuruuden</li><li>Suurimman mahdollisen venymän</li><li>Jousen värähtelyn ominaistaajuuden</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Jouseen varastoituneen energian</strong></p><p>Pinta-ala on venyttäjän tekemä työ, joka varastoituu jouseen. Kolmion pinta-alasta saadaan ½ · kx · x = ½kx². Jousivakio on kuvaajan kulmakerroin.</p></details></div>
+<div class="q"><h3>Auton moottori antaa vakiotehon. Miten suurin mahdollinen vetovoima muuttuu, kun nopeus kaksinkertaistuu?</h3>
+<ol><li>Se puolittuu</li><li>Se kaksinkertaistuu</li><li>Se pysyy samana</li><li>Se pienenee neljäsosaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se puolittuu</strong></p><p>Teho on P = Fv, joten vakioteholla vetovoima on kääntäen verrannollinen nopeuteen. Siksi kiihdyttäminen on vaikeampaa suurella nopeudella.</p></details></div>
+<div class="q"><h3>Auto kiihdytetään ensin levosta nopeuteen 10 m/s ja sitten nopeuteen 20 m/s. Kuinka moninkertainen työ jälkimmäiseen kiihdytykseen tarvitaan ilman vastusvoimia?</h3>
+<ol><li>Kolminkertainen</li><li>Yhtä suuri</li><li>Kaksinkertainen</li><li>Nelinkertainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kolminkertainen</strong></p><p>Liike-energia on verrannollinen nopeuden neliöön: 10² = 100 ja 20² − 10² = 300. Nelinkertainen on vasta koko liike-energia lopussa.</p></details></div>
+<div class="q"><h3>Ilmanvastus on verrannollinen nopeuden neliöön. Kuinka moninkertainen teho tarvitaan sen voittamiseen, kun nopeus kaksinkertaistuu?</h3>
+<ol><li>8-kertainen</li><li>2-kertainen</li><li>4-kertainen</li><li>16-kertainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>8-kertainen</strong></p><p>Teho on P = Fv. Voima nelinkertaistuu ja nopeus kaksinkertaistuu, joten teho kasvaa 4 · 2 = 8-kertaiseksi.</p></details></div>
+</section>
+<section class="card" id="luku-5">
+<h2>5. Mekaanisen energian säilyminen</h2>
+<div class="q"><h3>Missä tilanteessa mekaaninen energia säilyy parhaiten?</h3>
+<ol><li>Teräskuula putoaa metrin matkan huoneessa</li><li>Höyhen putoaa metrin matkan huoneessa</li><li>Laatikko liukuu lattialla pysähdyksiin</li><li>Hyppääjä laskeutuu varjolla tasaista vauhtia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Teräskuula putoaa metrin matkan huoneessa</strong></p><p>Raskaaseen kuulaan vaikuttava ilmanvastus on lyhyellä matkalla mitätön painoon verrattuna. Muissa tilanteissa ilmanvastus tai kitka muuttaa suuren osan energiasta lämmöksi.</p></details></div>
+<div class="q"><h3>Keinuja saa keinun heilahtelemaan yhä korkeammalle liikuttamalla vartaloaan. Mistä mekaanisen energian kasvu on peräisin?</h3>
+<ol><li>Keinujan lihasten tekemästä työstä</li><li>Maan vetovoiman tekemästä työstä</li><li>Keinun köysien venymisestä</li><li>Ilmanvastuksen tekemästä työstä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Keinujan lihasten tekemästä työstä</strong></p><p>Painovoiman työ on täyden heilahduksen aikana nolla, joten se ei lisää energiaa. Lihakset muuttavat ravinnon kemiallista energiaa liikkeen energiaksi.</p></details></div>
+<div class="q"><h3>Benjihyppääjä on hetken paikallaan hyppynsä alimmassa kohdassa. Mihin pudotuksessa vapautunut potentiaalienergia on pääosin varastoitunut?</h3>
+<ol><li>Köyden kimmoenergiaksi</li><li>Hyppääjän liike-energiaksi</li><li>Köyden liike-energiaksi</li><li>Hyppääjän lämpöenergiaksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Köyden kimmoenergiaksi</strong></p><p>Alimmassa kohdassa vauhti on nolla, joten liike-energiaa ei ole. Venynyt köysi vetää hyppääjän takaisin ylös.</p></details></div>
+<div class="q"><h3>Pystysuora jousi ampuu kuulan suoraan ylös. Miten kuulan nousukorkeus muuttuu, kun jousen puristuma kaksinkertaistetaan eikä häviöitä ole?</h3>
+<ol><li>Se nelinkertaistuu</li><li>Se kaksinkertaistuu</li><li>Se kasvaa 1,4-kertaiseksi</li><li>Se kahdeksankertaistuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se nelinkertaistuu</strong></p><p>Jousen energia on verrannollinen puristuman neliöön, ja se muuttuu kokonaan potentiaalienergiaksi mgh. Korkeus mitataan kuulan lähtökohdasta, jossa jousi on puristettuna.</p></details></div>
+<div class="q"><h3>Kolme palloa heitetään tornista samalla vauhdilla: yksi ylös, yksi alas ja yksi vaakasuoraan. Millä on suurin vauhti juuri ennen maata, kun ilmanvastusta ei ole?</h3>
+<ol><li>Kaikilla on sama vauhti</li><li>Alas heitetyllä pallolla</li><li>Ylös heitetyllä pallolla</li><li>Vaakasuoraan heitetyllä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kaikilla on sama vauhti</strong></p><p>Alussa kaikilla on yhtä suuri liike-energia massayksikköä kohti, ja ne putoavat saman korkeuseron. Suunta vaikuttaa vain lentoaikaan.</p></details></div>
+<div class="q"><h3>Kivi putoaa ilman ilmanvastusta. Sen liike-energia piirretään maasta mitatun korkeuden funktiona. Millainen kuvaaja on?</h3>
+<ol><li>Laskeva suora</li><li>Nouseva suora</li><li>Laskeva hyperbeli</li><li>Ylöspäin aukeava paraabeli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Laskeva suora</strong></p><p>Liike-energia on Eₖ = E − mgh, joten se pienenee lineaarisesti korkeuden kasvaessa. Suoran kulmakerroin on −mg.</p></details></div>
+<div class="q"><h3>Heiluri päästetään levosta. Kun lanka on pystysuorassa, se osuu naulaan ja heiluri jatkaa lyhyempänä heilurina. Kuinka korkealle punnus nousee, kun häviöitä ei ole ja lanka pysyy kireänä?</h3>
+<ol><li>Lähtökorkeudelleen</li><li>Lähtökorkeutta ylemmäs</li><li>Lähtökorkeutta alemmas</li><li>Naulan korkeudelle</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Lähtökorkeudelleen</strong></p><p>Naula ei tee työtä, joten mekaaninen energia säilyy ja nousukorkeus on sama. Lyhyemmän langan vuoksi heilahduskulma on sen sijaan suurempi.</p></details></div>
+<div class="q"><h3>Kivi putoaa levosta ilman ilmanvastusta. Kuinka suuri sen vauhti on pudotuksen puolivälissä verrattuna vauhtiin juuri ennen maata?</h3>
+<ol><li>Noin 71 %</li><li>Noin 25 %</li><li>Noin 50 %</li><li>Noin 87 %</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Noin 71 %</strong></p><p>Puolivälissä liike-energia on puolet loppuarvosta. Koska liike-energia on verrannollinen vauhdin neliöön, vauhti on √0,5 ≈ 0,71-kertainen.</p></details></div>
+</section>
+<section class="card" id="luku-6">
+<h2>6. Liikemäärä, impulssi ja törmäykset</h2>
+<div class="q"><h3>Henkilö hyppää paikallaan kelluvasta veneestä laiturille. Mitä veneelle tapahtuu?</h3>
+<ol><li>Se liikkuu poispäin laiturista</li><li>Se liikkuu kohti laituria</li><li>Se pysyy täysin paikallaan</li><li>Se liikkuu hyppääjän mukana rantaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se liikkuu poispäin laiturista</strong></p><p>Kokonaisliikemäärä oli aluksi nolla. Hyppääjä saa liikemäärän laituria kohti, joten vene saa yhtä suuren liikemäärän vastakkaiseen suuntaan.</p></details></div>
+<div class="q"><h3>Kaksi vaunua törmää ja erkanee eri nopeuksilla. Vaunujen yhteinen liike-energia on ennen törmäystä 10 J ja sen jälkeen 7 J. Millainen törmäys on?</h3>
+<ol><li>Osittain kimmoton</li><li>Täysin kimmoton</li><li>Täysin kimmoisa</li><li>Energiaa vapauttava</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Osittain kimmoton</strong></p><p>Liike-energiaa muuttui muihin muotoihin, joten törmäys ei ole kimmoisa. Täysin kimmottomassa törmäyksessä vaunut jäisivät kiinni toisiinsa.</p></details></div>
+<div class="q"><h3>Kaksi samanmassaista kiekkoa liikkuu yhtä nopeasti vastakkaisiin suuntiin. Kumpi on nolla, kiekkojen yhteenlaskettu liikemäärä vai niiden yhteenlaskettu liike-energia?</h3>
+<ol><li>Vain liikemäärä</li><li>Vain liike-energia</li><li>Molemmat suureet</li><li>Ei kumpikaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Vain liikemäärä</strong></p><p>Liikemäärävektorit kumoavat toisensa. Kiekkojen liike-energiat ovat molemmat positiivisia ja ne lasketaan yhteen.</p></details></div>
+<div class="q"><h3>Kevyt kuula törmää kimmoisasti ja suoraan levossa olevaan paljon raskaampaan kuulaan. Mitä kevyelle kuulalle tapahtuu?</h3>
+<ol><li>Se kimpoaa lähes samalla vauhdilla</li><li>Se pysähtyy raskaan kuulan viereen</li><li>Se jatkaa eteenpäin samalla vauhdilla</li><li>Se kimpoaa kaksinkertaisella vauhdilla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Se kimpoaa lähes samalla vauhdilla</strong></p><p>Raskas kuula saa vain hyvin pienen nopeuden, joten lähes kaikki liike-energia jää kevyelle kuulalle. Yhtä raskaat kuulat sen sijaan vaihtaisivat nopeuksia.</p></details></div>
+<div class="q"><h3>Putoavan kiven liikemäärä kasvaa koko ajan. Miksi tämä ei ole ristiriidassa liikemäärän säilymislain kanssa?</h3>
+<ol><li>Maa saa yhtä suuren vastakkaisen liikemäärän</li><li>Kiven massa pienenee samassa suhteessa</li><li>Säilymislaki koskee pelkästään törmäyksiä</li><li>Kiven potentiaalienergia vähenee yhtä paljon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Maa saa yhtä suuren vastakkaisen liikemäärän</strong></p><p>Kivi ja Maa vetävät toisiaan yhtä suurilla voimilla, joten niiden yhteinen liikemäärä säilyy. Maan massa on niin suuri, ettei sen nopeuden muutosta huomaa.</p></details></div>
+<div class="q"><h3>Ilotulite räjähtää palasiksi lakipisteessään, jossa sen nopeus on nolla. Mikä on palasten yhteenlaskettu liikemäärä heti räjähdyksen jälkeen?</h3>
+<ol><li>Nolla</li><li>Ylöspäin suuntautuva</li><li>Alaspäin suuntautuva</li><li>Suurimman palan suuntainen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Nolla</strong></p><p>Räjähdyksen voimat ovat systeemin sisäisiä, joten ne eivät muuta kokonaisliikemäärää. Palasten liikemäärävektorit kumoavat toisensa.</p></details></div>
+<div class="q"><h3>Mikä suure saadaan, kun kappaleen liikemäärän muutos jaetaan muutokseen kuluneella ajalla?</h3>
+<ol><li>Keskimääräinen voima</li><li>Keskimääräinen teho</li><li>Keskimääräinen kiihtyvyys</li><li>Voiman tekemä työ</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Keskimääräinen voima</strong></p><p>Impulssiperiaatteesta FΔt = Δp seuraa F = Δp/Δt. Newtonin toinen laki voidaan siis esittää myös liikemäärän avulla.</p></details></div>
+<div class="q"><h3>Kevyellä ja raskaalla kuulalla on yhtä suuri liikemäärä. Kummalla on suurempi liike-energia?</h3>
+<ol><li>Kevyellä kuulalla</li><li>Raskaalla kuulalla</li><li>Molemmilla on yhtä paljon</li><li>Se riippuu liikkeen suunnasta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>Kevyellä kuulalla</strong></p><p>Liike-energian voi kirjoittaa muotoon E = p²/(2m). Samalla liikemäärällä kevyempi kuula on nopeampi ja sen liike-energia suurempi.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 276 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/fy3/">← FY3 Energia ja lämpö</a><a href="/aineet/fy5/">FY5 Jaksollinen liike ja aallot →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

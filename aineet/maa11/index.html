@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA11 Algoritmit ja lukuteoria: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA11 Algoritmit ja lukuteoria</h1>
+<p class="mut">LOPS 2021 · 2 op · 4 lukua</p>
+<p>Valtakunnallinen valinnainen moduuli: algoritmisen ajattelun perusrakenteet ja ohjelmointi, logiikan konnektiivit ja totuusarvot sekä lukuteoria: jaollisuus, kongruenssi, Eukleideen algoritmi ja aritmetiikan peruslause.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Tunnistaa peräkkäisyyden, valinnan ja toiston sekä lukee ja kirjoittaa yksinkertaisia algoritmeja.</li><li>Käyttää konnektiiveja ja määrittää lauseiden totuusarvoja.</li><li>Käyttää jakoyhtälöä ja kongruenssia.</li><li>Määrittää suurimman yhteisen tekijän Eukleideen algoritmilla ja jakaa lukuja alkutekijöihin.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Algoritmit ja ohjelmointi</a></li><li><a href="#luku-2">Logiikka</a></li><li><a href="#luku-3">Jaollisuus ja kongruenssi</a></li><li><a href="#luku-4">Eukleideen algoritmi ja alkuluvut</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Algoritmit ja ohjelmointi</h2>
+<div class="q"><h3>Miksi tämä ohjelma ei koskaan pysähdy?
+i = 1
+while i &lt; 10:
+    print(i)</h3>
+<ol><li>muuttujan i arvo ei muutu silmukassa</li><li>ehto i &lt; 10 on heti aluksi epätosi</li><li>print-komento pienentää muuttujaa i</li><li>silmukasta puuttuu else-haara</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>muuttujan i arvo ei muutu silmukassa</strong></p><p>Ehto i &lt; 10 pysyy totena, koska i on aina 1. Silmukkaan tarvitaan esimerkiksi rivi i = i + 1.</p></details></div>
+<div class="q"><h3>Miksi puolitushaku toimii vain järjestetyssä listassa?</h3>
+<ol><li>vertailu keskimmäiseen kertoo etsityn luvun puolen</li><li>järjestetyssä listassa on aina vähemmän alkioita</li><li>järjestetyssä listassa ei ole kahta samaa lukua</li><li>järjestetyn listan keskimmäinen on aina etsitty luku</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vertailu keskimmäiseen kertoo etsityn luvun puolen</strong></p><p>Jos etsitty luku on keskimmäistä suurempi, se voi olla vain listan loppupuolella, ja alkupuoli voidaan hylätä. Järjestämättömässä listassa näin ei voi päätellä.</p></details></div>
+<div class="q"><h3>Mitä seuraava ohjelma tulostaa?
+s = 0
+for i in range(1, 9):
+    s = s + 2 * i
+print(s)</h3>
+<ol><li>72</li><li>56</li><li>16</li><li>90</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>72</strong></p><p>Silmukka käy läpi i = 1, …, 8 ja laskee 2 · (1 + 2 + … + 8) = 2 · 36 = 72. range(1, 9) ei sisällä lukua 9.</p></details></div>
+<div class="q"><h3>Mitä seuraava ohjelma tulostaa?
+s = 0
+for i in range(1, 6):
+    s = s + 3 * i
+print(s)</h3>
+<ol><li>45</li><li>30</li><li>15</li><li>63</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>45</strong></p><p>Silmukka käy läpi i = 1, …, 5 ja laskee 3 · (1 + 2 + … + 5) = 3 · 15 = 45. range(1, 6) ei sisällä lukua 6.</p></details></div>
+<div class="q"><h3>Mitä seuraava ohjelma tulostaa?
+s = 0
+for i in range(1, 7):
+    s = s + 1 * i
+print(s)</h3>
+<ol><li>21</li><li>15</li><li>6</li><li>28</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>21</strong></p><p>Silmukka käy läpi i = 1, …, 6 ja laskee 1 · (1 + 2 + … + 6) = 1 · 21 = 21. range(1, 7) ei sisällä lukua 7.</p></details></div>
+<div class="q"><h3>Mitä seuraava ohjelma tulostaa?
+s = 0
+for i in range(1, 6):
+    s = s + 2 * i
+print(s)</h3>
+<ol><li>30</li><li>20</li><li>10</li><li>42</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>30</strong></p><p>Silmukka käy läpi i = 1, …, 5 ja laskee 2 · (1 + 2 + … + 5) = 2 · 15 = 30. range(1, 6) ei sisällä lukua 6.</p></details></div>
+<div class="q"><h3>Mitä seuraava ohjelma tulostaa?
+s = 0
+for i in range(1, 8):
+    s = s + 1 * i
+print(s)</h3>
+<ol><li>28</li><li>21</li><li>7</li><li>36</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>28</strong></p><p>Silmukka käy läpi i = 1, …, 7 ja laskee 1 · (1 + 2 + … + 7) = 1 · 28 = 28. range(1, 8) ei sisällä lukua 8.</p></details></div>
+<div class="q"><h3>Mitä puolitusmenetelmä tekee?</h3>
+<ol><li>etsii yhtälön ratkaisun puolittamalla välin, jolla funktio vaihtaa merkkiä</li><li>lajittelee luvut</li><li>laskee suurimman yhteisen tekijän</li><li>derivoi funktion</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>etsii yhtälön ratkaisun puolittamalla välin, jolla funktio vaihtaa merkkiä</strong></p><p>Joka askeleella valitaan se puolikas, jonka päätepisteissä funktion arvot ovat erimerkkiset.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Logiikka</h2>
+<div class="q"><h3>P on epätosi ja Q on epätosi. Mikä on lauseen P ∧ ¬Q totuusarvo?</h3>
+<ol><li>epätosi</li><li>tosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epätosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = epätosi lause P ∧ ¬Q on epätosi.</p></details></div>
+<div class="q"><h3>P on epätosi ja Q on epätosi. Mikä on lauseen P ∧ Q totuusarvo?</h3>
+<ol><li>epätosi</li><li>tosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epätosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = epätosi lause P ∧ Q on epätosi.</p></details></div>
+<div class="q"><h3>P on epätosi ja Q on epätosi. Mikä on lauseen P ∨ Q totuusarvo?</h3>
+<ol><li>epätosi</li><li>tosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epätosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = epätosi lause P ∨ Q on epätosi.</p></details></div>
+<div class="q"><h3>P on epätosi ja Q on epätosi. Mikä on lauseen ¬P ∨ Q totuusarvo?</h3>
+<ol><li>tosi</li><li>epätosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>tosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = epätosi lause ¬P ∨ Q on tosi.</p></details></div>
+<div class="q"><h3>P on epätosi ja Q on tosi. Mikä on lauseen P ∧ ¬Q totuusarvo?</h3>
+<ol><li>epätosi</li><li>tosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epätosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = tosi lause P ∧ ¬Q on epätosi.</p></details></div>
+<div class="q"><h3>Mikä väitteistä on tosi, kun x ja y ovat reaalilukuja?</h3>
+<ol><li>jokaista lukua x kohti on luku y, jolle y &gt; x</li><li>on luku y, joka on suurempi kuin jokainen luku x</li><li>on luku x, joka on pienempi kuin jokainen luku y</li><li>kaikille luvuille x ja y on voimassa y &gt; x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jokaista lukua x kohti on luku y, jolle y &gt; x</strong></p><p>Luvuksi y voidaan valita esimerkiksi x + 1. Kvanttorien järjestys ratkaisee: yhtä lukua, joka olisi suurempi kuin kaikki reaaliluvut, ei ole.</p></details></div>
+<div class="q"><h3>Ohjelmassa on ehto not (x &gt; 0 and y &gt; 0). Mikä ehto on sen kanssa yhtäpitävä?</h3>
+<ol><li>x &lt;= 0 or y &lt;= 0</li><li>x &lt;= 0 and y &lt;= 0</li><li>x &lt; 0 or y &lt; 0</li><li>x &gt; 0 or y &gt; 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x &lt;= 0 or y &lt;= 0</strong></p><p>De Morganin lain mukaan konjunktion negaatio on negaatioiden disjunktio. Ehdon x &gt; 0 negaatio on x &lt;= 0, joten nolla kuuluu mukaan.</p></details></div>
+<div class="q"><h3>Miten epäsuora todistus eli todistus ristiriidan kautta alkaa?</h3>
+<ol><li>oletetaan väitteen negaatio todeksi</li><li>oletetaan väite todeksi</li><li>tarkistetaan väite muutamalla luvulla</li><li>todistetaan käänteinen väite</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>oletetaan väitteen negaatio todeksi</strong></p><p>Negaatiosta johdetaan ristiriita, jolloin alkuperäisen väitteen on oltava tosi. Esimerkit eivät riitä yleiseen todistukseen.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Jaollisuus ja kongruenssi</h2>
+<div class="q"><h3>Mikä on jakoyhtälö?</h3>
+<ol><li>a = qn + r, missä 0 ≤ r &lt; n</li><li>a = n + r</li><li>a = q/n</li><li>a = qn − r, r &gt; n</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>a = qn + r, missä 0 ≤ r &lt; n</strong></p><p>Jokainen kokonaisluku voidaan jakaa positiivisella n:llä yksikäsitteisesti osamääräksi q ja jakojäännökseksi r.</p></details></div>
+<div class="q"><h3>Miksi luku n² + n on parillinen jokaisella kokonaisluvulla n?</h3>
+<ol><li>se on kahden peräkkäisen kokonaisluvun tulo</li><li>jokaisen kokonaisluvun neliö on parillinen</li><li>luvuista n² ja n vain toinen on parillinen</li><li>parillisen ja parittoman luvun summa on parillinen</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on kahden peräkkäisen kokonaisluvun tulo</strong></p><p>n² + n = n(n + 1), ja kahdesta peräkkäisestä luvusta toinen on aina parillinen. Siksi tulo on jaollinen kahdella.</p></details></div>
+<div class="q"><h3>Mikä on luvun 9⁹⁴ viimeinen numero?</h3>
+<ol><li>1</li><li>9</li><li>3</li><li>4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1</strong></p><p>Viimeinen numero on jakojäännös modulo 10. Luvun 9 potenssien viimeiset numerot toistuvat jaksolla, ja 9⁹⁴ ≡ 1 (mod 10).</p></details></div>
+<div class="q"><h3>Mikä on luvun 7¹⁴ viimeinen numero?</h3>
+<ol><li>9</li><li>7</li><li>1</li><li>4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9</strong></p><p>Viimeinen numero on jakojäännös modulo 10. Luvun 7 potenssien viimeiset numerot toistuvat jaksolla, ja 7¹⁴ ≡ 9 (mod 10).</p></details></div>
+<div class="q"><h3>Mikä on luvun 2⁹⁰ viimeinen numero?</h3>
+<ol><li>4</li><li>2</li><li>6</li><li>0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4</strong></p><p>Viimeinen numero on jakojäännös modulo 10. Luvun 2 potenssien viimeiset numerot toistuvat jaksolla, ja 2⁹⁰ ≡ 4 (mod 10).</p></details></div>
+<div class="q"><h3>Mikä on luvun 7⁷¹ viimeinen numero?</h3>
+<ol><li>3</li><li>7</li><li>5</li><li>1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3</strong></p><p>Viimeinen numero on jakojäännös modulo 10. Luvun 7 potenssien viimeiset numerot toistuvat jaksolla, ja 7⁷¹ ≡ 3 (mod 10).</p></details></div>
+<div class="q"><h3>Mikä on jakojäännös, kun 7²¹ jaetaan luvulla 11?</h3>
+<ol><li>7</li><li>8</li><li>9</li><li>10</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>7</strong></p><p>Lasketaan kongruensseilla potenssi kerrallaan modulo 11 (jäännökset toistuvat jaksollisesti): 7²¹ ≡ 7 (mod 11).</p></details></div>
+<div class="q"><h3>Mikä on jakojäännös, kun 2³⁴ jaetaan luvulla 11?</h3>
+<ol><li>5</li><li>6</li><li>2</li><li>1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>5</strong></p><p>Lasketaan kongruensseilla potenssi kerrallaan modulo 11 (jäännökset toistuvat jaksollisesti): 2³⁴ ≡ 5 (mod 11).</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Eukleideen algoritmi ja alkuluvut</h2>
+<div class="q"><h3>Luvuille a ja b pätee syt(a, b) = 1. Mitä luvuista varmasti tiedetään?</h3>
+<ol><li>ne ovat keskenään jaottomia</li><li>ne ovat molemmat alkulukuja</li><li>ne ovat molemmat parittomia</li><li>ne ovat peräkkäisiä lukuja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat keskenään jaottomia</strong></p><p>Luvuilla ei ole yhteisiä alkutekijöitä. Lukujen itsensä ei tarvitse olla alkulukuja: esimerkiksi syt(8, 9) = 1.</p></details></div>
+<div class="q"><h3>Miksi luvun n alkulukutestissä riittää kokeilla jakajia lukuun √n asti?</h3>
+<ol><li>jos n = ab, tekijöistä pienempi on enintään √n</li><li>kaikki luvun n tekijät ovat pienempiä kuin √n</li><li>luku √n on aina luvun n suurin alkutekijä</li><li>lukua √n suuremmat luvut ovat aina alkulukuja</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jos n = ab, tekijöistä pienempi on enintään √n</strong></p><p>Jos molemmat tekijät olisivat suurempia kuin √n, niiden tulo olisi suurempi kuin n. Esimerkiksi luvulle 97 riittää kokeilla alkulukuja 2, 3, 5 ja 7.</p></details></div>
+<div class="q"><h3>Mikä on lukujen 210 ja 180 suurin yhteinen tekijä?</h3>
+<ol><li>30</li><li>60</li><li>1260</li><li>150</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>30</strong></p><p>Eukleideen algoritmi: jaetaan isompi pienemmällä ja jatketaan jakojäännöksellä, kunnes jäännös on 0. Viimeinen nollasta eroava jäännös on 30.</p></details></div>
+<div class="q"><h3>Mikä on lukujen 143 ja 169 suurin yhteinen tekijä?</h3>
+<ol><li>13</li><li>26</li><li>1859</li><li>130</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13</strong></p><p>Eukleideen algoritmi: jaetaan isompi pienemmällä ja jatketaan jakojäännöksellä, kunnes jäännös on 0. Viimeinen nollasta eroava jäännös on 13.</p></details></div>
+<div class="q"><h3>Mikä on lukujen 6 ja 36 suurin yhteinen tekijä?</h3>
+<ol><li>6</li><li>12</li><li>36</li><li>0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6</strong></p><p>Eukleideen algoritmi: jaetaan isompi pienemmällä ja jatketaan jakojäännöksellä, kunnes jäännös on 0. Viimeinen nollasta eroava jäännös on 6.</p></details></div>
+<div class="q"><h3>Mikä on lukujen 10 ja 15 suurin yhteinen tekijä?</h3>
+<ol><li>5</li><li>10</li><li>30</li><li>6</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>5</strong></p><p>Eukleideen algoritmi: jaetaan isompi pienemmällä ja jatketaan jakojäännöksellä, kunnes jäännös on 0. Viimeinen nollasta eroava jäännös on 5.</p></details></div>
+<div class="q"><h3>Mikä on lukujen 78 ja 60 suurin yhteinen tekijä?</h3>
+<ol><li>6</li><li>12</li><li>780</li><li>54</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6</strong></p><p>Eukleideen algoritmi: jaetaan isompi pienemmällä ja jatketaan jakojäännöksellä, kunnes jäännös on 0. Viimeinen nollasta eroava jäännös on 6.</p></details></div>
+<div class="q"><h3>Mitä aritmetiikan peruslause sanoo?</h3>
+<ol><li>jokainen kokonaisluku n &gt; 1 voidaan esittää alkulukujen tulona yksikäsitteisesti</li><li>alkulukuja on äärellisen monta</li><li>jokainen parillinen luku on kahden alkuluvun summa</li><li>syt(a, b) · pyj(a, b) = a + b</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jokainen kokonaisluku n &gt; 1 voidaan esittää alkulukujen tulona yksikäsitteisesti</strong></p><p>Jokaisella kokonaisluvulla n &gt; 1 on alkutekijähajotelma, joka on yksikäsitteinen tekijöiden järjestystä lukuun ottamatta.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 185 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa10/">← MAA10 3D-geometria</a><a href="/aineet/maa12/">MAA12 Analyysi ja jatkuva jakauma →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

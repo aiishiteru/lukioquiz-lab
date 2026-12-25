@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB2 Lausekkeet ja yhtälöt: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB2 Lausekkeet ja yhtälöt</h1>
+<p class="mut">LOPS 2021 · 2 op · 3 lukua</p>
+<p>Ongelmien muotoileminen yhtälöiksi ja niiden ratkaiseminen, toisen asteen polynomifunktio ja yhtälö sekä aritmeettiset ja geometriset lukujonot ja summat.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Muotoilee arkisia ongelmia yhtälöiksi, ratkaisee ne ja arvioi ratkaisun järkevyyttä.</li><li>Tutkii toisen asteen polynomifunktiota ja ratkaisee toisen asteen yhtälöitä.</li><li>Tunnistaa aritmeettisen ja geometrisen lukujonon ja laskee niiden summia.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Yhtälöt ja mallintaminen</a></li><li><a href="#luku-2">Toisen asteen polynomifunktio ja yhtälö</a></li><li><a href="#luku-3">Lukujonot ja summat</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Yhtälöt ja mallintaminen</h2>
+<div class="q"><h3>Opiskelija ratkaisee yhtälöä 4x − (x − 6) = 18 ja kirjoittaa seuraavaksi 4x − x − 6 = 18. Mikä meni vikaan?</h3>
+<ol><li>luvun 6 merkki ei vaihtunut</li><li>kerroin 4 jäi kertomatta</li><li>luku 18 olisi pitänyt vähentää</li><li>termin x merkki on väärä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>luvun 6 merkki ei vaihtunut</strong></p><p>Miinusmerkki sulkeiden edessä vaihtaa jokaisen termin merkin: 4x − x + 6 = 18, josta x = 4.</p></details></div>
+<div class="q"><h3>Ratkaise −5x + 8 = 3x − 8.</h3>
+<ol><li>x = 2</li><li>x = −2</li><li>x = 0</li><li>x = 8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 2</strong></p><p>Siirretään x-termit vasemmalle ja vakiot oikealle: −8x = −16, joten x = 2.</p></details></div>
+<div class="q"><h3>Kaava P = 2a + 2b, ratkaise b.</h3>
+<ol><li>b = (P − 2a)/2</li><li>b = P/2 − a/2</li><li>b = P − 2a</li><li>b = (P + 2a)/2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>b = (P − 2a)/2</strong></p><p>Tehdään samat toimitukset yhtälön molemmille puolille, kunnes haluttu suure on yksin: b = (P − 2a)/2.</p></details></div>
+<div class="q"><h3>Kaava A = πr²h, ratkaise h.</h3>
+<ol><li>h = A/(πr²)</li><li>h = πr²/A</li><li>h = A − πr²</li><li>h = A · πr²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>h = A/(πr²)</strong></p><p>Tehdään samat toimitukset yhtälön molemmille puolille, kunnes haluttu suure on yksin: h = A/(πr²).</p></details></div>
+<div class="q"><h3>Kaava s = vt, ratkaise v.</h3>
+<ol><li>v = s/t</li><li>v = t/s</li><li>v = s − t</li><li>v = st</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>v = s/t</strong></p><p>Tehdään samat toimitukset yhtälön molemmille puolille, kunnes haluttu suure on yksin: v = s/t.</p></details></div>
+<div class="q"><h3>Äiti on nyt 4 kertaa niin vanha kuin lapsi. 3 vuoden kuluttua heidän ikiensä summa on 71. Kuinka vanha lapsi on nyt?</h3>
+<ol><li>13</li><li>16</li><li>52</li><li>14</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13</strong></p><p>Merkitään lapsen ikää x:llä: (4x + 3) + (x + 3) = 71, josta 5x = 65 ja x = 13.</p></details></div>
+<div class="q"><h3>Äiti on nyt 4 kertaa niin vanha kuin lapsi. 4 vuoden kuluttua heidän ikiensä summa on 73. Kuinka vanha lapsi on nyt?</h3>
+<ol><li>13</li><li>17</li><li>52</li><li>15</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13</strong></p><p>Merkitään lapsen ikää x:llä: (4x + 4) + (x + 4) = 73, josta 5x = 65 ja x = 13.</p></details></div>
+<div class="q"><h3>Äiti on nyt 4 kertaa niin vanha kuin lapsi. 3 vuoden kuluttua heidän ikiensä summa on 51. Kuinka vanha lapsi on nyt?</h3>
+<ol><li>9</li><li>12</li><li>36</li><li>10</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9</strong></p><p>Merkitään lapsen ikää x:llä: (4x + 3) + (x + 3) = 51, josta 5x = 45 ja x = 9.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Toisen asteen polynomifunktio ja yhtälö</h2>
+<div class="q"><h3>Opiskelija ratkaisee yhtälön x² = 8x jakamalla molemmat puolet x:llä ja saa vastaukseksi x = 8. Mitä vastauksesta voi sanoa?</h3>
+<ol><li>ratkaisu x = 0 puuttuu</li><li>ratkaisu x = −8 puuttuu</li><li>vastaus on täydellinen</li><li>luku 8 ei ole ratkaisu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ratkaisu x = 0 puuttuu</strong></p><p>Jakaminen x:llä on sallittu vain, kun x ≠ 0. Siirtämällä termit samalle puolelle saadaan x(x − 8) = 0, joten x = 0 tai x = 8.</p></details></div>
+<div class="q"><h3>Paraabelin nollakohdat ovat x = −1 ja x = 7. Missä kohdassa on paraabelin huippu?</h3>
+<ol><li>x = 3</li><li>x = 4</li><li>x = 6</li><li>x = 8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 3</strong></p><p>Paraabeli on symmetrinen, joten huippu on nollakohtien puolivälissä: (−1 + 7)/2 = 3.</p></details></div>
+<div class="q"><h3>Ratkaise x² + 8x + 15 = 0.</h3>
+<ol><li>x = −5 tai x = −3</li><li>x = 3 tai x = 5</li><li>x = −3 tai x = 5</li><li>x = −8 tai x = 15</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −5 tai x = −3</strong></p><p>Ratkaisukaavalla (tai tekijöihin jakamalla (x + 3)(x + 5) = 0) saadaan x = −5 tai x = −3.</p></details></div>
+<div class="q"><h3>Ratkaise x² − 2x − 3 = 0.</h3>
+<ol><li>x = −1 tai x = 3</li><li>x = −3 tai x = 1</li><li>x = 1 tai x = 3</li><li>x = −3 tai x = 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −1 tai x = 3</strong></p><p>Ratkaisukaavalla (tai tekijöihin jakamalla (x − 3)(x + 1) = 0) saadaan x = −1 tai x = 3.</p></details></div>
+<div class="q"><h3>Ratkaise x² − x − 6 = 0.</h3>
+<ol><li>x = −2 tai x = 3</li><li>x = −3 tai x = 2</li><li>x = 2 tai x = 3</li><li>x = −6 tai x = 1</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −2 tai x = 3</strong></p><p>Ratkaisukaavalla (tai tekijöihin jakamalla (x − 3)(x + 2) = 0) saadaan x = −2 tai x = 3.</p></details></div>
+<div class="q"><h3>Ratkaise x² + 4x − 12 = 0.</h3>
+<ol><li>x = −6 tai x = 2</li><li>x = −2 tai x = 6</li><li>x = 2 tai x = 6</li><li>x = −12 tai x = −4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −6 tai x = 2</strong></p><p>Ratkaisukaavalla (tai tekijöihin jakamalla (x − 2)(x + 6) = 0) saadaan x = −6 tai x = 2.</p></details></div>
+<div class="q"><h3>Pallon korkeus metreinä on h(t) = −5t² + 15t, missä t on aika sekunteina. Mikä on pallon suurin korkeus?</h3>
+<ol><li>11,25 m</li><li>15 m</li><li>22,5 m</li><li>16,25 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>11,25 m</strong></p><p>Huippu on kohdassa t = −b/(2a) = 15/10 = 1,5 s, ja h(1,5) = 11,25 m.</p></details></div>
+<div class="q"><h3>Pallon korkeus metreinä on h(t) = −5t² + 15t + 2, missä t on aika sekunteina. Mikä on pallon suurin korkeus?</h3>
+<ol><li>13,25 m</li><li>17 m</li><li>22,5 m</li><li>18,25 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>13,25 m</strong></p><p>Huippu on kohdassa t = −b/(2a) = 15/10 = 1,5 s, ja h(1,5) = 13,25 m.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Lukujonot ja summat</h2>
+<div class="q"><h3>Miten tarkistat, voiko annettu lukujono olla geometrinen?</h3>
+<ol><li>jakamalla jäsenet edeltäjillään</li><li>vähentämällä jäsenistä edeltäjät</li><li>laskemalla jäsenten keskiarvon</li><li>kertomalla jäsenet järjestysluvuillaan</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jakamalla jäsenet edeltäjillään</strong></p><p>Geometrisessa jonossa peräkkäisten jäsenten suhde on aina sama. Jos taas erotus on vakio, jono on aritmeettinen.</p></details></div>
+<div class="q"><h3>Millainen on lukujono 3, 6, 12, 24, …?</h3>
+<ol><li>geometrinen, q = 2</li><li>aritmeettinen, d = −3</li><li>geometrinen, q = 3</li><li>aritmeettinen, d = 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>geometrinen, q = 2</strong></p><p>Aritmeettisessa jonossa termien erotus on vakio, geometrisessa termien suhde.</p></details></div>
+<div class="q"><h3>Millainen on lukujono 2, 6, 18, 54, …?</h3>
+<ol><li>geometrinen, q = 3</li><li>geometrinen, q = 2</li><li>aritmeettinen, d = −3</li><li>aritmeettinen, d = 4</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>geometrinen, q = 3</strong></p><p>Aritmeettisessa jonossa termien erotus on vakio, geometrisessa termien suhde.</p></details></div>
+<div class="q"><h3>Millainen on lukujono 5, 9, 13, 17, …?</h3>
+<ol><li>aritmeettinen, d = 4</li><li>geometrinen, q = 2</li><li>aritmeettinen, d = −3</li><li>geometrinen, q = 3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>aritmeettinen, d = 4</strong></p><p>Aritmeettisessa jonossa termien erotus on vakio, geometrisessa termien suhde.</p></details></div>
+<div class="q"><h3>Mikä seuraavista on aritmeettinen jono?</h3>
+<ol><li>4, 7, 10, 13, …</li><li>2, 4, 8, 16, …</li><li>1, 4, 9, 16, …</li><li>1, 1, 2, 3, 5, …</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4, 7, 10, 13, …</strong></p><p>Aritmeettisessa jonossa peräkkäisten termien erotus on vakio (tässä 3).</p></details></div>
+<div class="q"><h3>Mikä seuraavista on geometrinen jono?</h3>
+<ol><li>5, 15, 45, 135, …</li><li>5, 10, 15, 20, …</li><li>1, 3, 6, 10, …</li><li>2, 3, 5, 7, …</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>5, 15, 45, 135, …</strong></p><p>Geometrisessa jonossa peräkkäisten termien suhde on vakio (tässä 3).</p></details></div>
+<div class="q"><h3>Laske summa 1 + 2 + 3 + … + 45.</h3>
+<ol><li>1035</li><li>1012,5</li><li>990</li><li>2070</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1035</strong></p><p>Aritmeettinen summa: n(a₁ + aₙ)/2 = 45(1 + 45)/2 = 1035.</p></details></div>
+<div class="q"><h3>Laske summa 1 + 2 + 3 + … + 90.</h3>
+<ol><li>4095</li><li>4050</li><li>4005</li><li>8190</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4095</strong></p><p>Aritmeettinen summa: n(a₁ + aₙ)/2 = 90(1 + 90)/2 = 4095.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 148 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/may1/">← MAY1 Luvut ja yhtälöt</a><a href="/aineet/mab3/">MAB3 Geometria →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAA6 Derivaatta: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#maa">Matematiikka, pitkä</a></p>
+<h1>MAA6 Derivaatta</h1>
+<p class="mut">LOPS 2021 · 3 op · 4 lukua</p>
+<p>Raja-arvo, jatkuvuus ja derivaatta. Derivoidaan polynomi-, rationaali-, juuri-, trigonometrisia, eksponentti- ja logaritmifunktioita sekä niiden tuloja, osamääriä ja yhdistettyjä funktioita. Derivaatalla tutkitaan funktion kulkua ja ääriarvoja.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Ymmärtää raja-arvon, jatkuvuuden ja derivaatan käsitteet.</li><li>Derivoi polynomi-, rationaali- ja juurifunktioita.</li><li>Derivoi trigonometrisia, eksponentti- ja logaritmifunktioita sekä tuloja, osamääriä ja yhdistettyjä funktioita.</li><li>Tutkii funktion kulkua ja määrittää ääriarvoja derivaatan avulla.</li></ul>
+<p>Arvioinnissa painottuvat käsitteiden ymmärtäminen, laskutaito ja ratkaisun perusteleminen. Tehtävät noudattavat ylioppilaskokeen tyyliä: A-osan laskut ilman laskinohjelmia, B-osan sovellukset apuvälineiden kanssa.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Raja-arvo ja jatkuvuus</a></li><li><a href="#luku-2">Derivointisäännöt</a></li><li><a href="#luku-3">Alkeisfunktiot, tulo, osamäärä ja ketjusääntö</a></li><li><a href="#luku-4">Funktion kulku ja ääriarvot</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Raja-arvo ja jatkuvuus</h2>
+<div class="q"><h3>Kun x lähestyy lukua a vasemmalta, f(x) lähestyy lukua 3. Kun x lähestyy lukua a oikealta, f(x) lähestyy lukua 4. Mitä voidaan sanoa raja-arvosta kohdassa a?</h3>
+<ol><li>raja-arvoa ei ole</li><li>raja-arvo on 3,5</li><li>raja-arvo on 4</li><li>raja-arvo on f(a)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>raja-arvoa ei ole</strong></p><p>Raja-arvo on olemassa vain, jos toispuoleiset raja-arvot ovat yhtä suuret. Funktio ei siis voi olla jatkuva kohdassa a.</p></details></div>
+<div class="q"><h3>Laske lim (2x² − 2x + 4), kun x → −2.</h3>
+<ol><li>16</li><li>17</li><li>−16</li><li>ei ole olemassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>16</strong></p><p>Polynomi on jatkuva, joten raja-arvo saadaan sijoittamalla: 2 · (−2)² − 2 · (−2) + 4 = 16.</p></details></div>
+<div class="q"><h3>Funktion f raja-arvo kohdassa 2 on 5. Mitä funktion arvosta f(2) tiedetään?</h3>
+<ol><li>sitä ei voi päätellä tästä</li><li>se on varmasti 5</li><li>se ei voi olla 5</li><li>sitä ei ole määritelty</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>sitä ei voi päätellä tästä</strong></p><p>Raja-arvo riippuu vain funktion arvoista kohdan 2 lähellä, ei itse kohdassa. Jos f on jatkuva kohdassa 2, silloin f(2) = 5.</p></details></div>
+<div class="q"><h3>Jos funktio on derivoituva kohdassa a, se on kohdassa a myös</h3>
+<ol><li>jatkuva</li><li>kasvava</li><li>nolla</li><li>ääriarvokohta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jatkuva</strong></p><p>Derivoituvuus edellyttää jatkuvuutta. Käänteinen ei päde: |x| on jatkuva mutta ei derivoituva kohdassa 0.</p></details></div>
+<div class="q"><h3>Laske lim (x² + 4x + 3)/(x + 3), kun x → −3.</h3>
+<ol><li>−2</li><li>−4</li><li>0</li><li>ei ole olemassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−2</strong></p><p>Osoittaja on (x + 3)(x + 1), joten lauseke supistuu muotoon x + 1. Raja-arvo on −3 − (−1) = −2.</p></details></div>
+<div class="q"><h3>Laske lim (x² + 6x + 8)/(x + 2), kun x → −2.</h3>
+<ol><li>2</li><li>−6</li><li>0</li><li>ei ole olemassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2</strong></p><p>Osoittaja on (x + 2)(x + 4), joten lauseke supistuu muotoon x + 4. Raja-arvo on −2 − (−4) = 2.</p></details></div>
+<div class="q"><h3>Laske lim (x² − x − 20)/(x − 5), kun x → 5.</h3>
+<ol><li>9</li><li>1</li><li>0</li><li>ei ole olemassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>9</strong></p><p>Osoittaja on (x − 5)(x + 4), joten lauseke supistuu muotoon x + 4. Raja-arvo on 5 − (−4) = 9.</p></details></div>
+<div class="q"><h3>Laske lim (x² − 7x + 12)/(x − 3), kun x → 3.</h3>
+<ol><li>−1</li><li>7</li><li>0</li><li>ei ole olemassa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−1</strong></p><p>Osoittaja on (x − 3)(x − 4), joten lauseke supistuu muotoon x − 4. Raja-arvo on 3 − 4 = −1.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Derivointisäännöt</h2>
+<div class="q"><h3>Opiskelija derivoi vakiofunktion f(x) = π² ja sai f′(x) = 2π. Mikä on oikea derivaatta?</h3>
+<ol><li>0</li><li>π</li><li>2</li><li>2πx</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0</strong></p><p>Luku π² ei riipu muuttujasta x, joten funktion kuvaaja on vaakasuora suora. Potenssin derivointisääntö koskee muuttujan potenssia.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = x³ + 3x² − 7x + 2.</h3>
+<ol><li>3x² + 6x − 7</li><li>3x³ + 6x² − 7x + 2</li><li>x² + 3x − 7</li><li>3x² + 3x − 7</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3x² + 6x − 7</strong></p><p>Derivoidaan termeittäin: D x³ = 3x², D x² = 2x, D x = 1 ja vakion derivaatta on 0.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = −2x³ − 4x² + 3x + 5.</h3>
+<ol><li>−6x² − 8x + 3</li><li>−6x³ − 8x² + 3x + 5</li><li>−2x² − 4x + 3</li><li>−6x² − 4x + 3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−6x² − 8x + 3</strong></p><p>Derivoidaan termeittäin: D x³ = 3x², D x² = 2x, D x = 1 ja vakion derivaatta on 0.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = x³ + 2x² − 2x + 2.</h3>
+<ol><li>3x² + 4x − 2</li><li>3x³ + 4x² − 2x + 2</li><li>x² + 2x − 2</li><li>3x² + 2x − 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3x² + 4x − 2</strong></p><p>Derivoidaan termeittäin: D x³ = 3x², D x² = 2x, D x = 1 ja vakion derivaatta on 0.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = −x³ + x² + 8x − 7.</h3>
+<ol><li>−3x² + 2x + 8</li><li>−3x³ + 2x² + 8x − 7</li><li>−x² + x + 8</li><li>−3x² + x + 8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−3x² + 2x + 8</strong></p><p>Derivoidaan termeittäin: D x³ = 3x², D x² = 2x, D x = 1 ja vakion derivaatta on 0.</p></details></div>
+<div class="q"><h3>Mikä on käyrän y = −x² − 1 tangentin yhtälö pisteessä x = 3?</h3>
+<ol><li>y = −6x + 8</li><li>y = −6x − 10</li><li>y = −10x + 8</li><li>y = 6x − 28</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = −6x + 8</strong></p><p>Piste on (3, −10) ja kulmakerroin f′(3) = −6. Tangentti: y − (−10) = −6(x − 3) eli y = −6x + 8.</p></details></div>
+<div class="q"><h3>Mikä on käyrän y = 3x² + 3x − 1 tangentin yhtälö pisteessä x = −2?</h3>
+<ol><li>y = −9x − 13</li><li>y = −9x + 5</li><li>y = 5x − 13</li><li>y = 9x + 23</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = −9x − 13</strong></p><p>Piste on (−2, 5) ja kulmakerroin f′(−2) = −9. Tangentti: y − 5 = −9(x − (−2)) eli y = −9x − 13.</p></details></div>
+<div class="q"><h3>Mikä on käyrän y = 2x² + x + 4 tangentin yhtälö pisteessä x = −1?</h3>
+<ol><li>y = −3x + 2</li><li>y = −3x + 5</li><li>y = 5x + 2</li><li>y = 3x + 8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>y = −3x + 2</strong></p><p>Piste on (−1, 5) ja kulmakerroin f′(−1) = −3. Tangentti: y − 5 = −3(x − (−1)) eli y = −3x + 2.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Alkeisfunktiot, tulo, osamäärä ja ketjusääntö</h2>
+<div class="q"><h3>Missä funktioista on sisäfunktio, jolloin derivoinnissa tarvitaan ketjusääntöä?</h3>
+<ol><li>f(x) = sin(x²)</li><li>f(x) = eˣ sin x</li><li>f(x) = x² + sin x</li><li>f(x) = (sin x)/x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>f(x) = sin(x²)</strong></p><p>Funktiossa sin(x²) sisäfunktio on x² ja ulkofunktio sini. Muissa vaihtoehdoissa on alkeisfunktioiden tulo, summa ja osamäärä, joille on omat sääntönsä.</p></details></div>
+<div class="q"><h3>Mikä on tulon derivointisääntö?</h3>
+<ol><li>(fg)′ = f′g + fg′</li><li>(fg)′ = f′g′</li><li>(fg)′ = f′g − fg′</li><li>(fg)′ = f′ + g′</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(fg)′ = f′g + fg′</strong></p><p>Tulon derivaatta: ensimmäisen derivaatta kertaa toinen plus ensimmäinen kertaa toisen derivaatta.</p></details></div>
+<div class="q"><h3>Mikä on yhdistetyn funktion f(g(x)) derivaatta?</h3>
+<ol><li>f′(g(x)) · g′(x)</li><li>f′(x) · g′(x)</li><li>f′(g′(x))</li><li>f(g′(x)) · g(x)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>f′(g(x)) · g′(x)</strong></p><p>Ulkofunktio derivoidaan sisäfunktion kohdalla ja kerrotaan sisäfunktion derivaatalla.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = 2ˣ.</h3>
+<ol><li>2ˣ · ln 2</li><li>x · 2ˣ⁻¹</li><li>2ˣ</li><li>2ˣ / ln 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2ˣ · ln 2</strong></p><p>Potenssin derivointisääntö ei sovi, koska muuttuja on eksponentissa. Kirjoitetaan 2ˣ = e^(x ln 2) ja derivoidaan.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = (2x + 1)³.</h3>
+<ol><li>6(2x + 1)²</li><li>3(2x + 1)²</li><li>(2x + 1)²</li><li>6x(2x + 1)²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6(2x + 1)²</strong></p><p>Ketjusääntö: ulkofunktion derivaatta 3(2x + 1)² kerrotaan sisäfunktion derivaatalla 2.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = sin 2x.</h3>
+<ol><li>2 cos 2x</li><li>cos 2x</li><li>−2 cos 2x</li><li>2 sin 2x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2 cos 2x</strong></p><p>Ketjusääntö: ulkofunktion derivaatta kerrotaan sisäfunktion 2x derivaatalla 2.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = sin 3x.</h3>
+<ol><li>3 cos 3x</li><li>cos 3x</li><li>−3 cos 3x</li><li>3 sin 3x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>3 cos 3x</strong></p><p>Ketjusääntö: ulkofunktion derivaatta kerrotaan sisäfunktion 3x derivaatalla 3.</p></details></div>
+<div class="q"><h3>Derivoi f(x) = cos 4x.</h3>
+<ol><li>−4 sin 4x</li><li>−sin 4x</li><li>4 sin 4x</li><li>−4 cos 4x</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−4 sin 4x</strong></p><p>Ketjusääntö: ulkofunktion derivaatta kerrotaan sisäfunktion 4x derivaatalla 4.</p></details></div>
+</section>
+<section class="card" id="luku-4">
+<h2>4. Funktion kulku ja ääriarvot</h2>
+<div class="q"><h3>Funktion f(x) = x³ − 3x derivaatan nollakohdat ovat x = −1 ja x = 1. Kumpi on paikallinen maksimikohta?</h3>
+<ol><li>x = −1</li><li>x = 1</li><li>kumpikaan ei ole ääriarvokohta</li><li>molemmat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = −1</strong></p><p>f′(x) = 3(x + 1)(x − 1) on positiivinen kohdan −1 vasemmalla puolella ja negatiivinen kohtien välissä: merkki vaihtuu + → − kohdassa x = −1, joten se on maksimikohta.</p></details></div>
+<div class="q"><h3>Funktion f(x) = x³ − 6x² + 9x derivaatan nollakohdat ovat x = 1 ja x = 3. Kumpi on paikallinen maksimikohta?</h3>
+<ol><li>x = 1</li><li>x = 3</li><li>kumpikaan ei ole ääriarvokohta</li><li>molemmat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 1</strong></p><p>f′(x) = 3(x − 1)(x − 3) on positiivinen kohdan 1 vasemmalla puolella ja negatiivinen kohtien välissä: merkki vaihtuu + → − kohdassa x = 1, joten se on maksimikohta.</p></details></div>
+<div class="q"><h3>Funktion f(x) = x³ − 6x² derivaatan nollakohdat ovat x = 0 ja x = 4. Kumpi on paikallinen maksimikohta?</h3>
+<ol><li>x = 0</li><li>x = 4</li><li>kumpikaan ei ole ääriarvokohta</li><li>molemmat</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 0</strong></p><p>f′(x) = 3x(x − 4) on positiivinen kohdan 0 vasemmalla puolella ja negatiivinen kohtien välissä: merkki vaihtuu + → − kohdassa x = 0, joten se on maksimikohta.</p></details></div>
+<div class="q"><h3>Mistä kohdista suljetun välin suurinta ja pienintä arvoa etsitään?</h3>
+<ol><li>derivaatan nollakohdista välillä ja välin päätepisteistä</li><li>vain derivaatan nollakohdista</li><li>vain välin päätepisteistä</li><li>funktion nollakohdista</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>derivaatan nollakohdista välillä ja välin päätepisteistä</strong></p><p>Jatkuva funktio saa suljetulla välillä suurimman ja pienimmän arvonsa joko derivaatan nollakohdassa, derivoitumattomassa kohdassa tai välin päätepisteessä.</p></details></div>
+<div class="q"><h3>Kuinka monta paikallista ääriarvokohtaa kolmannen asteen polynomifunktiolla voi olla koko reaalilukujen joukossa?</h3>
+<ol><li>0 tai 2</li><li>aina 2</li><li>1 tai 3</li><li>0, 1 tai 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0 tai 2</strong></p><p>Derivaatta on toista astetta. Sillä on joko kaksi nollakohtaa, joissa merkki vaihtuu, tai merkki ei vaihdu lainkaan, kuten funktiolla x³.</p></details></div>
+<div class="q"><h3>Mikä on funktion f(x) = −2x² + 12x − 16 pienin arvo välillä [1, 3]?</h3>
+<ol><li>−6</li><li>2</li><li>0</li><li>−5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−6</strong></p><p>Derivaatta on f′(x) = −4x + 12. Derivaatan nollakohta on x = 3, joka on välin [1, 3] oikea päätepiste. Tarkistetaan välin päätepisteet: f(1) = −6 ja f(3) = 2. Funktion pienin arvo välillä on siis −6.</p></details></div>
+<div class="q"><h3>Funktion f(x) = 1/x derivaatta on negatiivinen kaikilla x ≠ 0, mutta f(−1) &lt; f(1). Miksi f ei ole vähenevä koko määrittelyjoukossaan?</h3>
+<ol><li>määrittelyjoukko ei ole yksi yhtenäinen väli</li><li>derivaatta on nolla kohdassa x = 0</li><li>funktio on kasvava, kun x &lt; 0</li><li>derivaatan merkki ei kerro kulusta mitään</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>määrittelyjoukko ei ole yksi yhtenäinen väli</strong></p><p>Derivaatan merkistä voi päätellä kulun vain yhdellä välillä kerrallaan. Funktio on vähenevä erikseen, kun x &lt; 0 ja kun x &gt; 0.</p></details></div>
+<div class="q"><h3>Mikä on funktion f(x) = −2x² pienin arvo välillä [−4, −1]?</h3>
+<ol><li>−32</li><li>−2</li><li>0</li><li>−18</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−32</strong></p><p>Tutkitaan derivaatan nollakohta x = 0 (välin ulkopuolella) ja päätepisteet: f(−4) = −32, f(−1) = −2. Pienin arvo on −32.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 192 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa5/">← MAA5 Funktiot ja yhtälöt 2</a><a href="/aineet/maa7/">MAA7 Integraalilaskenta →</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

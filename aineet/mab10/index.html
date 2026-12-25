@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta name="robots" content="noindex"><script>if (top !== self) try { top.location.hostname; } catch (e) { document.documentElement.style.display = 'none'; try { top.location = location.href; } catch (_) {} }</script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAB10 Lyhyen matematiikan kertauskurssi: kertaustehtäviä ja vastaukset – Eduvia</title>
+<style>
+  /* Eduvia's look (2026-12-14, called Kide until 2026-12-15): frost paper, ballpoint blue, Geist, hairlines and nearly sharp corners (a3/eduvia.css).
+     Copied as is by tools/build-private.mjs, so the font is linked straight to the published woff2 files. */
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: 'Geist'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/shared/fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root { color-scheme: light dark; --bg: #eef1f4; --fg: #121c2c; --mut: #5a6577; --acc: #1d4ed8; --card: #fcfdfe; --line: rgba(18,28,44,.12); }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0a1220; --fg: #e3eaf5; --mut: #8594aa; --acc: #86a8ff; --card: #101a2a; --line: rgba(160,190,240,.13); } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 28px 28px 12px; }
+  h1 { font-size: 1.9rem; line-height: 1.15; font-weight: 600; letter-spacing: -.035em; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -.015em; margin: 32px 0 6px; padding-left: 12px; box-shadow: inset 3px 0 0 var(--acc); }
+  p, li { color: var(--fg); }
+  .mut { color: var(--mut); font-size: .92rem; }
+  a { color: var(--acc); text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  ul { padding-left: 1.2em; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; margin: 6px 0 4px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--line); }
+  th { color: var(--mut); font-weight: 600; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 18px; }
+  .brand svg { width: 28px; height: 26px; }
+
+  .brand { color: inherit; text-decoration: none; }
+  .crumb { font-size: .92rem; margin: 0 0 8px; }
+  section.card h2 { margin: 0 0 14px; }
+  .q { border-top: 1px solid var(--line); padding: 14px 0; }
+  .q h3 { font-size: 1rem; font-weight: 600; margin: 0 0 6px; white-space: pre-line; }
+  .q ol { margin: 0 0 8px; padding-left: 1.6em; list-style: lower-alpha; }
+  .q summary { cursor: pointer; color: var(--acc); padding: 4px 0; }
+  .q p { margin: 4px 0; }
+  .cta { display: inline-block; background: var(--acc); color: var(--bg); padding: 10px 18px; border-radius: 5px; text-decoration: none; font-weight: 600; }
+  .pn { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+  .card { margin-bottom: 20px; padding-bottom: 24px; }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9539453614885424" crossorigin="anonymous" data-ad-client="ca-pub-9539453614885424" data-ad-frequency-hint="30s" data-tag-for-under-age-of-consent="1"></script>
+</head>
+<body>
+<main>
+<a class="brand" href="/">Eduvia</a>
+<div class="card">
+<p class="crumb"><a href="/aineet/">Kurssit</a> · <a href="/aineet/#mab">Matematiikka, lyhyt</a></p>
+<h1>MAB10 Lyhyen matematiikan kertauskurssi</h1>
+<p class="mut">Koulukohtainen kertauskurssi (LOPS 2021) · 1 op · 3 lukua</p>
+<p>Kertaat lyhyen matematiikan moduulien MAY1 ja MAB2–MAB9 keskeiset sisällöt ylioppilaskoetta varten: prosentit, yhtälöt ja matemaattiset mallit, geometrian ja talousmatematiikan sekä tilastot, todennäköisyyden ja derivaatan. Tehtävät yhdistävät eri moduulien sisältöjä ja mukailevat ylioppilaskokeen tehtäviä.</p>
+<h2>Kurssin tavoitteet</h2>
+<ul><li>Lasket prosenttilaskuja ja ratkaiset yhtälöitä</li><li>Käytät lineaarisia ja eksponentiaalisia malleja</li><li>Ratkaiset geometrian tehtäviä</li><li>Käytät talousmatematiikkaa arkisissa tilanteissa</li><li>Tulkitset tilastoja ja lasket todennäköisyyksiä</li><li>Käytät derivaattaa muutosnopeuden kuvaamiseen</li></ul>
+<p>Arvioinnissa painottuvat laskutaito, matemaattisten mallien käyttö arkisissa tilanteissa ja ratkaisun perusteleminen. Kurssi on koulukohtainen kertauskurssi (LOPS 2021), ja tehtävät mukailevat ylioppilaskoetta.</p>
+<h2>Luvut</h2>
+<ul><li><a href="#luku-1">Kertaus: Prosentit, yhtälöt ja mallit</a></li><li><a href="#luku-2">Kertaus: Geometria ja talousmatematiikka</a></li><li><a href="#luku-3">Kertaus: Tilastot, todennäköisyys ja derivaatta</a></li></ul>
+</div>
+<section class="card" id="luku-1">
+<h2>1. Kertaus: Prosentit, yhtälöt ja mallit</h2>
+<div class="q"><h3>Suureet x ja y ovat kääntäen verrannolliset. Mitä y:lle tapahtuu, kun x kolminkertaistuu?</h3>
+<ol><li>se pienenee kolmasosaan</li><li>se kolminkertaistuu</li><li>se pienenee kolmella</li><li>se pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se pienenee kolmasosaan</strong></p><p>Kääntäen verrannollisten suureiden tulo xy on vakio. Esimerkiksi matka-aika lyhenee kolmasosaan, kun nopeus kolminkertaistuu.</p></details></div>
+<div class="q"><h3>Hintaa korotetaan 20 % ja sitten alennetaan 20 %. Mikä on lopullinen hinta alkuperäiseen verrattuna?</h3>
+<ol><li>4 % pienempi</li><li>sama kuin alussa</li><li>4 % suurempi</li><li>2 % pienempi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>4 % pienempi</strong></p><p>Kertoimet kerrotaan: 1,20 · 0,80 = 0,96. Alennus lasketaan korotetusta hinnasta.</p></details></div>
+<div class="q"><h3>Mikä malli sopii tilanteeseen, jossa määrä kasvaa joka vuosi saman prosenttimäärän?</h3>
+<ol><li>eksponentiaalinen malli</li><li>lineaarinen malli</li><li>toisen asteen malli</li><li>kääntäen verrannollinen malli</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eksponentiaalinen malli</strong></p><p>Vakioprosentin kasvussa määrä kerrotaan joka vuosi samalla kertoimella.</p></details></div>
+<div class="q"><h3>Ratkaise yhtälö 4x² = 324.</h3>
+<ol><li>x = 9 tai x = −9</li><li>x = 9</li><li>x = 36 tai x = −36</li><li>x = 81 tai x = −81</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 9 tai x = −9</strong></p><p>Jaetaan luvulla 4: x² = 81, joten x = ±9. Molemmat merkit kelpaavat.</p></details></div>
+<div class="q"><h3>Ratkaise yhtälö 4x² = 196.</h3>
+<ol><li>x = 7 tai x = −7</li><li>x = 7</li><li>x = 28 tai x = −28</li><li>x = 49 tai x = −49</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 7 tai x = −7</strong></p><p>Jaetaan luvulla 4: x² = 49, joten x = ±7. Molemmat merkit kelpaavat.</p></details></div>
+<div class="q"><h3>Ratkaise yhtälö 2x² = 18.</h3>
+<ol><li>x = 3 tai x = −3</li><li>x = 3</li><li>x = 6 tai x = −6</li><li>x = 9 tai x = −9</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>x = 3 tai x = −3</strong></p><p>Jaetaan luvulla 2: x² = 9, joten x = ±3. Molemmat merkit kelpaavat.</p></details></div>
+<div class="q"><h3>Mitattu määrä on neljänä peräkkäisenä päivänä 80, 60, 45 ja 33,75. Mikä malli kuvaa tilannetta?</h3>
+<ol><li>eksponentiaalinen, kerroin 0,75</li><li>eksponentiaalinen, kerroin 0,25</li><li>lineaarinen, muutos −20 päivässä</li><li>lineaarinen, muutos −15 päivässä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eksponentiaalinen, kerroin 0,75</strong></p><p>Peräkkäisten arvojen suhde on aina 0,75, mutta erotukset −20, −15 ja −11,25 muuttuvat. Määrä vähenee siis 25 % päivässä.</p></details></div>
+<div class="q"><h3>Korko nousee 2 %:sta 3 %:iin. Kuinka paljon korko nousi?</h3>
+<ol><li>yhden prosenttiyksikön</li><li>yhden prosentin</li><li>50 prosenttiyksikköä</li><li>3 prosenttia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>yhden prosenttiyksikön</strong></p><p>Prosenttiyksikkö on prosenttilukujen erotus. Suhteellisesti korko nousi 50 %.</p></details></div>
+</section>
+<section class="card" id="luku-2">
+<h2>2. Kertaus: Geometria ja talousmatematiikka</h2>
+<div class="q"><h3>Miten tasalyhennyslaina eroaa annuiteettilainasta?</h3>
+<ol><li>lyhennys on joka erässä yhtä suuri</li><li>korko on joka erässä yhtä suuri</li><li>maksuerä on aina yhtä suuri</li><li>laina maksetaan kerralla lopussa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lyhennys on joka erässä yhtä suuri</strong></p><p>Tasalyhennyslainassa maksuerä pienenee koron pienentyessä. Annuiteettilainassa koko maksuerä pysyy samana niin kauan kuin korko ei muutu.</p></details></div>
+<div class="q"><h3>Säästötilin vuosikorko on 2 % ja inflaatio 3 %. Mitä tilillä oleville säästöille tapahtuu vuodessa?</h3>
+<ol><li>euromäärä kasvaa, ostovoima heikkenee</li><li>euromäärä kasvaa, ostovoima vahvistuu</li><li>euromäärä vähenee, ostovoima heikkenee</li><li>euromäärä vähenee, ostovoima vahvistuu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>euromäärä kasvaa, ostovoima heikkenee</strong></p><p>Tilillä on enemmän euroja, mutta hinnat nousevat nopeammin. Ostovoiman muutos on 1,02/1,03 ≈ 0,990 eli noin −1 %.</p></details></div>
+<div class="q"><h3>Kaksi yhdenmuotoista kolmiota on mittakaavassa 1 : 3. Miten niiden pinta-alat suhtautuvat toisiinsa?</h3>
+<ol><li>1 : 9</li><li>1 : 3</li><li>1 : 6</li><li>1 : 27</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1 : 9</strong></p><p>Pinta-alojen suhde on mittakaavan neliö. Tilavuuksien suhde olisi mittakaavan kuutio.</p></details></div>
+<div class="q"><h3>Suorakulmion muotoisen tontin sivut ovat 50 m ja 120 m. Kuinka pitkä on tontin lävistäjä?</h3>
+<ol><li>130 m</li><li>170 m</li><li>16 900 m</li><li>70 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>130 m</strong></p><p>Lävistäjä on suorakulmaisen kolmion hypotenuusa: √(50² + 120²) = 130 m.</p></details></div>
+<div class="q"><h3>Suorakulmion muotoisen tontin sivut ovat 12 m ja 16 m. Kuinka pitkä on tontin lävistäjä?</h3>
+<ol><li>20 m</li><li>28 m</li><li>400 m</li><li>4 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>20 m</strong></p><p>Lävistäjä on suorakulmaisen kolmion hypotenuusa: √(12² + 16²) = 20 m.</p></details></div>
+<div class="q"><h3>Suorakulmion muotoisen tontin sivut ovat 9 m ja 12 m. Kuinka pitkä on tontin lävistäjä?</h3>
+<ol><li>15 m</li><li>21 m</li><li>225 m</li><li>3 m</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>15 m</strong></p><p>Lävistäjä on suorakulmaisen kolmion hypotenuusa: √(9² + 12²) = 15 m.</p></details></div>
+<div class="q"><h3>Mitä reaalikorko tarkoittaa?</h3>
+<ol><li>korkoa, josta on poistettu inflaation vaikutus</li><li>korkoa, josta on poistettu lainan kulut</li><li>pankin ilmoittamaa korkoa ennen veroja</li><li>korkoa, joka maksetaan käteisenä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>korkoa, josta on poistettu inflaation vaikutus</strong></p><p>Jos talletuksen korko on 2 % ja inflaatio 3 %, reaalikorko on noin −1 % ja rahan ostovoima pienenee.</p></details></div>
+<div class="q"><h3>Miksi annuiteettilainan erästä yhä suurempi osa on lyhennystä laina-ajan lopulla?</h3>
+<ol><li>jäljellä oleva pääoma ja siten korko pienenevät</li><li>korko nousee lain mukaan vuosittain</li><li>maksuerä kasvaa joka vuosi</li><li>lyhennykset maksetaan vasta lopussa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>jäljellä oleva pääoma ja siten korko pienenevät</strong></p><p>Erä pysyy samana, joten kun korkoa kertyy vähemmän, lyhennykseen jää enemmän.</p></details></div>
+</section>
+<section class="card" id="luku-3">
+<h2>3. Kertaus: Tilastot, todennäköisyys ja derivaatta</h2>
+<div class="q"><h3>Aineistoon lisätään yksi hyvin suuri arvo. Mikä tunnusluku muuttuu yleensä vähiten?</h3>
+<ol><li>mediaani</li><li>keskiarvo</li><li>keskihajonta</li><li>vaihteluvälin pituus</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mediaani</strong></p><p>Mediaani määräytyy järjestetyn aineiston keskimmäisistä arvoista. Muut kolme reagoivat voimakkaasti poikkeavaan arvoon.</p></details></div>
+<div class="q"><h3>Mikä tunnusluku kuvaa parhaiten tyypillistä palkkaa, jos aineistossa on muutama hyvin suuri palkka?</h3>
+<ol><li>mediaani</li><li>keskiarvo</li><li>vaihteluväli</li><li>keskihajonta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mediaani</strong></p><p>Mediaani on keskimmäinen arvo, eivätkä yksittäiset suuret arvot vaikuta siihen kuten keskiarvoon.</p></details></div>
+<div class="q"><h3>Jäätelön myynnin ja hukkumisten välillä on positiivinen korrelaatio. Mikä on järkevin tulkinta?</h3>
+<ol><li>lämmin sää lisää kumpaakin</li><li>jäätelön syöminen aiheuttaa hukkumisia</li><li>hukkumiset lisäävät jäätelön myyntiä</li><li>korrelaatio on laskuvirhe</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lämmin sää lisää kumpaakin</strong></p><p>Korrelaatio ei yksin kerro syy-seuraussuhteesta. Taustalla voi olla kolmas tekijä.</p></details></div>
+<div class="q"><h3>Kahta noppaa heitetään. Mikä on todennäköisyys, että silmälukujen summa on 12?</h3>
+<ol><li>1/36</li><li>1/12</li><li>1/6</li><li>1/18</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/36</strong></p><p>Summa 12 syntyy vain tulosparista (6, 6), ja mahdollisia tulospareja on 36.</p></details></div>
+<div class="q"><h3>Kokeen arvosanojen mediaani on 8. Mikä seuraavista pitää varmasti paikkansa?</h3>
+<ol><li>vähintään puolet arvosanoista on 8 tai enemmän</li><li>tasan puolet arvosanoista on täsmälleen 8</li><li>arvosana 8 on kokeen yleisin arvosana</li><li>arvosanojen keskiarvo on vähintään 8</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>vähintään puolet arvosanoista on 8 tai enemmän</strong></p><p>Mediaani jakaa järjestetyn aineiston kahtia, joten vähintään puolet arvoista on vähintään mediaanin suuruisia. Yleisin arvo on moodi, eikä mediaani määrää sitä.</p></details></div>
+<div class="q"><h3>Milloin tapahtumat A ja B ovat riippumattomat?</h3>
+<ol><li>kun P(A ja B) = P(A) · P(B)</li><li>kun P(A ja B) = P(A) + P(B)</li><li>kun P(A) = P(B)</li><li>kun P(A ja B) = 0</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun P(A ja B) = P(A) · P(B)</strong></p><p>Riippumattomuus tarkoittaa, ettei toisen tapahtuminen vaikuta toisen todennäköisyyteen. Jos tapahtumat ovat erillisiä, P(A ja B) = 0.</p></details></div>
+<div class="q"><h3>Pussissa on 4 punaista ja 6 sinistä palloa. Nostetaan kaksi palloa palauttamatta. Mikä on todennäköisyys, että molemmat ovat punaisia?</h3>
+<ol><li>2/15</li><li>4/25</li><li>2/5</li><li>3/25</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2/15</strong></p><p>P = 4/10 · 3/9 = 2/15. Toisella nostolla pussissa on yksi pallo vähemmän.</p></details></div>
+<div class="q"><h3>Pussissa on 2 punaista ja 3 sinistä palloa. Nostetaan kaksi palloa palauttamatta. Mikä on todennäköisyys, että molemmat ovat punaisia?</h3>
+<ol><li>1/10</li><li>4/25</li><li>2/5</li><li>2/25</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/10</strong></p><p>P = 2/5 · 1/4 = 1/10. Toisella nostolla pussissa on yksi pallo vähemmän.</p></details></div>
+</section>
+<p>Sovelluksessa tällä kurssilla on 153 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
+<nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab9/">← MAB9 Tilastolliset ja todennäköisyysjakaumat</a></nav>
+<p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
+</main>
+</body>
+</html>

@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Eduvia">
 <meta property="og:url" content="https://eduvia.fi/">
 <meta property="og:title" content="Eduvia – Ylioppilaaksi pala kerrallaan">
-<meta property="og:description" content="Lukion kertaus ja YO-harjoittelu: yli 22 000 kysymystä, kaksintaistelut ja lukioiden tulostaulut.">
+<meta property="og:description" content="Lukion kertaus ja YO-harjoittelu: yli 32 000 kysymystä, kaksintaistelut ja lukioiden tulostaulut.">
 <meta property="og:image" content="https://eduvia.fi/shared/og/eduvia-og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -277,6 +277,8 @@ h1 em { color: var(--iris-2); }
 .subjects h2 span { color: var(--iris-2); }
 .subjects ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 28px; }
 .subjects li { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; color: var(--panel-ink); opacity: .82; }
+.subjects li a { color: inherit; text-decoration: none; }
+.subjects li a:hover { text-decoration: underline; }
 .subjects li::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 25%, transparent); }
 .schools { margin: 26px 0 0; color: var(--panel-muted); font-size: 15px; }
 .schools b { font: 500 15px var(--fm); color: var(--panel-ink); }
@@ -462,7 +464,7 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
     <a class="brand" href="main/" aria-label="Eduvia, avaa sovellus"><svg class="logo-mark" viewBox="0 0 100 92" aria-hidden="true"><defs><linearGradient id="edv1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1d4ed8"/><stop offset=".45" stop-color="#5b8cf8"/><stop offset="1" stop-color="#86a8ff"/></linearGradient><linearGradient id="edv2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e40af"/><stop offset=".6" stop-color="#3b6cf0"/><stop offset="1" stop-color="#6f95fa"/></linearGradient></defs><path fill="url(#edv1)" d="M2 82C1 52 9 28 33 17C50 9 74 7 100 0C98 22 88 39 66 44C48 48 22 46 2 82Z"/><path fill="url(#edv2)" d="M2 92C12 72 30 59 52 58C64 57 74 56 85 54C81 72 70 85 52 85C34 85 16 84 2 92Z"/></svg>Eduvia</a>
     <nav class="links" aria-label="Sivun osiot">
       <a href="#kokeile">Kokeile</a><span aria-hidden="true">·</span>
-      <a href="#aineet">Kurssit</a><span aria-hidden="true">·</span>
+      <a href="../aineet/">Kurssit</a><span aria-hidden="true">·</span>
       <a href="main/">YO-treeni</a><span aria-hidden="true">·</span>
       <a href="main/">Kaksintaistelu</a><span aria-hidden="true">·</span>
       <a href="#lukiot">Lukioille</a>
@@ -474,7 +476,7 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
     <section class="copy">
       <p class="eyebrow">Lukion kertaus · YO-kokeet</p>
       <h1>Ylioppilaaksi<br><em>pala kerrallaan.</em></h1>
-      <p class="lead">Yli 22&nbsp;000 kysymystä, 16 ainetta ja 376 lukiota samalla tulostaululla.</p>
+      <p class="lead">Yli 32&nbsp;000 kysymystä, 16 ainetta ja 376 lukiota samalla tulostaululla.</p>
       <div class="ctas">
         <a class="btn primary" href="main/">Aloita opiskelu</a>
         <a class="btn text" href="#kokeile"><span class="play" aria-hidden="true"></span>Kokeile demoa</a>
@@ -537,15 +539,24 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
   <footer class="subjects" id="aineet">
     <h2>Kaikki aineet<span>.</span></h2>
     <ul>
-      <li style="--c:#3b5bfd">Pitkä matikka</li>
-      <li style="--c:#c2255c">Englanti</li>
-      <li style="--c:#d9480f">Äidinkieli</li>
-      <li style="--c:#1c7ed6">Ruotsi</li>
-      <li style="--c:#5f3dc4">Fysiikka</li>
-      <li style="--c:#2b8a3e">Kemia</li>
-      <li style="--c:#a61e4d">Historia</li>
-      <li style="--c:#9c36b5">Psykologia</li>
+      <li style="--c:#3b5bfd"><a href="../aineet/#maa">Pitkä matikka</a></li>
+      <li style="--c:#0e9f8e"><a href="../aineet/#mab">Lyhyt matikka</a></li>
+      <li style="--c:#d9480f"><a href="../aineet/#ai">Äidinkieli</a></li>
+      <li style="--c:#c2255c"><a href="../aineet/#en">Pitkä englanti</a></li>
+      <li style="--c:#c2255c"><a href="../aineet/#enb">Lyhyt englanti</a></li>
+      <li style="--c:#1c7ed6"><a href="../aineet/#sv">Ruotsi</a></li>
+      <li style="--c:#5f3dc4"><a href="../aineet/#fy">Fysiikka</a></li>
+      <li style="--c:#2b8a3e"><a href="../aineet/#ke">Kemia</a></li>
+      <li style="--c:#2b8a3e"><a href="../aineet/#bi">Biologia</a></li>
+      <li style="--c:#0e9f8e"><a href="../aineet/#ge">Maantiede</a></li>
+      <li style="--c:#a61e4d"><a href="../aineet/#hi">Historia</a></li>
+      <li style="--c:#1c7ed6"><a href="../aineet/#yh">Yhteiskuntaoppi</a></li>
+      <li style="--c:#9c36b5"><a href="../aineet/#ps">Psykologia</a></li>
+      <li style="--c:#5f3dc4"><a href="../aineet/#fi">Filosofia</a></li>
+      <li style="--c:#d9480f"><a href="../aineet/#ue">Uskonto ja ET</a></li>
+      <li style="--c:#a61e4d"><a href="../aineet/#te">Terveystieto</a></li>
     </ul>
+    <p class="schools"><a href="../aineet/">Katso kaikki kurssit ja kertaustehtävät</a> ilman tunnusta.</p>
     <p class="schools" id="lukiot"><b>376</b> lukiota mukana tulostaululla · <a href="main/">katso oman lukiosi sijoitus</a></p>
     <p class="schools legal"><a href="../tietosuoja/">Tietosuojaseloste</a> · <a href="../kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
   </footer>
