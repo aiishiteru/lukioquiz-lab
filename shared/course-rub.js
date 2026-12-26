@@ -945,7 +945,7 @@ sv.courses = [
       Q('Mitä tarkoittaa "Jag skriver för att uppmärksamma ett problem"?', ['Kirjoitan kiinnittääkseni huomiota ongelmaan', 'Kirjoitan ratkaistakseni ongelman', 'Kirjoitan, koska minulla on ongelma', 'Kirjoitan ongelmasta vitsin'], 2, 'Uppmärksamma = kiinnittää huomiota. Lösa = ratkaista.'),
       Q('Mitä "kortfattat" tarkoittaa?', ['lyhyesti, ytimekkäästi', 'korttipelinä', 'kömpelösti', 'kiireessä'], 2, 'Kortfattad = lyhyt, ytimekäs.'),
       Q('Mitä "ett stycke" tarkoittaa tekstissä?', ['kappale', 'lause', 'sana', 'otsikko'], 2, 'Stycke = kappale. Mening = lause, ord = sana, rubrik = otsikko.'),
-      Q('Mitä "en mening" tarkoittaa kieliopissa?', ['lause', 'kappale', 'sana', 'kirjain'], 2, 'Mening = lause. Stycke = kappale, bokstav = kirjain.'),
+      Q('Mitä "en mening" tarkoittaa kieliopissa?', ['virke', 'kappale', 'sana', 'kirjain'], 2, 'Mening = virke, sats = lause. Stycke = kappale, bokstav = kirjain.'),
       Q('Mitä "att korrekturläsa" tarkoittaa?', ['oikolukea', 'lukea ääneen', 'kopioida', 'kääntää'], 2, 'Korrekturläsa = oikolukea. Läsa högt = lukea ääneen, översätta = kääntää.'),
       Q('Mitä tarkoittaa "Tack på förhand!"?', ['Kiitos etukäteen!', 'Kiitos kädestä!', 'Kiitos jälkikäteen!', 'Kiitos kaikesta!'], 2, 'På förhand = etukäteen. Tack för allt = kiitos kaikesta.'),
       Q('Mitä tarkoittaa "Jag ser fram emot ert svar"?', ['Odotan vastaustanne', 'Katson vastaustanne', 'Vastaan teille pian', 'En odota vastausta'], 1, 'Se fram emot = odottaa innolla. Ert = teidän.'),

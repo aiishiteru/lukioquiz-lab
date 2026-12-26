@@ -67,6 +67,9 @@ while i &lt; 10:
 <div class="q"><h3>Miksi puolitushaku toimii vain järjestetyssä listassa?</h3>
 <ol><li>vertailu keskimmäiseen kertoo etsityn luvun puolen</li><li>järjestetyssä listassa on aina vähemmän alkioita</li><li>järjestetyssä listassa ei ole kahta samaa lukua</li><li>järjestetyn listan keskimmäinen on aina etsitty luku</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>vertailu keskimmäiseen kertoo etsityn luvun puolen</strong></p><p>Jos etsitty luku on keskimmäistä suurempi, se voi olla vain listan loppupuolella, ja alkupuoli voidaan hylätä. Järjestämättömässä listassa näin ei voi päätellä.</p></details></div>
+<div class="q"><h3>Algoritmi vertaa listan jokaista alkiota listan kaikkiin muihin alkioihin. Miten vertailujen määrä muuttuu, kun pitkän listan pituus kaksinkertaistuu?</h3>
+<ol><li>noin nelinkertaiseksi</li><li>noin kaksinkertaiseksi</li><li>noin kahdeksankertaiseksi</li><li>se ei juuri muutu</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>noin nelinkertaiseksi</strong></p><p>Vertailuja on n(n − 1), eli määrä kasvaa suunnilleen pituuden neliön mukana: (2n)² = 4n². Siksi tällainen algoritmi hidastuu nopeasti.</p></details></div>
 <div class="q"><h3>Mitä seuraava ohjelma tulostaa?
 s = 0
 for i in range(1, 9):
@@ -102,9 +105,6 @@ for i in range(1, 8):
 print(s)</h3>
 <ol><li>28</li><li>21</li><li>7</li><li>36</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>28</strong></p><p>Silmukka käy läpi i = 1, …, 7 ja laskee 1 · (1 + 2 + … + 7) = 1 · 28 = 28. range(1, 8) ei sisällä lukua 8.</p></details></div>
-<div class="q"><h3>Mitä puolitusmenetelmä tekee?</h3>
-<ol><li>etsii yhtälön ratkaisun puolittamalla välin, jolla funktio vaihtaa merkkiä</li><li>lajittelee luvut</li><li>laskee suurimman yhteisen tekijän</li><li>derivoi funktion</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>etsii yhtälön ratkaisun puolittamalla välin, jolla funktio vaihtaa merkkiä</strong></p><p>Joka askeleella valitaan se puolikas, jonka päätepisteissä funktion arvot ovat erimerkkiset.</p></details></div>
 </section>
 <section class="card" id="luku-2">
 <h2>2. Logiikka</h2>
@@ -120,9 +120,9 @@ print(s)</h3>
 <div class="q"><h3>P on epätosi ja Q on epätosi. Mikä on lauseen ¬P ∨ Q totuusarvo?</h3>
 <ol><li>tosi</li><li>epätosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>tosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = epätosi lause ¬P ∨ Q on tosi.</p></details></div>
-<div class="q"><h3>P on epätosi ja Q on tosi. Mikä on lauseen P ∧ ¬Q totuusarvo?</h3>
-<ol><li>epätosi</li><li>tosi</li><li>ei voida päätellä</li><li>riippuu järjestyksestä</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>epätosi</strong></p><p>∧ = ja, ∨ = tai, → = jos…niin, ↔ = jos ja vain jos, ¬ = ei. Sijoittamalla P = epätosi ja Q = tosi lause P ∧ ¬Q on epätosi.</p></details></div>
+<div class="q"><h3>Millainen ehto luvun jaollisuus kymmenellä on sille, että luku on parillinen?</h3>
+<ol><li>riittävä mutta ei välttämätön</li><li>välttämätön mutta ei riittävä</li><li>sekä välttämätön että riittävä</li><li>ei välttämätön eikä riittävä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>riittävä mutta ei välttämätön</strong></p><p>Jokainen kymmenellä jaollinen luku on parillinen, joten ehto riittää. Se ei ole välttämätön, koska esimerkiksi 4 on parillinen mutta ei jaollinen kymmenellä.</p></details></div>
 <div class="q"><h3>Mikä väitteistä on tosi, kun x ja y ovat reaalilukuja?</h3>
 <ol><li>jokaista lukua x kohti on luku y, jolle y &gt; x</li><li>on luku y, joka on suurempi kuin jokainen luku x</li><li>on luku x, joka on pienempi kuin jokainen luku y</li><li>kaikille luvuille x ja y on voimassa y &gt; x</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>jokaista lukua x kohti on luku y, jolle y &gt; x</strong></p><p>Luvuksi y voidaan valita esimerkiksi x + 1. Kvanttorien järjestys ratkaisee: yhtä lukua, joka olisi suurempi kuin kaikki reaaliluvut, ei ole.</p></details></div>
@@ -135,6 +135,9 @@ print(s)</h3>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Jaollisuus ja kongruenssi</h2>
+<div class="q"><h3>Tänään on keskiviikko. Mikä viikonpäivä on 100 päivän kuluttua?</h3>
+<ol><li>perjantai</li><li>torstai</li><li>lauantai</li><li>maanantai</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>perjantai</strong></p><p>Viikonpäivät toistuvat seitsemän päivän välein, ja 100 = 14 · 7 + 2. Siirrytään siis kaksi päivää eteenpäin keskiviikosta.</p></details></div>
 <div class="q"><h3>Mikä on jakoyhtälö?</h3>
 <ol><li>a = qn + r, missä 0 ≤ r &lt; n</li><li>a = n + r</li><li>a = q/n</li><li>a = qn − r, r &gt; n</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>a = qn + r, missä 0 ≤ r &lt; n</strong></p><p>Jokainen kokonaisluku voidaan jakaa positiivisella n:llä yksikäsitteisesti osamääräksi q ja jakojäännökseksi r.</p></details></div>
@@ -156,15 +159,12 @@ print(s)</h3>
 <div class="q"><h3>Mikä on jakojäännös, kun 7²¹ jaetaan luvulla 11?</h3>
 <ol><li>7</li><li>8</li><li>9</li><li>10</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>7</strong></p><p>Lasketaan kongruensseilla potenssi kerrallaan modulo 11 (jäännökset toistuvat jaksollisesti): 7²¹ ≡ 7 (mod 11).</p></details></div>
-<div class="q"><h3>Mikä on jakojäännös, kun 2³⁴ jaetaan luvulla 11?</h3>
-<ol><li>5</li><li>6</li><li>2</li><li>1</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>5</strong></p><p>Lasketaan kongruensseilla potenssi kerrallaan modulo 11 (jäännökset toistuvat jaksollisesti): 2³⁴ ≡ 5 (mod 11).</p></details></div>
 </section>
 <section class="card" id="luku-4">
 <h2>4. Eukleideen algoritmi ja alkuluvut</h2>
-<div class="q"><h3>Luvuille a ja b pätee syt(a, b) = 1. Mitä luvuista varmasti tiedetään?</h3>
-<ol><li>ne ovat keskenään jaottomia</li><li>ne ovat molemmat alkulukuja</li><li>ne ovat molemmat parittomia</li><li>ne ovat peräkkäisiä lukuja</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat keskenään jaottomia</strong></p><p>Luvuilla ei ole yhteisiä alkutekijöitä. Lukujen itsensä ei tarvitse olla alkulukuja: esimerkiksi syt(8, 9) = 1.</p></details></div>
+<div class="q"><h3>Luvun n alkutekijähajotelma on 2³ · 3² · 5. Mikä luku ei ole luvun n tekijä?</h3>
+<ol><li>16</li><li>24</li><li>40</li><li>45</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>16</strong></p><p>Tekijän alkutekijät löytyvät luvun n hajotelmasta. Luvussa 16 = 2⁴ on neljä kakkosta, mutta luvussa n niitä on vain kolme.</p></details></div>
 <div class="q"><h3>Miksi luvun n alkulukutestissä riittää kokeilla jakajia lukuun √n asti?</h3>
 <ol><li>jos n = ab, tekijöistä pienempi on enintään √n</li><li>kaikki luvun n tekijät ovat pienempiä kuin √n</li><li>luku √n on aina luvun n suurin alkutekijä</li><li>lukua √n suuremmat luvut ovat aina alkulukuja</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>jos n = ab, tekijöistä pienempi on enintään √n</strong></p><p>Jos molemmat tekijät olisivat suurempia kuin √n, niiden tulo olisi suurempi kuin n. Esimerkiksi luvulle 97 riittää kokeilla alkulukuja 2, 3, 5 ja 7.</p></details></div>
@@ -187,7 +187,7 @@ print(s)</h3>
 <ol><li>jokainen kokonaisluku n &gt; 1 voidaan esittää alkulukujen tulona yksikäsitteisesti</li><li>alkulukuja on äärellisen monta</li><li>jokainen parillinen luku on kahden alkuluvun summa</li><li>syt(a, b) · pyj(a, b) = a + b</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>jokainen kokonaisluku n &gt; 1 voidaan esittää alkulukujen tulona yksikäsitteisesti</strong></p><p>Jokaisella kokonaisluvulla n &gt; 1 on alkutekijähajotelma, joka on yksikäsitteinen tekijöiden järjestystä lukuun ottamatta.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 185 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 193 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa10/">← MAA10 3D-geometria</a><a href="/aineet/maa12/">MAA12 Analyysi ja jatkuva jakauma →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>

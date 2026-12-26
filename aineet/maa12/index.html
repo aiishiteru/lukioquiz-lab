@@ -58,6 +58,9 @@
 </div>
 <section class="card" id="luku-1">
 <h2>1. Paloittain määritellyt funktiot ja jatkuvuus</h2>
+<div class="q"><h3>Pysäköinti maksaa 3 € jokaiselta alkavalta tunnilta. Millainen hinta on ajan funktiona täysien tuntien kohdalla?</h3>
+<ol><li>epäjatkuva, koska hinta hyppää</li><li>jatkuva, koska hinta ei laske</li><li>derivoituva, koska hinta on vakio</li><li>jatkuva, koska aika on jatkuva</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>epäjatkuva, koska hinta hyppää</strong></p><p>Hinta nousee täyden tunnin kohdalla kerralla 3 €, joten toispuoleiset raja-arvot ovat eri suuret. Tuntien välissä funktio on vakio ja siis jatkuva.</p></details></div>
 <div class="q"><h3>Funktio f on määritelty koko välillä [−1, 1], ja f(−1) &lt; 0 ja f(1) &gt; 0. Funktiolla ei kuitenkaan ole nollakohtaa tällä välillä. Mitä voidaan päätellä?</h3>
 <ol><li>f ei ole jatkuva koko välillä</li><li>f on aidosti vähenevä välillä</li><li>f on derivoituva koko välillä</li><li>f saa vain positiivisia arvoja</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>f ei ole jatkuva koko välillä</strong></p><p>Jos f olisi jatkuva, sillä olisi Bolzanon lauseen mukaan nollakohta. Koska nollakohtaa ei ole, f on epäjatkuva ainakin yhdessä välin kohdassa.</p></details></div>
@@ -67,9 +70,6 @@
 <div class="q"><h3>Millä b:n arvolla funktio f(x) = −3x + b, kun x &lt; −1, ja f(x) = x², kun x ≥ −1, on jatkuva?</h3>
 <ol><li>b = −2</li><li>b = 1</li><li>b = 4</li><li>b = 2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>b = −2</strong></p><p>Molempien lausekkeiden on annettava sama arvo kohdassa −1: −3 · (−1) + b = (−1)², josta b = −2.</p></details></div>
-<div class="q"><h3>Millä b:n arvolla funktio f(x) = 3x + b, kun x &lt; −2, ja f(x) = x², kun x ≥ −2, on jatkuva?</h3>
-<ol><li>b = 10</li><li>b = 4</li><li>b = −2</li><li>b = −10</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>b = 10</strong></p><p>Molempien lausekkeiden on annettava sama arvo kohdassa −2: 3 · (−2) + b = (−2)², josta b = 10.</p></details></div>
 <div class="q"><h3>Millä a:n ja b:n arvoilla f(x) = ax + b (x &lt; −1) ja f(x) = x² (x ≥ −1) on derivoituva kohdassa −1?</h3>
 <ol><li>a = −2, b = −1</li><li>a = −1, b = 0</li><li>a = −2, b = 1</li><li>a = 1, b = 2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>a = −2, b = −1</strong></p><p>Derivoituvuus vaatii jatkuvuuden ja yhtä suuret toispuoleiset derivaatat: a = 2 · (−1) = −2 ja −2 · (−1) + b = 1, josta b = −1.</p></details></div>
@@ -85,6 +85,9 @@
 </section>
 <section class="card" id="luku-2">
 <h2>2. Käänteisfunktio</h2>
+<div class="q"><h3>Kääntyvän funktion f määrittelyjoukko on [0, 5] ja arvojoukko [2, 12]. Mikä on käänteisfunktion määrittelyjoukko?</h3>
+<ol><li>[2, 12]</li><li>[0, 5]</li><li>[−5, 0]</li><li>[1/12, 1/2]</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>[2, 12]</strong></p><p>Käänteisfunktio vie arvot takaisin, joten määrittelyjoukko ja arvojoukko vaihtavat paikkaa. Käänteisfunktion arvojoukko on vastaavasti [0, 5].</p></details></div>
 <div class="q"><h3>Opiskelija väittää, että funktion f(x) = x + 4 käänteisfunktio on 1/(x + 4). Mikä meni vikaan?</h3>
 <ol><li>käänteisfunktio sekoittui käänteislukuun</li><li>käänteisfunktion nimittäjäksi tulee x − 4</li><li>funktiolla f ei ole käänteisfunktiota</li><li>funktio f olisi pitänyt ensin derivoida</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>käänteisfunktio sekoittui käänteislukuun</strong></p><p>Merkintä f⁻¹ ei tarkoita lauseketta 1/f. Käänteisfunktio kumoaa funktion vaikutuksen: f⁻¹(x) = x − 4.</p></details></div>
@@ -106,9 +109,6 @@
 <div class="q"><h3>Mikä on funktion f(x) = 2x + 4 käänteisfunktio?</h3>
 <ol><li>f⁻¹(x) = (x − 4)/2</li><li>f⁻¹(x) = 2x − 4</li><li>f⁻¹(x) = 1/(2x + 4)</li><li>f⁻¹(x) = (x + 4)/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>f⁻¹(x) = (x − 4)/2</strong></p><p>Ratkaistaan y = 2x + 4 x:n suhteen: x = (y − 4)/2. Vaihdetaan muuttujien nimet.</p></details></div>
-<div class="q"><h3>Mikä on funktion f(x) = 2x − 2 käänteisfunktio?</h3>
-<ol><li>f⁻¹(x) = (x + 2)/2</li><li>f⁻¹(x) = 2x + 2</li><li>f⁻¹(x) = 1/(2x − 2)</li><li>f⁻¹(x) = (x − 2)/2</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>f⁻¹(x) = (x + 2)/2</strong></p><p>Ratkaistaan y = 2x − 2 x:n suhteen: x = (y + 2)/2. Vaihdetaan muuttujien nimet.</p></details></div>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Raja-arvot äärettömyydessä ja epäoleelliset integraalit</h2>
@@ -118,6 +118,9 @@
 <div class="q"><h3>Miten epäoleellinen integraali ∫₁^∞ f(x) dx määritellään, kun f on jatkuva?</h3>
 <ol><li>integraalin ∫₁ᵇ f(x) dx raja-arvona, kun b → ∞</li><li>integraalin ∫₁ᵇ f(x) dx raja-arvona, kun b → 1</li><li>funktion f(x) raja-arvona, kun x lähestyy ääretöntä</li><li>päättymättömänä summana f(1) + f(2) + f(3) + …</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>integraalin ∫₁ᵇ f(x) dx raja-arvona, kun b → ∞</strong></p><p>Ensin integroidaan äärelliselle välille [1, b] ja sitten annetaan b:n kasvaa rajatta. Jos raja-arvo on äärellinen, integraali suppenee.</p></details></div>
+<div class="q"><h3>Mitä lauseke x²/eˣ lähestyy, kun x → ∞, ja miksi?</h3>
+<ol><li>nollaa, koska eˣ kasvaa nopeammin</li><li>ääretöntä, koska x² kasvaa nopeammin</li><li>ykköstä, koska molemmat kasvavat rajatta</li><li>kakkosta, koska eksponentti on 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>nollaa, koska eˣ kasvaa nopeammin</strong></p><p>Eksponenttifunktio eˣ ohittaa lopulta jokaisen potenssifunktion. Osamäärä lähestyy siksi nollaa, vaikka myös osoittaja kasvaa rajatta.</p></details></div>
 <div class="q"><h3>Laske lim (−2x² + 1)/(4x² + 5x + 2), kun x → ∞.</h3>
 <ol><li>−1/2</li><li>0</li><li>∞</li><li>1/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>−1/2</strong></p><p>Jaetaan osoittaja ja nimittäjä x²:lla: muut termit lähestyvät nollaa, joten raja-arvo on −2/4 = −1/2.</p></details></div>
@@ -133,12 +136,12 @@
 <div class="q"><h3>Laske lim (4x² + 3x + 1)/(2x² − 2x + 2), kun x → ∞.</h3>
 <ol><li>2</li><li>−3/2</li><li>∞</li><li>1/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>2</strong></p><p>Jaetaan osoittaja ja nimittäjä x²:lla: muut termit lähestyvät nollaa, joten raja-arvo on 4/2 = 2.</p></details></div>
-<div class="q"><h3>Laske lim (−x² + x + 1)/(3x² − 5x + 2), kun x → ∞.</h3>
-<ol><li>−1/3</li><li>−1/5</li><li>∞</li><li>1/2</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>−1/3</strong></p><p>Jaetaan osoittaja ja nimittäjä x²:lla: muut termit lähestyvät nollaa, joten raja-arvo on −1/3.</p></details></div>
 </section>
 <section class="card" id="luku-4">
 <h2>4. Jatkuvat jakaumat ja normaalijakauma</h2>
+<div class="q"><h3>Miten todennäköisyys P(a ≤ X ≤ b) näkyy jatkuvan jakauman tiheysfunktion kuvaajassa?</h3>
+<ol><li>käyrän ja x-akselin välisenä alana</li><li>käyrän korkeutena välin keskellä</li><li>käyrän pituutena välillä [a, b]</li><li>käyrän korkeuksien erotuksena</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>käyrän ja x-akselin välisenä alana</strong></p><p>Todennäköisyys on tiheysfunktion integraali välillä [a, b] eli käyrän alle jäävä ala. Koko käyrän alle jäävä ala on 1.</p></details></div>
 <div class="q"><h3>Mitä satunnaismuuttujan X kertymäfunktion arvo F(a) kertoo?</h3>
 <ol><li>todennäköisyyden, että X on enintään a</li><li>todennäköisyyden, että X on täsmälleen a</li><li>todennäköisyyden, että X on suurempi kuin a</li><li>satunnaismuuttujan X odotusarvon</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>todennäköisyyden, että X on enintään a</strong></p><p>F(a) = P(X ≤ a). Jatkuvalla jakaumalla se on tiheysfunktion kuvaajan alle jäävä ala kohdan a vasemmalla puolella.</p></details></div>
@@ -160,11 +163,8 @@
 <div class="q"><h3>Funktio f(x) = cx välillä [0, 4] (muualla 0) on tiheysfunktio. Mikä on c?</h3>
 <ol><li>1/8</li><li>1/4</li><li>1/16</li><li>1/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>1/8</strong></p><p>Kokonaisintegraalin on oltava 1: ∫₀^4 cx dx = c · 16/2 = 1, joten c = 1/8.</p></details></div>
-<div class="q"><h3>Funktio f(x) = cx välillä [0, 3] (muualla 0) on tiheysfunktio. Mikä on c?</h3>
-<ol><li>2/9</li><li>1/3</li><li>1/9</li><li>2/3</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>2/9</strong></p><p>Kokonaisintegraalin on oltava 1: ∫₀^3 cx dx = c · 9/2 = 1, joten c = 2/9.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 200 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 208 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa11/">← MAA11 Algoritmit ja lukuteoria</a><a href="/aineet/maa13/">MAA13 Pitkän matematiikan kertauskurssi →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
