@@ -1618,7 +1618,7 @@ function duelOnline() {
     <main class="qwrap ${V.over ? 'post' : ''}">
       <div class="opp-strip"><span class="opp-pill ${theirs.answered ? 'done' : ''} ${theirs.locked ? 'locked' : ''}">${avatarRaw(cosOpp, 22)}${oppStatus || esc(G.names[opp])}</span></div>
       <div class="qcard"><div class="qtag">${code(OP.subject(G.meta.sid))}<span>${esc(G.meta.label)}</span></div><h1 class="qtext">${qText(q.q)}</h1></div>
-      <div class="answers n${q.answers.length}">${q.answers.map((a, i) => { let cls = '';
+      <div class="answers n${q.answers.length} ${q.answers.some(a => a.length > 60) ? 'long' : ''}">${q.answers.map((a, i) => { let cls = '';
         if (V.over) cls = i === q.correct ? 'right' : i === myChoice ? 'wrong' : 'dim'; else if (myChoice === i) cls = mine.locked ? 'wrong' : 'sel';
         return `<button class="ans ${cls}" data-act="onlineAns" data-i="${i}" ${V.over || myChoice != null ? 'disabled' : ''}><kbd>${i + 1}</kbd><span>${mx(a)}</span>${V.over && i === theirs.choice ? `<span class="opp-mark">${avatarRaw(cosOpp, 22)}</span>` : ''}</button>`; }).join('')}</div>
       ${!V.over ? `<p class="center-t muted sm">${myChoice != null ? (mine.locked ? 'Väärin. Odota kierroksen loppua.' : G.meta.mode === 'acc' ? 'Vastaus lukittu, odotetaan vastustajaa…' : 'Vastattu, odotetaan tulosta…') : 'Vastaa näppäimillä 1–' + q.answers.length + ' tai napauttamalla'}</p>` : ''}
@@ -1877,7 +1877,7 @@ function quizView() {
     ${calcOk(z.subject.id) && q.t !== 'open' && q.t !== 'fill' ? calcPane({ target: q.t === 'num' && !L }) : ''}
     ${typed ? (L ? (LUMO ? `<div class="checkbar cb-inline"><div class="cb-in">${nextBtn}</div></div>${tFb}` : tFb) : typedBody(z, q)) : `
     ${L && !LUMO ? '' : quizClue(z)}
-    <div class="answers n${q.answers.length}" role="radiogroup" aria-label="Vastausvaihtoehdot">${q.answers.map((a, i) => {
+    <div class="answers n${q.answers.length} ${q.answers.some(a => a.length > 60) ? 'long' : ''}" role="radiogroup" aria-label="Vastausvaihtoehdot">${q.answers.map((a, i) => {
       const hid = z.hidden.includes(i); let cls = '';
       if (L) cls = i === q.correct ? 'right' : i === L.choice ? 'wrong' : 'dim';
       else if (sel === i) cls = 'sel';
@@ -2021,13 +2021,14 @@ const loadClasses = () => OP.auth.rpc('my_classes').catch(e => e.status === 404 
 const minutes = (t, f) => f((t - Date.UTC(2025, 0, 1)) / 60000);
 const classDone = t => { const from = minutes(Date.parse(t.at), Math.floor), qs = qSeen(); return Math.min(t.target, Object.keys(qs).filter(id => t.chapter.split(',').includes(id.slice(0, id.lastIndexOf('.'))) && minutes(+qs[id].t || 0, Math.round) >= from).length); };
 const chsName = chs => chs.length === 1 ? chs[0].name : chs.length === chs[0].course.chapters.length ? 'Koko kurssi' : `${chs.length} lukua`;
-/* unfinished ones stay for two weeks after the due date, finished ones until it */
-const classTasks = () => { const old = OP.dayKey(new Date(Date.now() - 14 * 864e5));
-  return clsList().flatMap(c => (c.tasks || []).map(t => ({ ...t, group: c.name, chs: t.chapter.split(',').map(OP.chapter).filter(Boolean), done: classDone(t) }))).filter(t => t.chs.length && t.due >= (t.done >= t.target ? OP.today() : old)).sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id - b.id)); };
+/* unfinished ones stay for two weeks after the due date, finished ones until it. Without a due date (2026-12-29) an unfinished
+   one stays until the teacher deletes it and a finished one for two weeks after it was given; they come last */
+const classTasks = () => { const ago = Date.now() - 14 * 864e5, old = OP.dayKey(new Date(ago)), end = t => t.due || '9999';
+  return clsList().flatMap(c => (c.tasks || []).map(t => ({ ...t, group: c.name, chs: t.chapter.split(',').map(OP.chapter).filter(Boolean), done: classDone(t) }))).filter(t => t.chs.length && (t.due ? t.due >= (t.done >= t.target ? OP.today() : old) : t.done < t.target || Date.parse(t.at) > ago)).sort((a, b) => (end(a) < end(b) ? -1 : end(a) > end(b) ? 1 : a.id - b.id)); };
 function tasksCard() {
   const T = store.account ? classTasks() : []; if (!T.length) return '';
-  return `<section class="card cls-tasks" id="sec-tasks"><h2>${ic('cap', 20)} Tehtävät opettajalta</h2>${T.map(t => { const ok = t.done >= t.target, late = !ok && t.due < OP.today();
-    return `<div class="ch-row">${code(t.chs[0].subject)}<div class="grow"><b>${esc(chsName(t.chs))}</b><span class="muted sm">${esc(t.chs[0].course.code)} · ${esc(t.group)} · ${late ? 'määräpäivä oli' : 'viimeistään'} ${new Date(t.due + 'T12:00').toLocaleDateString('fi-FI')} · ${t.done}/${t.target} kysymystä</span></div>
+  return `<section class="card cls-tasks" id="sec-tasks"><h2>${ic('cap', 20)} Tehtävät opettajalta</h2>${T.map(t => { const ok = t.done >= t.target, late = !ok && t.due && t.due < OP.today();
+    return `<div class="ch-row">${code(t.chs[0].subject)}<div class="grow"><b>${esc(chsName(t.chs))}</b><span class="muted sm">${esc(t.chs[0].course.code)} · ${esc(t.group)} · ${t.due ? `${late ? 'määräpäivä oli' : 'viimeistään'} ${new Date(t.due + 'T12:00').toLocaleDateString('fi-FI')}` : 'ei määräpäivää'} · ${t.done}/${t.target} kysymystä</span></div>
       ${ok ? `<span class="pill good">Valmis</span>` : `<button class="btn sm primary" data-act="taskStart" data-ch="${esc(t.chs.map(c => c.id).join(','))}" data-n="${t.target - t.done}">${ic('play', 14)}Harjoittele</button>`}</div>`; }).join('')}</section>`;
 }
 /* the answer, or null after telling the user what went wrong */

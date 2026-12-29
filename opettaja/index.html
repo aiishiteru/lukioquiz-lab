@@ -450,6 +450,7 @@ input[type=text] { flex: 1 1 200px; min-width: 0; height: 36px; padding: 0 12px;
 .tform .chs { grid-column: 1 / -1; min-width: 0; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 2px 12px; } .chs legend { font-size: 13px; padding: 0 4px; }
 .tform .chs label { display: flex; align-items: center; gap: 8px; min-height: 36px; overflow-wrap: anywhere; } .chs label:first-of-type { grid-column: 1 / -1; } .tform .chs input { width: 18px; height: 18px; flex: none; margin: 0; accent-color: var(--accent); }
 .tform select, .tform input, #msg { width: 100%; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); color: inherit; font: inherit; }
+.due { align-items: center; font-size: 13px; } .due input { min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-2); color: inherit; font: inherit; }
 #msgForm { display: grid; gap: 8px; } #msg { resize: vertical; }
 textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 820px) { .snav.g { display: none; } .aside-foot > span { flex: 1 0 100%; } }
@@ -507,7 +508,7 @@ const toast = msg => { const t = document.createElement('div'); t.className = 't
 const LOGO = document.querySelector('link[rel=icon]').href;
 
 /* me: undefined = not loaded, null = not a teacher. cls: the open group's data, always of the group ui.sel */
-const START = { me: undefined, classes: [], sel: null, cls: null, who: null, subj: '', all: false, sort: { k: 'name', dir: 1 }, newName: '', rename: null, task: null, msg: '', busy: false, saving: false, off: false, error: '' };
+const START = { me: undefined, classes: [], sel: null, cls: null, who: null, subj: '', all: false, sort: { k: 'name', dir: 1 }, newName: '', rename: null, task: null, due: null, msg: '', busy: false, saving: false, off: false, error: '' };
 const ui = { ...START };
 let seq = 0, focusId = '';
 
@@ -550,7 +551,7 @@ const load = async () => {
   ui.busy = false; render();
 };
 const open = id => {
-  Object.assign(ui, { sel: id, cls: null, who: null, subj: '', all: false, rename: null, task: null, msg: '' });
+  Object.assign(ui, { sel: id, cls: null, who: null, subj: '', all: false, rename: null, task: null, due: null, msg: '' });
   if (document.activeElement) document.activeElement.blur();
   focusId = 'title'; scrollTo(0, 0);
 };
@@ -587,14 +588,18 @@ const weakView = members => {
 
 /* ---------- assignments and messages (2026-12-24, 20261224100000_class_tasks_messages.sql) ---------- */
 const inviteLink = code => 'https://eduvia.fi/main/?ryhma=' + code;
-const taskForm = () => ui.task = ui.task || { s: '', c: '', chs: [], n: '10', due: today(new Date(Date.now() + 7 * 864e5)) };
+const taskForm = () => ui.task = ui.task || { s: '', c: '', chs: [], n: '10', due: '' };
+const week = () => today(new Date(Date.now() + 7 * 864e5)), year = () => today(new Date(Date.now() + 365 * 864e5));
+/* ui.due = { id, v }: the task whose due date is being changed (20261229120000_class_tasks_due.sql) */
+const dueForm = t => `<form id="dueForm" class="row fw due"><label for="dueIn">Määräpäivä</label><input type="date" id="dueIn" required min="${today()}" max="${year()}" value="${esc(ui.due.v)}">
+  <button class="btn primary" id="dueSave" ${dis()}>Tallenna</button>${t.due ? `<button type="button" class="btn bad" id="dueClear" data-act="dueClear" ${dis()}>Poista määräpäivä</button>` : ''}<button type="button" class="btn" id="dueCancel" data-act="dueCancel" ${dis()}>Peruuta</button></form>`;
 const opts = (list, on) => list.map(([v, t]) => `<option value="${esc(v)}" ${v === on ? 'selected' : ''}>${esc(t)}</option>`).join('');
 const tasksView = c => {
   const T = taskForm(), S = OP.DATA.subjects.find(s => s.id === T.s), K = S && S.courses[T.c], M = c.members;
   return `<section class="group" id="tasks"><h2>Tehtävät</h2>
     ${c.tasks.length ? `<ul class="tlist">${c.tasks.map(t => { const sc = scope(t.chapter), n = m => Math.min(t.target, t.done[m.mid] || 0), ready = M.filter(m => n(m) >= t.target);
-      return `<li><div class="head"><b>${sc ? esc(sc.title) : 'Poistunut luku'}</b><button class="btn bad" id="t-${esc(t.id)}" data-act="taskDelete" data-id="${esc(t.id)}" aria-label="Poista tehtävä ${sc ? esc(sc.title) : ''}" ${dis()}>Poista</button></div>${sc && sc.names ? `<p class="muted sm">${esc(sc.names)}</p>` : ''}
-        <p class="muted sm">${num(t.target)} kysymystä · viimeistään ${esc(day(t.due))}${t.due < today() ? ' (määräpäivä on mennyt)' : ''} · valmiina <b>${ready.length}/${M.length}</b></p>
+      return `<li><div class="head"><b>${sc ? esc(sc.title) : 'Poistunut luku'}</b><span class="row fw"><button class="btn" id="d-${esc(t.id)}" data-act="dueOpen" data-id="${esc(t.id)}" aria-expanded="${!!ui.due && ui.due.id === t.id}" aria-label="${t.due ? 'Muuta määräpäivää' : 'Aseta määräpäivä'}: ${sc ? esc(sc.title) : 'poistunut luku'}" ${dis()}>${t.due ? 'Muuta määräpäivää' : 'Aseta määräpäivä'}</button><button class="btn bad" id="t-${esc(t.id)}" data-act="taskDelete" data-id="${esc(t.id)}" aria-label="Poista tehtävä ${sc ? esc(sc.title) : ''}" ${dis()}>Poista</button></span></div>${ui.due && ui.due.id === t.id ? dueForm(t) : ''}${sc && sc.names ? `<p class="muted sm">${esc(sc.names)}</p>` : ''}
+        <p class="muted sm">${num(t.target)} kysymystä · ${t.due ? `viimeistään ${esc(day(t.due))}${t.due < today() ? ' (määräpäivä on mennyt)' : ''}` : 'ei määräpäivää'} · valmiina <b>${ready.length}/${M.length}</b></p>
         ${M.length ? `<details><summary>Näytä opiskelijat</summary><ul class="who">${M.slice().sort((a, b) => n(a) - n(b) || who(a).localeCompare(who(b), 'fi')).map(m => `<li><span>${esc(who(m))}</span><span class="${n(m) >= t.target ? 'done' : 'muted'}">${n(m) >= t.target ? 'valmis' : `${n(m)}/${t.target}`}</span></li>`).join('')}</ul></details>` : ''}</li>`; }).join('')}</ul>` : '<p class="muted">Ei vielä tehtäviä.</p>'}
     <form id="taskForm" class="tform"><h3>Anna tehtävä</h3>
       <label>Aine<select id="taskS" required><option value="">Valitse aine</option>${opts(OP.DATA.subjects.map(s => [s.id, s.name]), T.s)}</select></label>
@@ -602,7 +607,8 @@ const tasksView = c => {
       ${K ? `<fieldset class="chs"><legend>Luvut</legend><label><input type="checkbox" id="chAll" ${T.chs.length === K.chapters.length ? 'checked' : ''}><b>Koko kurssi</b></label>
         ${K.chapters.map((h, j) => `<label><input type="checkbox" id="ch-${j}" data-ch="${j}" ${T.chs.includes(j) ? 'checked' : ''}>${esc(h.name)}</label>`).join('')}</fieldset>` : ''}
       <label>Kysymyksiä yhteensä<select id="taskN">${opts(['5', '10', '20', '30'].map(v => [v, v]), T.n)}</select></label>
-      <label>Viimeistään<input type="date" id="taskDue" required min="${today()}" value="${esc(T.due)}"></label>
+      ${T.due ? `<label>Määräpäivä<input type="date" id="taskDue" required min="${today()}" max="${year()}" value="${esc(T.due)}"></label>` : ''}
+      <button type="button" class="btn" id="taskDueOn" data-act="taskDueOn" ${dis()}>${T.due ? 'Ei määräpäivää' : 'Lisää määräpäivä'}</button>
       <button class="btn primary" id="taskAdd" ${dis()}>Anna tehtävä</button></form>
     <p class="muted sm">Mukaan lasketaan valittujen lukujen eri kysymykset, joihin opiskelija vastaa tehtävän antamisen jälkeen, myös määräpäivän jälkeen annetut vastaukset.</p></section>`;
 };
@@ -696,6 +702,7 @@ const render = () => {
 };
 
 /* ---------- events ---------- */
+const setDue = due => { const { id } = ui.due; change('teacher_task_due', { id_: id, due_: due }, () => { ui.due = null; focusId = 'd-' + id; toast(due ? 'Määräpäivä tallennettu' : 'Määräpäivä poistettu'); }); };
 const ACTS = {
   reload: load,
   home: () => { open(null); load(); },
@@ -708,6 +715,10 @@ const ACTS = {
     try { await navigator.clipboard.writeText(inviteLink(ui.cls.code)); toast('Linkki kopioitu'); }
     catch (e) { prompt('Kopioi linkki tästä:', inviteLink(ui.cls.code)); }
   },
+  taskDueOn: () => { const T = ui.task; T.due = T.due ? '' : week(); render(); },
+  dueOpen: id => { const t = ui.cls.tasks.find(x => x.id === id); ui.due = ui.due && ui.due.id === id ? null : { id, v: t.due && t.due >= today() ? t.due : week() }; render(); },
+  dueCancel: () => { focusId = 'd-' + ui.due.id; ui.due = null; document.activeElement.blur(); render(); },
+  dueClear: () => setDue(null),
   taskDelete: id => { if (confirm('Poistetaanko tehtävä? Se katoaa myös opiskelijoilta. Heidän edistymisensä säilyy.')) change('teacher_task_delete', { id_: id }, () => toast('Tehtävä poistettu')); },
   msgDelete: id => { if (confirm('Poistetaanko viesti? Se katoaa myös opiskelijoilta.')) change('teacher_message_delete', { id_: id }, () => toast('Viesti poistettu')); },
   newCode: () => { if (confirm('Vaihdetaanko koodi? Vanha koodi ja liittymislinkki lakkaavat toimimasta. Ryhmässä jo olevat opiskelijat pysyvät ryhmässä.'))
@@ -735,7 +746,8 @@ app.addEventListener('click', e => {
 app.addEventListener('submit', e => {
   if (e.target.id === 'createForm') { e.preventDefault(); change('teacher_class_create', { name_: ui.newName.trim() }, r => { ui.newName = ''; open(r.id); }); }
   if (e.target.id === 'taskForm') { e.preventDefault(); const T = ui.task;
-    change('teacher_task_create', { class_id_: ui.sel, chapter_: T.chs.map(j => `${T.s}.${T.c}.${j}`).join(','), target_: Number(T.n), due_: T.due }, () => { ui.task = { ...T, chs: [] }; toast('Tehtävä annettu'); }); }
+    change('teacher_task_create', { class_id_: ui.sel, chapter_: T.chs.map(j => `${T.s}.${T.c}.${j}`).join(','), target_: Number(T.n), due_: T.due || null }, () => { ui.task = { ...T, chs: [] }; toast('Tehtävä annettu'); }); }
+  if (e.target.id === 'dueForm') { e.preventDefault(); setDue(ui.due.v); }
   if (e.target.id === 'msgForm') { e.preventDefault(); change('teacher_message_send', { class_id_: ui.sel, body_: ui.msg }, () => { ui.msg = ''; toast('Viesti lähetetty'); }); }
   if (e.target.id === 'renameForm') { e.preventDefault(); change('teacher_class_rename', { class_id_: ui.sel, name_: document.getElementById('rename').value.trim() }, () => { ui.rename = null; toast('Nimi tallennettu'); }); }
 });
@@ -743,6 +755,7 @@ app.addEventListener('input', e => { if (['newName', 'rename', 'msg'].includes(e
 app.addEventListener('change', e => {
   const T = ui.task, k = { taskS: 's', taskC: 'c', taskN: 'n', taskDue: 'due' }[e.target.id], { id, checked } = e.target;
   if (k) { T[k] = e.target.value; if (k === 's') T.c = ''; if (k === 's' || k === 'c') { T.chs = []; render(); } }
+  if (id === 'dueIn') ui.due.v = e.target.value;
   if (id === 'chAll') { T.chs = checked ? OP.DATA.subjects.find(s => s.id === T.s).courses[T.c].chapters.map((_, j) => j) : []; render(); }
   if (e.target.dataset.ch) { const j = +e.target.dataset.ch; T.chs = (checked ? [...T.chs, j] : T.chs.filter(x => x !== j)).sort((a, b) => a - b); render(); }
 });

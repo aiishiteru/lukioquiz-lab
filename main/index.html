@@ -1969,31 +1969,75 @@ tr:hover .row-flag, .row-flag:focus-visible { opacity: 1; }
   .qwrap .ty-area, .qwrap .ty-box .me-rich { min-height: 200px; }
 }
 
-/* ===== bigger question card and answer options on a large screen (2026-12-29): only where there is spare room both ways,
-   so on a laptop the whole task still fits without scrolling. --qw also places the calculator beside the task ===== */
+/* ===== bigger quiz on a large screen (2026-12-29): only where there is spare room both ways, so on a laptop the whole
+   task still fits without scrolling. --qw is the column width (it also places the calculator beside the task) and --qk
+   scales every box and its text together: change those two instead of single sizes ===== */
 .qwrap { --qw: 860px; }
 @media (min-width: 1200px) and (min-height: 800px) {
+  :root { --qk: 1; }
   .qwrap:not(.center) { --qw: 1080px; gap: 24px; }
   .qwrap:not(.center, .calc-on) { width: min(var(--qw), 100%); }
-  :root .qwrap .qcard { padding: 52px 52px 56px; gap: 22px; }
-  :root .qwrap .qtext { font-size: 38px; }
-  :root .qwrap .qtext.qt-long { font-size: 30px; }
-  .qwrap .qtag { font-size: 16px; }
-  .qwrap .answers { gap: 16px; }
-  .qwrap .ans { min-height: 120px; padding: 22px 28px; gap: 20px; font-size: 21px; line-height: 1.35; }
-  .qwrap .ans kbd { width: 38px; height: 38px; font-size: 17px; }
+  /* question */
+  :root .qwrap .qcard { padding: calc(46px * var(--qk)) calc(50px * var(--qk)) calc(50px * var(--qk)); gap: calc(20px * var(--qk)); }
+  :root .qwrap .qtext { font-size: calc(41px * var(--qk)); }
+  :root .qwrap .qtext.qt-long { font-size: calc(32px * var(--qk)); }
+  .qwrap .qtag { font-size: calc(17px * var(--qk)); gap: calc(11px * var(--qk)); }
+  .qwrap .code { height: calc(29px * var(--qk)); padding: 0 calc(9px * var(--qk)); font-size: calc(14.5px * var(--qk)); }
+  .qwrap :is(.diff, .ttype, .qreport, .retry-tag) { padding: calc(4px * var(--qk)) calc(11px * var(--qk)); font-size: calc(14.5px * var(--qk)); }
+  .qwrap .q-passage { font-size: calc(18px * var(--qk)); }
+  .qwrap .q-code { font-size: calc(17px * var(--qk)); }
+  .qwrap .fig { max-width: calc(560px * var(--qk)); }
+  .qwrap .fig-tab table { font-size: calc(17px * var(--qk)); }
+  .qwrap :is(.fig figcaption, .fig caption, .fig-tab thead th) { font-size: calc(15px * var(--qk)); }
+  /* answers; .long = an option of more than 60 characters */
+  .qwrap .answers { gap: calc(15px * var(--qk)); }
+  .qwrap .ans { min-height: calc(120px * var(--qk)); padding: calc(20px * var(--qk)) calc(26px * var(--qk)); gap: calc(19px * var(--qk)); font-size: calc(25px * var(--qk)); line-height: 1.3; }
+  .qwrap .answers.long .ans { font-size: calc(22px * var(--qk)); }
+  .qwrap .ans kbd { width: calc(40px * var(--qk)); height: calc(40px * var(--qk)); font-size: calc(18.5px * var(--qk)); }
+  .qwrap .ans > .ic { width: calc(25px * var(--qk)); height: calc(25px * var(--qk)); }
+  /* 50/50, clue, check and next */
+  .qwrap .tool { min-height: calc(62px * var(--qk)); padding: calc(9px * var(--qk)) calc(22px * var(--qk)) calc(9px * var(--qk)) calc(9px * var(--qk)); gap: calc(12px * var(--qk)); }
+  .qwrap .t-ic { width: calc(42px * var(--qk)); height: calc(42px * var(--qk)); }
+  .qwrap .t-ic .ic { width: calc(23px * var(--qk)); height: calc(23px * var(--qk)); }
+  .qwrap .t-txt b { font-size: calc(18px * var(--qk)); }
+  .qwrap .t-txt span { font-size: calc(14.5px * var(--qk)); }
+  .qwrap :is(.tool-offer, .clue-box) { font-size: calc(17.5px * var(--qk)); }
+  .qwrap .clue-box { padding: calc(16px * var(--qk)) calc(20px * var(--qk)); }
+  .qwrap .ty-box .btn.lg, .qwrap .checkbar .btn.lg, .qwrap .feedback .btn.lg { height: calc(62px * var(--qk)); font-size: calc(21px * var(--qk)); }
+  .qwrap .checkbar.cb-inline .btn.lg { min-width: calc(330px * var(--qk)); }
+  .qwrap .btn.lg .ic { width: calc(20px * var(--qk)); height: calc(20px * var(--qk)); }
+  .qwrap .cb-tools .muted { font-size: calc(14.5px * var(--qk)); }
+  /* feedback */
+  .qwrap .feedback .fb-in { padding: calc(24px * var(--qk)) calc(28px * var(--qk)); gap: calc(8px * var(--qk)); }
+  .qwrap .fb-h { font-size: calc(25px * var(--qk)); }
+  .qwrap .fb-h .ic { width: calc(26px * var(--qk)); height: calc(26px * var(--qk)); }
+  .qwrap .fb-pts { font-size: calc(18px * var(--qk)); }
+  .qwrap :is(.fb-break, .fb-again, .fb-miss) { font-size: calc(17px * var(--qk)); }
+  .qwrap :is(.fb-exp, .ty-try, .ty-model, .ty-steps, .ty-own, .ty-msg) { font-size: calc(18.5px * var(--qk)); line-height: 1.5; }
+  /* typed answers and the scratch pad */
+  .qwrap .ty-box { padding: calc(26px * var(--qk)) calc(30px * var(--qk)); }
+  .qwrap .ty-box h3 { font-size: calc(22px * var(--qk)); }
+  .qwrap .ty-box .lbl { font-size: calc(17px * var(--qk)); }
+  .qwrap .ty-in, .qwrap .ty-row math-field.me-mf { font-size: calc(32px * var(--qk)); min-height: calc(74px * var(--qk)); }
+  .qwrap .ty-in.mono { font-size: calc(23px * var(--qk)); }
+  .qwrap .ty-unit { font-size: calc(25px * var(--qk)); }
+  .qwrap .ty-area, .qwrap .ty-box .me-rich, .qwrap .me-scratch .me-rich { font-size: calc(20px * var(--qk)); }
+  .qwrap .ty-syms .btn { height: calc(48px * var(--qk)); min-width: calc(60px * var(--qk)); font-size: calc(21px * var(--qk)); }
+  .qwrap .ty-box .btn:not(.lg):not(.sm) { height: calc(52px * var(--qk)); font-size: calc(18px * var(--qk)); }
+  .qwrap .me-bar .btn.sm, .qwrap .me-scratch > summary .btn.sm { height: calc(42px * var(--qk)); font-size: calc(16.5px * var(--qk)); }
+  .qwrap .me-scratch > summary { font-size: calc(18px * var(--qk)); }
+  .qwrap .ty-box .muted.xs, .qwrap .me-scratch .muted.xs { font-size: calc(14.5px * var(--qk)); }
+  .qwrap:has(> .me-scratch[open]) .ans { min-height: calc(80px * var(--qk)); padding-block: calc(14px * var(--qk)); } /* the scratch pad takes the room */
+  /* top bar */
+  .qbar :is(.qmeta, .qscore, .streak) { font-size: calc(16px * var(--qk)); }
+  .qbar .qscore b { font-size: calc(19px * var(--qk)); }
+  .duel.online .opp-pill { font-size: calc(15px * var(--qk)); }
 }
 /* a full window on a desktop monitor has room for one more size up */
 @media (min-width: 1600px) and (min-height: 900px) {
-  .qwrap:not(.center) { --qw: 1280px; padding-bottom: 40px; }
-  :root .qwrap .qcard { padding: 60px 64px 64px; gap: 26px; }
-  :root .qwrap .qtext { font-size: 46px; }
-  :root .qwrap .qtext.qt-long { font-size: 36px; }
-  .qwrap .qtag { font-size: 18px; }
-  .qwrap .answers { gap: 18px; }
-  .qwrap .ans { min-height: 148px; padding: 26px 34px; gap: 24px; font-size: 25px; }
-  .qwrap .ans kbd { width: 46px; height: 46px; font-size: 20px; }
-  .qwrap:has(> .me-scratch[open]) .ans { min-height: 108px; padding-block: 18px; } /* the scratch pad takes the room */
+  :root { --qk: 1.22; }
+  .qwrap:not(.center) { --qw: 1280px; padding-bottom: 32px; }
+  .qwrap .me-scratch .me-rich { min-height: 84px; }
 }
 
 </style>
@@ -2724,6 +2768,6 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../a/mathed.js?v=0d753289c9"></script>
 <script src="../a/calc.js?v=8d18520a0b"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
-<script src="../a/app.js?v=1453052290"></script>
+<script src="../a/app.js?v=7e911a6cca"></script>
 </body>
 </html>
