@@ -59,15 +59,18 @@
 </div>
 <section class="card" id="luku-1">
 <h2>1. Lukujonot ja summat</h2>
-<div class="q"><h3>Mikä on aritmeettisen jonon yleisen termin kaava?</h3>
-<ol><li>aₙ = a₁ + (n − 1)d</li><li>aₙ = a₁ · qⁿ⁻¹</li><li>aₙ = a₁ + nd</li><li>aₙ = n · d</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>aₙ = a₁ + (n − 1)d</strong></p><p>Jokainen askel lisää erotuksen d, ja askelia on n − 1.</p></details></div>
 <div class="q"><h3>Opiskelija laskee geometrisen summan 3 + 6 + 12 + … + 384 lausekkeella 3 · (1 − 2⁷)/(1 − 2). Mikä lausekkeessa on vikana?</h3>
 <ol><li>termejä on 8 eikä 7</li><li>suhdeluku on 3 eikä 2</li><li>nimittäjän pitäisi olla 1 + 2</li><li>kertoimen pitäisi olla 384</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>termejä on 8 eikä 7</strong></p><p>Viimeinen termi on 384 = 3 · 2⁷, ja eksponentti on yhtä pienempi kuin termin järjestysnumero. Oikea summa on 3 · (2⁸ − 1) = 765.</p></details></div>
 <div class="q"><h3>Opiskelija laskee summan 12 + 15 + 18 + … + 60 yhteenlaskettavien määrän: (60 − 12)/3 = 16. Mikä on oikein?</h3>
 <ol><li>yhteenlaskettavia on 17</li><li>yhteenlaskettavia on 15</li><li>yhteenlaskettavia on 20</li><li>opiskelijan tulos on oikein</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>yhteenlaskettavia on 17</strong></p><p>Luku 16 kertoo askelten määrän. Yhteenlaskettavia on yksi enemmän, koska myös ensimmäinen luku 12 lasketaan mukaan.</p></details></div>
+<div class="q"><h3>Kumpi tarjous tuottaa kuussa viikossa enemmän: A) 50 € joka viikko vai B) 5 € ensimmäisellä viikolla ja aina kaksinkertainen summa edelliseen verrattuna?</h3>
+<ol><li>B, yhteensä 315 €</li><li>A, yhteensä 300 €</li><li>B, yhteensä 160 €</li><li>ne tuottavat yhtä paljon</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>B, yhteensä 315 €</strong></p><p>A tuottaa 6 · 50 = 300 €. B tuottaa 5 + 10 + 20 + 40 + 80 + 160 = 315 €.</p></details></div>
+<div class="q"><h3>Kuvitteellinen Topi tekee ensimmäisenä päivänä yhden punnerruksen, toisena kaksi, kolmantena neljä ja niin edelleen kaksinkertaistaen. Minä päivänä päivän määrä ylittää ensi kerran 1 000?</h3>
+<ol><li>11. päivänä</li><li>10. päivänä</li><li>32. päivänä</li><li>500. päivänä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>11. päivänä</strong></p><p>Päivän n määrä on 2ⁿ⁻¹. 2⁹ = 512 ja 2¹⁰ = 1 024, joten n = 11.</p></details></div>
 <div class="q"><h3>Laske aritmeettisen summan 14 + 17 + 20 + … + 104 arvo.</h3>
 <ol><li>1829</li><li>3224</li><li>1770</li><li>59</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>1829</strong></p><p>Termejä on 31. Sₙ = n(a₁ + aₙ)/2 = 31 · (14 + 104)/2 = 1829.</p></details></div>
@@ -80,9 +83,6 @@
 <div class="q"><h3>Laske aritmeettisen summan 9 + 12 + 15 + … + 123 arvo.</h3>
 <ol><li>2574</li><li>4797</li><li>2508</li><li>66</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>2574</strong></p><p>Termejä on 39. Sₙ = n(a₁ + aₙ)/2 = 39 · (9 + 123)/2 = 2574.</p></details></div>
-<div class="q"><h3>Laske aritmeettisen summan 7 + 8 + 9 + … + 51 arvo.</h3>
-<ol><li>1305</li><li>2295</li><li>1276</li><li>29</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>1305</strong></p><p>Termejä on 45. Sₙ = n(a₁ + aₙ)/2 = 45 · (7 + 51)/2 = 1305.</p></details></div>
 </section>
 <section class="card" id="luku-2">
 <h2>2. Koronkorko ja nykyarvo</h2>
@@ -92,9 +92,12 @@
 <div class="q"><h3>Tilille A lisätään 3 %:n korko kerran vuodessa ja tilille B 0,25 %:n korko joka kuukausi. Kumpi tuottaa vuodessa enemmän samalle talletukselle?</h3>
 <ol><li>B, koska korko alkaa kasvaa korkoa</li><li>A, koska sen korkoprosentti on suurempi</li><li>A, koska korko lisätään kerralla</li><li>molemmat tuottavat yhtä paljon</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>B, koska korko alkaa kasvaa korkoa</strong></p><p>Tilillä B vuoden kasvukerroin on 1,0025¹² ≈ 1,0304 eli hieman yli 3 %. Mitä useammin korko lisätään pääomaan, sitä enemmän koronkorkoa kertyy.</p></details></div>
-<div class="q"><h3>Mitä diskonttaus tarkoittaa?</h3>
-<ol><li>tulevan rahamäärän arvon laskemista nykyhetkeen</li><li>koron lisäämistä pääomaan</li><li>lainan maksamista</li><li>valuutan vaihtamista</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>tulevan rahamäärän arvon laskemista nykyhetkeen</strong></p><p>Diskonttauksessa tuleva summa jaetaan korkotekijällä, jolloin saadaan sen nykyarvo.</p></details></div>
+<div class="q"><h3>Kaksi tarjousta: 1 000 € nyt tai 1 100 € kolmen vuoden kuluttua. Miten tarjouksia kannattaa verrata?</h3>
+<ol><li>laskemalla molempien arvo samaan ajankohtaan</li><li>valitsemalla suurempi euromäärä</li><li>laskemalla summien keskiarvo</li><li>vähentämällä kummastakin sama korko</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>laskemalla molempien arvo samaan ajankohtaan</strong></p><p>Eri aikoina saatavat rahat ovat vertailukelpoisia vasta, kun ne on diskontattu tai prolongoitu samaan hetkeen.</p></details></div>
+<div class="q"><h3>Kuvitteellinen rahasto tuottaa ensimmäisenä vuonna +50 % ja toisena −50 %. Mitä 1 000 euron sijoituksesta on jäljellä?</h3>
+<ol><li>750 €</li><li>1 000 €</li><li>500 €</li><li>1 250 €</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>750 €</strong></p><p>1 000 · 1,5 · 0,5 = 750. Sama prosentti lasketaan suuremmasta summasta, joten muutokset eivät kumoa toisiaan.</p></details></div>
 <div class="q"><h3>2000 € kasvoi 5 vuodessa koronkoron avulla summaan 2208,16 €. Mikä oli vuotuinen korko?</h3>
 <ol><li>2 %</li><li>2,08 %</li><li>10,4 %</li><li>3 %</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>2 %</strong></p><p>Koronkorkokaava on (1 + p)⁵ = 2208,16 / 2000 = 1,10408. Otetaan viides juuri: 1 + p = (1,10408)^(1/5) ≈ 1,02. Näin p ≈ 0,02 eli vuotuinen korko on 2 %. Tarkistus: 2000 · 1,02⁵ ≈ 2208,16 €.</p></details></div>
@@ -104,12 +107,9 @@
 <div class="q"><h3>1000 € kasvoi 2 vuodessa koronkoron avulla summaan 1060,90 €. Mikä oli vuotuinen korko?</h3>
 <ol><li>3 %</li><li>3,04 %</li><li>6,1 %</li><li>4 %</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>3 %</strong></p><p>Koronkorkokaava on (1 + p)² = 1060,90 / 1000 = 1,0609. Otetaan neliöjuuri: 1 + p = (1,0609)^(1/2) ≈ 1,03. Näin p ≈ 0,03 eli vuotuinen korko on 3 %. Tarkistus: 1000 · 1,03² ≈ 1060,90 €.</p></details></div>
-<div class="q"><h3>Tilille talletetaan 10 000 €. Vuotuinen korko on 4 %, ja korko lisätään pääomaan vuosittain. Paljonko tilillä on 15 vuoden kuluttua?</h3>
-<ol><li>18 009,44 €</li><li>16 000,00 €</li><li>17 316,76 €</li><li>6000,00 €</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>18 009,44 €</strong></p><p>10 000 € · 1,04¹⁵ ≈ 18 009,44 €. Yksinkertainen korko antaisi vähemmän: 16 000,00 €.</p></details></div>
-<div class="q"><h3>Tilille talletetaan 10 000 €. Vuotuinen korko on 4 %, ja korko lisätään pääomaan vuosittain. Paljonko tilillä on 7 vuoden kuluttua?</h3>
-<ol><li>13 159,32 €</li><li>12 800,00 €</li><li>12 653,19 €</li><li>2800,00 €</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>13 159,32 €</strong></p><p>10 000 € · 1,04⁷ ≈ 13 159,32 €. Yksinkertainen korko antaisi vähemmän: 12 800,00 €.</p></details></div>
+<div class="q"><h3>Pankissa A on 3 %:n vuosikorko ja pankissa B 1,5 %:n korko puolen vuoden välein. Kummassa 1 000 euron talletus kasvaa enemmän vuodessa?</h3>
+<ol><li>pankissa B, koska korko lisätään kahdesti</li><li>pankissa A, koska korko on suurempi</li><li>molemmissa yhtä paljon</li><li>ei voi laskea ilman veroprosenttia</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>pankissa B, koska korko lisätään kahdesti</strong></p><p>Pankissa B: 1,015² = 1,030225 eli 3,02 %. Puolivuotiskorko kasvaa itse korkoa toisella puoliskolla.</p></details></div>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Talletukset ja lainat</h2>
@@ -138,7 +138,7 @@
 <ol><li>3331,23 €</li><li>3000,00 €</li><li>3234,20 €</li><li>3582,16 €</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>3331,23 €</strong></p><p>Viimeinen talletus kasvaa korkoa vuoden, ensimmäinen 6 vuotta. Summa on geometrinen: 500 · 1,03 · (1,03⁶ − 1)/0,03 ≈ 3331,23 €.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 156 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 186 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab6/">← MAB6 Talousmatematiikan alkeet</a><a href="/aineet/mab8/">MAB8 Matemaattinen analyysi →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>

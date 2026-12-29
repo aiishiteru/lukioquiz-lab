@@ -62,9 +62,6 @@
 <div class="q"><h3>Yrityksen palkkojen keskiarvo on 3 900 € ja mediaani 3 200 €. Mikä selittää eron parhaiten?</h3>
 <ol><li>muutama palkka on hyvin suuri</li><li>muutama palkka on hyvin pieni</li><li>kaikki palkat ovat lähes yhtä suuria</li><li>yli puolet palkoista on yli 3 900 €</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>muutama palkka on hyvin suuri</strong></p><p>Suuret arvot nostavat keskiarvoa mutta eivät juuri vaikuta mediaaniin. Mediaanin mukaan ainakin puolet palkoista on enintään 3 200 €.</p></details></div>
-<div class="q"><h3>Luokkien A ja B kokeen keskiarvo on sama, 7,5. Arvosanojen keskihajonta on luokassa A 0,6 ja luokassa B 1,8. Mitä tästä voidaan päätellä?</h3>
-<ol><li>luokan B arvosanoissa on enemmän vaihtelua</li><li>luokassa B on enemmän oppilaita kuin luokassa A</li><li>luokan A arvosanojen mediaani on suurempi</li><li>luokan A paras arvosana on luokan B parasta parempi</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>luokan B arvosanoissa on enemmän vaihtelua</strong></p><p>Keskihajonta mittaa etäisyyttä keskiarvosta. Se ei kerro ryhmän koosta eikä siitä, kumpi luokka menestyi paremmin.</p></details></div>
 <div class="q"><h3>Laske aineiston 9, 2, 11, 5 keskihajonta (populaation keskihajonta) kahden desimaalin tarkkuudella.</h3>
 <ol><li>3,49</li><li>12,19</li><li>4,03</li><li>0,87</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>3,49</strong></p><p>Keskiarvo on 6,75. Poikkeamien neliöiden keskiarvo eli varianssi on 12,19, joten keskihajonta on √12,19 ≈ 3,49. (Otoskeskihajonnassa jaettaisiin n − 1:llä: 4,03.)</p></details></div>
@@ -83,12 +80,18 @@
 <div class="q"><h3>Mikä on aineiston 2, 4, 4, 4, 5, 5, 7, 9 keskihajonta (populaation keskihajonta)?</h3>
 <ol><li>2</li><li>4</li><li>5</li><li>1</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>2</strong></p><p>Keskiarvo on 5. Poikkeamien neliöt: 9, 1, 1, 1, 0, 0, 4, 16, summa 32. Varianssi 32/8 = 4, joten keskihajonta on 2.</p></details></div>
+<div class="q"><h3>Aineistoon lisätään uusi arvo, joka on täsmälleen aineiston keskiarvon suuruinen. Aineiston arvot eivät ole kaikki samoja. Mitä keskihajonnalle tapahtuu?</h3>
+<ol><li>se pienenee</li><li>se kasvaa</li><li>se ei muutu</li><li>siitä tulee nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se pienenee</strong></p><p>Keskiarvo ei muutu, ja uuden arvon poikkeama on 0. Poikkeamien neliösumma pysyy samana, mutta se jaetaan suuremmalla määrällä, joten hajonta pienenee.</p></details></div>
 </section>
 <section class="card" id="luku-2">
 <h2>2. Korrelaatio ja regressio</h2>
 <div class="q"><h3>Lasten pituutta iän funktiona kuvaava regressiosuora on laadittu 4–14-vuotiaiden mittauksista. Miksi sillä ei pidä ennustaa 30-vuotiaan pituutta?</h3>
 <ol><li>ennuste menee aineiston ikävälin ulkopuolelle</li><li>korrelaatio ei koskaan kerro syy-yhteydestä</li><li>suora ennustaa vain ikää pituuden perusteella</li><li>ennuste toimii vain mitatuille lapsille</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>ennuste menee aineiston ikävälin ulkopuolelle</strong></p><p>Malli on perusteltu vain sillä välillä, jolta havainnot ovat. Pituuskasvu pysähtyy, joten sama lineaarinen riippuvuus ei jatku aikuisiässä.</p></details></div>
+<div class="q"><h3>Kuvitteellinen aineisto: ikävuosien 5–12 pituudesta tehty regressiosuora ennustaa 40-vuotiaalle 330 cm. Mikä meni vikaan?</h3>
+<ol><li>mallia käytettiin havaintovälin ulkopuolella</li><li>korrelaatiokerroin oli negatiivinen</li><li>havaintoja oli liikaa eri ikäisistä</li><li>suoran kulmakertoimen pitäisi olla nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>mallia käytettiin havaintovälin ulkopuolella</strong></p><p>Pituus kasvaa lapsena lähes suoraviivaisesti, mutta kasvu loppuu. Ekstrapolointi voi johtaa mahdottomiin arvoihin.</p></details></div>
 <div class="q"><h3>Pituuden ja painon korrelaatiokerroin on laskettu, kun pituudet ovat senttimetreinä. Miten kerroin muuttuu, jos pituudet muunnetaan metreiksi?</h3>
 <ol><li>se pysyy samana</li><li>se pienenee sadasosaan</li><li>se kasvaa satakertaiseksi</li><li>sen merkki vaihtuu</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>se pysyy samana</strong></p><p>Korrelaatiokerroin on yksikötön, eikä mittayksikön valinta vaikuta siihen. Regressiosuoran kulmakerroin sen sijaan muuttuu.</p></details></div>
@@ -104,12 +107,9 @@
 <div class="q"><h3>Aineistoon sovitettu regressiosuora on y = 25x + 10, missä x on bambun ikä (viikkoa) ja y on bambun pituus (cm). Mitä kulmakerroin 25 tarkoittaa?</h3>
 <ol><li>kun x kasvaa yhdellä, y kasvaa keskimäärin 25 senttimetriä</li><li>y on aina 25</li><li>korrelaatiokerroin on 25</li><li>kun y kasvaa yhdellä, x kasvaa 25</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>kun x kasvaa yhdellä, y kasvaa keskimäärin 25 senttimetriä</strong></p><p>Kulmakerroin kertoo, paljonko selitettävä muuttuja muuttuu keskimäärin, kun selittävä muuttuja kasvaa yhdellä.</p></details></div>
-<div class="q"><h3>Aineistoon sovitettu regressiosuora on y = 3x + 10, missä x on harjoittelutunnit ja y on koepisteet. Mitä kulmakerroin 3 tarkoittaa?</h3>
-<ol><li>kun x kasvaa yhdellä, y kasvaa keskimäärin 3 pistettä</li><li>y on aina 3</li><li>korrelaatiokerroin on 3</li><li>kun y kasvaa yhdellä, x kasvaa 3</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun x kasvaa yhdellä, y kasvaa keskimäärin 3 pistettä</strong></p><p>Kulmakerroin kertoo, paljonko selitettävä muuttuja muuttuu keskimäärin, kun selittävä muuttuja kasvaa yhdellä.</p></details></div>
-<div class="q"><h3>Aineistoon sovitettu regressiosuora on y = 0,8x + 10, missä x on bambun ikä (viikkoa) ja y on bambun pituus (cm). Mitä kulmakerroin 0,8 tarkoittaa?</h3>
-<ol><li>kun x kasvaa yhdellä, y kasvaa keskimäärin 0,8 senttimetriä</li><li>y on aina 0,8</li><li>korrelaatiokerroin on 0,8</li><li>kun y kasvaa yhdellä, x kasvaa 0,8</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun x kasvaa yhdellä, y kasvaa keskimäärin 0,8 senttimetriä</strong></p><p>Kulmakerroin kertoo, paljonko selitettävä muuttuja muuttuu keskimäärin, kun selittävä muuttuja kasvaa yhdellä.</p></details></div>
+<div class="q"><h3>Kahden muuttujan sirontakuviossa pisteet ovat tarkasti paraabelilla y = x² välillä −3 ≤ x ≤ 3. Mikä on Pearsonin korrelaatiokerroin likimain?</h3>
+<ol><li>0</li><li>1</li><li>−1</li><li>0,5</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>0</strong></p><p>Korrelaatiokerroin mittaa vain lineaarista yhteyttä. Symmetrisessä paraabelissa laskeva ja nouseva osa kumoavat toisensa, vaikka riippuvuus on täydellinen.</p></details></div>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Kombinatoriikka</h2>
@@ -119,6 +119,9 @@
 <div class="q"><h3>Viiden hengen ryhmästä valitaan kaksi edustajaa. Opiskelija laskee vaihtoehtojen määräksi 5 · 4 = 20. Mikä meni vikaan?</h3>
 <ol><li>jokainen pari tuli lasketuksi kahteen kertaan</li><li>sama henkilö tuli valituksi kahteen kertaan</li><li>luvut 5 ja 4 olisi pitänyt laskea yhteen</li><li>tulo olisi pitänyt vielä kertoa kahdella</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>jokainen pari tuli lasketuksi kahteen kertaan</strong></p><p>Edustajien järjestyksellä ei ole väliä, joten valinnat &quot;Aino ja Elli&quot; ja &quot;Elli ja Aino&quot; ovat sama pari. Oikea määrä on 20/2 = 10.</p></details></div>
+<div class="q"><h3>Kuinka monta erilaista kirjainjonoa sanan TALO kirjaimista saa, jos kaikki neljä kirjainta käytetään ja T:n on oltava ensimmäisenä?</h3>
+<ol><li>6</li><li>24</li><li>12</li><li>3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>6</strong></p><p>T:n paikka on kiinteä, ja muut kolme kirjainta voivat olla missä tahansa järjestyksessä: 3! = 6.</p></details></div>
 <div class="q"><h3>Kuinka monta erilaista 6-merkkistä koodia voidaan muodostaa, kun jokainen merkki on numero 0–9 ja sama merkki saa toistua?</h3>
 <ol><li>1 000 000</li><li>151 200</li><li>60</li><li>210</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>1 000 000</strong></p><p>Tuloperiaate: jokaiseen 6 paikkaan on 10 vaihtoehtoa, joten 10⁶ = 1 000 000.</p></details></div>
@@ -134,18 +137,15 @@
 <div class="q"><h3>Kuinka monella tavalla 13 hengen ryhmästä voidaan valita 4 hengen toimikunta?</h3>
 <ol><li>715</li><li>17 160</li><li>52</li><li>286</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>715</strong></p><p>Järjestyksellä ei ole väliä: (13 yli 4) = 13!/(4! · 9!) = 715.</p></details></div>
-<div class="q"><h3>Kuinka monella tavalla 10 hengen ryhmästä voidaan valita 3 hengen toimikunta?</h3>
-<ol><li>120</li><li>720</li><li>30</li><li>45</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>120</strong></p><p>Järjestyksellä ei ole väliä: (10 yli 3) = 10!/(3! · 7!) = 120.</p></details></div>
 </section>
 <section class="card" id="luku-4">
 <h2>4. Todennäköisyys ja laskusäännöt</h2>
 <div class="q"><h3>Tavallinen kolikko on antanut viisi kertaa peräkkäin kruunan. Mikä on klaavan todennäköisyys seuraavalla heitolla?</h3>
 <ol><li>1/2, koska heitot ovat riippumattomia</li><li>yli 1/2, koska klaava on jo vuorossa</li><li>alle 1/2, koska kruuna on yleisempi</li><li>1/64, koska heitto on jo kuudes</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>1/2, koska heitot ovat riippumattomia</strong></p><p>Kolikko ei muista aiempia tuloksia. Luku 1/64 on todennäköisyys, että ennalta valittu kuuden heiton sarja toteutuu alusta loppuun.</p></details></div>
-<div class="q"><h3>Mitä merkintä P(A | B) tarkoittaa?</h3>
-<ol><li>A:n todennäköisyyttä, kun tiedetään B:n tapahtuneen</li><li>B:n todennäköisyyttä, kun tiedetään A:n tapahtuneen</li><li>todennäköisyyttä, että sekä A että B tapahtuvat</li><li>todennäköisyyttä, että ainakin A tai B tapahtuu</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>A:n todennäköisyyttä, kun tiedetään B:n tapahtuneen</strong></p><p>Kyse on ehdollisesta todennäköisyydestä: P(A | B) = P(A ja B)/P(B), kun P(B) &gt; 0.</p></details></div>
+<div class="q"><h3>Heitetään kahta noppaa. Kumpi on todennäköisempi, silmälukujen summa 7 vai summa 12?</h3>
+<ol><li>7, se saadaan kuudella tavalla</li><li>12, koska kuutoset ovat suurimpia</li><li>yhtä todennäköiset, summia on yhteensä 11</li><li>7, se saadaan kolmella tavalla ja 12 kahdella</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>7, se saadaan kuudella tavalla</strong></p><p>Yhtä todennäköisiä alkeistapauksia on 36. Summa 7 saadaan kuudella tavalla ja summa 12 vain parilla (6, 6).</p></details></div>
 <div class="q"><h3>Mitä tilastollinen todennäköisyys tarkoittaa?</h3>
 <ol><li>tapahtuman suhteellista frekvenssiä suuressa toistomäärässä</li><li>suotuisten ja kaikkien tapausten suhdetta symmetrisessä tilanteessa</li><li>arvausta</li><li>aina lukua 1/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>tapahtuman suhteellista frekvenssiä suuressa toistomäärässä</strong></p><p>Tilastollinen todennäköisyys arvioidaan havainnoista: kuinka suuri osa toistoista päättyi tapahtumaan.</p></details></div>
@@ -167,6 +167,9 @@
 </section>
 <section class="card" id="luku-5">
 <h2>5. Binomijakauma ja odotusarvo</h2>
+<div class="q"><h3>Kuvitteellinen Onni on heittänyt kolikolla viisi klaavaa peräkkäin: &quot;Nyt tulee varmasti kruuna.&quot; Mikä on kruunan todennäköisyys seuraavalla heitolla?</h3>
+<ol><li>1/2</li><li>5/6</li><li>1/64</li><li>63/64</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>1/2</strong></p><p>Heitot ovat riippumattomia, eikä kolikko muista edellisiä. Uskomusta kutsutaan pelurin virhepäätelmäksi.</p></details></div>
 <div class="q"><h3>Arvan voittotodennäköisyys on 0,25. Ostetaan 166 arpaa. Kuinka monta voittoa saadaan keskimäärin?</h3>
 <ol><li>41,5</li><li>31,13</li><li>664</li><li>25</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>41,5</strong></p><p>Voittojen määrä noudattaa binomijakaumaa, jonka odotusarvo on np = 166 · 0,25 = 41,5.</p></details></div>
@@ -176,12 +179,6 @@
 <div class="q"><h3>Arvan voittotodennäköisyys on 0,5. Ostetaan 83 arpaa. Kuinka monta voittoa saadaan keskimäärin?</h3>
 <ol><li>41,5</li><li>20,75</li><li>166</li><li>50</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>41,5</strong></p><p>Voittojen määrä noudattaa binomijakaumaa, jonka odotusarvo on np = 83 · 0,5 = 41,5.</p></details></div>
-<div class="q"><h3>Arvan voittotodennäköisyys on 0,1. Ostetaan 85 arpaa. Kuinka monta voittoa saadaan keskimäärin?</h3>
-<ol><li>8,5</li><li>7,65</li><li>850</li><li>10</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>8,5</strong></p><p>Voittojen määrä noudattaa binomijakaumaa, jonka odotusarvo on np = 85 · 0,1 = 8,5.</p></details></div>
-<div class="q"><h3>Milloin satunnaismuuttuja noudattaa binomijakaumaa?</h3>
-<ol><li>kun samaa riippumatonta koetta toistetaan n kertaa ja lasketaan onnistumiset</li><li>kun arvot ovat jatkuvia</li><li>kun kaikki tulokset ovat yhtä todennäköisiä</li><li>kun kokeet riippuvat toisistaan</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>kun samaa riippumatonta koetta toistetaan n kertaa ja lasketaan onnistumiset</strong></p><p>Binomijakauma: n riippumatonta toistoa, onnistumisen todennäköisyys p joka kerta.</p></details></div>
 <div class="q"><h3>Mikä seuraavista satunnaismuuttujista noudattaa binomijakaumaa?</h3>
 <ol><li>kuutosten määrä kymmenessä nopanheitossa</li><li>heittojen määrä ennen ensimmäistä kuutosta</li><li>yhden nopanheiton tuloksena saatu silmäluku</li><li>ässien määrä viiden kortin pokerikädessä</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>kuutosten määrä kymmenessä nopanheitossa</strong></p><p>Heittoja on kiinteä määrä, ne ovat riippumattomia ja kuutosen todennäköisyys on aina 1/6. Pokerikädessä kortit nostetaan palauttamatta, joten nostot eivät ole riippumattomia.</p></details></div>
@@ -191,8 +188,11 @@
 <div class="q"><h3>Kun X ~ Bin(5, 0,3), opiskelija laskee: P(X = 2) = 0,3² · 0,7³. Mikä meni vikaan?</h3>
 <ol><li>onnistumisten järjestysten määrä puuttuu tulosta</li><li>eksponenttien 2 ja 3 pitäisi olla toisin päin</li><li>potenssit olisi pitänyt laskea yhteen</li><li>epäonnistumisen todennäköisyys on 0,3</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>onnistumisten järjestysten määrä puuttuu tulosta</strong></p><p>Tulo antaa vain yhden tietyn järjestyksen todennäköisyyden. Kaksi onnistumista voi sijoittua viiteen kokeeseen 10 tavalla, joten tulo kerrotaan luvulla 10.</p></details></div>
+<div class="q"><h3>Satunnaismuuttuja noudattaa jakaumaa Bin(10, 0,5). Kumpi on suurempi, P(X = 3) vai P(X = 7)?</h3>
+<ol><li>ne ovat yhtä suuret</li><li>P(X = 3)</li><li>P(X = 7)</li><li>vertailuun tarvitaan taulukko</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat yhtä suuret</strong></p><p>Kun p = 0,5, onnistuminen ja epäonnistuminen ovat yhtä todennäköisiä. Lisäksi binomikertoimet 10 yli 3 ja 10 yli 7 ovat samat.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 257 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 304 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa7/">← MAA7 Integraalilaskenta</a><a href="/aineet/maa9/">MAA9 Talousmatematiikka →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>

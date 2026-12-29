@@ -59,12 +59,6 @@
 </div>
 <section class="card" id="luku-1">
 <h2>1. Algoritmit ja ohjelmointi</h2>
-<div class="q"><h3>Miksi tämä ohjelma ei koskaan pysähdy?
-i = 1
-while i &lt; 10:
-    print(i)</h3>
-<ol><li>muuttujan i arvo ei muutu silmukassa</li><li>ehto i &lt; 10 on heti aluksi epätosi</li><li>print-komento pienentää muuttujaa i</li><li>silmukasta puuttuu else-haara</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>muuttujan i arvo ei muutu silmukassa</strong></p><p>Ehto i &lt; 10 pysyy totena, koska i on aina 1. Silmukkaan tarvitaan esimerkiksi rivi i = i + 1.</p></details></div>
 <div class="q"><h3>Miksi puolitushaku toimii vain järjestetyssä listassa?</h3>
 <ol><li>vertailu keskimmäiseen kertoo etsityn luvun puolen</li><li>järjestetyssä listassa on aina vähemmän alkioita</li><li>järjestetyssä listassa ei ole kahta samaa lukua</li><li>järjestetyn listan keskimmäinen on aina etsitty luku</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>vertailu keskimmäiseen kertoo etsityn luvun puolen</strong></p><p>Jos etsitty luku on keskimmäistä suurempi, se voi olla vain listan loppupuolella, ja alkupuoli voidaan hylätä. Järjestämättömässä listassa näin ei voi päätellä.</p></details></div>
@@ -106,6 +100,14 @@ for i in range(1, 8):
 print(s)</h3>
 <ol><li>28</li><li>21</li><li>7</li><li>36</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>28</strong></p><p>Silmukka käy läpi i = 1, …, 7 ja laskee 1 · (1 + 2 + … + 7) = 1 · 28 = 28. range(1, 8) ei sisällä lukua 8.</p></details></div>
+<div class="q"><h3>Mitä ohjelma tulostaa?
+a = 3
+b = 5
+a = b
+b = a
+print(a, b)</h3>
+<ol><li>5 5</li><li>5 3</li><li>3 5</li><li>3 3</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>5 5</strong></p><p>Rivi a = b hävittää a:n vanhan arvon 3. Sen jälkeen molemmat ovat 5. Vaihtoon tarvittaisiin apumuuttuja.</p></details></div>
 </section>
 <section class="card" id="luku-2">
 <h2>2. Logiikka</h2>
@@ -139,6 +141,9 @@ print(s)</h3>
 <div class="q"><h3>Tänään on keskiviikko. Mikä viikonpäivä on 100 päivän kuluttua?</h3>
 <ol><li>perjantai</li><li>torstai</li><li>lauantai</li><li>maanantai</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>perjantai</strong></p><p>Viikonpäivät toistuvat seitsemän päivän välein, ja 100 = 14 · 7 + 2. Siirrytään siis kaksi päivää eteenpäin keskiviikosta.</p></details></div>
+<div class="q"><h3>Luvun n numeroiden summa on 24. Mitä luvun n jaollisuudesta tiedetään varmasti?</h3>
+<ol><li>se on jaollinen luvulla 3</li><li>se on jaollinen luvulla 9</li><li>se on jaollinen luvulla 24</li><li>se on jaollinen luvulla 6</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se on jaollinen luvulla 3</strong></p><p>Luku on jaollinen kolmella täsmälleen silloin, kun sen numeroiden summa on. 24 on jaollinen kolmella muttei yhdeksällä.</p></details></div>
 <div class="q"><h3>Mikä on jakoyhtälö?</h3>
 <ol><li>a = qn + r, missä 0 ≤ r &lt; n</li><li>a = n + r</li><li>a = q/n</li><li>a = qn − r, r &gt; n</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>a = qn + r, missä 0 ≤ r &lt; n</strong></p><p>Jokainen kokonaisluku voidaan jakaa positiivisella n:llä yksikäsitteisesti osamääräksi q ja jakojäännökseksi r.</p></details></div>
@@ -157,9 +162,6 @@ print(s)</h3>
 <div class="q"><h3>Mikä on luvun 7⁷¹ viimeinen numero?</h3>
 <ol><li>3</li><li>7</li><li>5</li><li>1</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>3</strong></p><p>Viimeinen numero on jakojäännös modulo 10. Luvun 7 potenssien viimeiset numerot toistuvat jaksolla, ja 7⁷¹ ≡ 3 (mod 10).</p></details></div>
-<div class="q"><h3>Mikä on jakojäännös, kun 7²¹ jaetaan luvulla 11?</h3>
-<ol><li>7</li><li>8</li><li>9</li><li>10</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>7</strong></p><p>Lasketaan kongruensseilla potenssi kerrallaan modulo 11 (jäännökset toistuvat jaksollisesti): 7²¹ ≡ 7 (mod 11).</p></details></div>
 </section>
 <section class="card" id="luku-4">
 <h2>4. Eukleideen algoritmi ja alkuluvut</h2>
@@ -188,7 +190,7 @@ print(s)</h3>
 <ol><li>jokainen kokonaisluku n &gt; 1 voidaan esittää alkulukujen tulona yksikäsitteisesti</li><li>alkulukuja on äärellisen monta</li><li>jokainen parillinen luku on kahden alkuluvun summa</li><li>syt(a, b) · pyj(a, b) = a + b</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>jokainen kokonaisluku n &gt; 1 voidaan esittää alkulukujen tulona yksikäsitteisesti</strong></p><p>Jokaisella kokonaisluvulla n &gt; 1 on alkutekijähajotelma, joka on yksikäsitteinen tekijöiden järjestystä lukuun ottamatta.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 193 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 230 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa10/">← MAA10 3D-geometria</a><a href="/aineet/maa12/">MAA12 Analyysi ja jatkuva jakauma →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>

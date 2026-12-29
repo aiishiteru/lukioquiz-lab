@@ -77,12 +77,12 @@
 <div class="q"><h3>Mikä on aineiston 25; 12; 10; 15; −1; −7 vaihteluväli?</h3>
 <ol><li>[−7, 25]</li><li>[25, −7]</li><li>[−1, 15]</li><li>[0, 25]</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>[−7, 25]</strong></p><p>Vaihteluväli on pienimmän ja suurimman havainnon muodostama väli: pienin on −7 ja suurin 25.</p></details></div>
-<div class="q"><h3>Mikä on poikkeava havainto?</h3>
-<ol><li>muista selvästi erottuva arvo, joka voi vääristää keskiarvoa</li><li>aineiston keskimmäinen arvo</li><li>yleisin arvo</li><li>aina mittausvirhe</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>muista selvästi erottuva arvo, joka voi vääristää keskiarvoa</strong></p><p>Poikkeava havainto voi olla virhe tai aito ääriarvo; se vaikuttaa erityisesti keskiarvoon.</p></details></div>
 <div class="q"><h3>Yrityksen jokaisen työntekijän kuukausipalkka nousee 100 euroa. Mitä palkkojen keskiarvolle ja keskihajonnalle tapahtuu?</h3>
 <ol><li>keskiarvo nousee, keskihajonta ei muutu</li><li>keskiarvo ei muutu, keskihajonta nousee</li><li>molemmat nousevat 100 euroa</li><li>kumpikaan ei muutu</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>keskiarvo nousee, keskihajonta ei muutu</strong></p><p>Kaikki palkat siirtyvät yhtä paljon, joten keskiarvo nousee 100 €. Palkkojen etäisyydet keskiarvosta pysyvät samoina, joten hajonta ei muutu.</p></details></div>
+<div class="q"><h3>Perheen viiden jäsenen ikien mediaani on 14 ja moodi 11. Vanhin on 45 ja toiseksi vanhin 43. Mikä on ikien keskiarvo?</h3>
+<ol><li>24,8</li><li>14</li><li>28</li><li>24</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>24,8</strong></p><p>Kolmas ikä on 14, joten kaksi nuorinta ovat enintään 14. Moodi 11 edellyttää, että molemmat ovat 11. (11 + 11 + 14 + 43 + 45) : 5 = 124 : 5 = 24,8.</p></details></div>
 </section>
 <section class="card" id="luku-2">
 <h2>2. Regressio ja korrelaatio</h2>
@@ -95,21 +95,21 @@
 <div class="q"><h3>Korrelaatiokerroin on −0,9. Mikä kuvaus sopii?</h3>
 <ol><li>voimakas negatiivinen lineaarinen riippuvuus</li><li>heikko positiivinen riippuvuus</li><li>ei riippuvuutta</li><li>voimakas positiivinen riippuvuus</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>voimakas negatiivinen lineaarinen riippuvuus</strong></p><p>Itseisarvo lähellä yhtä: voimakas. Merkki negatiivinen: toisen kasvaessa toinen pienenee.</p></details></div>
-<div class="q"><h3>Mitä hajontakuviosta voi päätellä?</h3>
-<ol><li>muuttujien välisen riippuvuuden suunnan ja voimakkuuden</li><li>aineiston keskiarvon tarkasti</li><li>syy-yhteyden</li><li>havaintojen lukumäärän ainoastaan</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>muuttujien välisen riippuvuuden suunnan ja voimakkuuden</strong></p><p>Pisteparvien muoto kertoo, onko riippuvuus lineaarista ja kuinka voimakasta se on.</p></details></div>
+<div class="q"><h3>Jäätelön myynti ja hukkumiset korreloivat voimakkaasti. Mikä on järkevin selitys?</h3>
+<ol><li>lämmin sää lisää molempia</li><li>jäätelö aiheuttaa hukkumisia</li><li>hukkumiset lisäävät jäätelön myyntiä</li><li>korrelaatio on laskuvirhe</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>lämmin sää lisää molempia</strong></p><p>Yhteys johtuu taustamuuttujasta. Korrelaatio ei ole sama asia kuin syy-seuraussuhde.</p></details></div>
 <div class="q"><h3>Samaan aineistoon sovitetaan kaksi mallia. Lineaarisen mallin selitysaste on 0,81 ja eksponentiaalisen 0,97. Mitä tästä voi päätellä?</h3>
 <ol><li>eksponentiaalinen malli sopii aineistoon paremmin</li><li>lineaarinen malli sopii aineistoon paremmin</li><li>eksponentiaalinen malli ennustaa tulevan oikein</li><li>lineaarisen mallin kulmakerroin on 0,81</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>eksponentiaalinen malli sopii aineistoon paremmin</strong></p><p>Mitä lähempänä selitysaste on lukua 1, sitä paremmin malli sopii havaintoihin. Hyväkään sopivuus ei takaa, että ennusteet pätevät aineiston ulkopuolella.</p></details></div>
 <div class="q"><h3>Hajontakuviossa pisteet muodostavat selvän alaspäin aukeavan paraabelin, ja korrelaatiokerroin on lähes 0. Mikä on oikea tulkinta?</h3>
 <ol><li>muuttujien riippuvuus ei ole lineaarinen</li><li>muuttujat eivät riipu toisistaan lainkaan</li><li>korrelaatiokerroin on laskettu väärin</li><li>muuttujien riippuvuus on voimakkaasti laskeva</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>muuttujien riippuvuus ei ole lineaarinen</strong></p><p>Korrelaatiokerroin mittaa vain lineaarista riippuvuutta. Siksi hajontakuvio kannattaa aina katsoa ennen johtopäätöksiä.</p></details></div>
-<div class="q"><h3>Regressiomalli on tehty aineistosta, jossa x on välillä 0–40. Kuinka luotettava on mallin ennuste kohdassa x = 120?</h3>
-<ol><li>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</li><li>täysin luotettava</li><li>yhtä luotettava kuin havaintoalueella</li><li>aina liian suuri</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</strong></p><p>Mallin käyttäminen havaintoalueen ulkopuolella (ekstrapolointi) on epävarmaa.</p></details></div>
-<div class="q"><h3>Regressiomalli on tehty aineistosta, jossa x on välillä 0–20. Kuinka luotettava on mallin ennuste kohdassa x = 80?</h3>
-<ol><li>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</li><li>täysin luotettava</li><li>yhtä luotettava kuin havaintoalueella</li><li>aina liian suuri</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>epävarma, koska kohta on kaukana havaintoalueen ulkopuolella</strong></p><p>Mallin käyttäminen havaintoalueen ulkopuolella (ekstrapolointi) on epävarmaa.</p></details></div>
+<div class="q"><h3>Regressiosuora on tehty pyörien hinnoista, kun ikä on 0–8 vuotta: y = 900 − 95x. Miksi 12 vuotta vanhan pyörän hintaa ei kannata ennustaa sillä?</h3>
+<ol><li>ennuste olisi negatiivinen ja aineiston ulkopuolelta</li><li>suora on nouseva eikä laskeva</li><li>suoralla voi ennustaa vain ikää</li><li>pyörän hinta ei koskaan riipu iästä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ennuste olisi negatiivinen ja aineiston ulkopuolelta</strong></p><p>900 − 95 · 12 = −240, mikä on mahdoton hinta. Mallia ei pidä käyttää kaukana havaintoalueen ulkopuolella.</p></details></div>
+<div class="q"><h3>Jäätelökioskin myynti kasvaa mallin mukaan y = 12x − 90, kun x on lämpötila celsiusasteina. Miksi mallia ei voi käyttää 5 asteen lämpötilassa?</h3>
+<ol><li>malli antaa negatiivisen myynnin</li><li>malli antaa liian suuren myynnin</li><li>lämpötila ei voi olla 5 astetta</li><li>mallin kulmakerroin muuttuu negatiiviseksi</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>malli antaa negatiivisen myynnin</strong></p><p>12 · 5 − 90 = −30. Regressiomalli pätee vain sillä alueella, jolta aineisto on kerätty.</p></details></div>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Todennäköisyys</h2>
@@ -122,23 +122,23 @@
 <div class="q"><h3>Sateen todennäköisyys on lauantaina 0,5 ja sunnuntaina 0,5, toisistaan riippumatta. Opiskelija laskee, että viikonloppuna sataa varmasti, koska 0,5 + 0,5 = 1. Mikä on todennäköisyys, että sataa ainakin toisena päivänä?</h3>
 <ol><li>0,75</li><li>1</li><li>0,5</li><li>0,25</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>0,75</strong></p><p>Kumpanakaan päivänä ei sada todennäköisyydellä 0,5 · 0,5 = 0,25, joten vastaus on 1 − 0,25. Yhteenlasku laskee molempien päivien sateen kahteen kertaan.</p></details></div>
+<div class="q"><h3>Sään ennustetaan olevan sateinen todennäköisyydellä 30 %. Päivä onkin sateinen. Oliko ennuste väärä?</h3>
+<ol><li>ei voi sanoa yhden päivän perusteella</li><li>oli, koska alle 50 % tarkoittaa poutaa</li><li>oli, koska sateen olisi pitänyt olla varma</li><li>ei ollut, koska 30 % tarkoittaa sadetta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ei voi sanoa yhden päivän perusteella</strong></p><p>Kolmenkymmenen prosentin tapahtuma sattuu keskimäärin kolmesti kymmenestä. Ennusteiden osuvuutta arvioidaan monen päivän perusteella.</p></details></div>
 <div class="q"><h3>Kolikkoa heitetään 4 kertaa. Millä todennäköisyydellä saadaan vähintään yksi klaava?</h3>
 <ol><li>15/16</li><li>1/16</li><li>1/4</li><li>1/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>15/16</strong></p><p>Komplementti: ei yhtään klaavaa = kaikki kruunia, todennäköisyys 1/16. Siis 1 − 1/16 = 15/16.</p></details></div>
 <div class="q"><h3>Kolikkoa heitetään 3 kertaa. Millä todennäköisyydellä saadaan vähintään yksi klaava?</h3>
 <ol><li>7/8</li><li>1/8</li><li>3/8</li><li>1/2</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>7/8</strong></p><p>Komplementti: ei yhtään klaavaa = kaikki kruunia, todennäköisyys 1/8. Siis 1 − 1/8 = 7/8.</p></details></div>
+<div class="q"><h3>Pussissa on 3 punaista ja 3 sinistä karkkia. Otat kaksi. Kumpi on todennäköisempää: samanväriset vai eriväriset?</h3>
+<ol><li>eriväriset</li><li>samanväriset</li><li>yhtä todennäköiset</li><li>riippuu ensimmäisestä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>eriväriset</strong></p><p>Ensimmäisen jälkeen jäljellä on 3 toisen väristä ja vain 2 samanväristä: 3/5 vastaan 2/5.</p></details></div>
 <div class="q"><h3>Linja-auto on myöhässä todennäköisyydellä 0,9 ja juna todennäköisyydellä 0,7, toisistaan riippumatta. Millä todennäköisyydellä kumpikaan ei ole myöhässä?</h3>
 <ol><li>0,03</li><li>0,37</li><li>0,63</li><li>0,6</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>0,03</strong></p><p>Kertolaskusääntö komplementeille: (1 − 0,9) · (1 − 0,7) = 0,03.</p></details></div>
-<div class="q"><h3>Linja-auto on myöhässä todennäköisyydellä 0,4 ja juna todennäköisyydellä 0,7, toisistaan riippumatta. Millä todennäköisyydellä kumpikaan ei ole myöhässä?</h3>
-<ol><li>0,18</li><li>0,72</li><li>0,28</li><li>0,1</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,18</strong></p><p>Kertolaskusääntö komplementeille: (1 − 0,4) · (1 − 0,7) = 0,18.</p></details></div>
-<div class="q"><h3>Linja-auto on myöhässä todennäköisyydellä 0,4 ja juna todennäköisyydellä 0,5, toisistaan riippumatta. Millä todennäköisyydellä kumpikaan ei ole myöhässä?</h3>
-<ol><li>0,3</li><li>0,8</li><li>0,2</li><li>0,1</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,3</strong></p><p>Kertolaskusääntö komplementeille: (1 − 0,4) · (1 − 0,5) = 0,3.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 158 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 188 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab4/">← MAB4 Matemaattisia malleja</a><a href="/aineet/mab6/">MAB6 Talousmatematiikan alkeet →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
