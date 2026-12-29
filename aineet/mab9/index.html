@@ -107,9 +107,9 @@
 <div class="q"><h3>Toistokokeessa on 20 toistoa, ja onnistumisen todennäköisyys on 0,5. Miten onnistumisten määrän todennäköisyydet jakautuvat pylväsdiagrammissa?</h3>
 <ol><li>symmetrisesti arvon 10 ympärille</li><li>symmetrisesti arvon 5 ympärille</li><li>tasaisesti kaikille arvoille 0–20</li><li>painottuen arvoihin 0 ja 20</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>symmetrisesti arvon 10 ympärille</strong></p><p>Odotusarvo on 20 · 0,5 = 10, ja kun p = 0,5, jakauma on symmetrinen. Ääripäiden arvot 0 ja 20 ovat hyvin epätodennäköisiä.</p></details></div>
-<div class="q"><h3>Koe onnistuu todennäköisyydellä 0,2. Koe toistetaan 6 kertaa. Millä todennäköisyydellä se onnistuu täsmälleen 1 kertaa? (3 desimaalia)</h3>
-<ol><li>0,393</li><li>0,066</li><li>0,167</li><li>1,200</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>0,393</strong></p><p>P = (6 yli 1) · (0,2)¹ · (1 − 0,2)⁵ ≈ 0,393.</p></details></div>
+<div class="q"><h3>Pakasta nostetaan viisi korttia palauttamatta ja lasketaan ässät. Miksi binomijakauma ei sovi?</h3>
+<ol><li>todennäköisyys muuttuu nostosta toiseen</li><li>ässiä on pakassa liian vähän laskettavaksi</li><li>nostoja pitäisi olla vähintään kymmenen</li><li>kortin nostamisella on yli kaksi tulosta</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>todennäköisyys muuttuu nostosta toiseen</strong></p><p>Toistokokeessa toistot ovat riippumattomia ja todennäköisyys pysyy samana.</p></details></div>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Luottamusväli ja virhemarginaali</h2>
@@ -122,6 +122,9 @@
 <div class="q"><h3>Kuvitteellinen kysely: puolueen A kannatus on 20,5 % ja B:n 19,8 %, virhemarginaali ±2,0 prosenttiyksikköä. Lehti otsikoi: &quot;A ohitti B:n.&quot; Miksi otsikko on liian varma?</h3>
 <ol><li>ero mahtuu virhemarginaaliin</li><li>virhemarginaali koskee vain puoluetta B</li><li>kannatukset eivät voi olla desimaalilukuja</li><li>otsikossa pitäisi käyttää prosentteja</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>ero mahtuu virhemarginaaliin</strong></p><p>Todellinen järjestys voi olla toinenkin, sillä luottamusvälit menevät suurelta osin päällekkäin.</p></details></div>
+<div class="q"><h3>Kysely: puolue A 21 %, puolue B 20 %, virhemarginaali ±2 %-yksikköä. Otsikko: &quot;A ohitti B:n!&quot; Mitä tilastotieteilijä sanoo?</h3>
+<ol><li>ero mahtuu virhemarginaaliin</li><li>ero on suuri ja varma</li><li>kysely on tehty väärin</li><li>puolue B johtaa todellisuudessa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ero mahtuu virhemarginaaliin</strong></p><p>Yhden prosenttiyksikön ero voi johtua otannan sattumasta. Kyselystä ei voi päätellä järjestystä.</p></details></div>
 <div class="q"><h3>Kahdessa yhtä suuressa otoksessa kannatus on 5 % ja 50 %. Kumman virhemarginaali prosenttiyksikköinä on suurempi?</h3>
 <ol><li>50 %:n, koska p(1 − p) on suurempi</li><li>5 %:n, koska kannattajia on vähemmän</li><li>yhtä suuret, koska otoskoko on sama</li><li>50 %:n, koska otos on puolet pienempi</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>50 %:n, koska p(1 − p) on suurempi</strong></p><p>Virhemarginaalin kaavassa on p(1 − p), joka on 0,05 · 0,95 = 0,0475 ja 0,5 · 0,5 = 0,25. Lauseke on suurimmillaan, kun p = 0,5.</p></details></div>
@@ -134,11 +137,8 @@
 <div class="q"><h3>Otoksen koko on 1000. Kuinka suuri otos tarvitaan, jotta virhemarginaali pienenee kolmasosaan?</h3>
 <ol><li>9000</li><li>3000</li><li>27 000</li><li>2000</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>9000</strong></p><p>Virhemarginaali on verrannollinen 1/√n:ään: otos kasvatetaan 3² = 9-kertaiseksi eli 9000:ään.</p></details></div>
-<div class="q"><h3>Otoksen koko on 250. Kuinka suuri otos tarvitaan, jotta virhemarginaali pienenee kolmasosaan?</h3>
-<ol><li>2250</li><li>750</li><li>6750</li><li>1250</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>2250</strong></p><p>Virhemarginaali on verrannollinen 1/√n:ään: otos kasvatetaan 3² = 9-kertaiseksi eli 2250:ään.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 177 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 184 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/mab8/">← MAB8 Matemaattinen analyysi</a><a href="/aineet/mab10/">MAB10 Lyhyen matematiikan kertauskurssi →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
