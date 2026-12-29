@@ -60,6 +60,7 @@ OP.OPTIONAL_COURSES = new Set(['ENA7', 'ENA8', 'ENB31', 'ENB32', 'ENB33', 'ENB34
   'MAA10', 'MAA11', 'MAA12', 'MAB8', 'MAB9', 'RUB16', 'RUB17', 'HI4', 'HI5', 'HI6', 'YH4', 'BI4', 'BI5', 'BI6', 'FY3', 'FY4', 'FY5', 'FY6', 'FY7', 'FY8', 'KE3', 'KE4', 'KE5', 'KE6', 'UE3', 'UE4', 'UE5', 'UE6', 'ET3', 'ET4', 'ET5', 'ET6', 'ÄI9', 'ÄI10', 'ÄI11', 'GE2', 'GE3', 'GE4', 'FI3', 'FI4', 'PS2', 'PS3', 'PS4', 'PS5', 'TE2', 'TE3',
   /* school-specific review courses (2026-12-11), all optional */
   'YH5', 'HI7', 'BI7', 'GE5', 'PS6', 'FI5', 'TE4', 'UE7', 'ET7', 'ÄI12', 'ENA9', 'ENB39', 'RUB18', 'MAA13', 'MAB10', 'FY9', 'KE7']);
+const Q_TYPES = ['mc', 'num', 'fill', 'open']; /* same order in tools/bank.mjs */
 const chapterIndex = {}, courseIndex = {};
 OP.subjects.forEach(s => {
   s.qCount = 0;
@@ -69,7 +70,9 @@ OP.subjects.forEach(s => {
     c.chapters.forEach((ch, hi) => {
       ch.id = c.id + '.' + hi; ch.course = c; ch.subject = s; chapterIndex[ch.id] = ch;
       /* optional 6th field = task meta (math, 2026-11-26): { t: 'mc'|'num'|'fill'|'open', k: kind, steps, crit, model, miss, fig, … } */
-      ch.questions = ch.qs.map((q, qi) => ({ id: ch.id + '.' + qi, q: q[0], a: q[1], c: q[2], d: q[3], e: q[4], x: q[5] || null, t: (q[5] && q[5].t) || 'mc', chapter: ch }));
+      /* split bank (tools/bank.mjs): only type and difficulty are known until OP.loadQuestions has fetched the subject */
+      if (!ch.qs) ch.questions = [...ch.k].map((k, qi) => { const n = parseInt(k, 12); return { id: ch.id + '.' + qi, d: n % 3 + 1, t: Q_TYPES[Math.floor(n / 3)], chapter: ch }; });
+      else ch.questions = ch.qs.map((q, qi) => ({ id: ch.id + '.' + qi, q: q[0], a: q[1], c: q[2], d: q[3], e: q[4], x: q[5] || null, t: (q[5] && q[5].t) || 'mc', chapter: ch }));
       c.qCount += ch.questions.length; s.qCount += ch.questions.length;
     });
   });
@@ -78,6 +81,22 @@ OP.subject = id => OP.subjects.find(s => s.id === id);
 OP.course = id => courseIndex[id];
 OP.chapter = id => chapterIndex[id];
 OP.totalQuestions = OP.subjects.reduce((n, s) => n + s.qCount, 0);
+/* ---------- questions by subject (2026-12-30) ----------
+   The published app starts with an index of the bank (OP.BANK, tools/bank.mjs) and fetches a subject's questions when a
+   quiz, duel, cards, YO practice or the question of the day needs them. Until then a question has only id, d, t and
+   chapter, which is enough for counts and progress. The source pages load everything, so there every subject is ready. */
+const bankLoads = {}, bankReady = new Set(OP.BANK ? [] : OP.subjects.map(s => s.id));
+OP.questionsReady = ids => [].concat(ids).every(id => bankReady.has(id));
+OP.loadQuestions = ids => Promise.all([].concat(ids).map(id => {
+  if (bankReady.has(id)) return null;
+  return bankLoads[id] = bankLoads[id] || fetch(`${OP.BANK.base}${id}.json?v=${OP.BANK.v[id]}`).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(bank => {
+    const chapters = OP.subject(id).courses.flatMap((c, ci) => c.chapters.map((ch, hi) => [ch, bank[ci] && bank[ci][hi]]));
+    /* a page left open over a publish gets the newer file: questions are only added to chapter ends, so the ones it knows are still there */
+    if (chapters.some(([ch, qs]) => !qs || qs.length < ch.questions.length)) throw new Error('the bank has changed');
+    chapters.forEach(([ch, qs]) => ch.questions.forEach((q, i) => { const n = qs[i]; Object.assign(q, { q: n[0], a: n[1], c: n[2], d: n[3], e: n[4], x: n[5] || null, t: (n[5] && n[5].t) || 'mc' }); }));
+    bankReady.add(id);
+  }).catch(e => { delete bankLoads[id]; throw e; });
+}));
 const subjectQuestions = s => s.courses.flatMap(c => c.chapters.flatMap(ch => ch.questions));
 const courseQuestions = c => c.chapters.flatMap(ch => ch.questions);
 
@@ -193,6 +212,7 @@ OP.LENGTHS = [5, 10, 12];
 OP.multFor = streak => 1 + Math.min(Math.max(streak - 1, 0), 5) * 0.2; // 1.0x … 2.0x
 OP.createQuiz = (opts = {}) => {
   const s = OP.subject(opts.subjectId || 'maa');
+  if (!OP.questionsReady(s.id)) throw new Error('createQuiz: load the questions of ' + s.id + ' first (OP.loadQuestions)');
   const course = opts.courseId ? OP.course(opts.courseId) : null;
   const ch = opts.chapterId ? OP.chapter(opts.chapterId) : null;
   const length = opts.length || 5;

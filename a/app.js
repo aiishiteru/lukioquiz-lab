@@ -314,10 +314,33 @@ const DUEL_MODES = { speed: { name: 'Nopeushaaste', icon: 'zap', limit: 15, desc
 const duelCfg = () => { if (!ui.duelCfg) { const c = myCourses()[0] || ALL_COURSES[0]; ui.duelCfg = { mode: 'speed', courseId: c.id, chapterId: '', length: 5, names: [OP.firstName(S().name), 'Vierustoveri'] }; } return ui.duelCfg; };
 /* after a picker sheet closes, keyboard focus goes back to the field that opened it */
 const focusDuelPick = was => { if (was) setTimeout(() => { const b = document.getElementById(was === 'ch' ? 'd-ch' : 'd-course'); if (b) b.focus({ preventScroll: true }); }, 0); };
+/* ---- questions load by subject (shared/engine.js OP.loadQuestions, 2026-12-30): fn runs at once when they are here,
+   otherwise after a loading sheet. The sheet covers the page, so nothing else can start meanwhile; Peruuta drops fn. ---- */
+let qsWait = null;
+const withQuestions = (ids, fn, onCancel = () => app.refresh()) => {
+  if (OP.questionsReady(ids)) return fn();
+  if (qsWait) qsWait.close();
+  const box = document.createElement('div'), was = document.activeElement, page = document.getElementById('app'), me = qsWait = { close() { box.remove(); page.inert = false; document.removeEventListener('keydown', key, true); if (qsWait === me) qsWait = null; } };
+  const cancel = () => { me.close(); onCancel(); if (was && was.isConnected) was.focus({ preventScroll: true }); };
+  const key = e => { e.stopPropagation(); if (e.key === 'Escape') cancel(); };
+  const go = () => {
+    box.innerHTML = `<div class="scrim lock"></div><div class="sheet qs-load" style="z-index:61" role="dialog" aria-modal="true" aria-label="Ladataan kysymyksiä"><p class="row" role="status"><span class="spinner sm"></span> Ladataan kysymyksiä…</p><button class="btn ghost block">Peruuta</button></div>`;
+    box.querySelector('button').onclick = cancel; box.querySelector('button').focus({ preventScroll: true });
+    OP.loadQuestions(ids).then(() => { if (qsWait === me) { me.close(); fn(); } }, e => {
+      if (qsWait !== me) return; console.warn('Eduvia questions', e);
+      box.querySelector('.sheet').innerHTML = `<h2>Kysymysten lataus ei onnistunut</h2><p class="muted" role="alert">Tarkista verkkoyhteys ja yritä uudelleen. Jos tämä toistuu, lataa sivu uudelleen.</p><button class="btn primary block">Yritä uudelleen</button><button class="btn ghost block">Peruuta</button>`;
+      const [again, no] = box.querySelectorAll('button'); again.onclick = go; no.onclick = cancel; again.focus({ preventScroll: true });
+    });
+  };
+  document.addEventListener('keydown', key, true); document.body.appendChild(box); page.inert = true; go();
+};
+/* fetch ahead when a quiz is likely next; a failure shows up when the questions are really needed */
+const preloadQuestions = ids => { OP.loadQuestions(ids).catch(() => {}); };
 let duelTimer = null;
 const stopDuelTimer = () => { if (duelTimer) { clearInterval(duelTimer); duelTimer = null; } };
 function startDuel() {
   const cfg = duelCfg(), c = OP.course(cfg.courseId);
+  if (!OP.questionsReady(c.subject.id)) return withQuestions(c.subject.id, startDuel);
   const z = OP.createQuiz({ subjectId: c.subject.id, courseId: c.id, chapterId: cfg.chapterId || undefined, length: cfg.length });
   ui.duelGame = { cfg: JSON.parse(JSON.stringify(cfg)), label: cfg.chapterId ? OP.chapter(cfg.chapterId).name : `${c.code} ${c.name}`, subject: c.subject,
     qs: z.questions, i: 0, log: [], players: cfg.names.map(n => ({ name: n.trim() || 'Pelaaja', score: 0, choice: null, locked: false, time: null, hits: 0, timeSum: 0 })) };
@@ -1140,6 +1163,7 @@ async function joinRoom(code) {
 function hostStart() {
   if (NET.role !== 'host' || !NET.opp) return;
   const cfg = duelCfg(), c = OP.course(cfg.courseId);
+  if (!OP.questionsReady(c.subject.id)) return withQuestions(c.subject.id, hostStart, () => { if (PUB.game) actions.leaveRoom(); else app.refresh(); }); /* a public opponent is not left waiting */
   const z = OP.createQuiz({ subjectId: c.subject.id, courseId: c.id, chapterId: cfg.chapterId || undefined, length: cfg.length });
   const qs = z.questions.map(q => ({ q: q.q, answers: q.answers, correct: q.correct, e: q.e, d: q.d }));
   /* the guest gets the questions without the correct answer and explanation: those come with each round's result */
@@ -2382,6 +2406,8 @@ function qotdStatHtml() {
 function qotdSheet() {
   if (!ui.qotd) return '';
   const Q = OP.qotd(), d = qotdDone(), sel = d ? d.choice : ui.qotd.sel;
+  /* opened from a link, or the day changed while the sheet was open */
+  if (!Q.q) { setTimeout(() => withQuestions(Q.s.id, () => app.refresh()), 0); ui.qotd = null; return ''; }
   return `<div class="scrim" data-act="qotdClose"></div><div class="sheet qotd-sheet" role="dialog" aria-modal="true" aria-labelledby="qo-t">
     <div class="sheet-h"><div><p class="eyebrow">Päivän kysymys · ${new Date().toLocaleDateString('fi-FI', { weekday: 'long', day: 'numeric', month: 'numeric' })}</p><h2 id="qo-t">${qText(Q.q.q)}</h2></div><button class="icon-btn" data-act="qotdClose" aria-label="Sulje">${ic('x', 20)}</button></div>
     <div class="qtag">${code(Q.s)}<span>${esc(Q.ch.course.code)} · ${esc(Q.ch.name)}</span></div>
@@ -2564,7 +2590,10 @@ const ytState = (sid, order) => { if (ui.yt && ui.yt.s === sid && ui.yt.order !=
 const ytSubjects = sid => (sid === 'mix' ? yoMine() : [sid]).map(OP.subject).filter(Boolean);
 const ytPool = T => ytSubjects(T.s).flatMap(x => x.courses.flatMap(c => c.chapters.flatMap(ch => ch.questions.filter(OP.isMC))));
 const ytWeak = q => { const r = qSeen()[q.id]; if (r && !r.ok) return r.t / 1e14; if (!r) return 1 + (S().mastery[q.chapter.course.subject.id] || 0) / 100; return 3 + r.t / 1e14; };
+/* picks T.next from the index and then waits for its subject only, so mixed practice does not need every subject at once.
+   T.q stays null until the questions are here (or T.failed); yoPage shows that state. */
 const ytNext = T => {
+  if (T.next) return ytShow(T);
   const all = ytPool(T);
   /* a missed question comes back after three others */
   const back = T.missed.find(m => T.n - m.at >= 3);
@@ -2576,6 +2605,18 @@ const ytNext = T => {
     if (!fresh.length) fresh = all;
     fresh = OP.shuffle(fresh).sort((a, b) => T.order === 'weak' ? ytWeak(a) - ytWeak(b) : OP.qWeight(a) - OP.qWeight(b)); q = fresh[0]; T.seen.push(q.id);
   }
+  T.next = q; ytShow(T);
+};
+const ytShow = T => {
+  const q = T.next, sid = q.chapter.course.subject.id;
+  if (!OP.questionsReady(sid)) {
+    T.q = null; T.sel = null; T.done = null; if (T.loading || T.failed) return;
+    const here = () => ui.yt === T && (app.view === 'yo' || app.view === 'yotrain');
+    T.loading = true;
+    OP.loadQuestions(sid).then(() => { T.loading = false; if (here()) app.refresh(); }, e => { console.warn('Eduvia questions', e); T.loading = false; T.failed = true; if (here()) app.refresh(); });
+    return;
+  }
+  T.next = null;
   const order = OP.shuffle(q.a.map((_, i) => i));
   T.base = q; T.q = Object.assign({}, q, { answers: order.map(i => q.a[i]), correct: order.indexOf(q.c) }); T.sel = null; T.done = null;
 };
@@ -2625,6 +2666,7 @@ function yoPage(p = {}) {
   if (sid === 'mix' && !mine.length) return head + '<p class="muted">Valitse ensin aineet, jotka kirjoitat (Omat aineet yllä).</p>';
   const T = ytState(sid, order);
   if (!T.q) ytNext(T);
+  if (!T.q) return head + `<section class="card yt-wait">${T.failed ? '<p role="alert">Kysymysten lataus ei onnistunut. Tarkista verkkoyhteys.</p><button class="btn primary" data-act="ytRetry">Yritä uudelleen</button>' : '<p role="status"><span class="spinner sm"></span> Ladataan kysymyksiä…</p>'}</section>`;
   const q = T.q, d = T.done, acc = T.n ? Math.round(T.ok / T.n * 100) : 0, qs = q.chapter.course.subject;
   const total = ytSubjects(sid).reduce((n, x) => n + x.qCount, 0);
   return head + `
@@ -2693,7 +2735,7 @@ function essayView(t) {
 }
 
 /* ---------------- actions ---------------- */
-const openSetup = d => { ui.sheet = { subjectId: d.s || (d.ch ? d.ch.split('.')[0] : d.c.split('.')[0]), courseId: d.c, chapterId: d.ch, length: 5, difficulty: 'all', timer: 0, tasks: 'all' }; };
+const openSetup = d => { ui.sheet = { subjectId: d.s || (d.ch ? d.ch.split('.')[0] : d.c.split('.')[0]), courseId: d.c, chapterId: d.ch, length: 5, difficulty: 'all', timer: 0, tasks: 'all' }; preloadQuestions(ui.sheet.subjectId); };
 /* every quiz start passes through here: an interstitial may play first, never mid-quiz */
 const startQuiz = opts => {
   const free = opts.mock || premium();
@@ -2701,7 +2743,8 @@ const startQuiz = opts => {
   ui.sheet = null; ui.energy = null; ui.quitAsk = false; ui.esAsk = null; ui.report = null;
   /* typed and written tasks only in untimed practice quizzes (not in timed ones, course exams or YO mock exams) */
   opts.rich = opts.tasks !== 'mc' && !opts.timer && !opts.exam && !opts.mock;
-  const go = () => { if (AGG && !free) { energy().left--; store.save(); } ui.quiz = OP.createQuiz(opts); ui.typed = null; ui.result = null; app.go('quiz'); };
+  const go = () => withQuestions(opts.subjectId || 'maa', () => { if (AGG && !free) { energy().left--; store.save(); } ui.quiz = OP.createQuiz(opts); ui.typed = null; ui.result = null; app.go('quiz'); });
+  preloadQuestions(opts.subjectId || 'maa'); /* during a possible interstitial */
   /* no interstitial straight after a rewarded ad the student just watched */
   const skip = ui.skipInter || opts.mock; ui.skipInter = false; /* and never in front of paid content */
   if (!skip && !CLEAN && OP.shouldInterstitial(store)) { app.refresh(); OP.interstitial(store, { subjectId: opts.subjectId, onDone: go }); } else go();
@@ -3031,6 +3074,7 @@ const actions = {
   ytPick(d) { ytPick(Number(d.i)); },
   ytCheck() { ytCheck(); },
   ytNext() { ytGo(); },
+  ytRetry() { if (ui.yt) ui.yt.failed = false; app.refresh(); },
   ytOrder(d) { ui.ytOrder = d.o === 'weak' ? 'weak' : 'mix'; app.refresh(); },
   esOpen(d) { ui.essay = d.id; ui.esReview = false; ui.esErr = null; app.refresh(); window.scrollTo({ top: 0 }); },
   esClose() { ui.essay = null; ui.esReview = false; app.refresh(); },
@@ -3057,7 +3101,7 @@ const actions = {
     OP.toast(`${ic('check', 16)} Arvio tallennettu: ${esScore(t, x)}/${t.pts} p${first ? ` · +${gx} XP, +${gc} kolikkoa` : ''}`, 'good'); ui.essay = null; ui.esReview = false; app.refresh(); },
   setTheme(d) { setTheme(d.t); OP.toast(`${ic('palette', 16)} Teema: ${(THEMES.find(x => x.id === d.t) || THEMES[0]).name}`); app.refresh(); },
   themeToggle() { const dark = document.documentElement.getAttribute('data-theme') === 'dark'; setTheme(dark ? 'light' : 'dark'); app.refresh(); },
-  qotdOpen() { ui.qotd = { sel: null }; TOUR.tried.qotd = true; if (!qotdStat()) qotdStatLoad(); app.refresh(); },
+  qotdOpen() { withQuestions(OP.qotd().s.id, () => { ui.qotd = { sel: null }; TOUR.tried.qotd = true; if (!qotdStat()) qotdStatLoad(); app.refresh(); }); },
   tourStart() { tourStart(); },
   qotdClose() { ui.qotd = null; app.refresh(); },
   qotdPick(d) { if (qotdDone()) return; ui.qotd.sel = Number(d.i); app.refresh(); },
@@ -3105,7 +3149,7 @@ const actions = {
     ui.buyArm = null; const r = OP.buy(store, d.id); OP.toast(r.ok ? `${ic('check', 16)} ${esc(r.item.name)} ostettu` : esc(r.msg), r.ok ? 'good' : 'bad'); if (r.ok) app.refresh(); },
   equip(d) { OP.equip(store, d.id); app.refresh(); },
   reset() { if (!ui.resetArm) { ui.resetArm = true; app.refresh(); setTimeout(() => { ui.resetArm = false; if (app.view === 'profile') app.refresh(); }, 4000); return; } store.reset(); ui.resetArm = false; OP.toast('Demo nollattu'); app.go('home'); },
-  cards(d) { const ch = OP.chapter(d.ch); ui.sheet = null; const own = ch.questions.filter(OP.isMC); const pool = own.length >= 10 ? own : own.concat(ch.course.chapters.filter(x => x !== ch).flatMap(x => x.questions.filter(OP.isMC)));
+  cards(d) { const ch = OP.chapter(d.ch); if (!OP.questionsReady(ch.subject.id)) return withQuestions(ch.subject.id, () => actions.cards(d)); ui.sheet = null; const own = ch.questions.filter(OP.isMC); const pool = own.length >= 10 ? own : own.concat(ch.course.chapters.filter(x => x !== ch).flatMap(x => x.questions.filter(OP.isMC)));
     ui.cards = { ch: ch.id, list: OP.shuffle(pool).sort((a, b) => OP.qWeight(a) - OP.qWeight(b)).slice(0, 10), i: 0, flipped: false, known: [] }; app.go('cards'); },
   flip() { ui.cards.flipped = !ui.cards.flipped; const f = document.querySelector('.flip'); if (f) { f.classList.toggle('on', ui.cards.flipped); setTimeout(() => app.refresh(), 260); } else app.refresh(); },
   cardNext(d) { const C = ui.cards; if (d.k === '1') C.known.push(C.list[C.i].id); noteAnswer(C.list[C.i], d.k === '1', false); C.i++; C.flipped = false; app.render(); },
@@ -3492,6 +3536,7 @@ const app = OP.makeApp({ root: document.getElementById('app'), store, views, act
     if (mode === 'packs') return app.go('yo');
     if (mode === 'levelup') { S().xp += lv().toNext; store.save(); return app.go('profile'); }
     if (mode === 'qotd') { ui.qotd = { sel: null }; app.refresh(); return; }
+    if (!OP.questionsReady('maa')) return withQuestions('maa', () => this.demo(mode, app));
     ui.quiz = OP.createQuiz({ subjectId: 'maa', chapterId: 'maa.1.0', length: 5 });
     if (mode === 'feedback') { OP.quizAnswer(ui.quiz, ui.quiz.questions[0].correct, { time: 3100 }); }
     if (mode === 'results') { OP.simulateQuiz(ui.quiz); ui.result = OP.finishQuiz(store, ui.quiz); return app.go('results', {}, { replace: true }); }

@@ -175,19 +175,24 @@ OP.yoGrade = acc => acc >= 90 ? 'L' : acc >= 80 ? 'E' : acc >= 68 ? 'M' : acc >=
    hash(day + text) and the lowest wins, so adding or removing other questions in a publish no longer changes the
    day's question mid-day or between old and new builds. It changes only if that very question is edited or removed.
    2026-12-12 itself keeps the old index-based pick, so answers already given today still match their question. */
+/* The split bank (tools/bank.mjs) does not have the texts at start, so the build works out the same winners for the coming
+   days (OP.BANK.qotd). q is null until that subject's questions are loaded (OP.loadQuestions). */
 let ALLQ = null, QOTD = null;
 OP.qotd = () => {
   ALLQ = ALLQ || OP.subjects.flatMap(s => s.courses.flatMap(c => c.chapters.flatMap(ch => ch.questions.filter(OP.isMC).map(q => ({ q, ch, s })))));
   const day = OP.today(), seed = OP.hash('qotd-' + day);
   if (!QOTD || QOTD.day !== day) {
     let pick = ALLQ[seed % ALLQ.length];
-    if (day > '2026-12-12') {
+    const planned = OP.BANK && OP.BANK.qotd[day];
+    if (planned) pick = ALLQ.find(x => x.q.id === planned) || pick;
+    else if (!OP.BANK && day > '2026-12-12') {
       let best = Infinity;
       for (const x of ALLQ) { const h = OP.hash('qotd-' + day + '|' + x.q.q); if (h < best) { best = h; pick = x; } }
     }
     QOTD = { day, pick };
   }
   const pick = QOTD.pick, q = pick.q;
+  if (!OP.questionsReady(pick.s.id)) return { s: pick.s, ch: pick.ch, q: null };
   /* answer order shuffled the same way for everyone on the same day */
   const r = OP.rng(seed), order = q.a.map((_, i) => i).sort(() => r() - 0.5);
   return { s: pick.s, ch: pick.ch, q: Object.assign({}, q, { answers: order.map(i => q.a[i]), correct: order.indexOf(q.c) }) };
