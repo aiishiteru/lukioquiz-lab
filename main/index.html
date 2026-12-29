@@ -1817,8 +1817,8 @@ button.me { position: relative; } button.me .ib-badge { position: absolute; top:
 /* wide screens: the task stays centred and the calculator sits in the free space on its right, in view while scrolling;
    if the space is not wide enough the task narrows a little on both sides (below 1280 px it opens under the answer) */
 @media (min-width: 1280px) {
-  .qwrap.calc-on { --cw: 340px; width: min(860px, calc(100% - 2 * (var(--cw) + 40px))); }
-  .qwrap.calc-on .calc-pane:not(.inline) { position: fixed; top: 84px; width: var(--cw); left: calc(50% + min(430px, 50% - var(--cw) - 40px) + 12px); max-height: calc(calc(100vh / var(--z, 1)) - 100px); overflow-y: auto; z-index: 5; }
+  .qwrap.calc-on { --cw: 340px; width: min(var(--qw), calc(100% - 2 * (var(--cw) + 40px))); }
+  .qwrap.calc-on .calc-pane:not(.inline) { position: fixed; top: 84px; width: var(--cw); left: calc(50% + min(var(--qw) / 2, 50% - var(--cw) - 40px) + 12px); max-height: calc(calc(100vh / var(--z, 1)) - 100px); overflow-y: auto; z-index: 5; }
   .qwrap.calc-on .calc-pane:not(.inline) .ck { height: 40px; }
 }
 @media (max-width: 560px) { .ck { height: 46px; } .calc-h .muted { display: none; } .calc-h b { flex: 1; } }
@@ -1967,6 +1967,33 @@ tr:hover .row-flag, .row-flag:focus-visible { opacity: 1; }
   .qwrap .ty-syms .btn { min-width: 48px; font-size: 18px; }
   .qwrap .ty-box .btn.lg, .qwrap .checkbar .btn.lg, .yt-card > .btn.lg { min-width: 0; height: 56px; }
   .qwrap .ty-area, .qwrap .ty-box .me-rich { min-height: 200px; }
+}
+
+/* ===== bigger question card and answer options on a large screen (2026-12-29): only where there is spare room both ways,
+   so on a laptop the whole task still fits without scrolling. --qw also places the calculator beside the task ===== */
+.qwrap { --qw: 860px; }
+@media (min-width: 1200px) and (min-height: 800px) {
+  .qwrap:not(.center) { --qw: 1080px; gap: 24px; }
+  .qwrap:not(.center, .calc-on) { width: min(var(--qw), 100%); }
+  :root .qwrap .qcard { padding: 52px 52px 56px; gap: 22px; }
+  :root .qwrap .qtext { font-size: 38px; }
+  :root .qwrap .qtext.qt-long { font-size: 30px; }
+  .qwrap .qtag { font-size: 16px; }
+  .qwrap .answers { gap: 16px; }
+  .qwrap .ans { min-height: 120px; padding: 22px 28px; gap: 20px; font-size: 21px; line-height: 1.35; }
+  .qwrap .ans kbd { width: 38px; height: 38px; font-size: 17px; }
+}
+/* a full window on a desktop monitor has room for one more size up */
+@media (min-width: 1600px) and (min-height: 900px) {
+  .qwrap:not(.center) { --qw: 1280px; padding-bottom: 40px; }
+  :root .qwrap .qcard { padding: 60px 64px 64px; gap: 26px; }
+  :root .qwrap .qtext { font-size: 46px; }
+  :root .qwrap .qtext.qt-long { font-size: 36px; }
+  .qwrap .qtag { font-size: 18px; }
+  .qwrap .answers { gap: 18px; }
+  .qwrap .ans { min-height: 148px; padding: 26px 34px; gap: 24px; font-size: 25px; }
+  .qwrap .ans kbd { width: 46px; height: 46px; font-size: 20px; }
+  .qwrap:has(> .me-scratch[open]) .ans { min-height: 108px; padding-block: 18px; } /* the scratch pad takes the room */
 }
 
 </style>
@@ -2660,29 +2687,29 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <div id="app"></div>
 <script src="../shared/supabase-config.js?v=04c16d8ae0"></script>
 <script src="../shared/count-view.js?v=53f8b9e3f2"></script>
-<script src="../shared/auth.js?v=7d73eae951"></script>
+<script src="../shared/auth.js?v=9f33285b20"></script>
 <script src="../shared/data.js?v=072017c51d"></script>
 <script src="../shared/course-ena-base.js?v=4d5c180abb"></script>
-<script src="../shared/course-ena.js?v=4a70d51f3e"></script>
-<script src="../shared/course-enb.js?v=199ca88b3e"></script>
-<script src="../shared/course-gen.js?v=5f0b965304"></script>
-<script src="../shared/course-ena-deep.js?v=8709a08699"></script>
-<script src="../shared/course-rub.js?v=07b4fb91ec"></script>
+<script src="../shared/course-ena.js?v=9ce40a98b8"></script>
+<script src="../shared/course-enb.js?v=cfdb1ffdcc"></script>
+<script src="../shared/course-gen.js?v=50bf64fb90"></script>
+<script src="../shared/course-ena-deep.js?v=6119b66612"></script>
+<script src="../shared/course-rub.js?v=1511e1b31c"></script>
 <script src="../shared/course-hi.js?v=17940efd2b"></script>
-<script src="../shared/course-yh.js?v=a90a27dd01"></script>
+<script src="../shared/course-yh.js?v=5fb4510d2d"></script>
 <script src="../shared/course-bi.js?v=970ccbde9a"></script>
-<script src="../shared/course-ps.js?v=25e37400c6"></script>
-<script src="../shared/course-te.js?v=120ad22b1e"></script>
-<script src="../shared/course-ge.js?v=ede42c175b"></script>
+<script src="../shared/course-ps.js?v=e6f57e22a8"></script>
+<script src="../shared/course-te.js?v=ce087fe54d"></script>
+<script src="../shared/course-ge.js?v=93d6ede7c3"></script>
 <script src="../shared/course-fi.js?v=72634ff6d4"></script>
 <script src="../shared/course-fy.js?v=494262613a"></script>
 <script src="../shared/course-ke.js?v=86847220bd"></script>
 <script src="../shared/course-ue.js?v=f9ad3a4733"></script>
-<script src="../shared/course-et.js?v=e2e1107857"></script>
+<script src="../shared/course-et.js?v=f2584491f5"></script>
 <script src="../shared/course-ai.js?v=09eddc05be"></script>
 <script src="../shared/course-hard.js?v=cc6dc5d7f5"></script>
 <script src="../shared/course-review.js?v=625cb22c88"></script>
-<script src="../shared/course-more.js?v=4d801b5765"></script>
+<script src="../shared/course-more.js?v=31660e114b"></script>
 <script src="../shared/course-math.js?v=b0d78d0c75"></script>
 <script src="../shared/engine.js?v=232808112c"></script>
 <script src="../shared/ui.js?v=e8b5664ce3"></script>
@@ -2691,11 +2718,11 @@ adConfig({ preloadAdBreaks: 'on', sound: 'on' });</script>
 <script src="../a/banner-art.js?v=c2d19fe2fe"></script>
 <script src="../a/cosmetics.js?v=745998d25e"></script>
 <script src="../a/progress.js?v=8eec7ba11a"></script>
-<script src="../a/yo-tasks.js?v=4fbf6b8c75"></script>
+<script src="../a/yo-tasks.js?v=ccd4fbbe46"></script>
 <script src="../a/schools-data.js?v=a61951ebdf"></script>
 <script src="../a/schools.js?v=6dfa479223"></script>
-<script src="../a/mathed.js?v=5d98ac4a54"></script>
-<script src="../a/calc.js?v=1b8fb52c09"></script>
+<script src="../a/mathed.js?v=0d753289c9"></script>
+<script src="../a/calc.js?v=8d18520a0b"></script>
 <script>window.OP_MODE = 'lumo'; window.OP_LANDING = '../?esittely';</script>
 <script src="../a/app.js?v=1453052290"></script>
 </body>
