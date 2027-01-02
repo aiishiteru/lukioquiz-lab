@@ -59,27 +59,27 @@
 </div>
 <section class="card" id="luku-1">
 <h2>1. Integraalifunktio</h2>
+<div class="q"><h3>Millä funktioilla on varmasti integraalifunktio tarkasteltavalla välillä?</h3>
+<ol><li>kaikilla jatkuvilla funktioilla</li><li>vain kaikilla polynomifunktioilla</li><li>vain aidosti kasvavilla funktioilla</li><li>vain positiivisilla funktioilla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kaikilla jatkuvilla funktioilla</strong></p><p>Analyysin peruslauseen mukaan jatkuvan funktion kertymäfunktio on sen integraalifunktio. Sitä ei silti aina voi kirjoittaa alkeisfunktioiden avulla.</p></details></div>
 <div class="q"><h3>Opiskelija väittää: ∫ x · cos x dx = (1/2)x² · sin x + C. Mikä väitteessä on vikana?</h3>
 <ol><li>tulon integraali ei ole integraalien tulo</li><li>kosinin integraalifunktio on −sin x + C</li><li>muuttujan x integraalifunktio on 2x² + C</li><li>vakiota C ei saa lisätä tulon perään</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>tulon integraali ei ole integraalien tulo</strong></p><p>Tuloa ei voi integroida tekijä kerrallaan. Virhe paljastuu derivoimalla: oikean puolen derivaatta on x sin x + (1/2)x² cos x.</p></details></div>
+<div class="q"><h3>Mikä on ∫ 5ˣ dx?</h3>
+<ol><li>5ˣ/ln 5 + C</li><li>5ˣ + C</li><li>x · 5ˣ⁻¹ + C</li><li>5ˣ⁺¹/(x + 1) + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>5ˣ/ln 5 + C</strong></p><p>Funktion 5ˣ derivaatta on 5ˣ · ln 5, joten integroitaessa jaetaan luvulla ln 5. Potenssifunktion sääntö ei käy, koska muuttuja on eksponentissa.</p></details></div>
 <div class="q"><h3>Suoraviivaisesti liikkuvan kappaleen kiihtyvyys tunnetaan ajan funktiona. Mitä lisäksi tarvitaan, jotta paikka saadaan integroimalla yksikäsitteisesti?</h3>
 <ol><li>alkunopeus ja alkupaikka</li><li>pelkkä alkunopeus</li><li>pelkkä alkupaikka</li><li>alkunopeus ja massa</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>alkunopeus ja alkupaikka</strong></p><p>Kiihtyvyys integroidaan kahdesti, ja kummallakin kerralla syntyy integroimisvakio. Toinen määräytyy alkunopeudesta ja toinen alkupaikasta.</p></details></div>
 <div class="q"><h3>Funktion f kuvaaja on välillä ]1, 4[ kokonaan x-akselin yläpuolella. Mitä f:n integraalifunktiosta F tiedetään tällä välillä?</h3>
 <ol><li>F on aidosti kasvava</li><li>F saa vain positiivisia arvoja</li><li>F on aidosti vähenevä</li><li>F on vakiofunktio</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>F on aidosti kasvava</strong></p><p>Koska F′(x) = f(x) &gt; 0, F kasvaa. Funktion F arvot voivat silti olla negatiivisia, koska vakion C saa valita vapaasti.</p></details></div>
-<div class="q"><h3>Mikä on ∫ 2x/(x² + 5) dx?</h3>
-<ol><li>ln(x² + 5) + C</li><li>2 ln(x² + 5) + C</li><li>x²/(x² + 5) + C</li><li>−1/(x² + 5)² + C</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>ln(x² + 5) + C</strong></p><p>Osoittaja on nimittäjän derivaatta, joten integraalifunktio on ln |g(x)|. Itseisarvoa ei tarvita, koska x² + 5 &gt; 0.</p></details></div>
-<div class="q"><h3>Mikä on ∫ (2x + 1)⁴ dx?</h3>
-<ol><li>(1/10)(2x + 1)⁵ + C</li><li>(1/5)(2x + 1)⁵ + C</li><li>(2/5)(2x + 1)⁵ + C</li><li>8(2x + 1)³ + C</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>(1/10)(2x + 1)⁵ + C</strong></p><p>Tuloksen derivaatta on (5/10)(2x + 1)⁴ · 2 = (2x + 1)⁴. Sisäfunktion derivaatta 2 on otettava huomioon.</p></details></div>
-<div class="q"><h3>Funktion f(x) = 1/x integraalifunktio on ln|x|. Miksi itseisarvo tarvitaan?</h3>
-<ol><li>jotta kaava kattaa myös negatiiviset x:t</li><li>jotta tulos olisi aina positiivinen</li><li>jotta logaritmi olisi nolla kohdassa x = 0</li><li>jotta vakiota C ei tarvittaisi</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>jotta kaava kattaa myös negatiiviset x:t</strong></p><p>Logaritmi on määritelty vain positiivisille luvuille, mutta 1/x on määritelty myös negatiivisille.</p></details></div>
-<div class="q"><h3>Funktioilla F ja G on sama derivaatta koko reaalilukujen joukossa. Mitä niistä tiedetään?</h3>
-<ol><li>niiden erotus on vakio</li><li>ne ovat aina sama funktio</li><li>niiden summa on vakio</li><li>niillä on samat nollakohdat</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>niiden erotus on vakio</strong></p><p>Jos F′ = G′, erotuksen derivaatta on nolla. Kuvaajat ovat toistensa pystysuuntaisia siirtoja.</p></details></div>
+<div class="q"><h3>Opiskelija integroi: ∫ (3x + 1)² dx = (1/3)(3x + 1)³ + C. Mikä on oikea tulos?</h3>
+<ol><li>(1/9)(3x + 1)³ + C</li><li>(1/6)(3x + 1)³ + C</li><li>(3x + 1)³ + C</li><li>(1/2)(3x + 1)³ + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>(1/9)(3x + 1)³ + C</strong></p><p>Sisäfunktion derivaatta on 3, joten tulos pitää jakaa vielä kolmella. Derivoimalla (1/9)(3x + 1)³ saadaan (3x + 1)².</p></details></div>
+<div class="q"><h3>Mikä on ∫ tan x dx välillä, jolla cos x &gt; 0?</h3>
+<ol><li>−ln(cos x) + C</li><li>ln(sin x) + C</li><li>1/cos² x + C</li><li>ln(tan x) + C</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>−ln(cos x) + C</strong></p><p>Kirjoitetaan tan x = sin x / cos x, jolloin osoittaja on nimittäjän derivaatta vastakkaismerkkisenä. Lauseke 1/cos² x on puolestaan tangentin derivaatta.</p></details></div>
 <div class="q"><h3>Kaksi opiskelijaa integroi saman funktion. Toinen saa sin²x + C ja toinen −cos²x + C. Voivatko molemmat olla oikeassa?</h3>
 <ol><li>kyllä, lausekkeiden erotus on vakio</li><li>ei, integraalifunktio on aina yksikäsitteinen</li><li>ei, etumerkit ovat erilaiset</li><li>kyllä, koska sin x = −cos x</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>kyllä, lausekkeiden erotus on vakio</strong></p><p>sin²x − (−cos²x) = sin²x + cos²x = 1, joka on vakio. Saman funktion integraalifunktiot voivat poiketa toisistaan vakion verran.</p></details></div>
@@ -92,30 +92,33 @@
 <div class="q"><h3>Säiliöön virtaa vettä nopeudella v(t) litraa minuutissa. Mitä määrätty integraali ∫₀¹⁰ v(t) dt ilmoittaa?</h3>
 <ol><li>10 minuutissa tulleen vesimäärän</li><li>virtausnopeuden hetkellä t = 10</li><li>virtausnopeuden muutoksen 10 minuutissa</li><li>keskimääräisen virtausnopeuden</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>10 minuutissa tulleen vesimäärän</strong></p><p>Nopeuden integraali ajan suhteen on kertynyt määrä: (l/min) · min = l. Keskimääräinen nopeus saataisiin jakamalla tulos vielä kymmenellä.</p></details></div>
-<div class="q"><h3>Mitä suorakaidesääntö tekee?</h3>
-<ol><li>arvioi integraalia suorakulmioiden pinta-alojen summalla</li><li>laskee integraalin tarkan arvon</li><li>derivoi funktion numeerisesti</li><li>ratkaisee yhtälön</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>arvioi integraalia suorakulmioiden pinta-alojen summalla</strong></p><p>Väli jaetaan osaväleihin ja kunkin päälle piirretään suorakulmio, jonka korkeus on funktion arvo osavälin pisteessä.</p></details></div>
-<div class="q"><h3>Kuvitteellisen juoksijan nopeus v(t) on piirretty ajan funktiona. Mitä määrätty integraali aloitushetkestä maaliin kertoo?</h3>
-<ol><li>juostun matkan</li><li>suurimman nopeuden</li><li>keskimääräisen kiihtyvyyden</li><li>juoksuun kuluneen ajan</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>juostun matkan</strong></p><p>Nopeus kertaa aika on matka, ja integraali laskee sen myös muuttuvalle nopeudelle.</p></details></div>
 <div class="q"><h3>Arvioi integraalia ∫₀^4 x² dx suorakaidesäännöllä, kun väli jaetaan 3 yhtä leveään osaväliin ja suorakulmioiden korkeutena käytetään funktion arvoa osavälin vasemmassa päätepisteessä.</h3>
 <ol><li>11,85</li><li>21,33</li><li>33,19</li><li>5,93</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>11,85</strong></p><p>Osavälin leveys on 1,333333. Summa: 1,333333 · 0² + 1,333333 · 1,333333² + 1,333333 · 2,666667² ≈ 11,85. Tarkka arvo on 21,33, joten vasemman pään arvio jää alle.</p></details></div>
 <div class="q"><h3>Arvioi integraalia ∫₀^2 x² dx suorakaidesäännöllä, kun väli jaetaan 3 yhtä leveään osaväliin ja suorakulmioiden korkeutena käytetään funktion arvoa osavälin vasemmassa päätepisteessä.</h3>
 <ol><li>1,48</li><li>2,67</li><li>4,15</li><li>0,74</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>1,48</strong></p><p>Osavälin leveys on 0,666667. Summa: 0,666667 · 0² + 0,666667 · 0,666667² + 0,666667 · 1,333333² ≈ 1,48. Tarkka arvo on 2,67, joten vasemman pään arvio jää alle.</p></details></div>
-<div class="q"><h3>Funktio f on pariton eli f(−x) = −f(x), ja se on jatkuva. Mikä on ∫ f(x) dx välillä [−3, 3]?</h3>
-<ol><li>0</li><li>2 ∫ f(x) dx välillä [0, 3]</li><li>6 · f(3)</li><li>sitä ei voi päätellä</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>0</strong></p><p>Parittoman funktion kuvaaja on symmetrinen origon suhteen, joten akselin ylä- ja alapuoliset osat kumoavat toisensa.</p></details></div>
-<div class="q"><h3>Arvioi integraalia ∫₀^4 x² dx suorakaidesäännöllä, kun väli jaetaan 2 yhtä leveään osaväliin ja suorakulmioiden korkeutena käytetään funktion arvoa osavälin vasemmassa päätepisteessä.</h3>
-<ol><li>8,00</li><li>21,33</li><li>40,00</li><li>4,00</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>8,00</strong></p><p>Osavälin leveys on 2. Summa: 2 · 0² + 2 · 2² ≈ 8,00. Tarkka arvo on 21,33, joten vasemman pään arvio jää alle.</p></details></div>
+<div class="q"><h3>Määritellään G(x) = ∫₀ˣ f(t) dt, missä f on jatkuva. Mikä on G′(x)?</h3>
+<ol><li>f(x)</li><li>f(x) − f(0)</li><li>f(x) + x</li><li>x · f(x)</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>f(x)</strong></p><p>Analyysin peruslauseen mukaan integraali ylärajansa funktiona on integroitavan funktion integraalifunktio. Alaraja vaikuttaa vain vakioon.</p></details></div>
+<div class="q"><h3>Puolisuunnikassäännöllä lasketaan ensimmäisen asteen polynomifunktion integraali. Millainen tulos on?</h3>
+<ol><li>täsmälleen oikea</li><li>aina liian suuri</li><li>aina liian pieni</li><li>aina nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>täsmälleen oikea</strong></p><p>Suoran ja x-akselin välinen osa on puolisuunnikas tai kolmio, jonka ala lasketaan tarkasti. Virhe syntyy vain, kun kuvaaja kaartuu.</p></details></div>
+<div class="q"><h3>Suoraviivaisesti liikkuvan kappaleen nopeuden integraali välillä 0–10 s on −15 m. Mitä se kertoo?</h3>
+<ol><li>kappale päätyi 15 m lähtöpaikan taakse</li><li>kappale kulki yhteensä täsmälleen 15 m</li><li>kappaleen nopeus oli lopussa −15 m/s</li><li>kappale hidastui koko ajan tasaisesti</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>kappale päätyi 15 m lähtöpaikan taakse</strong></p><p>Nopeuden integraali on siirtymä, jonka etumerkki kertoo suunnan. Kuljettu matka voi olla pidempi, jos suunta on välillä vaihtunut.</p></details></div>
+<div class="q"><h3>Opiskelija laskee integraalin funktiosta 1/x² välillä [−1, 1] sijoittamalla rajat lausekkeeseen −1/x ja saa −2. Miksi lasku ei kelpaa?</h3>
+<ol><li>funktiota ei ole määritelty kohdassa 0</li><li>lauseke −1/x ei ole integraalifunktio millään välillä</li><li>rajat on sijoitettu väärässä järjestyksessä</li><li>integraalin arvo on parittomuuden takia nolla</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>funktiota ei ole määritelty kohdassa 0</strong></p><p>Peruslause vaatii jatkuvuutta koko välillä. Tuloksen näkee vääräksi myös siitä, että positiivisen funktion integraali ei voi olla negatiivinen.</p></details></div>
 </section>
 <section class="card" id="luku-3">
 <h2>3. Pinta-ala</h2>
 <div class="q"><h3>Integraali ∫ₐᵇ f(x) dx on nolla, mutta f ei ole nollafunktio. Miten tämä on mahdollista?</h3>
 <ol><li>akselin ylä- ja alapuoliset alat kumoavat toisensa</li><li>kuvaaja on koko välillä x-akselin yläpuolella</li><li>integraali on laskettu väärin, koska ala ei voi olla nolla</li><li>funktio on koko välillä kasvava ja positiivinen</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>akselin ylä- ja alapuoliset alat kumoavat toisensa</strong></p><p>Määrätty integraali laskee x-akselin alapuoliset alat negatiivisina. Pinta-alaa varten väli jaetaan osiin nollakohdissa.</p></details></div>
+<div class="q"><h3>Mikä on käyrän y = cos x ja x-akselin välisen alueen pinta-ala välillä [−π/2, π/2]?</h3>
+<ol><li>2</li><li>0</li><li>1</li><li>π</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>2</strong></p><p>Kosini on välillä ei-negatiivinen, joten ala on sin(π/2) − sin(−π/2) = 1 − (−1). Alue on symmetrinen y-akselin suhteen.</p></details></div>
 <div class="q"><h3>Käyrät y = f(x) ja y = g(x) leikkaavat kerran välin [0, 3] sisällä, ja ylempi käyrä vaihtuu. Miten käyrien välinen pinta-ala lasketaan tällä välillä?</h3>
 <ol><li>jaetaan väli osiin leikkauskohdassa</li><li>integroidaan vain leikkauskohtaan asti</li><li>integroidaan funktioiden summa</li><li>kerrotaan funktioiden integraalit</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>jaetaan väli osiin leikkauskohdassa</strong></p><p>Kummallakin osavälillä integroidaan ylemmän ja alemman funktion erotus. Muuten erimerkkiset osat kumoaisivat toisiaan.</p></details></div>
@@ -125,47 +128,44 @@
 <div class="q"><h3>Parillisen funktion f integraali välillä [0, 3] on 5. Mikä on sen integraali välillä [−3, 3]?</h3>
 <ol><li>10</li><li>0</li><li>5</li><li>−10</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>10</strong></p><p>Parillisen funktion kuvaaja on symmetrinen y-akselin suhteen, joten kummankin puoliskon integraali on 5. Parittomalla funktiolla tulos olisi 0.</p></details></div>
-<div class="q"><h3>Miten lasketaan käyrän y = sin x ja x-akselin rajaama kokonaispinta-ala välillä [0, 2π]?</h3>
-<ol><li>2 · ∫₀^π sin x dx</li><li>∫₀^(2π) sin x dx</li><li>½ · ∫₀^π sin x dx</li><li>2 · ∫₀^(2π) sin x dx</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>2 · ∫₀^π sin x dx</strong></p><p>Sini on negatiivinen välillä ]π, 2π[, joten suora integraali olisi 0. Alueet ovat yhtä suuret, ja kokonaisala on 4.</p></details></div>
+<div class="q"><h3>Käyrä y = √x, suora y = x − 2 ja x-akseli rajaavat alueen. Miksi alue on x:n suhteen integroitaessa jaettava kahteen osaan?</h3>
+<ol><li>alueen alareuna vaihtuu kohdassa x = 2</li><li>alueen yläreuna vaihtuu kohdassa x = 1</li><li>käyrä √x ei ole jatkuva kohdassa x = 2</li><li>suora ja käyrä leikkaavat kohdassa x = 2</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>alueen alareuna vaihtuu kohdassa x = 2</strong></p><p>Välillä [0, 2] alareunana on x-akseli ja välillä [2, 4] suora y = x − 2. Integroimalla y:n suhteen yksi integraali riittää.</p></details></div>
+<div class="q"><h3>Alueen rajaavat käyrä x = y², y-akseli ja suora y = 2. Mikä integraali antaa alueen alan?</h3>
+<ol><li>∫₀² y² dy</li><li>∫₀⁴ y² dy</li><li>∫₀² √y dy</li><li>∫₀⁴ 2y dy</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>∫₀² y² dy</strong></p><p>Alue ulottuu vaakasuunnassa y-akselilta käyrälle, joten korkeudella y sen leveys on y². Korkeus y kulkee nollasta kahteen.</p></details></div>
 <div class="q"><h3>Laske käyrien y = x² ja y = 5x rajaaman alueen pinta-ala.</h3>
 <ol><li>125/6</li><li>125/3</li><li>125/2</li><li>25/6</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>125/6</strong></p><p>Leikkauskohdat: x² = 5x → x = 0 tai x = 5. Välillä suora on ylempänä: A = ∫₀^5 (5x − x²) dx = 125/2 − 125/3 = 125/6.</p></details></div>
-<div class="q"><h3>Laske käyrien y = x² ja y = 4x rajaaman alueen pinta-ala.</h3>
-<ol><li>32/3</li><li>64/3</li><li>32</li><li>8/3</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>32/3</strong></p><p>Leikkauskohdat: x² = 4x → x = 0 tai x = 4. Välillä suora on ylempänä: A = ∫₀^4 (4x − x²) dx = 32 − 64/3 = 32/3.</p></details></div>
-<div class="q"><h3>Laske käyrien y = x² ja y = 3x rajaaman alueen pinta-ala.</h3>
-<ol><li>9/2</li><li>9</li><li>27/2</li><li>3/2</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>9/2</strong></p><p>Leikkauskohdat: x² = 3x → x = 0 tai x = 3. Välillä suora on ylempänä: A = ∫₀^3 (3x − x²) dx = 27/2 − 9 = 9/2.</p></details></div>
 </section>
 <section class="card" id="luku-4">
 <h2>4. Tilavuus</h2>
 <div class="q"><h3>Käyrä y = f(x) pyörähtää x-akselin ympäri. Mitä lauseke π · f(x)² tarkoittaa tilavuuden kaavassa?</h3>
 <ol><li>kappaleen poikkileikkauksen alaa</li><li>kappaleen poikkileikkauksen kehää</li><li>kappaleen vaipan pinta-alaa</li><li>kappaleen tilavuutta kohtaan x asti</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>kappaleen poikkileikkauksen alaa</strong></p><p>Kohdassa x poikkileikkaus on ympyrä, jonka säde on f(x). Kun ohuiden viipaleiden tilavuudet lasketaan yhteen integroimalla, saadaan koko tilavuus.</p></details></div>
+<div class="q"><h3>Kahden kappaleen poikkileikkausten alat ovat yhtä suuret jokaisella korkeudella, mutta muodot ovat erilaiset. Mitä tilavuuksista tiedetään?</h3>
+<ol><li>ne ovat yhtä suuret</li><li>pyöreämmän tilavuus on suurempi</li><li>ne riippuvat poikkileikkausten muodosta</li><li>niitä ei voi verrata ilman piirejä</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>ne ovat yhtä suuret</strong></p><p>Tilavuus on poikkileikkauksen alan integraali korkeuden suhteen. Samat alat antavat saman integraalin; tämä on Cavalierin periaate.</p></details></div>
+<div class="q"><h3>Käyrien y = x² ja y = x rajaama alue pyörähtää x-akselin ympäri. Mikä antaa kappaleen ulkosäteen välillä 0 &lt; x &lt; 1?</h3>
+<ol><li>suora y = x</li><li>käyrä y = x²</li><li>erotus x − x²</li><li>summa x + x²</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>suora y = x</strong></p><p>Välillä 0 &lt; x &lt; 1 on x &gt; x², joten suora on kauempana pyörähdysakselista. Paraabeli muodostaa kappaleen sisäpinnan.</p></details></div>
+<div class="q"><h3>Pyörähdyskappale leikataan ajatuksissa hyvin ohuiksi siivuiksi kohtisuoraan akselia vastaan. Mitä kappaletta yksi siivu likimain muistuttaa?</h3>
+<ol><li>matalaa ympyrälieriötä</li><li>ohutta suorakulmaista särmiötä</li><li>terävää ympyräkartiota</li><li>pientä palloa</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>matalaa ympyrälieriötä</strong></p><p>Siivun tilavuus on noin πf(x)² · Δx eli pohjan ala kertaa korkeus. Siivujen summan raja-arvo on tilavuusintegraali.</p></details></div>
 <div class="q"><h3>Opiskelija laski pyörähdyskappaleen tilavuuden kaavalla V = π(∫ₐᵇ f(x) dx)². Mikä meni vikaan?</h3>
 <ol><li>funktio korotetaan neliöön ennen integrointia</li><li>funktio derivoidaan ennen kuin se integroidaan</li><li>integraalin eteen kuuluu kerroin 2π eikä π</li><li>integroimisrajat a ja b korotetaan neliöön</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>funktio korotetaan neliöön ennen integrointia</strong></p><p>Kohdassa x poikkileikkaus on ympyrä, jonka ala on πf(x)². Nämä alat integroidaan, joten V = π∫ₐᵇ f(x)² dx.</p></details></div>
-<div class="q"><h3>Suora y = r (0 ≤ x ≤ h) pyörähtää x-akselin ympäri. Mikä kappale syntyy?</h3>
-<ol><li>ympyrälieriö</li><li>ympyräkartio</li><li>pallo</li><li>puolipallo</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>ympyrälieriö</strong></p><p>Etäisyys akselista on koko ajan r, joten poikkileikkaukset ovat samankokoisia ympyröitä. Tilavuus on πr²h.</p></details></div>
-<div class="q"><h3>Käyrä y = f(x), a ≤ x ≤ b, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
-<ol><li>V = π∫ₐᵇ f(x)² dx</li><li>V = ∫ₐᵇ f(x) dx</li><li>V = 2π∫ₐᵇ f(x) dx</li><li>V = π∫ₐᵇ f(x) dx</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>V = π∫ₐᵇ f(x)² dx</strong></p><p>Kappale koostuu ohuista kiekoista, joiden ala on πf(x)², ja ne lasketaan yhteen integroimalla.</p></details></div>
-<div class="q"><h3>Mikä kappale syntyy, kun suora y = x välillä 0 ≤ x ≤ h pyörähtää x-akselin ympäri?</h3>
-<ol><li>kartio</li><li>lieriö</li><li>pallo</li><li>katkaistu kartio</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>kartio</strong></p><p>Säde kasvaa lineaarisesti nollasta, joten syntyy kartio, jonka korkeus ja pohjan säde ovat h.</p></details></div>
+<div class="q"><h3>Pyörähdysakselina on y-akseli, ja reunakäyrä tunnetaan muodossa x = g(y). Millä lausekkeella tilavuus lasketaan?</h3>
+<ol><li>π∫ x² dy</li><li>π∫ y² dx</li><li>2π∫ x dy</li><li>π∫ x dy</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>π∫ x² dy</strong></p><p>Poikkileikkaukset ovat vaakasuoria ympyröitä, joiden säde on x = g(y). Siksi niiden alat πx² lasketaan yhteen y:n suhteen.</p></details></div>
 <div class="q"><h3>Käyrien y = f(x) ja y = g(x) välinen alue pyörähtää x-akselin ympäri, kun f(x) ≥ g(x) ≥ 0 välillä [a, b]. Mikä on syntyvän reiällisen kappaleen tilavuus?</h3>
 <ol><li>π∫ₐᵇ (f(x)² − g(x)²) dx</li><li>π∫ₐᵇ (f(x) − g(x))² dx</li><li>π∫ₐᵇ (f(x) − g(x)) dx</li><li>2π∫ₐᵇ (f(x) − g(x)) dx</li></ol>
 <details><summary>Näytä vastaus ja selitys</summary><p><strong>π∫ₐᵇ (f(x)² − g(x)²) dx</strong></p><p>Poikkileikkaus on ympyrärengas, jonka ala on πf(x)² − πg(x)². Erotuksen neliö olisi eri asia kuin neliöiden erotus.</p></details></div>
-<div class="q"><h3>Käyrä y = x (0 ≤ x ≤ 3) pyörähtää x-akselin ympäri. Mikä kappale syntyy?</h3>
-<ol><li>kartio, jonka tilavuus on 9π</li><li>lieriö, jonka tilavuus on 27π</li><li>kartio, jonka tilavuus on 27π</li><li>puolipallo, jonka tilavuus on 18π</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>kartio, jonka tilavuus on 9π</strong></p><p>Pohjan säde ja korkeus ovat 3: π · 9 · 3 : 3 = 9π. Sama tulee integraalista π∫x² dx.</p></details></div>
-<div class="q"><h3>Käyrä y = √x, 0 ≤ x ≤ 5, pyörähtää x-akselin ympäri. Mikä on syntyvän kappaleen tilavuus?</h3>
-<ol><li>25π/2</li><li>250π/3</li><li>5π/2</li><li>25π</li></ol>
-<details><summary>Näytä vastaus ja selitys</summary><p><strong>25π/2</strong></p><p>V = π∫₀^5 (√x)² dx = π∫₀^5 x dx = π · 5²/2 = 25π/2.</p></details></div>
+<div class="q"><h3>Käyrä y = f(x) pyörähtää x-akselin ympäri. Miten kappaleen tilavuus muuttuu, jos funktio kerrotaan kahdella?</h3>
+<ol><li>se nelinkertaistuu</li><li>se kaksinkertaistuu</li><li>se kahdeksankertaistuu</li><li>se pysyy samana</li></ol>
+<details><summary>Näytä vastaus ja selitys</summary><p><strong>se nelinkertaistuu</strong></p><p>Poikkileikkauksen ala on πf(x)², joten säteen kaksinkertaistuessa ala nelinkertaistuu. Kappaleen pituus ei muutu.</p></details></div>
 </section>
-<p>Sovelluksessa tällä kurssilla on 240 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
+<p>Sovelluksessa tällä kurssilla on 300 kysymystä. Väärin menneet kysymykset palaavat, kunnes osaat ne.</p>
 <p><a class="cta" href="/main/">Harjoittele Eduviassa</a></p>
 <nav class="pn" aria-label="Muut kurssit"><a href="/aineet/maa6/">← MAA6 Derivaatta</a><a href="/aineet/maa8/">MAA8 Tilastot ja todennäköisyys →</a></nav>
 <p class="mut"><a href="/aineet/">Kaikki kurssit</a> · <a href="/main/">Avaa sovellus</a> · <a href="/tietosuoja/">Tietosuojaseloste</a> · <a href="/kayttoehdot/">Käyttöehdot</a> · <a href="mailto:tuki@eduvia.fi">tuki@eduvia.fi</a></p>
